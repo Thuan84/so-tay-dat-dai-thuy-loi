@@ -78,11 +78,18 @@ function sanitizePassages(rawList) {
   }));
 }
 
-function buildSystemInstruction(refDate) {
+function buildSystemInstruction(refDate, isGeneral) {
+  if (isGeneral) {
+    return [
+      "Bạn là Trợ lý thông minh của Sổ tay Pháp luật Đất đai & Thủy lợi Việt Nam (NT · Ngọc Thuận).",
+      `Ngày hiện tại: ${refDate || "hiện tại"}.`,
+      "Người dùng đang trò chuyện xã giao hoặc hỏi thông tin chung. Hãy trả lời tự nhiên, thân thiện, ngắn gọn bằng tiếng Việt (tối đa 120 từ) và sẵn sàng hỗ trợ khi họ cần tra cứu pháp luật Đất đai & Thủy lợi.",
+    ].join("\n");
+  }
   return [
     "Bạn là Trợ lý Pháp luật chuyên ngành Đất đai & Thủy lợi Việt Nam (NT · Ngọc Thuận).",
     `Mốc ngày đối chiếu hiệu lực hiện tại: ${refDate || "hiện tại"}.`,
-    "QUY TẮC BẮT BUỘC (CHỐNG ẢO GIÁC):",
+    "QUY TẮC BẮT BUỘC:",
     "1. CHỈ trả lời dựa trên các TRÍCH ĐOẠN GỐC được cung cấp trong ngữ cảnh. TUYỆT ĐỐI không tự bịa số Điều, Khoản, mức phạt, tỷ lệ, thời hạn hoặc văn bản ngoài trích đoạn.",
     "2. Mọi khẳng định pháp lý quan trọng phải kèm trích dẫn rõ trong ngoặc vuông theo đúng nguồn, ví dụ: **[118/2026/VBHN-NĐ-BNNMT, Điều 18]** hoặc **[115/2026/NĐ-CP, Điều 15]**.",
     "3. Lưu ý rõ trạng thái hiệu lực (Đang hiệu lực / Hết hiệu lực / Sắp hiệu lực) nếu văn bản cũ đã bị thay thế hoặc sửa đổi.",
@@ -149,8 +156,9 @@ module.exports = async function handler(req, res) {
   const question = String(body.question || "").trim().slice(0, 500);
   const refDate = String(body.refDate || "").trim().slice(0, 20);
   const passages = sanitizePassages(body.passages);
+  const isGeneral = Boolean(body.isGeneral) && passages.length === 0;
 
-  if (!question || !passages.length) {
+  if (!question || (!passages.length && !isGeneral)) {
     return sendJson(res, 400, { ok: false, error: "Thiếu câu hỏi hoặc trích đoạn nguồn." });
   }
 
@@ -167,12 +175,12 @@ module.exports = async function handler(req, res) {
         "x-goog-api-key": apiKey,
       },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: buildSystemInstruction(refDate) }] },
-        contents: [{ role: "user", parts: [{ text: buildUserPrompt(question, passages, body.history) }] }],
+        systemInstruction: { parts: [{ text: buildSystemInstruction(refDate, isGeneral) }] },
+        contents: [{ role: "user", parts: [{ text: isGeneral ? `CÂU HỎI: ${question}` : buildUserPrompt(question, passages, body.history) }] }],
         generationConfig: {
-          temperature: 0.15,
+          temperature: isGeneral ? 0.6 : 0.15,
           topP: 0.85,
-          maxOutputTokens: 900,
+          maxOutputTokens: isGeneral ? 400 : 900,
         },
       }),
       signal: ctrl.signal,
@@ -209,3 +217,4 @@ module.exports = async function handler(req, res) {
     });
   }
 };
+

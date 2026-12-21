@@ -394,11 +394,19 @@
     const b = 0.65;
     const scored = [];
 
+    const baseSet = new Set(baseTokens);
+    const bigramSet = new Set(bigrams);
+    const hasDomainSignal = mentionedKeys.size > 0 || Boolean(askedDieu) || hasLegalIntentKeyword(qNorm);
+
     for (const e of idx.entries) {
       let score = 0;
+      let matchedBase = 0;
+      let matchedBg = 0;
       for (const [term, qW] of queryWeights.entries()) {
         const tf = e.tf.get(term);
         if (!tf) continue;
+        if (baseSet.has(term)) matchedBase++;
+        if (bigramSet.has(term)) matchedBg++;
         const df = idx.df.get(term) || 1;
         const idf = Math.log(1 + (idx.N - df + 0.5) / (df + 0.5));
         score += qW * idf * ((tf * (k1 + 1)) / (tf + k1 * (1 - b + (b * e.dl) / idx.avgdl)));
@@ -426,10 +434,22 @@
       // Ưu tiên toàn văn điều luật hơn tóm tắt khi điểm gần nhau
       if (e.kind === "article") score *= 1.12;
 
-      scored.push({ entry: e, score, status: st });
+      scored.push({ entry: e, score, status: st, matchedBase, matchedBg });
     }
 
     scored.sort((a, b) => b.score - a.score);
+
+    // Chặn nhiễu: nếu câu không chứa tín hiệu pháp lý/chuyên ngành, đòi hỏi khớp mạnh nhiều từ/cụm từ
+    if (!scored.length) {
+      return { passages: [], mentionedDocs, baseTokens, askedDieu };
+    }
+    const top = scored[0];
+    if (!hasDomainSignal && (top.matchedBg < 1 || top.score < 8.5)) {
+      return { passages: [], mentionedDocs, baseTokens, askedDieu };
+    }
+    if (hasDomainSignal && mentionedKeys.size === 0 && top.score < 2.0) {
+      return { passages: [], mentionedDocs, baseTokens, askedDieu };
+    }
 
     // Đa dạng hóa kết quả (không quá 3 điều cùng 1 văn bản trừ khi user chỉ hỏi 1 văn bản)
     const maxPerDoc = mentionedKeys.size === 1 ? 4 : 2;
@@ -571,8 +591,243 @@
     return { blocks, actions };
   }
 
+  /* -------------------- 4B. HỘI THOẠI TỰ NHIÊN, NGÀY GIỜ & THỜI TIẾT TRỰC TUYẾN -------------------- */
+  const VN_CITIES = [
+    { keys: ["ha noi", "hanoi", "hn"], name: "Hà Nội", lat: 21.0285, lon: 105.8542 },
+    { keys: ["ho chi minh", "tp hcm", "tphcm", "sai gon", "sg", "hcm"], name: "TP. Hồ Chí Minh", lat: 10.8231, lon: 106.6297 },
+    { keys: ["da nang", "danang"], name: "Đà Nẵng", lat: 16.0544, lon: 108.2022 },
+    { keys: ["hai phong"], name: "Hải Phòng", lat: 20.8449, lon: 106.6881 },
+    { keys: ["can tho"], name: "Cần Thơ", lat: 10.0452, lon: 105.7469 },
+    { keys: ["hue", "thua thien hue"], name: "Huế", lat: 16.4637, lon: 107.5909 },
+    { keys: ["nha trang", "khanh hoa"], name: "Nha Trang (Khánh Hòa)", lat: 12.2388, lon: 109.1967 },
+    { keys: ["da lat", "lam dong"], name: "Đà Lạt (Lâm Đồng)", lat: 11.9404, lon: 108.4583 },
+    { keys: ["buon ma thuot", "dak lak"], name: "Buôn Ma Thuột (Đắk Lắk)", lat: 12.6667, lon: 108.05 },
+    { keys: ["pleiku", "gia lai"], name: "Pleiku (Gia Lai)", lat: 13.9833, lon: 108.0 },
+    { keys: ["thanh hoa"], name: "Thanh Hóa", lat: 19.8067, lon: 105.7852 },
+    { keys: ["nghe an", "vinh"], name: "Vinh (Nghệ An)", lat: 18.6796, lon: 105.6813 },
+    { keys: ["ha tinh"], name: "Hà Tĩnh", lat: 18.3559, lon: 105.8877 },
+    { keys: ["quang binh", "dong hoi"], name: "Quảng Bình", lat: 17.4689, lon: 106.6223 },
+    { keys: ["quang tri"], name: "Quảng Trị", lat: 16.8163, lon: 107.1003 },
+    { keys: ["quang nam", "tam ky", "hoi an"], name: "Quảng Nam", lat: 15.5736, lon: 108.474 },
+    { keys: ["quang ngai"], name: "Quảng Ngãi", lat: 15.1214, lon: 108.8044 },
+    { keys: ["binh dinh", "quy nhon"], name: "Quy Nhơn (Bình Định)", lat: 13.782, lon: 109.2197 },
+    { keys: ["phu yen", "tuy hoa"], name: "Phú Yên", lat: 13.0955, lon: 109.3209 },
+    { keys: ["vung tau", "ba ria"], name: "Vũng Tàu", lat: 10.346, lon: 107.0843 },
+    { keys: ["dong nai", "bien hoa"], name: "Đồng Nai", lat: 10.9574, lon: 106.8427 },
+    { keys: ["binh duong"], name: "Bình Dương", lat: 10.9804, lon: 106.6519 },
+    { keys: ["tay ninh"], name: "Tây Ninh", lat: 11.3352, lon: 106.1099 },
+    { keys: ["long an"], name: "Long An", lat: 10.5359, lon: 106.4137 },
+    { keys: ["tien giang", "my tho"], name: "Tiền Giang", lat: 10.3601, lon: 106.3599 },
+    { keys: ["ben tre"], name: "Bến Tre", lat: 10.2433, lon: 106.3756 },
+    { keys: ["an giang", "long xuyen"], name: "An Giang", lat: 10.3864, lon: 105.4352 },
+    { keys: ["kien giang", "rach gia", "phu quoc"], name: "Kiên Giang", lat: 10.0125, lon: 105.0809 },
+    { keys: ["ca mau"], name: "Cà Mau", lat: 9.1768, lon: 105.1524 },
+    { keys: ["quang ninh", "ha long"], name: "Hạ Long (Quảng Ninh)", lat: 20.9599, lon: 107.0425 },
+    { keys: ["nam dinh"], name: "Nam Định", lat: 20.4388, lon: 106.1621 },
+    { keys: ["thai binh"], name: "Thái Bình", lat: 20.4463, lon: 106.3366 },
+    { keys: ["ninh binh"], name: "Ninh Bình", lat: 20.2506, lon: 105.9745 },
+    { keys: ["lao cai", "sapa", "sa pa"], name: "Lào Cai", lat: 22.4809, lon: 103.9755 },
+    { keys: ["son la"], name: "Sơn La", lat: 21.3256, lon: 103.9188 },
+    { keys: ["thai nguyen"], name: "Thái Nguyên", lat: 21.5672, lon: 105.8252 },
+  ];
+
+  const WMO_VN = {
+    0: "Trời quang, nắng đẹp",
+    1: "Ít mây",
+    2: "Mây rải rác",
+    3: "Nhiều mây",
+    45: "Có sương mù",
+    48: "Sương mù dày",
+    51: "Mưa phùn nhẹ",
+    53: "Mưa phùn vừa",
+    55: "Mưa phùn dày",
+    61: "Mưa nhẹ",
+    63: "Mưa vừa",
+    65: "Mưa to",
+    80: "Mưa rào nhẹ",
+    81: "Mưa rào vừa",
+    82: "Mưa rào to",
+    95: "Có dông",
+    96: "Mưa dông kèm gió giật",
+    99: "Mưa dông mạnh",
+  };
+
+  function getVnDayOfWeek(d) {
+    return ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"][d.getDay()];
+  }
+
+  function hasLegalIntentKeyword(qNorm) {
+    return /\b(luat|nghi dinh|thong tu|quyet dinh|vbhn|hop nhat|dieu \d|khoan \d|dap|ho chua|thuy loi|dat dai|gcn|so do|so hong|kiem dinh|hanh lang|xu phat|vphc|thu hoi|boi thuong|bang gia dat|tien su dung dat|can cu|hieu luc|so sanh|thay the|sua doi|bo sung|bieu mau|cong van|tcvn|du thao)\b/.test(qNorm)
+      || /\b\d{1,4}\/\d{4}\b/.test(qNorm);
+  }
+
+  function pickCityFromQuery(qNorm) {
+    for (const c of VN_CITIES) {
+      if (c.keys.some((k) => qNorm.includes(k))) return c;
+    }
+    return VN_CITIES[0]; // Mặc định Hà Nội
+  }
+
+  async function fetchLiveWeatherText(city) {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      return `Hiện thiết bị đang ở chế độ **Offline** nên tôi chưa kết nối được dữ liệu thời tiết trực tuyến cho **${city.name}**. Khi có mạng 4G/Wi-Fi, bạn hỏi lại để tôi cập nhật ngay nhiệt độ, lượng mưa và sức gió nhé.`;
+    }
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&timezone=Asia%2FBangkok`;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 7000);
+      const r = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(timer);
+      const data = await r.json();
+      const cur = data?.current;
+      if (!cur) throw new Error("No weather data");
+      const desc = WMO_VN[cur.weather_code] || "Mây thay đổi";
+      const rainNote =
+        Number(cur.precipitation || 0) > 0
+          ? `Lượng mưa ghi nhận **${cur.precipitation} mm** — lưu ý điều kiện an toàn nếu đi kiểm tra hiện trường công trình.`
+          : "Hiện chưa ghi nhận mưa.";
+      return (
+        `Thời tiết hiện tại tại **${city.name}**:\n` +
+        `• **Trạng thái:** ${desc}\n` +
+        `• **Nhiệt độ:** **${cur.temperature_2m}°C** · **Độ ẩm:** **${cur.relative_humidity_2m}%**\n` +
+        `• **Gió:** **${cur.wind_speed_10m} km/h** · **Mưa:** ${rainNote}\n` +
+        `*(Bạn có thể hỏi kèm tên tỉnh/thành khác, VD: "thời tiết Đà Nẵng", "thời tiết Cần Thơ"...)*`
+      );
+    } catch {
+      return `Hiện tại tôi tạm chưa lấy được số liệu thời tiết trực tuyến cho **${city.name}** do mạng chập chờn. Bạn thử hỏi lại sau giây lát hoặc tra cứu pháp luật Đất đai & Thủy lợi ngay nhé.`;
+    }
+  }
+
+  function matchSmallTalkOrUtility(query) {
+    const qNorm = unaccent(query).replace(/[!?,.;:~]+/g, " ").replace(/\s+/g, " ").trim();
+    if (!qNorm) return null;
+
+    // 1. Thời tiết (hỗ trợ cả câu có kèm tên tỉnh thành)
+    if (/(thoi tiet|nhiet do|du bao thoi tiet|troi nang|troi mua|co mua khong|hom nay nang|hom nay mua|troi nong|troi lanh)/.test(qNorm) && !hasLegalIntentKeyword(qNorm)) {
+      const city = pickCityFromQuery(qNorm);
+      return {
+        kind: "weather",
+        city,
+        modeLabel: "🌤️ Trợ lý Thời tiết & Hiện trường",
+      };
+    }
+
+    // 2. Hỏi ngày giờ, thứ hôm nay
+    if (/(hom nay ngay may|ngay may|may gio|thu may|ngay bao nhieu|bay gio la may gio|ngay gio hom nay|hom nay la thu|hom nay la ngay|gio hien tai)/.test(qNorm) && !hasLegalIntentKeyword(qNorm)) {
+      const now = new Date();
+      const dow = getVnDayOfWeek(now);
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mi = String(now.getMinutes()).padStart(2, "0");
+      const todayIso = `${yyyy}-${mm}-${dd}`;
+      const d2027 = diffDays(todayIso, "2027-01-01");
+      const dLand = diffDays(todayIso, "2027-07-01");
+      const extra =
+        dLand > 0
+          ? `\n• **Mốc pháp lý sắp tới:** ${d2027 > 0 ? `còn **${d2027} ngày** tới Bảng giá đất 01/01/2027 · ` : ""}còn **${dLand} ngày** tới Luật Đất đai 2026 (01/07/2027).`
+          : "";
+      return {
+        kind: "instant",
+        tier: 1,
+        modeLabel: "🕒 Trợ lý Sổ tay Pháp luật",
+        answerText: `Hôm nay là **${dow}, ngày ${dd}/${mm}/${yyyy}** — hiện tại là **${hh}:${mi}**.${extra}\nBạn cần tra cứu văn bản hay tính toán nghiệp vụ nào hôm nay?`,
+        citations: [],
+        actions: [],
+        passages: [],
+      };
+    }
+
+    // Nếu đã chứa từ khóa pháp lý rõ ràng thì không chặn bởi chào hỏi xã giao
+    if (hasLegalIntentKeyword(qNorm)) return null;
+
+    // 3. Chào hỏi tự nhiên theo khung giờ
+    if (/^(?:xin\s+)?(?:chao|hello|hi|hey|alo|helo|chao ban|chao ad|chao em|chao anh|chao chi|chao bot|chao tro ly|chao buoi sang|chao buoi trua|chao buoi chieu|chao buoi toi|ban oi|em oi|anh oi|ad oi|good morning|good afternoon|good evening)(?:\s+(?:ban|em|anh|chi|nhe|nha|a|oi|tro ly|bot))?$/.test(qNorm)) {
+      const h = new Date().getHours();
+      const period = h < 11 ? "buổi sáng" : h < 14 ? "buổi trưa" : h < 18 ? "buổi chiều" : "buổi tối";
+      return {
+        kind: "instant",
+        tier: 1,
+        modeLabel: "💬 Trợ lý Sổ tay Pháp luật",
+        answerText:
+          `Chào bạn, chúc bạn **${period}** làm việc hiệu quả!\n` +
+          `Tôi là **Trợ lý Sổ tay Pháp luật Đất đai & Thủy lợi (NT · Ngọc Thuận)**. Bạn có thể hỏi tôi tự nhiên về:\n` +
+          `• **Tra cứu điều luật & VBHN** (VD: *VBHN 118 sửa gì ở NĐ 114?*, *Điều 15 NĐ 115/2026*)\n` +
+          `• **Tính nhanh nghiệp vụ** (VD: *Đập cao 18m bao lâu kiểm định?*, *Giá thủy lợi*, *Xử phạt VPHC*)\n` +
+          `• **Tiện ích nhanh** (ngày giờ hôm nay, thời tiết đi hiện trường các tỉnh/thành).`,
+        citations: [],
+        actions: [],
+        passages: [],
+      };
+    }
+
+    // 4. Hỏi thăm sức khỏe / có đó không / đang làm gì
+    if (/^(?:ban khoe khong|khoe khong|ban co khoe khong|co do khong|ban o do khong|dang lam gi|ban dang lam gi|an com chua|met khong)/.test(qNorm)) {
+      return {
+        kind: "instant",
+        tier: 1,
+        modeLabel: "💬 Trợ lý Sổ tay Pháp luật",
+        answerText: "Tôi luôn sẵn sàng 24/7 và hoạt động rất ổn định! Bạn đang cần tra cứu hồ sơ Đất đai, Thủy lợi hay kiểm tra mốc hiệu lực văn bản nào?",
+        citations: [],
+        actions: [],
+        passages: [],
+      };
+    }
+
+    // 5. Hỏi danh tính / khả năng / liên hệ
+    if (/(ban la ai|ban ten gi|ten ban la gi|ban lam duoc gi|giup duoc gi|chuc nang cua ban|ai tao ra ban|lien he|so dien thoai|zalo|ngoc thuan)/.test(qNorm)) {
+      return {
+        kind: "instant",
+        tier: 1,
+        modeLabel: "💬 Trợ lý Sổ tay Pháp luật",
+        answerText:
+          `Tôi là **Trợ lý Tra cứu Pháp luật** thuộc hệ thống **Sổ tay Pháp luật Đất đai & Thủy lợi — NT · Ngọc Thuận** (SĐT/Zalo: **0839.910.108**).\n` +
+          `• **Tra cứu tức thì** trên 135 văn bản, 896 điều luật toàn văn & 1.049 chú thích sửa đổi VBHN.\n` +
+          `• **So sánh văn bản cũ ↔ mới** và định tuyến mở trực tiếp 5 công cụ tính nghiệp vụ.\n` +
+          `• **Hỗ trợ hiện trường:** chạy được cả khi Offline, xem ngày giờ và thời tiết các tỉnh/thành.`,
+        citations: [],
+        actions: [],
+        passages: [],
+      };
+    }
+
+    // 6. Cảm ơn / khen ngợi / xác nhận ngắn
+    if (/^(?:cam on|thank|thanks|tks|cam on ban|cam on nhieu|hay qua|tot qua|gioi qua|tuyet voi|chuan qua|ok|oke|okay|duoc roi|hieu roi|ro roi|da ro)(?:\s+(?:ban|nhieu|nhe|nha|a))?$/.test(qNorm)) {
+      return {
+        kind: "instant",
+        tier: 1,
+        modeLabel: "💬 Trợ lý Sổ tay Pháp luật",
+        answerText: "Không có gì ạ! Khi nào cần tra cứu thêm điều luật, so sánh văn bản hoặc kiểm tra thời tiết đi hiện trường, bạn cứ nhắn cho tôi nhé.",
+        citations: [],
+        actions: [],
+        passages: [],
+      };
+    }
+
+    // 7. Tạm biệt / chúc ngủ ngon
+    if (/^(?:tam biet|bye|goodbye|hen gap lai|ngu ngon|chuc ngu ngon|nghi thoi)(?:\s+(?:ban|nhe|nha))?$/.test(qNorm)) {
+      return {
+        kind: "instant",
+        tier: 1,
+        modeLabel: "💬 Trợ lý Sổ tay Pháp luật",
+        answerText: "Tạm biệt bạn! Chúc bạn có thời gian nghỉ ngơi thật tốt, hẹn gặp lại khi bạn cần tra cứu nhé.",
+        citations: [],
+        actions: [],
+        passages: [],
+      };
+    }
+
+    return null;
+  }
+
   /* -------------------- 5. TIER 1 LOCAL ANSWER ENGINE -------------------- */
   function answerLocal(query) {
+    const small = matchSmallTalkOrUtility(query);
+    if (small && small.kind === "instant") {
+      return small;
+    }
+
     const idx = buildIndex();
     const { passages, mentionedDocs } = retrievePassages(query, 6);
     const { blocks, actions } = runDeterministicIntents(query, idx, mentionedDocs);
@@ -580,9 +835,12 @@
     if (!blocks.length && !passages.length) {
       return {
         tier: 1,
-        modeLabel: "📴 Tra cứu nội bộ (Offline)",
+        isUnmatched: true,
+        modeLabel: "💬 Trợ lý Sổ tay Pháp luật",
         answerText:
-          "Chưa tìm thấy điều khoản khớp trực tiếp trong kho 135 văn bản & 896 điều luật. Hãy thử ghi rõ số hiệu (VD: **115/2026**, **118/2026**, **47/2026**, **123/2024**) hoặc từ khóa nghiệp vụ (VD: **kiểm định đập**, **hành lang bảo vệ**, **giá thủy lợi**, **thu hồi đất**).",
+          "Tôi chưa nhận diện rõ nội dung bạn đang cần tìm. Bạn có thể hỏi tự nhiên về:\n" +
+          "• **Pháp luật Đất đai & Thủy lợi** (VD: *NĐ 115/2026 thay gì ở NĐ 96?*, *Đập cao 18m kiểm định mấy năm?*, *Luật Đất đai 2026 hiệu lực khi nào?*)\n" +
+          "• **Tiện ích nhanh** (VD: *Hôm nay ngày mấy?*, *Thời tiết Hà Nội hôm nay?*).",
         citations: [],
         actions: [],
         passages: [],
@@ -622,7 +880,7 @@
 
     return {
       tier: 1,
-      modeLabel: "📴 Nguồn nội bộ (Offline · 0% bịa điều luật)",
+      modeLabel: "📴 Trợ lý nội bộ (Offline)",
       answerText: parts.join("\n\n"),
       citations,
       actions,
@@ -630,23 +888,44 @@
     };
   }
 
+  async function answerLocalAsync(query) {
+    const small = matchSmallTalkOrUtility(query);
+    if (small && small.kind === "weather") {
+      const text = await fetchLiveWeatherText(small.city);
+      return {
+        tier: 1,
+        modeLabel: small.modeLabel,
+        answerText: text,
+        citations: [],
+        actions: [],
+        passages: [],
+      };
+    }
+    return answerLocal(query);
+  }
+
   /* -------------------- 6. TIER 2 HYBRID AI RAG (/api/chat) -------------------- */
   async function answerHybridAI(query, history) {
-    const localRes = answerLocal(query);
-    if (!localRes.passages.length && !localRes.actions.length) {
-      return localRes;
+    // Ưu tiên xử lý trực tiếp thời tiết / ngày giờ / chào hỏi tức thì (nhanh & chính xác tuyệt đối)
+    const small = matchSmallTalkOrUtility(query);
+    if (small) {
+      return answerLocalAsync(query);
     }
+
+    const localRes = answerLocal(query);
     if (typeof navigator !== "undefined" && navigator.onLine === false) {
-      return { ...localRes, fallbackNote: "Đang Offline — tự động dùng kết quả tra cứu cục bộ (Tầng 1)." };
+      return { ...localRes, fallbackNote: "Đang Offline — tự động dùng kết quả tra cứu nội bộ." };
     }
     if (typeof location !== "undefined" && location.protocol === "file:") {
-      return { ...localRes, fallbackNote: "Đang mở file cục bộ — dùng Tầng 1 Offline." };
+      return { ...localRes, fallbackNote: "Đang mở file cục bộ — dùng Trợ lý nội bộ." };
     }
 
     try {
+      const isGeneral = Boolean(localRes.isUnmatched && !localRes.passages.length);
       const payload = {
         question: String(query || "").slice(0, 500),
         refDate: getTodayIso(),
+        isGeneral,
         passages: localRes.passages.slice(0, 6).map((p) => ({
           docKey: p.docKey,
           so: p.so,
@@ -676,16 +955,18 @@
       if (!res.ok || !data || !data.ok || !data.answer) {
         const note =
           data && data.code === "AI_NOT_CONFIGURED"
-            ? "Tầng 2 AI chưa gắn GEMINI_API_KEY trên Vercel — đang trả lời bằng Tầng 1 nội bộ (0% bịa điều luật)."
+            ? "Tầng 2 AI chưa gắn GEMINI_API_KEY trên Vercel — đang dùng Trợ lý nội bộ."
             : data && data.error
-            ? `${data.error} — tự động chuyển sang Tầng 1 nội bộ.`
-            : "Tầng 2 AI tạm không phản hồi — tự động dùng Tầng 1 nội bộ.";
+            ? `${data.error} — tự động chuyển sang Trợ lý nội bộ.`
+            : "Tầng 2 AI tạm không phản hồi — tự động dùng Trợ lý nội bộ.";
         return { ...localRes, fallbackNote: note };
       }
 
       return {
         tier: 2,
-        modeLabel: `✨ Hybrid AI RAG (${data.model || "Gemini"} · bám ${payload.passages.length} trích đoạn gốc)`,
+        modeLabel: isGeneral
+          ? `✨ Hybrid AI (${data.model || "Gemini"})`
+          : `✨ Hybrid AI RAG (${data.model || "Gemini"} · bám ${payload.passages.length} trích đoạn gốc)`,
         answerText: data.answer,
         citations: localRes.citations,
         actions: localRes.actions,
@@ -694,7 +975,7 @@
     } catch {
       return {
         ...localRes,
-        fallbackNote: "Không kết nối được /api/chat — tự động dùng Tầng 1 nội bộ.",
+        fallbackNote: "Không kết nối được /api/chat — tự động dùng Trợ lý nội bộ.",
       };
     }
   }
@@ -855,11 +1136,12 @@
     if (sendBtn) sendBtn.disabled = true;
 
     let typingEl = null;
-    if (CHAT_STATE.mode === "hybrid") {
+    const isWeatherQuery = matchSmallTalkOrUtility(q)?.kind === "weather";
+    if (CHAT_STATE.mode === "hybrid" || isWeatherQuery) {
       const body = document.getElementById("chatMessages");
       typingEl = document.createElement("div");
       typingEl.className = "chat-msg chat-msg-bot";
-      typingEl.innerHTML = `<div class="chat-bubble chat-bubble-bot"><span class="chat-typing">✨ Đang đối chiếu điều luật gốc &amp; tổng hợp bằng AI...</span></div>`;
+      typingEl.innerHTML = `<div class="chat-bubble chat-bubble-bot"><span class="chat-typing">${isWeatherQuery ? "🌤️ Đang cập nhật thời tiết trực tuyến..." : "✨ Đang đối chiếu điều luật gốc &amp; tổng hợp bằng AI..."}</span></div>`;
       body?.appendChild(typingEl);
       scrollChatBottom();
     }
@@ -868,7 +1150,7 @@
       const res =
         CHAT_STATE.mode === "hybrid"
           ? await answerHybridAI(q, CHAT_STATE.history.slice(0, -1))
-          : answerLocal(q);
+          : await answerLocalAsync(q);
       if (typingEl) typingEl.remove();
       appendMessage("bot", res);
       CHAT_STATE.history.push({ role: "assistant", text: res.answerText });
@@ -944,6 +1226,7 @@
     buildIndex,
     retrievePassages,
     answerLocal,
+    answerLocalAsync,
     answerHybridAI,
     toggleChat,
     formatAnswerHtml,
