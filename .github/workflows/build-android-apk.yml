@@ -44,7 +44,7 @@ jobs:
           rm -rf build_apk
           mkdir -p build_apk/res/mipmap-mdpi build_apk/res/mipmap-hdpi build_apk/res/mipmap-xhdpi build_apk/res/mipmap-xxhdpi build_apk/res/mipmap-xxxhdpi build_apk/res/mipmap-anydpi-v26 build_apk/res/values build_apk/gen build_apk/classes build_apk/dex
 
-          python3 -m pip install --quiet pillow==11.1.0 || true
+          python3 -m pip install --quiet --only-binary=:all: pillow==12.0.0
           python3 -c 'from PIL import Image; im = Image.open("assets/app_icon_512.png").convert("RGB"); fg = Image.open("assets/apk_icon_fg_512.png").convert("RGB"); [im.resize((sz, sz), Image.Resampling.LANCZOS).save(f"build_apk/res/{f}/ic_launcher.png", "PNG", optimize=True) for f, sz in [("mipmap-mdpi",48),("mipmap-hdpi",72),("mipmap-xhdpi",96),("mipmap-xxhdpi",144),("mipmap-xxxhdpi",192)]]; [fg.resize((sz, sz), Image.Resampling.LANCZOS).save(f"build_apk/res/{f}/ic_launcher_foreground.png", "PNG", optimize=True) for f, sz in [("mipmap-mdpi",108),("mipmap-hdpi",162),("mipmap-xhdpi",216),("mipmap-xxhdpi",324),("mipmap-xxxhdpi",432)]]'
           cp android/res/values/styles.xml build_apk/res/values/styles.xml
           cp android/res/values/colors.xml build_apk/res/values/colors.xml
