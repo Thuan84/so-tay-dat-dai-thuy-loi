@@ -1,0 +1,101 @@
+name: Build Android APK (SoTayPhapLuat-NT)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - "assets/icon-192.png"
+      - ".github/workflows/build-android-apk.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Build & Sign Android APK with Android SDK CLI
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BUILD_TOOLS=$(ls -d "$SDK"/build-tools/* | sort -V | tail -n 1)
+          PLATFORM=$(ls -d "$SDK"/platforms/android-* | sort -V | tail -n 1)
+          echo "SDK=$SDK"
+          echo "BUILD_TOOLS=$BUILD_TOOLS"
+          echo "PLATFORM=$PLATFORM"
+
+          rm -rf build_apk
+          mkdir -p build_apk/res/mipmap-xxxhdpi build_apk/res/values build_apk/gen build_apk/classes build_apk/dex
+
+          cp assets/icon-192.png build_apk/res/mipmap-xxxhdpi/ic_launcher.png
+          cp android/res/values/styles.xml build_apk/res/values/styles.xml
+
+          # 1. Compile resources with aapt2
+          "$BUILD_TOOLS/aapt2" compile --dir build_apk/res -o build_apk/res.zip
+          "$BUILD_TOOLS/aapt2" link \
+            -I "$PLATFORM/android.jar" \
+            --manifest android/AndroidManifest.xml \
+            --java build_apk/gen \
+            -o build_apk/unsigned-unaligned.apk \
+            build_apk/res.zip
+
+          # 2. Compile Java sources
+          javac -source 11 -target 11 \
+            -classpath "$PLATFORM/android.jar" \
+            -d build_apk/classes \
+            android/src/vn/ngocthuan/sotayphapluat/MainActivity.java \
+            build_apk/gen/vn/ngocthuan/sotayphapluat/R.java
+
+          # 3. Convert .class to classes.dex with d8
+          "$BUILD_TOOLS/d8" --min-api 24 --lib "$PLATFORM/android.jar" --output build_apk/dex $(find build_apk/classes -name '*.class')
+
+          # 4. Inject classes.dex into APK
+          (cd build_apk/dex && zip -j ../unsigned-unaligned.apk classes.dex)
+
+          # 5. Zipalign
+          "$BUILD_TOOLS/zipalign" -f -p 4 build_apk/unsigned-unaligned.apk build_apk/unsigned-aligned.apk
+
+          # 6. Generate release signing keystore & sign with apksigner (v1 + v2 + v3)
+          keytool -genkeypair -v \
+            -keystore build_apk/release.jks \
+            -storepass "NT2026HydroLand" \
+            -keypass "NT2026HydroLand" \
+            -alias "nt_sotay" \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Ngoc Thuan, OU=So Tay Phap Luat, O=NT, L=Ha Noi, C=VN"
+
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks build_apk/release.jks \
+            --ks-pass pass:NT2026HydroLand \
+            --key-pass pass:NT2026HydroLand \
+            --ks-key-alias nt_sotay \
+            --out build_apk/SoTayPhapLuat-NT.apk \
+            build_apk/unsigned-aligned.apk
+
+          "$BUILD_TOOLS/apksigner" verify --verbose build_apk/SoTayPhapLuat-NT.apk
+          ls -lh build_apk/SoTayPhapLuat-NT.apk
+
+      - name: Publish APK to GitHub Release (latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="apk-latest"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" build_apk/SoTayPhapLuat-NT.apk --clobber
+          else
+            gh release create "$TAG" build_apk/SoTayPhapLuat-NT.apk \
+              --title "Sổ tay Pháp luật Đất đai & Thủy lợi — Android APK (NT · Ngọc Thuận)" \
+              --notes "Bản cài đặt Android APK chính thức (truy cập trực tuyến & tự động cập nhật dữ liệu mới nhất từ Sổ tay Pháp luật Đất đai & Thủy lợi)." \
+              --latest
+          fi

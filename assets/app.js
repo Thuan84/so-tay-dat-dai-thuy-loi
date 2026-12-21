@@ -370,6 +370,11 @@
     document.querySelectorAll("#mainNav .nav-tab").forEach((b) => {
       b.classList.toggle("active", b.dataset.view === viewName);
     });
+    const moreViews = new Set(["lineage", "book", "articles", "forms", "radar"]);
+    document.querySelectorAll("#mobileBottomNav .mob-nav-btn").forEach((b) => {
+      if (b.dataset.mobView) b.classList.toggle("active", b.dataset.mobView === viewName);
+      else if (b.id === "mobMoreBtn") b.classList.toggle("active", moreViews.has(viewName));
+    });
     if (viewName === "library") renderLibrary();
     if (viewName === "lineage") renderLineage();
     if (viewName === "compare") renderCompareView();
@@ -682,7 +687,7 @@
 
       <div style="padding:13px 15px;border-radius:11px;background:var(--bg-surface);border:1px solid var(--border);margin-bottom:14px;font-size:0.88rem;">
         <div style="font-weight:700;margin-bottom:8px;color:var(--ink);line-height:1.45;">${esc(item.ten)}</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;color:var(--ink-2);font-size:0.84rem;">
+        <div class="drawer-meta-grid">
           <div><strong>Số hiệu:</strong> ${esc(item.so || "—")}</div>
           <div><strong>Cơ quan:</strong> ${esc(item.co_quan || "—")}</div>
           <div><strong>Ban hành / Công bố:</strong> ${fmtDate(item.ngay_ban_hanh)}</div>
@@ -2842,7 +2847,7 @@
 
       <div style="padding:13px 15px;border-radius:11px;background:var(--bg-surface);border:1px solid var(--border);margin-bottom:14px;font-size:0.88rem;">
         <div style="font-weight:700;margin-bottom:8px;color:var(--ink);line-height:1.45;">${esc(d.trich_yeu || d.ten_ngan || "")}</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;color:var(--ink-2);font-size:0.84rem;">
+        <div class="drawer-meta-grid">
           <div><strong>Cơ quan:</strong> ${esc(d.co_quan || "—")}</div>
           <div><strong>Người ký:</strong> ${esc(d.nguoi_ky || "—")}</div>
           <div><strong>Ban hành:</strong> ${fmtDate(d.ngay_ban_hanh)}</div>
@@ -3111,6 +3116,110 @@
     if (buildEl) buildEl.textContent = MASTER.meta?.built_at || "—";
   }
 
+  /* ==================== PWA / ANDROID APK INSTALL & MOBILE NAV ==================== */
+  let _deferredInstallPrompt = null;
+
+  function openInstallModal() {
+    closeMobMoreSheet();
+    document.getElementById("installModalBackdrop")?.classList.add("open");
+  }
+
+  function closeInstallModal() {
+    document.getElementById("installModalBackdrop")?.classList.remove("open");
+  }
+
+  function openMobMoreSheet() {
+    document.getElementById("mobileMoreBackdrop")?.classList.add("open");
+  }
+
+  function closeMobMoreSheet() {
+    document.getElementById("mobileMoreBackdrop")?.classList.remove("open");
+  }
+
+  function initAppInstall() {
+    const isStandalone =
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true ||
+      new URLSearchParams(window.location.search).get("source") === "apk";
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+
+    const banner = document.getElementById("installBanner");
+    const openBtn = document.getElementById("openInstallBtn");
+    const ua = navigator.userAgent || "";
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+    const isAndroid = /Android/i.test(ua);
+
+    if (isStandalone) {
+      if (banner) banner.classList.remove("open");
+      if (openBtn) openBtn.style.display = "none";
+      return;
+    }
+
+    // Hiện banner tự động khi mở link (ẩn 24h nếu người dùng chủ động đóng)
+    const dismissKey = "stpl_install_dismiss_until";
+    const dismissedUntil = Number(loadLS(dismissKey, 0)) || 0;
+    if (banner && Date.now() > dismissedUntil) {
+      if (isIOS) {
+        const apkBtn = document.getElementById("bannerApkBtn");
+        if (apkBtn) apkBtn.style.display = "none";
+      }
+      setTimeout(() => banner.classList.add("open"), 450);
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      _deferredInstallPrompt = e;
+      if (banner && Date.now() > dismissedUntil) banner.classList.add("open");
+    });
+
+    window.addEventListener("appinstalled", () => {
+      _deferredInstallPrompt = null;
+      if (banner) banner.classList.remove("open");
+      closeInstallModal();
+      toast("Đã cài đặt ứng dụng Sổ tay Pháp luật NT thành công!");
+    });
+
+    const triggerPwaInstall = async () => {
+      if (_deferredInstallPrompt) {
+        _deferredInstallPrompt.prompt();
+        try {
+          const choice = await _deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            toast("Đang cài đặt ứng dụng lên màn hình chính...");
+          }
+        } catch {}
+        _deferredInstallPrompt = null;
+        return;
+      }
+      openInstallModal();
+      const hint = document.getElementById("modalPwaHint");
+      if (hint) {
+        hint.style.display = "block";
+        hint.innerHTML = isIOS
+          ? "Trên iPhone/iPad: bấm nút <strong>Chia sẻ (⬆)</strong> ở Safari → chọn <strong>Thêm vào Màn hình chính</strong>."
+          : isAndroid
+          ? "Trình duyệt chưa bật cài PWA tự động: anh bấm <strong>⬇️ Tải file APK Android</strong> ở Cách 1 phía trên, hoặc bấm menu <strong>⋮ (3 chấm) → Cài đặt ứng dụng</strong> trên Chrome."
+          : "Trên máy tính: bấm biểu tượng <strong>Cài đặt (⊕)</strong> bên phải thanh địa chỉ Chrome/Edge, hoặc tải file APK ở trên để gửi sang điện thoại Android.";
+      }
+    };
+
+    openBtn?.addEventListener("click", openInstallModal);
+    document.getElementById("mobSheetInstallBtn")?.addEventListener("click", openInstallModal);
+    document.getElementById("closeInstallModalBtn")?.addEventListener("click", closeInstallModal);
+    document.getElementById("installModalBackdrop")?.addEventListener("click", (e) => {
+      if (e.target.id === "installModalBackdrop") closeInstallModal();
+    });
+    document.getElementById("bannerPwaBtn")?.addEventListener("click", triggerPwaInstall);
+    document.getElementById("modalPwaInstallBtn")?.addEventListener("click", triggerPwaInstall);
+    document.getElementById("bannerCloseBtn")?.addEventListener("click", () => {
+      if (banner) banner.classList.remove("open");
+      saveLS(dismissKey, Date.now() + 24 * 3600 * 1000);
+    });
+  }
+
   /* ==================== INIT & EVENTS ==================== */
   function init() {
     STATE.themeIdx = loadLS(STORAGE_KEYS.theme, 0);
@@ -3122,6 +3231,26 @@
     updateBookmarkBadge();
     renderOverview();
     checkLiveServerStatus();
+    initAppInstall();
+
+    // Mobile Bottom Nav & More Sheet
+    document.querySelectorAll("#mobileBottomNav [data-mob-view]").forEach((b) => {
+      b.addEventListener("click", () => {
+        closeMobMoreSheet();
+        setView(b.dataset.mobView);
+      });
+    });
+    document.getElementById("mobMoreBtn")?.addEventListener("click", openMobMoreSheet);
+    document.getElementById("closeMobMoreBtn")?.addEventListener("click", closeMobMoreSheet);
+    document.getElementById("mobileMoreBackdrop")?.addEventListener("click", (e) => {
+      if (e.target.id === "mobileMoreBackdrop") closeMobMoreSheet();
+    });
+    document.querySelectorAll("[data-mob-jump]").forEach((b) => {
+      b.addEventListener("click", () => {
+        closeMobMoreSheet();
+        setView(b.dataset.mobJump);
+      });
+    });
 
     document.querySelectorAll("#mainNav .nav-tab").forEach((b) => {
       b.addEventListener("click", () => setView(b.dataset.view));
@@ -3427,6 +3556,8 @@
         closeCmdModal();
         closeDrawer();
         closeViewerModal();
+        closeInstallModal();
+        closeMobMoreSheet();
         hideLegalPopover();
       } else if (STATE.view === "book" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
         if (e.key === "ArrowLeft") document.getElementById("bookPrevBtn")?.click();

@@ -1,5 +1,6 @@
 tools/
 .github/
+android/
 start.bat
 README.md
 **/__pycache__/

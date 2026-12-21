@@ -1,0 +1,27 @@
+{
+  "name": "Sổ tay Pháp luật Đất đai & Thủy lợi — NT · Ngọc Thuận",
+  "short_name": "Sổ tay PL NT",
+  "description": "Tra cứu, so sánh văn bản pháp luật Đất đai & Thủy lợi, văn bản căn cứ, điều luật, biểu mẫu và tự động đồng bộ từ vanban.chinhphu.vn.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e6f2fa",
+  "theme_color": "#083b74",
+  "lang": "vi",
+  "categories": ["reference", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
