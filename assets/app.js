@@ -391,7 +391,11 @@
     const tlCnt = docs.filter((d) => d.pillar === "thuy-loi").length;
     const activeCnt = docs.filter((d) => computeStatus(d).code === "active").length;
     const upcomingCnt = docs.filter((d) => computeStatus(d).code === "upcoming").length;
+    const expiredCnt = docs.filter((d) => computeStatus(d).code === "expired").length;
     const vbhnCnt = docs.filter((d) => d.is_consolidated).length;
+    const newAddedCnt = docs.filter((d) => d.is_new_added_to_site).length;
+    const verifiedCpCnt = docs.filter((d) => d.xac_minh === "chinh_thuc_cp" || d.xac_minh === "chinh_thuc_pdf_goc").length;
+    const multiSrcCnt = Math.max(0, total - verifiedCpCnt);
     const artCnt = Object.values(ARTICLES.by_doc || {}).reduce((acc, arr) => acc + arr.length, 0);
     const formCnt = FORMS.length;
 
@@ -428,48 +432,53 @@
         .join("");
     }
 
-    // KPI Cards (khớp CSS .kpi-val / .kpi-lbl / .kpi-sub + click nhảy đúng kho)
+    // 6 KPI Cards chuẩn bố cục 1 hàng ngang (click nhảy đúng bộ lọc Kho Văn bản / Điều luật / Biểu mẫu)
     const kpiBox = document.getElementById("overviewKpis");
     if (kpiBox) {
+      const jumpLib = (statusVal) => {
+        STATE.pillar = "all";
+        STATE.group = "";
+        STATE.type = "";
+        STATE.search = "";
+        STATE.status = statusVal;
+        setView("library");
+      };
       const kpis = [
         {
           val: total,
-          lbl: "Tổng số văn bản pháp luật",
-          sub: `${activeCnt} đang HL · ${upcomingCnt} sắp HL · ${vbhnCnt} VBHN`,
-          jump: () => {
-            STATE.pillar = "all";
-            STATE.group = "";
-            STATE.status = "";
-            setView("library");
-          },
+          lbl: "Văn bản đã xác minh",
+          sub: `${verifiedCpCnt} trực tiếp từ Cổng CP · ${multiSrcCnt} đa nguồn`,
+          jump: () => jumpLib(""),
         },
         {
-          val: ddCnt,
-          lbl: "Trụ cột Đất đai",
-          sub: "6 mảng: Sở hữu, Quy hoạch, Giao đất, Thu hồi, GCN, Giá đất",
-          jump: () => {
-            STATE.pillar = "dat-dai";
-            STATE.group = "";
-            STATE.status = "";
-            setView("library");
-          },
+          val: vbhnCnt,
+          lbl: "Văn bản hợp nhất (VBHN)",
+          sub: "Gồm 44–46/VBHN, 73/2026, 118/2026/VBHN...",
+          jump: () => jumpLib("vbhn"),
         },
         {
-          val: tlCnt,
-          lbl: "Trụ cột Thủy lợi",
-          sub: "6 mảng: Quy hoạch, Đầu tư, Bảo vệ, Giá DV, PCTT, Nội đồng",
-          jump: () => {
-            STATE.pillar = "thuy-loi";
-            STATE.group = "";
-            STATE.status = "";
-            setView("library");
-          },
+          val: newAddedCnt,
+          lbl: "Bổ sung mới đợt 12/2026",
+          sub: "Cập nhật Radar Cổng CP (NĐ 115, VBHN 118, NĐ 402...)",
+          jump: () => jumpLib("new_added"),
         },
         {
-          val: `${artCnt} / ${formCnt}`,
-          lbl: "Điều luật cốt lõi / Biểu mẫu",
-          sub: "Kèm 2 công cụ tính Giá thủy lợi & Hành lang bảo vệ",
+          val: artCnt,
+          lbl: "Điều luật toàn văn",
+          sub: "Tìm kiếm không dấu, bôi vàng sửa đổi & chép 1 bấm",
           jump: () => setView("articles"),
+        },
+        {
+          val: formCnt,
+          lbl: "Biểu mẫu PDF chính thức",
+          sub: "Mẫu cấp phép thủy lợi, bồi thường & đăng ký đất đai",
+          jump: () => setView("forms"),
+        },
+        {
+          val: `${activeCnt} / ${upcomingCnt}`,
+          lbl: "Hiệu lực / Sắp hiệu lực",
+          sub: `Tính tại ngày ${fmtDate(STATE.refDate)} (${expiredCnt} hết HL)`,
+          jump: () => jumpLib("upcoming"),
         },
       ];
       kpiBox.innerHTML = kpis
@@ -611,6 +620,7 @@
         if (STATE.status === "vbhn" && !d.is_consolidated) continue;
         else if (STATE.status === "new_added" && !d.is_new_added_to_site) continue;
         else if (STATE.status === "fulltext" && getDocArticleCount(d.key) === 0 && !d.co_toan_van) continue;
+        else if (STATE.status === "verified_cp" && d.xac_minh !== "chinh_thuc_cp" && d.xac_minh !== "chinh_thuc_pdf_goc") continue;
         else if (["active", "upcoming", "expired"].includes(STATE.status) && st !== STATE.status) continue;
       }
       if (pq.groups.length) {
@@ -632,6 +642,9 @@
 
     document.querySelectorAll("#libPillarChips .chip").forEach((c) => {
       c.classList.toggle("active", c.dataset.pillar === STATE.pillar);
+    });
+    document.querySelectorAll("#libStatusChips .chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.st === STATE.status);
     });
     const setVal = (id, v) => {
       const el = document.getElementById(id);
@@ -2676,6 +2689,12 @@
     document.querySelectorAll("#libPillarChips .chip").forEach((c) => {
       c.addEventListener("click", () => {
         STATE.pillar = c.dataset.pillar;
+        renderLibrary();
+      });
+    });
+    document.querySelectorAll("#libStatusChips .chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        STATE.status = c.dataset.st;
         renderLibrary();
       });
     });

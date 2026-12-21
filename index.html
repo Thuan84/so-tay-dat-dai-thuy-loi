@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=13">
+  <link rel="stylesheet" href="assets/styles.css?v=14">
 </head>
 <body>
   <!-- Header in A4 -->
@@ -116,7 +116,7 @@
         </div>
       </div>
 
-      <div class="kpi-grid" id="overviewKpis"></div>
+      <div class="kpi-grid kpi-6" id="overviewKpis"></div>
 
       <div class="section-head">
         <div>
@@ -177,15 +177,26 @@
             <option value="active">Đang hiệu lực</option>
             <option value="upcoming">Sắp có hiệu lực</option>
             <option value="expired">Hết hiệu lực / Chuyển tiếp</option>
-            <option value="vbhn">Chỉ Văn bản hợp nhất</option>
-            <option value="new_added">Mới đồng bộ từ Radar</option>
+            <option value="vbhn">Văn bản hợp nhất (VBHN)</option>
+            <option value="new_added">Bổ sung mới đợt 12/2026</option>
             <option value="fulltext">Có toàn văn điều luật</option>
+            <option value="verified_cp">Xác minh trực tiếp Cổng CP</option>
           </select>
         </div>
-        <div class="filter-row" id="libPillarChips">
-          <button type="button" class="chip active" data-pillar="all">Tất cả 2 lĩnh vực</button>
-          <button type="button" class="chip" data-pillar="dat-dai">🗺️ Đất đai</button>
-          <button type="button" class="chip" data-pillar="thuy-loi">💧 Thủy lợi</button>
+        <div class="filter-row" style="justify-content:space-between;">
+          <div class="filter-row" id="libPillarChips">
+            <button type="button" class="chip active" data-pillar="all">Tất cả 2 lĩnh vực</button>
+            <button type="button" class="chip" data-pillar="dat-dai">🗺️ Đất đai</button>
+            <button type="button" class="chip" data-pillar="thuy-loi">💧 Thủy lợi</button>
+          </div>
+          <div class="filter-row" id="libStatusChips">
+            <button type="button" class="chip active" data-st="">Tất cả trạng thái</button>
+            <button type="button" class="chip" data-st="active">✓ Đang HL</button>
+            <button type="button" class="chip" data-st="upcoming">⏱ Sắp HL</button>
+            <button type="button" class="chip" data-st="vbhn">📘 VBHN</button>
+            <button type="button" class="chip" data-st="new_added">✨ Mới 12/2026</button>
+            <button type="button" class="chip" data-st="fulltext">⚖️ Có điều luật</button>
+          </div>
         </div>
       </div>
 
@@ -654,7 +665,7 @@
   <script src="data/articles_bundle.js?v=12"></script>
   <script src="data/forms_bundle.js?v=7"></script>
   <script src="assets/legal_diff.js?v=1"></script>
-  <script src="assets/app.js?v=13"></script>
+  <script src="assets/app.js?v=14"></script>
 </body>
 </html>
 

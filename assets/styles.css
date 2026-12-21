@@ -498,6 +498,9 @@ img { max-width: 100%; display: block; }
   gap: 14px;
   margin-bottom: 22px;
 }
+.kpi-grid.kpi-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
 .kpi-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -1300,10 +1303,11 @@ del.legal-del:hover, del.legal-del:focus {
 @media (max-width: 1024px) {
   .brand-sub { display: none; }
   .timemachine-label { display: none; }
+  .kpi-grid.kpi-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
   .hero-card { grid-template-columns: 1fr; padding: 22px; }
-  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-grid, .kpi-grid.kpi-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pillar-grid { grid-template-columns: 1fr; }
   .two-col-grid { grid-template-columns: 1fr; }
   .articles-layout { grid-template-columns: 1fr; }
@@ -1331,7 +1335,7 @@ del.legal-del:hover, del.legal-del:focus {
   .icon-btn { padding: 0 8px; height: 32px; font-size: 0.78rem; }
   .nav-tab { padding: 8px 11px; font-size: 0.8rem; }
   .app-main { padding: 14px 12px 44px; }
-  .kpi-grid { grid-template-columns: 1fr; }
+  .kpi-grid, .kpi-grid.kpi-6 { grid-template-columns: 1fr; }
   .doc-grid { grid-template-columns: 1fr; }
   .advisor-grid { grid-template-columns: 1fr; }
   .calc-output { grid-template-columns: 1fr; }
