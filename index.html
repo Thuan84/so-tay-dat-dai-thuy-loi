@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=25">
+  <link rel="stylesheet" href="assets/styles.css?v=26">
 </head>
 <body>
   <!-- Header in A4 -->
@@ -1033,6 +1033,33 @@
   <!-- Popover TVPL-style khi chọn/rê chuột vào nội dung bôi vàng -->
   <div class="legal-popover" id="legalPopover" role="tooltip" aria-hidden="true"></div>
 
+  <!-- Trợ lý Tra cứu Pháp luật Hybrid 2 tầng (Tầng 1 Offline + Tầng 2 AI RAG) -->
+  <button type="button" class="chat-fab" id="legalChatFab" aria-label="Mở Trợ lý Tra cứu Pháp luật" title="Hỏi đáp & Tra cứu nhanh pháp luật">
+    <span class="chat-fab-ico">💬</span>
+    <span class="chat-fab-txt">Hỏi Pháp luật</span>
+  </button>
+  <aside class="chat-panel" id="legalChatPanel" aria-label="Trợ lý Tra cứu Pháp luật" aria-hidden="true">
+    <div class="chat-head">
+      <div>
+        <div class="chat-head-title">⚖️ Trợ lý Tra cứu Pháp luật</div>
+        <div class="chat-head-sub">135 VB · 896 Điều · 1.049 Chú thích VBHN</div>
+      </div>
+      <div class="chat-head-btns">
+        <button type="button" class="chat-ico-btn" id="chatClearBtn" title="Làm mới cuộc hội thoại">↻</button>
+        <button type="button" class="chat-ico-btn" id="chatCloseBtn" title="Đóng">✕</button>
+      </div>
+    </div>
+    <div class="chat-mode-bar" role="group" aria-label="Chế độ trả lời">
+      <button type="button" class="chat-mode-btn active" data-chat-mode="local">📴 Cục bộ (Offline · 0% bịa)</button>
+      <button type="button" class="chat-mode-btn" data-chat-mode="hybrid">✨ Hybrid AI (RAG)</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <form class="chat-form" id="chatForm" autocomplete="off">
+      <input type="text" id="chatInput" class="chat-input" maxlength="500" placeholder="Hỏi điều luật, đập hồ chứa, NĐ 115, VBHN 118..." aria-label="Nhập câu hỏi pháp luật">
+      <button type="submit" class="btn btn-primary btn-sm" id="chatSendBtn">Gửi</button>
+    </form>
+  </aside>
+
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
   <!-- Nạp dữ liệu chuẩn hóa (chạy mượt cả file://, local server và Vercel) -->
@@ -1043,7 +1070,8 @@
   <script src="assets/legal_diff.js?v=2"></script>
   <script src="assets/docx_export.js?v=4"></script>
   <script src="assets/pdf_viewer.js?v=3"></script>
-  <script src="assets/app.js?v=25"></script>
+  <script src="assets/app.js?v=26"></script>
+  <script src="assets/legal_chatbot.js?v=1"></script>
 </body>
 </html>
 

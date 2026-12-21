@@ -4399,5 +4399,26 @@
     toast(`Đã chuyển mốc đối chiếu hiệu lực sang ${fmtDate(STATE.refDate)}.`);
   }
 
+  // Bridge an toàn cho Trợ lý Tra cứu Pháp luật (legal_chatbot.js)
+  window.STPL_APP = {
+    openDocDrawer,
+    openCompare,
+    setView,
+    computeStatus,
+    getRefDate: () => STATE.refDate,
+    openArticleDoc: (docKey) => {
+      if (!docKey) return;
+      if ((ARTICLES.by_doc || {})[docKey]?.length) {
+        STATE.artDoc = docKey;
+        STATE.artSearch = "";
+        const inp = document.getElementById("artGlobalSearch");
+        if (inp) inp.value = "";
+        setView("articles");
+      } else if (DOC_MAP.has(docKey)) {
+        openDocDrawer(docKey);
+      }
+    },
+  };
+
   document.addEventListener("DOMContentLoaded", init);
 })();

@@ -28,7 +28,7 @@ RADAR_LOCK = threading.Lock()
 
 
 class HandbookHandler(SimpleHTTPRequestHandler):
-    BLOCKED_PREFIXES = ("/.", "/tools/", "/android/", "/build_apk/")
+    BLOCKED_PREFIXES = ("/.", "/tools/", "/android/", "/build_apk/", "/api/")
     BLOCKED_EXTS = (".py", ".ps1", ".log", ".jks", ".keystore", ".env", ".bat", ".sh")
 
     def __init__(self, *args, **kwargs):
