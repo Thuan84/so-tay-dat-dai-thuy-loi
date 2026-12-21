@@ -30,3 +30,4 @@ Register-ScheduledTask `
 $t = Get-ScheduledTask -TaskName $TaskName
 $info = Get-ScheduledTaskInfo -TaskName $TaskName
 Write-Output "Task: $($t.TaskName) | State: $($t.State) | NextRunTime: $($info.NextRunTime)"
+
