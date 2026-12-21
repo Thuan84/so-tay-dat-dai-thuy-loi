@@ -437,6 +437,74 @@
               </table>
             </div>
           </div>
+          <!-- CÔNG CỤ 4: Tra cứu Khung Xử phạt VPHC Đất đai & Thủy lợi -->
+          <div class="panel-box">
+            <h3 class="section-title" style="font-size:1.1rem;margin-bottom:4px;">⚖️ Tra cứu Khung Xử phạt VPHC Đất đai &amp; Thủy lợi (NĐ 123/2024 · NĐ 281/2026 · NĐ 03/2022 · NĐ 183/2026)</h3>
+            <p class="section-sub" style="margin-bottom:12px;">Chọn lĩnh vực, hành vi vi phạm, đối tượng (tự động ×2 với tổ chức) và quy mô để tra nhanh khung phạt &amp; thẩm quyền</p>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+              <div>
+                <label class="field-lbl" for="penPillar">Lĩnh vực vi phạm</label>
+                <select class="field-ctrl" id="penPillar">
+                  <option value="dat-dai">🗺️ Đất đai (NĐ 123/2024 &amp; NĐ 281/2026)</option>
+                  <option value="thuy-loi" selected>💧 Thủy lợi &amp; Đập hồ chứa (NĐ 03/2022 &amp; NĐ 183/2026)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="penTarget">Đối tượng vi phạm</label>
+                <select class="field-ctrl" id="penTarget">
+                  <option value="1" selected>Cá nhân (×1 mức phạt cơ sở)</option>
+                  <option value="2">Tổ chức / Doanh nghiệp (×2 mức phạt)</option>
+                </select>
+              </div>
+              <div style="grid-column:1/-1;">
+                <label class="field-lbl" for="penAct">Hành vi vi phạm cụ thể</label>
+                <select class="field-ctrl" id="penAct"></select>
+              </div>
+              <div style="grid-column:1/-1;">
+                <label class="field-lbl" for="penScale">Quy mô / Mức độ vi phạm</label>
+                <select class="field-ctrl" id="penScale">
+                  <option value="0">Mức nhẹ / Diện tích &lt; 0,05 ha (hoặc công trình nhỏ/cấp IV)</option>
+                  <option value="1" selected>Mức trung bình / 0,05 – 0,5 ha (hoặc công trình vừa/cấp III)</option>
+                  <option value="2">Mức nghiêm trọng / 0,5 – 1,0 ha (hoặc công trình lớn/cấp II)</option>
+                  <option value="3">Mức đặc biệt nghiêm trọng / ≥ 1,0 ha (hoặc cấp I / Đặc biệt)</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-output" id="calcPenaltyOutput"></div>
+          </div>
+
+          <!-- CÔNG CỤ 5: Ước tính Tiền sử dụng đất chuyển mục đích & Lệ phí trước bạ -->
+          <div class="panel-box">
+            <h3 class="section-title" style="font-size:1.1rem;margin-bottom:4px;">💰 Ước tính Tiền Sử dụng Đất Chuyển Mục đích &amp; Lệ phí Trước bạ (NĐ 103/2024/NĐ-CP)</h3>
+            <p class="section-sub" style="margin-bottom:12px;">Tính nhanh nghĩa vụ tài chính chênh lệch theo Bảng giá đất địa phương (tham chiếu Điều 8 NĐ 103/2024 &amp; NĐ 10/2022)</p>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+              <div>
+                <label class="field-lbl" for="landArea">Diện tích chuyển mục đích (m²)</label>
+                <input type="number" class="field-ctrl" id="landArea" value="100" min="1" step="1">
+              </div>
+              <div>
+                <label class="field-lbl" for="landCase">Trường hợp tính tiền SDĐ</label>
+                <select class="field-ctrl" id="landCase">
+                  <option value="1.0" selected>Chuyển đất NN → Đất ở (100% chênh lệch · Đ8 NĐ 103)</option>
+                  <option value="0.5">Đất vườn, ao cùng thửa trong hạn mức (50% chênh lệch)</option>
+                  <option value="0.3">Công nhận QSDĐ vượt hạn mức / trường hợp miễn giảm 70%</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="landNewPrice">Giá đất mới (đất ở) theo Bảng giá (VNĐ/m²)</label>
+                <input type="number" class="field-ctrl" id="landNewPrice" value="5000000" min="0" step="100000">
+              </div>
+              <div>
+                <label class="field-lbl" for="landOldPrice">Giá đất cũ (đất nông nghiệp) theo Bảng giá (VNĐ/m²)</label>
+                <input type="number" class="field-ctrl" id="landOldPrice" value="150000" min="0" step="10000">
+              </div>
+              <div style="grid-column:1/-1;">
+                <label class="field-lbl" for="landK">Hệ số điều chỉnh K (nếu áp dụng theo QĐ UBND tỉnh — mặc định 1.0)</label>
+                <input type="number" class="field-ctrl" id="landK" value="1.0" min="0.5" max="5" step="0.05">
+              </div>
+            </div>
+            <div class="calc-output" id="calcLandFeeOutput"></div>
+          </div>
         </div>
 
         <div>
@@ -528,6 +596,34 @@
             <div class="calc-output" id="calcCorridorOutput"></div>
           </div>
 
+          <!-- CÔNG CỤ 3: Phân cấp Đập, Hồ chứa nước & Chu kỳ Kiểm định An toàn đập -->
+          <div class="panel-box">
+            <h3 class="section-title" style="font-size:1.1rem;margin-bottom:4px;">🏔️ Phân cấp Đập, Hồ chứa nước &amp; Chu kỳ Kiểm định An toàn đập (VBHN 118/2026 &amp; QCVN 04-05:2022)</h3>
+            <p class="section-sub" style="margin-bottom:12px;">Nhập chiều cao đập H và dung tích hồ W theo Điều 3 &amp; Điều 18 VBHN 118/2026/VBHN-NĐ-BNNMT để xác định phân loại, thẩm quyền và hạn kiểm định</p>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+              <div>
+                <label class="field-lbl" for="damHeight">Chiều cao đập lớn nhất H (m)</label>
+                <input type="number" class="field-ctrl" id="damHeight" value="18" min="0" step="0.5">
+              </div>
+              <div>
+                <label class="field-lbl" for="damVolume">Dung tích toàn bộ hồ W (triệu m³)</label>
+                <input type="number" class="field-ctrl" id="damVolume" value="4.5" min="0" step="0.1">
+              </div>
+              <div>
+                <label class="field-lbl" for="damSecurity">Công trình quan trọng liên quan ANQG?</label>
+                <select class="field-ctrl" id="damSecurity">
+                  <option value="no" selected>Không (theo thông số H &amp; W)</option>
+                  <option value="yes">Có (Thuộc danh mục quan trọng đặc biệt)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="damLastInspect">Năm kiểm định an toàn đập gần nhất</label>
+                <input type="number" class="field-ctrl" id="damLastInspect" value="2022" min="2000" max="2035" step="1">
+              </div>
+            </div>
+            <div class="calc-output" id="calcDamOutput"></div>
+          </div>
+
           <!-- Quy trình 9 bước kiểm chứng & 10 văn bản địa phương -->
           <div class="panel-box">
             <h3 class="section-title" style="font-size:1.1rem;margin-bottom:8px;">✅ Quy trình Kiểm chứng Pháp lý 09 Bước</h3>
@@ -564,14 +660,15 @@
     <section class="view-panel" id="view-articles">
       <div class="section-head" style="margin-top:0;">
         <div>
-          <h2 class="section-title">Thư viện Toàn văn Điều luật Cốt lõi (Tìm kiếm &amp; Sao chép trích dẫn)</h2>
-          <p class="section-sub">Các điều khoản nền tảng của Luật Thủy lợi 08/2017/QH14 (Điều 16, 32, 35, 40, 44, 49), NĐ 115/2026/NĐ-CP (thay thế NĐ 96/2018) và Luật Đất đai (VBHN 44/2026)</p>
+          <h2 class="section-title">Thư viện Toàn văn Điều luật (Bóc tách từ PDF gốc Cổng CP · Tìm kiếm &amp; Sao chép)</h2>
+          <p class="section-sub" id="artViewSubtitle">Toàn văn điều khoản các văn bản Đất đai &amp; Thủy lợi — hỗ trợ bôi vàng nội dung sửa đổi kiểu TVPL và đối chiếu từng từ</p>
         </div>
       </div>
       <div class="articles-layout">
         <aside class="articles-sidebar">
-          <input type="search" class="filter-input" id="artGlobalSearch" style="width:100%;margin-bottom:10px;" placeholder="Tìm trong các điều luật...">
-          <div style="font-size:0.76rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;margin:6px 0 8px;">Chọn văn bản toàn văn</div>
+          <input type="search" class="filter-input" id="artGlobalSearch" style="width:100%;margin-bottom:8px;" placeholder="Tìm nội dung trong toàn bộ điều luật...">
+          <input type="search" class="filter-input" id="artDocFilter" style="width:100%;margin-bottom:8px;font-size:0.82rem;" placeholder="Lọc nhanh danh sách văn bản (VD: 118, 402, 73, 68)...">
+          <div style="font-size:0.76rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;margin:4px 0 8px;" id="artDocListTitle">Chọn văn bản toàn văn</div>
           <div id="artDocList"></div>
         </aside>
         <div>
@@ -626,6 +723,74 @@
 
             <div id="radarOutputBox" style="margin-top:12px;"></div>
             <div id="radarHistoryBox" style="margin-top:16px;"></div>
+          </div>
+          <!-- CÔNG CỤ 4: Tra cứu Khung Xử phạt VPHC Đất đai & Thủy lợi -->
+          <div class="panel-box">
+            <h3 class="section-title" style="font-size:1.1rem;margin-bottom:4px;">⚖️ Tra cứu Khung Xử phạt VPHC Đất đai &amp; Thủy lợi (NĐ 123/2024 · NĐ 281/2026 · NĐ 03/2022 · NĐ 183/2026)</h3>
+            <p class="section-sub" style="margin-bottom:12px;">Chọn lĩnh vực, hành vi vi phạm, đối tượng (tự động ×2 với tổ chức) và quy mô để tra nhanh khung phạt &amp; thẩm quyền</p>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+              <div>
+                <label class="field-lbl" for="penPillar">Lĩnh vực vi phạm</label>
+                <select class="field-ctrl" id="penPillar">
+                  <option value="dat-dai">🗺️ Đất đai (NĐ 123/2024 &amp; NĐ 281/2026)</option>
+                  <option value="thuy-loi" selected>💧 Thủy lợi &amp; Đập hồ chứa (NĐ 03/2022 &amp; NĐ 183/2026)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="penTarget">Đối tượng vi phạm</label>
+                <select class="field-ctrl" id="penTarget">
+                  <option value="1" selected>Cá nhân (×1 mức phạt cơ sở)</option>
+                  <option value="2">Tổ chức / Doanh nghiệp (×2 mức phạt)</option>
+                </select>
+              </div>
+              <div style="grid-column:1/-1;">
+                <label class="field-lbl" for="penAct">Hành vi vi phạm cụ thể</label>
+                <select class="field-ctrl" id="penAct"></select>
+              </div>
+              <div style="grid-column:1/-1;">
+                <label class="field-lbl" for="penScale">Quy mô / Mức độ vi phạm</label>
+                <select class="field-ctrl" id="penScale">
+                  <option value="0">Mức nhẹ / Diện tích &lt; 0,05 ha (hoặc công trình nhỏ/cấp IV)</option>
+                  <option value="1" selected>Mức trung bình / 0,05 – 0,5 ha (hoặc công trình vừa/cấp III)</option>
+                  <option value="2">Mức nghiêm trọng / 0,5 – 1,0 ha (hoặc công trình lớn/cấp II)</option>
+                  <option value="3">Mức đặc biệt nghiêm trọng / ≥ 1,0 ha (hoặc cấp I / Đặc biệt)</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-output" id="calcPenaltyOutput"></div>
+          </div>
+
+          <!-- CÔNG CỤ 5: Ước tính Tiền sử dụng đất chuyển mục đích & Lệ phí trước bạ -->
+          <div class="panel-box">
+            <h3 class="section-title" style="font-size:1.1rem;margin-bottom:4px;">💰 Ước tính Tiền Sử dụng Đất Chuyển Mục đích &amp; Lệ phí Trước bạ (NĐ 103/2024/NĐ-CP)</h3>
+            <p class="section-sub" style="margin-bottom:12px;">Tính nhanh nghĩa vụ tài chính chênh lệch theo Bảng giá đất địa phương (tham chiếu Điều 8 NĐ 103/2024 &amp; NĐ 10/2022)</p>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+              <div>
+                <label class="field-lbl" for="landArea">Diện tích chuyển mục đích (m²)</label>
+                <input type="number" class="field-ctrl" id="landArea" value="100" min="1" step="1">
+              </div>
+              <div>
+                <label class="field-lbl" for="landCase">Trường hợp tính tiền SDĐ</label>
+                <select class="field-ctrl" id="landCase">
+                  <option value="1.0" selected>Chuyển đất NN → Đất ở (100% chênh lệch · Đ8 NĐ 103)</option>
+                  <option value="0.5">Đất vườn, ao cùng thửa trong hạn mức (50% chênh lệch)</option>
+                  <option value="0.3">Công nhận QSDĐ vượt hạn mức / trường hợp miễn giảm 70%</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="landNewPrice">Giá đất mới (đất ở) theo Bảng giá (VNĐ/m²)</label>
+                <input type="number" class="field-ctrl" id="landNewPrice" value="5000000" min="0" step="100000">
+              </div>
+              <div>
+                <label class="field-lbl" for="landOldPrice">Giá đất cũ (đất nông nghiệp) theo Bảng giá (VNĐ/m²)</label>
+                <input type="number" class="field-ctrl" id="landOldPrice" value="150000" min="0" step="10000">
+              </div>
+              <div style="grid-column:1/-1;">
+                <label class="field-lbl" for="landK">Hệ số điều chỉnh K (nếu áp dụng theo QĐ UBND tỉnh — mặc định 1.0)</label>
+                <input type="number" class="field-ctrl" id="landK" value="1.0" min="0.5" max="5" step="0.05">
+              </div>
+            </div>
+            <div class="calc-output" id="calcLandFeeOutput"></div>
           </div>
         </div>
 
@@ -805,12 +970,12 @@
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
   <!-- Nạp dữ liệu chuẩn hóa (chạy mượt cả file://, local server và Vercel) -->
-  <script src="data/handbook_bundle.js?v=19"></script>
-  <script src="data/articles_bundle.js?v=12"></script>
+  <script src="data/handbook_bundle.js?v=20"></script>
+  <script src="data/articles_bundle.js?v=20"></script>
   <script src="data/forms_bundle.js?v=7"></script>
   <script src="data/feeds_bundle.js?v=2"></script>
   <script src="assets/legal_diff.js?v=1"></script>
-  <script src="assets/app.js?v=19"></script>
+  <script src="assets/app.js?v=20"></script>
 </body>
 </html>
 

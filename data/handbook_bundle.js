@@ -21,7 +21,7 @@ window.HANDBOOK_MASTER = {
     "consolidated_docs": 23,
     "new_2026_docs": 60,
     "newly_added_vs_old_site": 101,
-    "total_articles": 27,
+    "total_articles": 806,
     "total_forms": 10,
     "by_pillar": {
       "dat-dai": 62,
@@ -145,7 +145,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "81/2026/TT-BNNMT",
       "van_ban_can_cu": [
         {
@@ -289,7 +289,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "2388/QĐ-TTg",
       "van_ban_can_cu": [
         {
@@ -420,7 +420,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "118/2026/VBHN-NĐ-BNNMT",
       "van_ban_can_cu": [
         {
@@ -528,7 +528,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "58/2026/TT-BNNMT",
       "van_ban_can_cu": [
         {
@@ -710,7 +710,7 @@ window.HANDBOOK_MASTER = {
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
+      "co_toan_van": true,
       "so_dieu": 0,
       "search_q": "47/2026/qh16 (luat dat dai 2026) luat dat dai 2026 (luat so 47/2026/qh16 — 13 chuong, 112 dieu) luat dat dai nam 2026 (13 chuong, 112 dieu — quoc hoi khoa xvi thong qua ngay 21/11/2026 tai ky hop thu 2) dao luat tinh gon 13 chuong, 112 dieu. ba moc hieu luc (dieu 109): 01/01/2027 (dieu 108 sua luat cong chung); 01/07/2027 (hieu luc chung); 01/01/2028 (bang gia dat va he so dieu chinh gia dat moi). dieu 54 khoan 4–5 (2 truong hop chuyen sang dat o khong phai xin phep/nop tsdd — khong ap dung cho dat lam nghiep/dat lua); dieu 83–84 (che do su dung dat, dat nong lam truong); dieu 110–112 (chuyen tiep ho so, tai chinh, gia dat). 47/2026/qh16 luat dat dai 2026 01/07/2027 01/01/2028 dieu 54 dieu 83 84 dieu 109 110 111 112 quoc hoi khoa xvi dieu 109–112: moi ho so phat sinh truoc 01/07/2027 tiep tuc ap dung luat dat dai 31/2024/qh15, nq 254/2025/qh15 va quy dinh chuyen tiep. luat",
       "van_ban_can_cu": [
@@ -986,7 +986,7 @@ window.HANDBOOK_MASTER = {
         }
       ],
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "402/2026/NĐ-CP",
       "van_ban_can_cu": [
         {
@@ -1228,7 +1228,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "07/2026/VBHN-QĐ-UBND",
       "van_ban_can_cu": [
         {
@@ -1308,7 +1308,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "08/2026/VBHN-QĐ-UBND"
     },
     {
@@ -1350,7 +1350,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "169/2026/VBHN-LQ-VPQH",
       "van_ban_can_cu": [
         {
@@ -1411,7 +1411,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "155/2026/VBHN-LQ-VPQH",
       "van_ban_can_cu": [
         {
@@ -1461,7 +1461,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "150/2026/VBHN-LQ-VPQH",
       "van_ban_can_cu": [
         {
@@ -1507,7 +1507,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "83/2026/VBHN-TT-BNNMT",
       "van_ban_can_cu": [
         {
@@ -1600,7 +1600,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "37/2026/TT-BNNMT",
       "van_ban_can_cu": [
         {
@@ -1829,7 +1829,7 @@ window.HANDBOOK_MASTER = {
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
+      "co_toan_van": true,
       "so_dieu": 0,
       "search_q": "73/2026/vbhn-nd-bnnmt vbhn 73/2026/vbhn-nd-bnnmt xu phat vphc linh vuc dat dai quy dinh ve xu phat vi pham hanh chinh trong linh vuc dat dai moi phat hien (27/07/2026): van ban hop nhat nghi dinh quy dinh xu phat vi pham hanh chinh trong linh vuc dat dai (hop nhat nd 123/2024/nd-cp va nd 281/2026/nd-cp). 73/2026/vbhn-nd-bnnmt xu phat vi pham hanh chinh dat dai hop nhat 123 281 bo nong nghiep va moi truong van ban hop nhat",
       "van_ban_can_cu": [
@@ -2016,7 +2016,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "68/VBHN-BNNMT",
       "van_ban_can_cu": [
         {
@@ -2132,7 +2132,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "16/2026/TT-BYT",
       "van_ban_can_cu": [
         {
@@ -2344,7 +2344,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "44/VBHN-BNNMT",
       "van_ban_can_cu": [
         {
@@ -2413,7 +2413,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "43/VBHN-BNNMT",
       "van_ban_can_cu": [
         {
@@ -2468,7 +2468,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "42/VBHN-BNNMT",
       "van_ban_can_cu": [
         {
@@ -2546,7 +2546,7 @@ window.HANDBOOK_MASTER = {
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
+      "co_toan_van": true,
       "so_dieu": 0,
       "search_q": "46/vbhn-bnnmt vbhn 46/vbhn-bnnmt thi hanh luat dat dai (nd 102 hop nhat) quy dinh chi tiet thi hanh mot so dieu cua luat dat dai moi phat hien (03/04/2026): van ban hop nhat nghi dinh quy dinh chi tiet thi hanh mot so dieu cua luat dat dai (hop nhat nd 102/2024 va cac nghi dinh sua doi 2025–2026). 46/vbhn-bnnmt nghi dinh 102 hop nhat thi hanh luat dat dai bo nong nghiep va moi truong van ban hop nhat",
       "van_ban_can_cu": [
@@ -2769,7 +2769,7 @@ window.HANDBOOK_MASTER = {
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
+      "co_toan_van": true,
       "so_dieu": 0,
       "search_q": "41/vbhn-bnnmt vbhn 41/vbhn-bnnmt phan dinh tham quyen 02 cap ve dat dai quy dinh ve phan dinh tham quyen cua chinh quyen dia phuong 02 cap, phan quyen, phan cap trong linh vuc dat dai hop nhat nghi dinh 151/2025/nd-cp va cac sua doi ve phan dinh tham quyen cua chinh quyen dia phuong 02 cap, phan quyen, phan cap trong linh vuc dat dai. 41/vbhn-bnnmt phan dinh tham quyen hai cap dat dai hop nhat bo nong nghiep va moi truong van ban hop nhat",
       "van_ban_can_cu": [
@@ -2937,7 +2937,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "38/VBHN-BNNMT",
       "van_ban_can_cu": [
         {
@@ -3044,7 +3044,7 @@ window.HANDBOOK_MASTER = {
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
+      "co_toan_van": true,
       "so_dieu": 0,
       "search_q": "44/vbhn-vpqh vbhn 44/vbhn-vpqh luat dat dai 2024 (hop nhat 2026) van ban hop nhat luat dat dai (hop nhat luat dat dai so 31/2024/qh15 va cac luat sua doi, bo sung) ban hop nhat luat dat dai 2024 dang ap dung den khi luat dat dai 2026 (47/2026/qh16) co hieu luc chung tu 01/07/2027. luu y cac dieu 121 (chuyen muc dich), dieu 184–186 (dat rung dac dung, phong ho, san xuat), dieu 248 (sua luat lam nghiep). 44/vbhn-vpqh luat dat dai hop nhat 2024 dat rung dieu 184 185 186 121 van phong quoc hoi van ban hop nhat",
       "van_ban_can_cu": [
@@ -3178,7 +3178,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "12/VBHN-BNNMT",
       "van_ban_can_cu": [
         {
@@ -3229,7 +3229,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "10/VBHN-BNNMT",
       "van_ban_can_cu": [
         {
@@ -3280,7 +3280,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "09/VBHN-BNNMT",
       "van_ban_can_cu": [
         {
@@ -3332,7 +3332,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "441/QĐ-BNNMT",
       "van_ban_can_cu": [
         {
@@ -3516,7 +3516,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "08/2026/TT-BNNMT",
       "van_ban_can_cu": [
         {
@@ -3727,7 +3727,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "06/2026/TT-BNNMT",
       "van_ban_can_cu": [
         {
@@ -3931,7 +3931,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "83/VBHN-BNNMT",
       "van_ban_can_cu": [
         {
@@ -3983,7 +3983,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "64/2025/TT-BNNMT",
       "van_ban_can_cu": [
         {
@@ -4162,7 +4162,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "61/2025/TT-BNNMT",
       "van_ban_can_cu": [
         {
@@ -4310,7 +4310,7 @@ window.HANDBOOK_MASTER = {
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
+      "co_toan_van": true,
       "so_dieu": 0,
       "search_q": "37/vbhn-bnnmt (11/08/2025) vbhn 37/vbhn-bnnmt (2025) thong ke, kiem ke dat dai van ban hop nhat thong tu quy dinh ve thong ke, kiem ke dat dai va lap ban do hien trang su dung dat (hop nhat tt 08/2024/tt-btnmt va sua doi) hop nhat thong tu 08/2024/tt-btnmt ve thong ke, kiem ke dat dai va lap ban do hien trang su dung dat — doi chieu truc tiep voi kiem ke rung 10 nam mot lan (dieu 34 luat lam nghiep). 37/vbhn-bnnmt kiem ke dat dai thong ke ban do hien trang su dung dat bo nong nghiep va moi truong van ban hop nhat"
     },
@@ -4353,7 +4353,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "32/VBHN-BNNMT",
       "van_ban_can_cu": [
         {
@@ -4595,7 +4595,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "50/2025/QĐ-UBND",
       "van_ban_can_cu": [
         {
@@ -4718,7 +4718,7 @@ window.HANDBOOK_MASTER = {
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
+      "co_toan_van": true,
       "so_dieu": 0,
       "search_q": "23/2025/tt-bnnmt tt 23/2025 phan cap, phan dinh tham quyen linh vuc dat dai quy dinh phan cap, phan dinh tham quyen quan ly nha nuoc trong linh vuc dat dai quy dinh phan cap, phan dinh tham quyen quan ly nha nuoc trong linh vuc dat dai theo chinh quyen 02 cap. 23/2025/tt-bnnmt phan cap tham quyen dat dai bo nong nghiep va moi truong thong tu",
       "van_ban_can_cu": [
@@ -4953,7 +4953,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "04/2025/TT-BNNMT",
       "van_ban_can_cu": [
         {
@@ -5093,7 +5093,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "search_q": "28/2025/QĐ-UBND",
       "van_ban_can_cu": [
         {
@@ -5359,7 +5359,7 @@ window.HANDBOOK_MASTER = {
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
+      "co_toan_van": true,
       "so_dieu": 0,
       "search_q": "26/2024/tt-btnmt tt 26/2024 quy dinh ky thuat do dac lap ban do dia chinh quy dinh ky thuat ve do dac lap ban do dia chinh chuan ky thuat quoc gia ve do dac lap ban do dia chinh (he toa do vn-2000), lien ket chat che voi ban do hien trang rung va giao dat gan giao rung. 26/2024/tt-btnmt ban do dia chinh do dac vn-2000 bo tai nguyen va moi truong thong tu",
       "van_ban_can_cu": [
@@ -5953,7 +5953,7 @@ window.HANDBOOK_MASTER = {
           "can_cu": "44/VBHN-VPQH ngày 16/03/2026"
         }
       ],
-      "co_toan_van": false,
+      "co_toan_van": true,
       "so_dieu": 0,
       "search_q": "43/2024/qh15 luat 43/2024/qh15 (dieu chinh hieu luc luat dat dai tu 01/08/2024) luat sua doi, bo sung mot so dieu cua luat dat dai so 31/2024/qh15, luat nha o so 27/2023/qh15, luat kinh doanh bat dong san so 29/2023/qh15 va luat cac to chuc tin dung so 32/2024/qh15 sua doi, bo sung mot so dieu cua luat dat dai 31/2024/qh15, luat nha o, luat kinh doanh bds va luat cac tctd, dua luat dat dai 2024 co hieu luc tu 01/08/2024. 43/2024/qh15 hieu luc som luat dat dai 01/08/2024 quoc hoi luat",
       "van_ban_can_cu": [
@@ -6101,7 +6101,7 @@ window.HANDBOOK_MASTER = {
           "can_cu": "44/VBHN-VPQH ngày 16/03/2026"
         }
       ],
-      "co_toan_van": false,
+      "co_toan_van": true,
       "so_dieu": 0,
       "search_q": "31/2024/qh15 luat dat dai 2024 (31/2024/qh15) luat dat dai luat dat dai dang ap dung (co hieu luc som tu 01/08/2024 theo luat 43/2024/qh15). dieu 248 sua doi luat lam nghiep ve giao rung, cho thue rung, chuyen muc dich su dung rung; dieu 184–186 quy dinh che do su dung dat rung phong ho, dac dung, san xuat. 31/2024/qh15 luat dat dai 2024 dieu 248 dieu 184 185 186 dat rung quoc hoi luat",
       "van_ban_can_cu": [
@@ -6160,7 +6160,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=209626",
       "search_q": "28/2023/QH15",
       "key": "luat-28-2023-qh15",
@@ -6982,7 +6982,7 @@ window.HANDBOOK_MASTER = {
         }
       ],
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=194684",
       "search_q": "114/2018/NĐ-CP",
       "key": "nd-114-2018-nd-cp",
@@ -7115,7 +7115,7 @@ window.HANDBOOK_MASTER = {
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "co_toan_van": false,
+      "co_toan_van": true,
       "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=194069",
       "search_q": "96/2018/NĐ-CP",
       "key": "nd-96-2018-nd-cp",

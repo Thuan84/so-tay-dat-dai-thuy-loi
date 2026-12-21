@@ -89,6 +89,7 @@
     homeFeedSearch: "",
     homeFeedLimit: 12,
     artDoc: Object.keys(ARTICLES.by_doc || {})[0] || "",
+    artDocFilter: "",
     artSearch: "",
     formSearch: "",
     formPillar: "",
@@ -483,7 +484,7 @@
         {
           val: artCnt,
           lbl: "Điều luật toàn văn",
-          sub: "Tìm kiếm không dấu, bôi vàng sửa đổi & chép 1 bấm",
+          sub: `${Object.keys(ARTICLES.by_doc || {}).length} văn bản bóc từ PDF gốc · bôi vàng sửa đổi & chép 1 bấm`,
           jump: () => setView("articles"),
         },
         {
@@ -1781,6 +1782,10 @@
     updateAdvisorOutput();
     updateIrrigationServiceCalc();
     updateCorridorCalc();
+    updateDamSafetyCalc();
+    populatePenaltyActs();
+    updatePenaltyCalc();
+    updateLandFeeCalc();
     renderTracker();
 
     const c9 = document.getElementById("check9List");
@@ -1942,8 +1947,253 @@
       </div>
       ${r.noObstacle > 0 ? `<div style="font-size:0.85rem;">Vùng không có vật cản sát chân đập: <strong>tối thiểu ${r.noObstacle} m</strong></div>` : ""}
       <div style="font-size:0.88rem;line-height:1.55;font-weight:600;">${esc(verdict)}</div>
-      <div style="font-size:0.78rem;color:var(--ink-muted);">Căn cứ: ${esc(r.ref)} · Chế tài lấn chiếm: NĐ 03/2022/NĐ-CP.</div>
+      <div style="font-size:0.78rem;color:var(--ink-muted);">Căn cứ: ${esc(r.ref)} · Chế tài lấn chiếm: NĐ 03/2022/NĐ-CP &amp; NĐ 183/2026/NĐ-CP.</div>
     </div>`;
+  }
+
+  // CÔNG CỤ 3: Phân cấp Đập, Hồ chứa nước & Chu kỳ Kiểm định An toàn đập (Điều 3 & Điều 18 VBHN 118/2026)
+  function updateDamSafetyCalc() {
+    const out = document.getElementById("calcDamOutput");
+    if (!out) return;
+    const h = Math.max(0, parseFloat(document.getElementById("damHeight")?.value || "0") || 0);
+    const w = Math.max(0, parseFloat(document.getElementById("damVolume")?.value || "0") || 0);
+    const isSec = document.getElementById("damSecurity")?.value === "yes";
+    const lastYr = parseInt(document.getElementById("damLastInspect")?.value || "2022", 10) || 2022;
+    const curYr = parseInt(String(STATE.refDate || "2026-12-21").slice(0, 4), 10) || 2026;
+
+    let clsName = "";
+    let qcvnGrade = "";
+    let authority = "";
+    let cycleYears = 0;
+    let badgeCls = "badge-active";
+    let docsReq = "";
+
+    if (isSec || h >= 100 || w >= 1000) {
+      clsName = "Đập, hồ chứa quan trọng đặc biệt";
+      qcvnGrade = "Cấp Đặc biệt (QCVN 04-05:2022)";
+      authority = "Bộ Nông nghiệp & Môi trường thẩm định/phê duyệt (Hội đồng tư vấn đánh giá an toàn đập TW)";
+      cycleYears = 5;
+      badgeCls = "badge-expired";
+      docsReq = "Đăng ký an toàn đập, Quy trình vận hành, Phương án ứng phó khẩn cấp, Bản đồ ngập lụt hạ du, Quan trắc tự động (TCVN 14178:2024), Kiểm định 5 năm/lần (TCVN 13972:2024).";
+    } else if (h >= 15 || w >= 3) {
+      clsName = "Đập, hồ chứa nước LỚN";
+      qcvnGrade = h >= 50 || w >= 100 ? "Cấp I / Cấp II (QCVN 04-05:2022)" : "Cấp II / Cấp III (QCVN 04-05:2022)";
+      authority = "UBND cấp tỉnh (hoặc Bộ NN&MT nếu liên tỉnh) phê duyệt Quy trình vận hành & Phương án bảo vệ, ứng phó khẩn cấp";
+      cycleYears = 5;
+      badgeCls = "badge-upcoming";
+      docsReq = "Đăng ký an toàn đập, Quy trình vận hành, Phương án bảo vệ đập, Phương án ứng phó tình huống khẩn cấp, Quan trắc đập, Kiểm định an toàn đập định kỳ 5 năm/lần.";
+    } else if (h >= 10 || w >= 0.5) {
+      clsName = "Đập, hồ chứa nước VỪA";
+      qcvnGrade = "Cấp III / Cấp IV (QCVN 04-05:2022)";
+      authority = "UBND cấp tỉnh phê duyệt (hoặc phân cấp cơ quan chuyên môn / UBND cấp cơ sở theo NĐ 402/2026)";
+      cycleYears = 7;
+      badgeCls = "badge-vbhn";
+      docsReq = "Đăng ký an toàn đập, Phương án bảo vệ & ứng phó khẩn cấp, Quan trắc mực nước/thấm, Kiểm định an toàn đập định kỳ 7 năm/lần.";
+    } else {
+      clsName = "Đập, hồ chứa nước NHỎ";
+      qcvnGrade = "Cấp IV (QCVN 04-05:2022)";
+      authority = "UBND cấp xã / Tổ chức thủy lợi cơ sở quản lý, báo cáo Sở NN&MT định kỳ trước mùa mưa lũ";
+      cycleYears = 0;
+      badgeCls = "badge-active";
+      docsReq = "Kê khai đăng ký an toàn đập, kiểm tra thường xuyên trước & sau mùa lũ (chỉ kiểm định đột xuất khi có dấu hiệu mất an toàn).";
+    }
+
+    const nextYr = cycleYears > 0 ? lastYr + cycleYears : null;
+    const inspectStatus =
+      cycleYears === 0
+        ? "Không bắt buộc định kỳ (kiểm tra thường xuyên trước/sau mùa lũ)"
+        : nextYr <= curYr
+        ? `⚠️ ĐÃ ĐẾN / QUÁ HẠN KIỂM ĐỊNH (Hạn: năm ${nextYr} · Quá ${curYr - nextYr} năm)`
+        : `Đến hạn kiểm định kế tiếp: năm ${nextYr} (còn ${nextYr - curYr} năm)`;
+
+    out.innerHTML = `<div style="grid-column:1/-1;display:grid;gap:8px;padding:13px 15px;border-radius:10px;background:var(--bg-surface-2);border:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <strong style="font-size:0.95rem;color:var(--accent-water);">${esc(clsName)}</strong>
+        <span class="badge ${badgeCls}">${esc(qcvnGrade)}</span>
+      </div>
+      <div style="font-size:0.85rem;"><strong>Chu kỳ kiểm định (Đ18):</strong> <span style="${nextYr && nextYr <= curYr ? "color:var(--accent-pccc);font-weight:700;" : "font-weight:700;"}">${esc(inspectStatus)}</span></div>
+      <div style="font-size:0.84rem;color:var(--ink-2);"><strong>Thẩm quyền quản lý:</strong> ${esc(authority)}</div>
+      <div style="font-size:0.82rem;color:var(--ink-2);"><strong>Hồ sơ bắt buộc:</strong> ${esc(docsReq)}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
+        <button type="button" class="btn btn-outline btn-sm" data-doc-key="118-2026-vbhn-nd-bnnmt">📄 Mở VBHN 118/2026</button>
+        <button type="button" class="btn btn-outline btn-sm" data-doc-key="402-2026-nd-cp">📄 Mở NĐ 402/2026</button>
+      </div>
+    </div>`;
+    bindDocCards(out);
+  }
+
+  // CÔNG CỤ 4: Tra cứu Khung Xử phạt VPHC Đất đai (NĐ 123/2024 & NĐ 281/2026) & Thủy lợi (NĐ 03/2022 & NĐ 183/2026)
+  const PENALTY_MATRIX = {
+    "thuy-loi": [
+      {
+        id: "tl_hlbv",
+        name: "Xây dựng nhà ở, công trình, lấn chiếm trái phép trong hành lang bảo vệ công trình thủy lợi",
+        ref: "Điều 24 NĐ 03/2022/NĐ-CP (sửa đổi tại NĐ 183/2026/NĐ-CP & VBHN 68/VBHN-BNNMT)",
+        docKey: "vb-218249",
+        ranges: [[3, 5], [10, 20], [20, 40], [40, 50]],
+        auth: "Chủ tịch UBND cấp xã (đến 5 tr), Thanh tra NN&MT / Trưởng đoàn TT chuyên ngành, Chủ tịch UBND cấp tỉnh (đến mức tối đa 50 tr cá nhân / 100 tr tổ chức)",
+        remedy: "Buộc tháo dỡ công trình xây dựng trái phép, di dời vật cản và khôi phục lại tình trạng ban đầu của phạm vi bảo vệ công trình thủy lợi.",
+      },
+      {
+        id: "tl_dam",
+        name: "Vi phạm quy định về vận hành hồ chứa, không lập/không thực hiện kiểm định an toàn đập định kỳ",
+        ref: "Điều 27–28 NĐ 03/2022/NĐ-CP (sửa đổi tại NĐ 183/2026/NĐ-CP)",
+        docKey: "vb-218249",
+        ranges: [[5, 10], [15, 25], [25, 40], [40, 50]],
+        auth: "Thanh tra chuyên ngành NN&MT, Chủ tịch UBND cấp tỉnh; Trường hợp gây sự cố nghiêm trọng chuyển cơ quan điều tra.",
+        remedy: "Buộc lập, trình phê duyệt quy trình vận hành, thực hiện ngay kiểm định an toàn đập & khắc phục hư hỏng bảo đảm an toàn hạ du.",
+      },
+      {
+        id: "tl_waste",
+        name: "Xả nước thải trái phép (chưa có giấy phép hoặc vượt quy chuẩn) vào hệ thống công trình thủy lợi",
+        ref: "Điều 26 NĐ 03/2022/NĐ-CP & Luật Thủy lợi 08/2017/QH14",
+        docKey: "nd-03-2022-nd-cp",
+        ranges: [[5, 10], [15, 30], [30, 45], [45, 50]],
+        auth: "Thanh tra chuyên ngành NN&MT, Cảnh sát môi trường, Chủ tịch UBND cấp tỉnh.",
+        remedy: "Buộc chấm dứt ngay hành vi xả thải trái phép, thực hiện các biện pháp khắc phục ô nhiễm nguồn nước trong công trình thủy lợi.",
+      },
+      {
+        id: "tl_license",
+        name: "Thực hiện hoạt động trong phạm vi bảo vệ công trình thủy lợi không có Giấy phép (hoặc sai nội dung GP)",
+        ref: "Điều 25 NĐ 03/2022/NĐ-CP · Điều 44 Luật Thủy lợi · NĐ 40/2026/NĐ-CP",
+        docKey: "40-2026-nd-cp",
+        ranges: [[2, 5], [5, 15], [15, 30], [30, 50]],
+        auth: "Chủ tịch UBND cấp xã, Thanh tra chuyên ngành NN&MT, Chủ tịch UBND cấp tỉnh.",
+        remedy: "Buộc dừng hoạt động không phép, làm thủ tục xin cấp phép theo đúng thẩm quyền hoặc khôi phục nguyên trạng công trình.",
+      },
+      {
+        id: "tl_damage",
+        name: "Tự ý đào bới, phá hoại thân đập, kênh mương, cống, trạm bơm hoặc mốc chỉ giới công trình thủy lợi",
+        ref: "Điều 23 NĐ 03/2022/NĐ-CP (hợp nhất tại 68/VBHN-BNNMT)",
+        docKey: "vb-218495",
+        ranges: [[3, 5], [10, 20], [20, 35], [35, 50]],
+        auth: "Chủ tịch UBND các cấp, Thanh tra chuyên ngành NN&MT, Công an nhân dân.",
+        remedy: "Buộc khôi phục lại nguyên trạng công trình, cắm lại mốc chỉ giới và bồi thường toàn bộ thiệt hại thực tế (nếu có).",
+      },
+    ],
+    "dat-dai": [
+      {
+        id: "dd_lan_chiem",
+        name: "Lấn đất, chiếm đất nông nghiệp / đất phi nông nghiệp / đất chưa sử dụng (không thuộc đất trồng lúa, đất rừng)",
+        ref: "Điều 13 NĐ 123/2024/NĐ-CP (sửa đổi tại NĐ 281/2026/NĐ-CP & VBHN 73/2026)",
+        docKey: "vbhn-73-2026-bnnmt",
+        ranges: [[3, 5], [10, 30], [30, 70], [100, 200]],
+        auth: "Chủ tịch UBND cấp xã (mức nhẹ), Thanh tra đất đai, Chủ tịch UBND cấp tỉnh (mức phạt lớn đến 500 tr cá nhân / 1 tỷ tổ chức).",
+        remedy: "Buộc khôi phục lại tình trạng ban đầu của đất trước khi vi phạm, buộc trả lại đất đã lấn/chiếm và nộp lại số lợi bất hợp pháp.",
+      },
+      {
+        id: "dd_lua",
+        name: "Chuyển đất trồng lúa sang đất ở hoặc đất phi nông nghiệp khác không được cơ quan có thẩm quyền cho phép",
+        ref: "Điều 8 NĐ 123/2024/NĐ-CP (hợp nhất tại 73/2026/VBHN-NĐ-BNNMT)",
+        docKey: "nd-123-2024",
+        ranges: [[20, 30], [50, 100], [100, 150], [150, 200]],
+        auth: "Chủ tịch UBND cấp tỉnh / Thanh tra chuyên ngành đất đai (Chủ tịch UBND xã lập biên bản và chuyển vượt thẩm quyền).",
+        remedy: "Buộc khôi phục lại tình trạng ban đầu của đất trồng lúa trước khi vi phạm và nộp lại số lợi bất hợp pháp có được.",
+      },
+      {
+        id: "dd_chuyen_md",
+        name: "Chuyển đất nông nghiệp (cây lâu năm, nuôi trồng thủy sản...) sang đất phi nông nghiệp không phép",
+        ref: "Điều 9–10 NĐ 123/2024/NĐ-CP & NĐ 281/2026/NĐ-CP",
+        docKey: "nd-281-2026",
+        ranges: [[10, 20], [20, 50], [50, 100], [100, 150]],
+        auth: "Thanh tra chuyên ngành đất đai, Chủ tịch UBND cấp tỉnh.",
+        remedy: "Buộc khôi phục tình trạng ban đầu của đất (trừ trường hợp đủ điều kiện cấp phép theo quy hoạch) và nộp lại số lợi bất hợp pháp.",
+      },
+      {
+        id: "dd_dang_ky",
+        name: "Không thực hiện đăng ký đất đai lần đầu hoặc chậm đăng ký biến động đất đai (quá 30 ngày)",
+        ref: "Điều 16 NĐ 123/2024/NĐ-CP",
+        docKey: "nd-123-2024",
+        ranges: [[1, 2], [2, 3], [3, 5], [5, 10]],
+        auth: "Chủ tịch UBND cấp xã, Thanh tra chuyên ngành đất đai.",
+        remedy: "Buộc thực hiện thủ tục đăng ký đất đai, đăng ký biến động theo đúng quy định của Luật Đất đai.",
+      },
+      {
+        id: "dd_huy_hoai",
+        name: "Hủy hoại đất (làm biến dạng địa hình, suy giảm chất lượng đất, gây ô nhiễm mất khả năng sử dụng đất)",
+        ref: "Điều 14 NĐ 123/2024/NĐ-CP (hợp nhất tại 73/2026/VBHN-NĐ-BNNMT)",
+        docKey: "vbhn-73-2026-bnnmt",
+        ranges: [[2, 5], [10, 30], [30, 60], [60, 150]],
+        auth: "Chủ tịch UBND cấp xã (mức nhỏ), Thanh tra chuyên ngành, Chủ tịch UBND cấp tỉnh.",
+        remedy: "Buộc khôi phục lại tình trạng ban đầu của đất trước khi vi phạm (san lấp, cải tạo lớp đất mặt).",
+      },
+    ],
+  };
+
+  function populatePenaltyActs() {
+    const pillar = document.getElementById("penPillar")?.value || "thuy-loi";
+    const sel = document.getElementById("penAct");
+    if (!sel) return;
+    const list = PENALTY_MATRIX[pillar] || PENALTY_MATRIX["thuy-loi"];
+    sel.innerHTML = list.map((a) => `<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("");
+  }
+
+  function updatePenaltyCalc() {
+    const out = document.getElementById("calcPenaltyOutput");
+    if (!out) return;
+    const pillar = document.getElementById("penPillar")?.value || "thuy-loi";
+    const mult = parseInt(document.getElementById("penTarget")?.value || "1", 10) || 1;
+    const scaleIdx = Math.min(3, Math.max(0, parseInt(document.getElementById("penScale")?.value || "1", 10) || 0));
+    const list = PENALTY_MATRIX[pillar] || PENALTY_MATRIX["thuy-loi"];
+    const actId = document.getElementById("penAct")?.value;
+    const act = list.find((x) => x.id === actId) || list[0];
+    if (!act) return;
+
+    const [minM, maxM] = act.ranges[scaleIdx];
+    const lo = minM * mult;
+    const hi = maxM * mult;
+    const avg = (lo + hi) / 2;
+
+    out.innerHTML = `<div style="grid-column:1/-1;display:grid;gap:8px;padding:13px 15px;border-radius:10px;background:var(--bg-surface-2);border:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <strong style="font-size:1.05rem;color:var(--accent-pccc);">Phạt tiền: ${lo} – ${hi} triệu đồng</strong>
+        <span class="badge badge-upcoming">${mult === 2 ? "Tổ chức (×2 cá nhân)" : "Cá nhân"} · TB khung: ${avg} tr</span>
+      </div>
+      <div style="font-size:0.84rem;"><strong>Căn cứ pháp lý:</strong> ${esc(act.ref)}</div>
+      <div style="font-size:0.83rem;color:var(--ink-2);"><strong>Thẩm quyền xử phạt:</strong> ${esc(act.auth)}</div>
+      <div style="font-size:0.83rem;color:var(--ink-2);"><strong>Biện pháp khắc phục hậu quả:</strong> ${esc(act.remedy)}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
+        ${act.docKey && DOC_MAP.has(act.docKey) ? `<button type="button" class="btn btn-outline btn-sm" data-doc-key="${esc(act.docKey)}">📄 Mở Nghị định gốc</button>` : ""}
+        <span style="font-size:0.75rem;color:var(--ink-muted);align-self:center;">* Mức phạt thực tế xét tình tiết tăng nặng/giảm nhẹ &amp; khu vực nội thành (có thể ×2).</span>
+      </div>
+    </div>`;
+    bindDocCards(out);
+  }
+
+  // CÔNG CỤ 5: Ước tính Tiền sử dụng đất chuyển mục đích & Lệ phí trước bạ (NĐ 103/2024/NĐ-CP)
+  function updateLandFeeCalc() {
+    const out = document.getElementById("calcLandFeeOutput");
+    if (!out) return;
+    const area = Math.max(0, parseFloat(document.getElementById("landArea")?.value || "0") || 0);
+    const rate = parseFloat(document.getElementById("landCase")?.value || "1") || 1;
+    const pNew = Math.max(0, parseFloat(document.getElementById("landNewPrice")?.value || "0") || 0);
+    const pOld = Math.max(0, parseFloat(document.getElementById("landOldPrice")?.value || "0") || 0);
+    const k = Math.max(0.1, parseFloat(document.getElementById("landK")?.value || "1") || 1);
+
+    const diffPerM2 = Math.max(0, pNew * k - pOld);
+    const landUseFee = diffPerM2 * area * rate;
+    const regFee = pNew * k * area * 0.005; // 0.5% lệ phí trước bạ theo NĐ 10/2022/NĐ-CP
+    const total = landUseFee + regFee;
+
+    out.innerHTML = `
+      <div class="calc-kpi">
+        <strong>${fmtMoney(landUseFee)}</strong>
+        <span>Tiền sử dụng đất ước tính (${Math.round(rate * 100)}% × chênh lệch ${fmtMoney(diffPerM2)}/m²)</span>
+      </div>
+      <div class="calc-kpi">
+        <strong>${fmtMoney(regFee)}</strong>
+        <span>Lệ phí trước bạ nhà đất (0,5% × giá đất mới)</span>
+      </div>
+      <div class="calc-kpi">
+        <strong style="color:var(--accent-land);">${fmtMoney(total)}</strong>
+        <span>Tổng nghĩa vụ tài chính dự kiến (${area} m²)</span>
+      </div>
+      <div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:0.77rem;color:var(--ink-muted);padding-top:4px;">
+        <span>Căn cứ: Điều 8 NĐ 103/2024/NĐ-CP · Lệ phí trước bạ 0,5% NĐ 10/2022 · Chú ý mốc Bảng giá đất 01/01/2027 &amp; Luật 47/2026.</span>
+        <button type="button" class="btn btn-outline btn-sm" data-doc-key="nd-103-2024">📄 Mở NĐ 103/2024</button>
+      </div>
+    `;
+    bindDocCards(out);
   }
 
   function renderTracker() {
@@ -2194,19 +2444,44 @@
   /* ==================== 6. TOÀN VĂN ĐIỀU LUẬT ==================== */
   function renderArticlesView() {
     const listBox = document.getElementById("artDocList");
-    const keys = Object.keys(ARTICLES.by_doc || {});
-    if (listBox) {
-      listBox.innerHTML = keys
-        .map((k) => {
+    const allKeys = Object.keys(ARTICLES.by_doc || {});
+    const totalArts = allKeys.reduce((acc, k) => acc + (ARTICLES.by_doc[k] || []).length, 0);
+
+    const subEl = document.getElementById("artViewSubtitle");
+    if (subEl) {
+      subEl.textContent = `${allKeys.length} văn bản toàn văn (${totalArts} điều luật bóc từ PDF gốc Cổng CP) — tự động bôi vàng nội dung sửa đổi kiểu TVPL và đối chiếu từng từ`;
+    }
+    const titleEl = document.getElementById("artDocListTitle");
+    if (titleEl) titleEl.textContent = `Danh sách văn bản toàn văn (${allKeys.length})`;
+
+    const fQ = unaccent(STATE.artDocFilter || "");
+    const sortedKeys = [...allKeys].sort((a, b) => {
+      const da = DOC_MAP.get(a);
+      const db = DOC_MAP.get(b);
+      return compareDocsNewest(da, db);
+    });
+    const visibleKeys = fQ
+      ? sortedKeys.filter((k) => {
           const d = DOC_MAP.get(k);
-          const cnt = (ARTICLES.by_doc[k] || []).length;
-          const isActive = STATE.artDoc === k && !STATE.artSearch.trim();
-          return `<button type="button" class="doc-pick-btn ${isActive ? "active" : ""}" data-art-doc="${esc(k)}">
-            <span>${esc(d ? docCode(d) : k)}</span>
-            <span class="badge badge-verify">${cnt} điều</span>
-          </button>`;
+          const blob = unaccent(`${k} ${d ? docCode(d) : ""} ${d?.ten_ngan || ""} ${d?.trich_yeu || ""}`);
+          return blob.includes(fQ);
         })
-        .join("");
+      : sortedKeys;
+
+    if (listBox) {
+      listBox.innerHTML = visibleKeys.length
+        ? visibleKeys
+            .map((k) => {
+              const d = DOC_MAP.get(k);
+              const cnt = (ARTICLES.by_doc[k] || []).length;
+              const isActive = STATE.artDoc === k && !STATE.artSearch.trim();
+              return `<button type="button" class="doc-pick-btn ${isActive ? "active" : ""}" data-art-doc="${esc(k)}" title="${esc(d ? d.ten_ngan || d.trich_yeu : k)}">
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(d ? docCode(d) : k)}</span>
+                <span class="badge badge-verify" style="flex-shrink:0;">${cnt} điều</span>
+              </button>`;
+            })
+            .join("")
+        : `<div style="font-size:0.82rem;color:var(--ink-muted);padding:6px;">Không tìm thấy văn bản khớp bộ lọc.</div>`;
       listBox.querySelectorAll("[data-art-doc]").forEach((b) => {
         b.addEventListener("click", () => {
           STATE.artDoc = b.dataset.artDoc;
@@ -2237,10 +2512,11 @@
         }
       }
       scored.sort((x, y) => y.sc - x.sc);
-      items = scored.map(({ docKey, a }) => ({ docKey, a }));
+      const totalMatched = scored.length;
+      items = scored.slice(0, 60).map(({ docKey, a }) => ({ docKey, a }));
       if (hdr) {
         hdr.innerHTML = `<div class="panel-box" style="margin-bottom:0;padding:12px 16px;">
-          Kết quả tìm kiếm toàn văn cho "<strong>${esc(STATE.artSearch)}</strong>": tìm thấy <strong>${items.length}</strong> điều luật.
+          Kết quả tìm kiếm toàn văn cho "<strong>${esc(STATE.artSearch)}</strong>": tìm thấy <strong>${totalMatched}</strong> điều luật${totalMatched > 60 ? " (hiển thị 60 điều khớp nhất)" : ""}.
         </div>`;
       }
     } else {
@@ -3484,6 +3760,21 @@
       document.getElementById(id)?.addEventListener("input", updateCorridorCalc);
       document.getElementById(id)?.addEventListener("change", updateCorridorCalc);
     });
+    ["damHeight", "damVolume", "damSecurity", "damLastInspect"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", updateDamSafetyCalc);
+      document.getElementById(id)?.addEventListener("change", updateDamSafetyCalc);
+    });
+    document.getElementById("penPillar")?.addEventListener("change", () => {
+      populatePenaltyActs();
+      updatePenaltyCalc();
+    });
+    ["penAct", "penTarget", "penScale"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("change", updatePenaltyCalc);
+    });
+    ["landArea", "landNewPrice", "landOldPrice", "landCase", "landK"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", updateLandFeeCalc);
+      document.getElementById(id)?.addEventListener("change", updateLandFeeCalc);
+    });
 
     // Tracker buttons
     document.getElementById("addTrackerRowBtn")?.addEventListener("click", () => {
@@ -3538,6 +3829,10 @@
     // Articles & Forms search
     document.getElementById("artGlobalSearch")?.addEventListener("input", (e) => {
       STATE.artSearch = e.target.value;
+      renderArticlesView();
+    });
+    document.getElementById("artDocFilter")?.addEventListener("input", (e) => {
+      STATE.artDocFilter = e.target.value;
       renderArticlesView();
     });
     document.getElementById("formSearch")?.addEventListener("input", (e) => {
