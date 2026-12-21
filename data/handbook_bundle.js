@@ -155,19 +155,39 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "35/2018/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (35/2018/QH14)"
+          "ten": "Luật sửa đổi, bổ sung một số điều của 37 Luật có liên quan đến quy hoạch",
+          "docid": 206103,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=206103",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/07/35.2018.qh14.pdf",
+          "ngay_ban_hanh": "2018-11-20",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "59/2020/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (59/2020/QH14)"
+          "ten": "Luật Doanh nghiệp",
+          "docid": 200447,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=200447",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/07/59.signed.pdf",
+          "ngay_ban_hanh": "2020-06-17",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "72/2020/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (72/2020/QH14)"
+          "ten": "Luật Bảo vệ môi trường",
+          "docid": 202613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=202613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2021/02/72.signed.pdf",
+          "ngay_ban_hanh": "2020-11-17",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "16/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (16/2023/QH15)"
+          "ten": "Luật Giá",
+          "docid": 208367,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=208367",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2023/7/luat16_2023.pdf",
+          "ngay_ban_hanh": "2023-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "28/2023/QH15",
@@ -176,19 +196,39 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "54/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (54/2024/QH15)"
+          "ten": "Luật Địa chất và khoáng sản",
+          "docid": 212482,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212482",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/luat54.pdf",
+          "ngay_ban_hanh": "2024-11-29",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "146/2025/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (146/2025/QH15)"
+          "ten": "Luật sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường",
+          "docid": 216543,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216543",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/146-qh15-2025.signed.pdf",
+          "ngay_ban_hanh": "2025-12-11",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "21/2026/QH16",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (21/2026/QH16)"
+          "ten": "Luật sửa đổi, bổ sung một số điều của 10 luật liên quan đến thủ tục hành chính, điều kiện kinh doanh trong lĩnh vực nông nghiệp và môi trường",
+          "docid": 219489,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=219489",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/21-qh16.signed.pdf",
+          "ngay_ban_hanh": "2026-08-24",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "135/2025/QH15",
-          "ten": "Luật Xây dựng số 135/2025/QH15"
+          "ten": "Luật Xây dựng số 135/2025/QH15",
+          "docid": 216514,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216514",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/luat135-2025.pdf",
+          "ngay_ban_hanh": "2025-12-10",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "74/2026/NĐ-CP",
@@ -197,11 +237,21 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "207/2026/NĐ-CP",
-          "ten": "Nghị định số 207/2026/NĐ-CP của Chính phủ quy định chi tiết một số điều của Luật Xây dựng về quản lý chất lượng, thi công xây dựng và bảo trì công trình xây dựng"
+          "ten": "Nghị định số 207/2026/NĐ-CP của Chính phủ quy định chi tiết một số điều của Luật Xây dựng về quản lý chất lượng, thi công xây dựng và bảo trì công trình xây dựng",
+          "docid": 218450,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=218450",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/207-ndcp.signed.pdf",
+          "ngay_ban_hanh": "2026-06-15",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "355/2026/NĐ-CP",
-          "ten": "Nghị định số 355/2026/NĐ-CP của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+          "ten": "Nghị định số 355/2026/NĐ-CP của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường",
+          "docid": 219445,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=219445",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/355_2026_nd-cp_11092026_1-signed.signed.pdf",
+          "ngay_ban_hanh": "2026-09-11",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -244,7 +294,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ ngày 18 tháng 02 năm 2025"
+          "ten": "Luật Tổ chức Chính phủ ngày 18 tháng 02 năm 2025",
+          "docid": 212985,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212985",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/luat63.signed.pdf",
+          "ngay_ban_hanh": "2025-02-18",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "08/2017/QH14",
@@ -253,7 +308,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "33/2013/QH13",
-          "ten": "Luật Phòng, chống thiên tai ngày 19 tháng 6 năm 2013"
+          "ten": "Luật Phòng, chống thiên tai ngày 19 tháng 6 năm 2013",
+          "docid": 169372,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=169372",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2013/08/33.pdf",
+          "ngay_ban_hanh": "2013-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "28/2023/QH15",
@@ -385,7 +445,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015"
+          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "08/2017/QH14",
@@ -394,19 +459,39 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "90/2015/QH13",
-          "ten": "Luật Khí tượng thủy văn ngày 23/11/2015"
+          "ten": "Luật Khí tượng thủy văn ngày 23/11/2015",
+          "docid": 183200,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=183200",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/90.signed_01.pdf",
+          "ngay_ban_hanh": "2015-11-23",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "50/2014/QH13",
-          "ten": "Luật Xây dựng ngày 18/06/2014"
+          "ten": "Luật Xây dựng ngày 18/06/2014",
+          "docid": 175348,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=175348",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2014/08/50_xaydung.signed.pdf",
+          "ngay_ban_hanh": "2014-06-18",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "33/2013/QH13",
-          "ten": "Luật Phòng, chống thiên tai ngày 19/06/2013"
+          "ten": "Luật Phòng, chống thiên tai ngày 19/06/2013",
+          "docid": 169372,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=169372",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2013/08/33.pdf",
+          "ngay_ban_hanh": "2013-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "17/2012/QH13",
-          "ten": "Luật Tài nguyên nước ngày 21/06/2012"
+          "ten": "Luật Tài nguyên nước ngày 21/06/2012",
+          "docid": 162986,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=162986",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2012/08/17_tainguyennuoc.doc",
+          "ngay_ban_hanh": "2012-06-21",
+          "co_quan": "Quốc hội"
         }
       ]
     },
@@ -453,51 +538,111 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "15/2008/QH12",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (15/2008/QH12)"
+          "ten": "Luật Trưng mua, trưng dụng tài sản",
+          "docid": 70817,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=70817",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2008/07/72856_l15qh.doc",
+          "ngay_ban_hanh": "2008-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "35/2018/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (35/2018/QH14)"
+          "ten": "Luật sửa đổi, bổ sung một số điều của 37 Luật có liên quan đến quy hoạch",
+          "docid": 206103,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=206103",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/07/35.2018.qh14.pdf",
+          "ngay_ban_hanh": "2018-11-20",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "60/2020/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (60/2020/QH14)"
+          "ten": "Luật sửa đổi, bổ sung một số điều của Luật phòng, chống thiên tai và Luật đê điều",
+          "docid": 200448,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=200448",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/07/60.signed.pdf",
+          "ngay_ban_hanh": "2020-06-17",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "18/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (18/2023/QH15)"
+          "ten": "Luật Phòng thủ dân sự",
+          "docid": 208361,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=208361",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2023/7/luat18_2023.pdf",
+          "ngay_ban_hanh": "2023-06-20",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "47/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (47/2024/QH15)"
+          "ten": "Luật Quy hoạch đô thị và nông thôn",
+          "docid": 212475,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212475",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/luat47.pdf",
+          "ngay_ban_hanh": "2024-11-26",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "84/2025/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (84/2025/QH15)"
+          "ten": "Luật Thanh tra",
+          "docid": 214594,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=214594",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/84qh.signed.pdf",
+          "ngay_ban_hanh": "2025-06-25",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "146/2025/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (146/2025/QH15)"
+          "ten": "Luật sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường",
+          "docid": 216543,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216543",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/146-qh15-2025.signed.pdf",
+          "ngay_ban_hanh": "2025-12-11",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "21/2026/QH16",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (21/2026/QH16)"
+          "ten": "Luật sửa đổi, bổ sung một số điều của 10 luật liên quan đến thủ tục hành chính, điều kiện kinh doanh trong lĩnh vực nông nghiệp và môi trường",
+          "docid": 219489,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=219489",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/21-qh16.signed.pdf",
+          "ngay_ban_hanh": "2026-08-24",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "33/2013/QH13",
-          "ten": "Luật Phòng, chống thiên tai số 33/2013/QH13"
+          "ten": "Luật Phòng, chống thiên tai số 33/2013/QH13",
+          "docid": 169372,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=169372",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2013/08/33.pdf",
+          "ngay_ban_hanh": "2013-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "55/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (55/2024/QH15)"
+          "ten": "Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+          "docid": 212483,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212483",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/luat55.pdf",
+          "ngay_ban_hanh": "2024-11-29",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "355/2026/NĐ-CP",
-          "ten": "Nghị định số 355/2026/NĐ-CP của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+          "ten": "Nghị định số 355/2026/NĐ-CP của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường",
+          "docid": 219445,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=219445",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/355_2026_nd-cp_11092026_1-signed.signed.pdf",
+          "ngay_ban_hanh": "2026-09-11",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "66/2021/NĐ-CP",
-          "ten": "Nghị định số 66/2021/NĐ-CP của Chính phủ quy định chi tiết thi hành một số điều của Luật Phòng, chống thiên tai và Luật sửa đổi, bổ sung một số điều của Luật Phòng, chống thiên tai"
+          "ten": "Nghị định số 66/2021/NĐ-CP của Chính phủ quy định chi tiết thi hành một số điều của Luật Phòng, chống thiên tai và Luật sửa đổi, bổ sung một số điều của Luật Phòng, chống thiên tai",
+          "docid": 203560,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=203560",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2021/07/66.signed.pdf",
+          "ngay_ban_hanh": "2021-07-06",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "200/2025/NĐ-CP",
@@ -506,11 +651,21 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "53/2026/NĐ-CP",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (53/2026/NĐ-CP)"
+          "ten": "Sửa đổi, bổ sung một số điều của các Nghị định trong lĩnh vực đê điều và phòng, chống thiên tai",
+          "docid": 216892,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216892",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/02/53-ndcp.signed.pdf",
+          "ngay_ban_hanh": "2026-02-05",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "113/2007/NĐ-CP",
-          "ten": "Nghị định số 113/2007/NĐ-CP của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
+          "ten": "Nghị định số 113/2007/NĐ-CP của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều",
+          "docid": 29321,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=29321",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2007/06/30320_nd113cp.doc",
+          "ngay_ban_hanh": "2007-06-28",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -836,7 +991,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15",
+          "docid": 212985,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212985",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/luat63.signed.pdf",
+          "ngay_ban_hanh": "2025-02-18",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "08/2017/QH14",
@@ -1106,7 +1266,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "78/2025/NĐ-CP",
-          "ten": "Nghị định số 78/2025/NĐ-CP ngày 01 tháng 4 năm 2025 của Chính phủ quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Ban hành văn bản quy phạm pháp luật"
+          "ten": "Nghị định số 78/2025/NĐ-CP ngày 01 tháng 4 năm 2025 của Chính phủ quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Ban hành văn bản quy phạm pháp luật",
+          "docid": 213310,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=213310",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/4/78ndcp-1.signed.pdf",
+          "ngay_ban_hanh": "2025-04-01",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -1190,7 +1355,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "51/2001/QH10",
-          "ten": "vào Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam năm 1992"
+          "ten": "vào Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam năm 1992",
+          "docid": 10344,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=10344",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2006/07/10556_nq51qh.rtf",
+          "ngay_ban_hanh": "2001-12-25",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "Hiến pháp 2013",
@@ -1342,11 +1512,21 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "17/2012/QH13",
-          "ten": "Luật Tài nguyên nước số 17/2012/QH13 ngày 21 tháng 6 năm 2012"
+          "ten": "Luật Tài nguyên nước số 17/2012/QH13 ngày 21 tháng 6 năm 2012",
+          "docid": 162986,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=162986",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2012/08/17_tainguyennuoc.doc",
+          "ngay_ban_hanh": "2012-06-21",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "36/2017/NĐ-CP",
-          "ten": "Nghị định số 36/2017/NĐ-CP ngày 04 tháng 4 năm 2017 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường"
+          "ten": "Nghị định số 36/2017/NĐ-CP ngày 04 tháng 4 năm 2017 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường",
+          "docid": 189094,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=189094",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2017/04/36.signed.pdf",
+          "ngay_ban_hanh": "2017-04-04",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -1425,7 +1605,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "135/2025/QH15",
-          "ten": "Luật Xây dựng số 135/2025/QH15"
+          "ten": "Luật Xây dựng số 135/2025/QH15",
+          "docid": 216514,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216514",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/luat135-2025.pdf",
+          "ngay_ban_hanh": "2025-12-10",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "08/2017/QH14",
@@ -1434,19 +1619,39 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "35/2018/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (35/2018/QH14)"
+          "ten": "Luật sửa đổi, bổ sung một số điều của 37 Luật có liên quan đến quy hoạch",
+          "docid": 206103,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=206103",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/07/35.2018.qh14.pdf",
+          "ngay_ban_hanh": "2018-11-20",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "59/2020/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (59/2020/QH14)"
+          "ten": "Luật Doanh nghiệp",
+          "docid": 200447,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=200447",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/07/59.signed.pdf",
+          "ngay_ban_hanh": "2020-06-17",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "72/2020/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (72/2020/QH14)"
+          "ten": "Luật Bảo vệ môi trường",
+          "docid": 202613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=202613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2021/02/72.signed.pdf",
+          "ngay_ban_hanh": "2020-11-17",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "16/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (16/2023/QH15)"
+          "ten": "Luật Giá",
+          "docid": 208367,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=208367",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2023/7/luat16_2023.pdf",
+          "ngay_ban_hanh": "2023-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "28/2023/QH15",
@@ -1455,11 +1660,21 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "54/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (54/2024/QH15)"
+          "ten": "Luật Địa chất và khoáng sản",
+          "docid": 212482,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212482",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/luat54.pdf",
+          "ngay_ban_hanh": "2024-11-29",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "146/2025/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (146/2025/QH15)"
+          "ten": "Luật sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường",
+          "docid": 216543,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216543",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/146-qh15-2025.signed.pdf",
+          "ngay_ban_hanh": "2025-12-11",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "79/2006/QH11",
@@ -1468,31 +1683,66 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "15/2008/QH12",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (15/2008/QH12)"
+          "ten": "Luật Trưng mua, trưng dụng tài sản",
+          "docid": 70817,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=70817",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2008/07/72856_l15qh.doc",
+          "ngay_ban_hanh": "2008-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "60/2020/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (60/2020/QH14)"
+          "ten": "Luật sửa đổi, bổ sung một số điều của Luật phòng, chống thiên tai và Luật đê điều",
+          "docid": 200448,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=200448",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/07/60.signed.pdf",
+          "ngay_ban_hanh": "2020-06-17",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "18/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (18/2023/QH15)"
+          "ten": "Luật Phòng thủ dân sự",
+          "docid": 208361,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=208361",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2023/7/luat18_2023.pdf",
+          "ngay_ban_hanh": "2023-06-20",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "47/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (47/2024/QH15)"
+          "ten": "Luật Quy hoạch đô thị và nông thôn",
+          "docid": 212475,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212475",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/luat47.pdf",
+          "ngay_ban_hanh": "2024-11-26",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "84/2025/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (84/2025/QH15)"
+          "ten": "Luật Thanh tra",
+          "docid": 214594,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=214594",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/84qh.signed.pdf",
+          "ngay_ban_hanh": "2025-06-25",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường",
+          "docid": 212980,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212980",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/35-nd.signed.pdf",
+          "ngay_ban_hanh": "2025-02-25",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "206/2026/NĐ-CP",
-          "ten": "Nghị định số 206/2026/NĐ-CP ngày 15 tháng 6 năm 2026 của Chính phủ quy định chi tiết về quản lý chi phí đầu tư xây dựng"
+          "ten": "Nghị định số 206/2026/NĐ-CP ngày 15 tháng 6 năm 2026 của Chính phủ quy định chi tiết về quản lý chi phí đầu tư xây dựng",
+          "docid": 218454,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=218454",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/206-ndcp.signed.pdf",
+          "ngay_ban_hanh": "2026-06-15",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -1585,7 +1835,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015"
+          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "",
@@ -1653,11 +1908,21 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15",
+          "docid": 212985,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212985",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/luat63.signed.pdf",
+          "ngay_ban_hanh": "2025-02-18",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "15/2012/QH13",
-          "ten": "Luật Xử lý vi phạm hành chính (sửa đổi, bổ sung năm 2020, 2025)"
+          "ten": "Luật Xử lý vi phạm hành chính (sửa đổi, bổ sung năm 2020, 2025)",
+          "docid": 163070,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=163070",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2012/08/15_vphc.doc",
+          "ngay_ban_hanh": "2012-06-20",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "31/2024/QH15",
@@ -1756,7 +2021,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015"
+          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "",
@@ -1768,7 +2038,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "33/2013/QH13",
-          "ten": "Luật Phòng, chống thiên tai ngày 19 tháng 6 năm 2013"
+          "ten": "Luật Phòng, chống thiên tai ngày 19 tháng 6 năm 2013",
+          "docid": 169372,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=169372",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2013/08/33.pdf",
+          "ngay_ban_hanh": "2013-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "08/2017/QH14",
@@ -1777,7 +2052,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "33/2013/QH13",
-          "ten": "Luật sửa đổi, bổ sung một số điều của Luật Phòng, chống thiên tai và Luật Đê điều ngày 17 tháng 6 năm 2020"
+          "ten": "Luật sửa đổi, bổ sung một số điều của Luật Phòng, chống thiên tai và Luật Đê điều ngày 17 tháng 6 năm 2020",
+          "docid": 169372,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=169372",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2013/08/33.pdf",
+          "ngay_ban_hanh": "2013-06-19",
+          "co_quan": "Quốc hội"
         }
       ]
     },
@@ -1857,15 +2137,30 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "105/2016/QH13",
-          "ten": "Luật Dược số 105/2016/QH13"
+          "ten": "Luật Dược số 105/2016/QH13",
+          "docid": 184569,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=184569",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/05/105.signed.pdf",
+          "ngay_ban_hanh": "2016-04-06",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "44/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (44/2024/QH15)"
+          "ten": "Luật sửa đổi, bổ sung một số điều của Luật Dược",
+          "docid": 212466,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212466",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/luat44.pdf",
+          "ngay_ban_hanh": "2024-11-21",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "42/2025/NĐ-CP",
-          "ten": "Nghị định số 42/2025/NĐ-CP quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Y tế"
+          "ten": "Nghị định số 42/2025/NĐ-CP quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Y tế",
+          "docid": 212970,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212970",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/42-nd-cp.signed.pdf",
+          "ngay_ban_hanh": "2025-02-27",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -1912,11 +2207,21 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15",
+          "docid": 212985,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212985",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/luat63.signed.pdf",
+          "ngay_ban_hanh": "2025-02-18",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "15/2012/QH13",
-          "ten": "Luật Xử lý vi phạm hành chính (sửa đổi, bổ sung năm 2020, 2025)"
+          "ten": "Luật Xử lý vi phạm hành chính (sửa đổi, bổ sung năm 2020, 2025)",
+          "docid": 163070,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=163070",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2012/08/15_vphc.doc",
+          "ngay_ban_hanh": "2012-06-20",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "08/2017/QH14",
@@ -2044,7 +2349,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "105/2022/NĐ-CP",
-          "ten": "Nghị định số 105/2022/NĐ-CP ngày 22 tháng 12 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Phát triển nông thôn"
+          "ten": "Nghị định số 105/2022/NĐ-CP ngày 22 tháng 12 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Phát triển nông thôn",
+          "docid": 207041,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=207041",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/12/105-cp.signed.pdf",
+          "ngay_ban_hanh": "2022-12-22",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "",
@@ -2052,11 +2362,21 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "113/2007/NĐ-CP",
-          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
+          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều",
+          "docid": 29321,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=29321",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2007/06/30320_nd113cp.doc",
+          "ngay_ban_hanh": "2007-06-28",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "66/2021/NĐ-CP",
-          "ten": "Nghị định số 66/2021/NĐ-CP ngày 06 tháng 7 năm 2021 của Chính phủ quy định chi tiết thi hành một số điều của Luật Phòng, chống thiên tai và Luật sửa đổi, bổ sung một số điều của Lu"
+          "ten": "Nghị định số 66/2021/NĐ-CP ngày 06 tháng 7 năm 2021 của Chính phủ quy định chi tiết thi hành một số điều của Luật Phòng, chống thiên tai và Luật sửa đổi, bổ sung một số điều của Lu",
+          "docid": 203560,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=203560",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2021/07/66.signed.pdf",
+          "ngay_ban_hanh": "2021-07-06",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -2106,7 +2426,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "113/2007/NĐ-CP",
-          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
+          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều",
+          "docid": 29321,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=29321",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2007/06/30320_nd113cp.doc",
+          "ngay_ban_hanh": "2007-06-28",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -2148,7 +2473,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "15/2017/NĐ-CP",
-          "ten": "Nghị định số 15/2017/NĐ-CP ngày 17 tháng 02 năm 2017 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Phát triển nông thôn"
+          "ten": "Nghị định số 15/2017/NĐ-CP ngày 17 tháng 02 năm 2017 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Phát triển nông thôn",
+          "docid": 188321,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=188321",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2017/02/15.signed.pdf",
+          "ngay_ban_hanh": "2017-02-17",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "",
@@ -2160,7 +2490,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "113/2007/NĐ-CP",
-          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
+          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều",
+          "docid": 29321,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=29321",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2007/06/30320_nd113cp.doc",
+          "ngay_ban_hanh": "2007-06-28",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -2217,7 +2552,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015"
+          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "31/2024/QH15",
@@ -2278,7 +2618,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15",
+          "docid": 212985,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212985",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/luat63.signed.pdf",
+          "ngay_ban_hanh": "2025-02-18",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "08/2017/QH14",
@@ -2287,19 +2632,39 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "35/2018/QH14",
-          "ten": "Luật số 35/2018/QH14 (sửa đổi, bổ sung một số điều Luật Thủy lợi)"
+          "ten": "Luật số 35/2018/QH14 (sửa đổi, bổ sung một số điều Luật Thủy lợi)",
+          "docid": 206103,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=206103",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/07/35.2018.qh14.pdf",
+          "ngay_ban_hanh": "2018-11-20",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "59/2020/QH14",
-          "ten": "Luật Doanh nghiệp số 59/2020/QH14 (sửa đổi, bổ sung Luật Thủy lợi)"
+          "ten": "Luật Doanh nghiệp số 59/2020/QH14 (sửa đổi, bổ sung Luật Thủy lợi)",
+          "docid": 200447,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=200447",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/07/59.signed.pdf",
+          "ngay_ban_hanh": "2020-06-17",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "72/2020/QH14",
-          "ten": "Luật Bảo vệ môi trường số 72/2020/QH14 (sửa đổi, bổ sung Luật Thủy lợi)"
+          "ten": "Luật Bảo vệ môi trường số 72/2020/QH14 (sửa đổi, bổ sung Luật Thủy lợi)",
+          "docid": 202613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=202613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2021/02/72.signed.pdf",
+          "ngay_ban_hanh": "2020-11-17",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "16/2023/QH15",
-          "ten": "Luật Giá số 16/2023/QH15"
+          "ten": "Luật Giá số 16/2023/QH15",
+          "docid": 208367,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=208367",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2023/7/luat16_2023.pdf",
+          "ngay_ban_hanh": "2023-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "28/2023/QH15",
@@ -2308,27 +2673,57 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "54/2024/QH15",
-          "ten": "Luật số 54/2024/QH15 (sửa đổi, bổ sung Luật Thủy lợi)"
+          "ten": "Luật số 54/2024/QH15 (sửa đổi, bổ sung Luật Thủy lợi)",
+          "docid": 212482,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212482",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/luat54.pdf",
+          "ngay_ban_hanh": "2024-11-29",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "146/2025/QH15",
-          "ten": "Luật số 146/2025/QH15 (sửa đổi, bổ sung các Luật nông nghiệp và môi trường)"
+          "ten": "Luật số 146/2025/QH15 (sửa đổi, bổ sung các Luật nông nghiệp và môi trường)",
+          "docid": 216543,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216543",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/146-qh15-2025.signed.pdf",
+          "ngay_ban_hanh": "2025-12-11",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "44/2024/QH15",
-          "ten": "Luật số 44/2024/QH15 (sửa đổi, bổ sung Luật Giá)"
+          "ten": "Luật số 44/2024/QH15 (sửa đổi, bổ sung Luật Giá)",
+          "docid": 212466,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212466",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/luat44.pdf",
+          "ngay_ban_hanh": "2024-11-21",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "61/2024/QH15",
-          "ten": "Luật số 61/2024/QH15 (sửa đổi, bổ sung Luật Giá)"
+          "ten": "Luật số 61/2024/QH15 (sửa đổi, bổ sung Luật Giá)",
+          "docid": 212489,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212489",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/luat61.pdf",
+          "ngay_ban_hanh": "2024-11-30",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "95/2025/QH15",
-          "ten": "Luật số 95/2025/QH15 (sửa đổi, bổ sung Luật Giá)"
+          "ten": "Luật số 95/2025/QH15 (sửa đổi, bổ sung Luật Giá)",
+          "docid": 214604,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=214604",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/95qh.signed.pdf",
+          "ngay_ban_hanh": "2025-06-27",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "140/2025/QH15",
-          "ten": "Luật số 140/2025/QH15 (sửa đổi, bổ sung Luật Giá)"
+          "ten": "Luật số 140/2025/QH15 (sửa đổi, bổ sung Luật Giá)",
+          "docid": 216521,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216521",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/luat140-2025.pdf",
+          "ngay_ban_hanh": "2025-12-10",
+          "co_quan": "Quốc hội"
         }
       ]
     },
@@ -2380,7 +2775,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ năm 2025"
+          "ten": "Luật Tổ chức Chính phủ năm 2025",
+          "docid": 212985,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212985",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/luat63.signed.pdf",
+          "ngay_ban_hanh": "2025-02-18",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "",
@@ -2546,7 +2946,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "33/2013/QH13",
-          "ten": "Luật sửa đổi, bổ sung một số điều của Luật phòng, chống thiên tai và Luật Đê điều ngày 17 tháng 6 năm 2020"
+          "ten": "Luật sửa đổi, bổ sung một số điều của Luật phòng, chống thiên tai và Luật Đê điều ngày 17 tháng 6 năm 2020",
+          "docid": 169372,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=169372",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2013/08/33.pdf",
+          "ngay_ban_hanh": "2013-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "",
@@ -2558,19 +2963,39 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "105/2022/NĐ-CP",
-          "ten": "Nghị định số 105/2022/NĐ-CP ngày 22 tháng 12 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Phát triển nông thôn"
+          "ten": "Nghị định số 105/2022/NĐ-CP ngày 22 tháng 12 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Phát triển nông thôn",
+          "docid": 207041,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=207041",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/12/105-cp.signed.pdf",
+          "ngay_ban_hanh": "2022-12-22",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "113/2007/NĐ-CP",
-          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ về việc quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
+          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ về việc quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều",
+          "docid": 29321,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=29321",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2007/06/30320_nd113cp.doc",
+          "ngay_ban_hanh": "2007-06-28",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "53/2019/NĐ-CP",
-          "ten": "Nghị định số 53/2019/NĐ-CP ngày 17 tháng 6 năm 2019 của Chính phủ quy định chi tiết việc lập, thẩm định, phê duyệt và điều chỉnh quy hoạch thủy lợi"
+          "ten": "Nghị định số 53/2019/NĐ-CP ngày 17 tháng 6 năm 2019 của Chính phủ quy định chi tiết việc lập, thẩm định, phê duyệt và điều chỉnh quy hoạch thủy lợi",
+          "docid": 197236,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=197236",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2019/06/53.signed.pdf",
+          "ngay_ban_hanh": "2019-06-17",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "05/2022/NĐ-CP",
-          "ten": "Nghị định số 05/2022/NĐ-CP ngày 07 tháng 01 năm 2022 sửa đổi, bổ sung một số điều của Nghị định số 53/2019/NĐ-CP ngày 17 tháng 6 năm 2019 của Chính phủ"
+          "ten": "Nghị định số 05/2022/NĐ-CP ngày 07 tháng 01 năm 2022 sửa đổi, bổ sung một số điều của Nghị định số 53/2019/NĐ-CP ngày 17 tháng 6 năm 2019 của Chính phủ",
+          "docid": 205030,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=205030",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/01/05-nd.signed.pdf",
+          "ngay_ban_hanh": "2022-01-07",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "32/2019/NĐ-CP",
@@ -2612,7 +3037,7 @@ window.HANDBOOK_MASTER = {
       "ngay_ban_hanh": "2026-03-16",
       "ngay_hieu_luc": null,
       "het_hieu_luc": null,
-      "nguon": "https://vbpl.vn/TW/Pages/vbpq-timkiem.aspx?Keyword=44/VBHN-VPQH",
+      "nguon": "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=44/VBHN-VPQH",
       "xac_minh": "da_nguon",
       "nguon_xac_minh": "CSDL Quốc gia VBPL (vbpl.vn) · hợp nhất từ Luật 31/2024/QH15",
       "bi_sua_doi_boi": [],
@@ -2635,7 +3060,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "146/2025/QH15",
-          "ten": "Luật số 146/2025/QH15 sửa đổi, bổ sung các Luật nông nghiệp và môi trường"
+          "ten": "Luật số 146/2025/QH15 sửa đổi, bổ sung các Luật nông nghiệp và môi trường",
+          "docid": 216543,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216543",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/146-qh15-2025.signed.pdf",
+          "ngay_ban_hanh": "2025-12-11",
+          "co_quan": "Quốc hội"
         }
       ]
     },
@@ -2757,7 +3187,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường",
+          "docid": 212980,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212980",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/35-nd.signed.pdf",
+          "ngay_ban_hanh": "2025-02-25",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -2803,7 +3238,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường",
+          "docid": 212980,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212980",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/35-nd.signed.pdf",
+          "ngay_ban_hanh": "2025-02-25",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -2849,7 +3289,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường",
+          "docid": 212980,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212980",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/35-nd.signed.pdf",
+          "ngay_ban_hanh": "2025-02-25",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -2907,7 +3352,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "60/2024/QH15",
-          "ten": "Luật Dữ liệu số 60/2024/QH15"
+          "ten": "Luật Dữ liệu số 60/2024/QH15",
+          "docid": 212488,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212488",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/luat60.pdf",
+          "ngay_ban_hanh": "2024-11-30",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "101/2024/NĐ-CP",
@@ -2916,15 +3366,30 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường",
+          "docid": 212980,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212980",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/35-nd.signed.pdf",
+          "ngay_ban_hanh": "2025-02-25",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "278/2025/NĐ-CP",
-          "ten": "Nghị định số 278/2025/NĐ-CP ngày 22 tháng 10 năm 2025 của Chính phủ về quy định về kết nối, chia sẻ dữ liệu bắt buộc giữa các cơ quan thuộc hệ thống chính trị"
+          "ten": "Nghị định số 278/2025/NĐ-CP ngày 22 tháng 10 năm 2025 của Chính phủ về quy định về kết nối, chia sẻ dữ liệu bắt buộc giữa các cơ quan thuộc hệ thống chính trị",
+          "docid": 215682,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=215682",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/10/278-cp.signed.pdf",
+          "ngay_ban_hanh": "2025-10-22",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "66.7/2025/NQ-CP",
-          "ten": "Nghị quyết 66.7/2025/NQ-CP ngày 15 tháng 11 năm 2025 của Chính phủ về cắt giảm và đơn giản hóa thủ tục hành chính dựa trên dữ liệu"
+          "ten": "Nghị quyết 66.7/2025/NQ-CP ngày 15 tháng 11 năm 2025 của Chính phủ về cắt giảm và đơn giản hóa thủ tục hành chính dựa trên dữ liệu",
+          "docid": 215876,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=215876",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/11/66.7-cp.signed.pdf",
+          "ngay_ban_hanh": "2025-11-15",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "09/2024/TT-BTNMT",
@@ -3056,11 +3521,21 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15",
+          "docid": 212985,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212985",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/luat63.signed.pdf",
+          "ngay_ban_hanh": "2025-02-18",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "72/2025/QH15",
-          "ten": "Luật Tổ chức chính quyền địa phương số 72/2025/QH15"
+          "ten": "Luật Tổ chức chính quyền địa phương số 72/2025/QH15",
+          "docid": 214553,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=214553",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/2025_807-808_72-2025-qh15..pdf",
+          "ngay_ban_hanh": "2025-06-16",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "08/2017/QH14",
@@ -3069,19 +3544,39 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "35/2018/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (35/2018/QH14)"
+          "ten": "Luật sửa đổi, bổ sung một số điều của 37 Luật có liên quan đến quy hoạch",
+          "docid": 206103,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=206103",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/07/35.2018.qh14.pdf",
+          "ngay_ban_hanh": "2018-11-20",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "59/2020/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (59/2020/QH14)"
+          "ten": "Luật Doanh nghiệp",
+          "docid": 200447,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=200447",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/07/59.signed.pdf",
+          "ngay_ban_hanh": "2020-06-17",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "72/2020/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (72/2020/QH14)"
+          "ten": "Luật Bảo vệ môi trường",
+          "docid": 202613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=202613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2021/02/72.signed.pdf",
+          "ngay_ban_hanh": "2020-11-17",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "16/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (16/2023/QH15)"
+          "ten": "Luật Giá",
+          "docid": 208367,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=208367",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2023/7/luat16_2023.pdf",
+          "ngay_ban_hanh": "2023-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "28/2023/QH15",
@@ -3090,15 +3585,30 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "54/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (54/2024/QH15)"
+          "ten": "Luật Địa chất và khoáng sản",
+          "docid": 212482,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212482",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/luat54.pdf",
+          "ngay_ban_hanh": "2024-11-29",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "146/2025/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (146/2025/QH15)"
+          "ten": "Luật sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường",
+          "docid": 216543,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216543",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/146-qh15-2025.signed.pdf",
+          "ngay_ban_hanh": "2025-12-11",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường",
+          "docid": 212980,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212980",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/35-nd.signed.pdf",
+          "ngay_ban_hanh": "2025-02-25",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -3151,7 +3661,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15",
+          "docid": 212985,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212985",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/luat63.signed.pdf",
+          "ngay_ban_hanh": "2025-02-18",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "08/2017/QH14",
@@ -3160,7 +3675,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "146/2025/QH15",
-          "ten": "Luật số 146/2025/QH15 sửa đổi, bổ sung các Luật nông nghiệp và môi trường"
+          "ten": "Luật số 146/2025/QH15 sửa đổi, bổ sung các Luật nông nghiệp và môi trường",
+          "docid": 216543,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216543",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/146-qh15-2025.signed.pdf",
+          "ngay_ban_hanh": "2025-12-11",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "67/2018/NĐ-CP",
@@ -3212,11 +3732,21 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15",
+          "docid": 212985,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212985",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/luat63.signed.pdf",
+          "ngay_ban_hanh": "2025-02-18",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "72/2025/QH15",
-          "ten": "Luật Tổ chức chính quyền địa phương số 72/2025/QH15"
+          "ten": "Luật Tổ chức chính quyền địa phương số 72/2025/QH15",
+          "docid": 214553,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=214553",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/2025_807-808_72-2025-qh15..pdf",
+          "ngay_ban_hanh": "2025-06-16",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "28/2023/QH15",
@@ -3225,15 +3755,30 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "146/2025/QH15",
-          "ten": "Luật sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường số 146/2025/QH15"
+          "ten": "Luật sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường số 146/2025/QH15",
+          "docid": 216543,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216543",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/146-qh15-2025.signed.pdf",
+          "ngay_ban_hanh": "2025-12-11",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường",
+          "docid": 212980,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212980",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/35-nd.signed.pdf",
+          "ngay_ban_hanh": "2025-02-25",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "217/2025/NĐ-CP",
-          "ten": "Nghị định số 217/2025/NĐ-CP ngày 05 tháng 8 năm 2025 của Chính phủ về hoạt động kiểm tra chuyên ngành"
+          "ten": "Nghị định số 217/2025/NĐ-CP ngày 05 tháng 8 năm 2025 của Chính phủ về hoạt động kiểm tra chuyên ngành",
+          "docid": 214813,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=214813",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/8/217-cp.signed.pdf",
+          "ngay_ban_hanh": "2025-08-05",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -3336,7 +3881,7 @@ window.HANDBOOK_MASTER = {
       "ngay_ban_hanh": "2025-12-11",
       "ngay_hieu_luc": "2026-01-01",
       "het_hieu_luc": null,
-      "nguon": "https://vbpl.vn/TW/Pages/vbpq-timkiem.aspx?Keyword=254/2025/QH15",
+      "nguon": "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=254/2025/QH15",
       "xac_minh": "da_nguon",
       "nguon_xac_minh": "CSDL Quốc gia VBPL (vbpl.vn) · đối chiếu NĐ 49/2026/NĐ-CP",
       "bi_sua_doi_boi": [],
@@ -3391,7 +3936,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015"
+          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "31/2024/QH15",
@@ -3443,11 +3993,21 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "53/2024/NĐ-CP",
-          "ten": "Nghị định số 53/2024/NĐ-CP ngày 16 tháng 5 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Tài nguyên nước"
+          "ten": "Nghị định số 53/2024/NĐ-CP ngày 16 tháng 5 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Tài nguyên nước",
+          "docid": 210246,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=210246",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/5/53-nd-cp.signed.pdf",
+          "ngay_ban_hanh": "2024-05-16",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường",
+          "docid": 212980,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212980",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/35-nd.signed.pdf",
+          "ngay_ban_hanh": "2025-02-25",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -3611,11 +4171,21 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường",
+          "docid": 212980,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212980",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/35-nd.signed.pdf",
+          "ngay_ban_hanh": "2025-02-25",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "53/2024/NĐ-CP",
-          "ten": "Nghị định số 53/2024/NĐ-CP ngày 16 tháng 5 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Tài nguyên nước"
+          "ten": "Nghị định số 53/2024/NĐ-CP ngày 16 tháng 5 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Tài nguyên nước",
+          "docid": 210246,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=210246",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/5/53-nd-cp.signed.pdf",
+          "ngay_ban_hanh": "2024-05-16",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -3722,8 +4292,10 @@ window.HANDBOOK_MASTER = {
       "is_new_2026": false,
       "is_new_added_to_site": false,
       "quan_he": [],
-      "files": [],
-      "docid": null,
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/37-vbhn-bnnmt.pdf"
+      ],
+      "docid": 217368,
       "so": "37/VBHN-BNNMT (11/08/2025)",
       "trich_yeu": "Văn bản hợp nhất Thông tư quy định về thống kê, kiểm kê đất đai và lập bản đồ hiện trạng sử dụng đất (hợp nhất TT 08/2024/TT-BTNMT và sửa đổi)",
       "co_quan": "Bộ Nông nghiệp và Môi trường",
@@ -3731,9 +4303,9 @@ window.HANDBOOK_MASTER = {
       "ngay_ban_hanh": "2025-08-11",
       "ngay_hieu_luc": null,
       "het_hieu_luc": null,
-      "nguon": "https://vbpl.vn/TW/Pages/vbpq-timkiem.aspx?Keyword=37/VBHN-BNNMT",
-      "xac_minh": "da_nguon",
-      "nguon_xac_minh": "CSDL Quốc gia VBPL (vbpl.vn)",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217368",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217368)",
       "bi_sua_doi_boi": [],
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
@@ -3801,7 +4373,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "68/2022/NĐ-CP",
-          "ten": "Nghị định số 68/2022/NĐ-CP ngày 22 tháng 9 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường"
+          "ten": "Nghị định số 68/2022/NĐ-CP ngày 22 tháng 9 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường",
+          "docid": 206588,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=206588",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/09/68-cp.signed.pdf",
+          "ngay_ban_hanh": "2022-09-22",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -4041,7 +4618,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "27/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (27/2023/QH15)"
+          "ten": "Luật Nhà ở",
+          "docid": 209627,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=209627",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/01/luat27.pdf",
+          "ngay_ban_hanh": "2023-11-27",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "29/2023/QH15",
@@ -4049,7 +4631,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "32/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (32/2024/QH15)"
+          "ten": "Luật Các tổ chức tín dụng",
+          "docid": 211190,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=211190",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/32-2024-qh15_1.pdf",
+          "ngay_ban_hanh": "2024-01-18",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "",
@@ -4067,7 +4654,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "62/2025/NĐ-CP",
-          "ten": "Nghị định số 62/2025/NĐ-CP ngày 04 tháng 3 năm 2025 của Chính phủ quy định chi tiết thi hành Luật Điện lực về bảo vệ công trình điện lực và an toàn trong lĩnh vực điện lực"
+          "ten": "Nghị định số 62/2025/NĐ-CP ngày 04 tháng 3 năm 2025 của Chính phủ quy định chi tiết thi hành Luật Điện lực về bảo vệ công trình điện lực và an toàn trong lĩnh vực điện lực",
+          "docid": 213050,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=213050",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/62-cp.signed.pdf",
+          "ngay_ban_hanh": "2025-03-04",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "151/2025/NĐ-CP",
@@ -4076,7 +4668,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "12/2024/QĐ-TTg",
-          "ten": "Quyết định số 12/2024/QĐ-TTg ngày 31 tháng 7 năm 2024 của Thủ tướng Chính phủ về cơ chế, chính sách giải quyết việc làm và đào tạo nghề cho người có đất thu hồi"
+          "ten": "Quyết định số 12/2024/QĐ-TTg ngày 31 tháng 7 năm 2024 của Thủ tướng Chính phủ về cơ chế, chính sách giải quyết việc làm và đào tạo nghề cho người có đất thu hồi",
+          "docid": 210837,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=210837",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/8/12-ttg.signed.pdf",
+          "ngay_ban_hanh": "2024-07-31",
+          "co_quan": "Thủ tướng Chính phủ"
         }
       ]
     },
@@ -4127,7 +4724,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ năm 2025"
+          "ten": "Luật Tổ chức Chính phủ năm 2025",
+          "docid": 212985,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212985",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/luat63.signed.pdf",
+          "ngay_ban_hanh": "2025-02-18",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "",
@@ -4139,11 +4741,21 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "202/2025/QH15",
-          "ten": "Nghị quyết số 202/2025/QH15 ngày 12 tháng 6 năm 2025 của Quốc hội về việc sắp xếp đơn vị hành chính cấp tỉnh"
+          "ten": "Nghị quyết số 202/2025/QH15 ngày 12 tháng 6 năm 2025 của Quốc hội về việc sắp xếp đơn vị hành chính cấp tỉnh",
+          "docid": 213930,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=213930",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/202qh.signed.pdf",
+          "ngay_ban_hanh": "2025-06-12",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường",
+          "docid": 212980,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212980",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/35-nd.signed.pdf",
+          "ngay_ban_hanh": "2025-02-25",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "151/2025/NĐ-CP",
@@ -4346,15 +4958,30 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường",
+          "docid": 212980,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212980",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/35-nd.signed.pdf",
+          "ngay_ban_hanh": "2025-02-25",
+          "co_quan": "Chính phủ"
         },
         {
           "so": "50/2014/QH13",
-          "ten": "Luật Xây dựng ngày 18 tháng 6 năm 2014"
+          "ten": "Luật Xây dựng ngày 18 tháng 6 năm 2014",
+          "docid": 175348,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=175348",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2014/08/50_xaydung.signed.pdf",
+          "ngay_ban_hanh": "2014-06-18",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "10/2021/NĐ-CP",
-          "ten": "Nghị định số 10/2021/NĐ-CP ngày 09 tháng 02 năm 2021 của Chính phủ về quản lý chi phí đầu tư xây dựng"
+          "ten": "Nghị định số 10/2021/NĐ-CP ngày 09 tháng 02 năm 2021 của Chính phủ về quản lý chi phí đầu tư xây dựng",
+          "docid": 202663,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=202663",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2021/02/10.signed.pdf",
+          "ngay_ban_hanh": "2021-02-09",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -4489,7 +5116,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "27/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (27/2023/QH15)"
+          "ten": "Luật Nhà ở",
+          "docid": 209627,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=209627",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/01/luat27.pdf",
+          "ngay_ban_hanh": "2023-11-27",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "29/2023/QH15",
@@ -4497,7 +5129,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "32/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (32/2024/QH15)"
+          "ten": "Luật Các tổ chức tín dụng",
+          "docid": 211190,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=211190",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/32-2024-qh15_1.pdf",
+          "ngay_ban_hanh": "2024-01-18",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "71/2024/NĐ-CP",
@@ -4738,7 +5375,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "27/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (27/2023/QH15)"
+          "ten": "Luật Nhà ở",
+          "docid": 209627,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=209627",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/01/luat27.pdf",
+          "ngay_ban_hanh": "2023-11-27",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "29/2023/QH15",
@@ -4746,7 +5388,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "32/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (32/2024/QH15)"
+          "ten": "Luật Các tổ chức tín dụng",
+          "docid": 211190,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=211190",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/32-2024-qh15_1.pdf",
+          "ngay_ban_hanh": "2024-01-18",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "101/2024/NĐ-CP",
@@ -4760,7 +5407,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "68/2022/NĐ-CP",
-          "ten": "Nghị định số 68/2022/NĐ-CP ngày 22 tháng 9 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường"
+          "ten": "Nghị định số 68/2022/NĐ-CP ngày 22 tháng 9 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường",
+          "docid": 206588,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=206588",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/09/68-cp.signed.pdf",
+          "ngay_ban_hanh": "2022-09-22",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -4820,11 +5472,21 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "15/2012/QH13",
-          "ten": "Luật Xử lý vi phạm hành chính năm 2012 (sửa đổi năm 2020)"
+          "ten": "Luật Xử lý vi phạm hành chính năm 2012 (sửa đổi năm 2020)",
+          "docid": 163070,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=163070",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2012/08/15_vphc.doc",
+          "ngay_ban_hanh": "2012-06-20",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "31/2024/QH15",
@@ -5003,7 +5665,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "31/2024/QH15",
@@ -5012,11 +5679,21 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "38/2019/QH14",
-          "ten": "Luật Quản lý thuế số 38/2019/QH14"
+          "ten": "Luật Quản lý thuế số 38/2019/QH14",
+          "docid": 197312,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=197312",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2019/07/38.signed.pdf",
+          "ngay_ban_hanh": "2019-06-13",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "83/2015/QH13",
-          "ten": "Luật Ngân sách nhà nước số 83/2015/QH13"
+          "ten": "Luật Ngân sách nhà nước số 83/2015/QH13",
+          "docid": 180627,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180627",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/83.signed.pdf",
+          "ngay_ban_hanh": "2015-06-25",
+          "co_quan": "Quốc hội"
         }
       ]
     },
@@ -5081,7 +5758,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "31/2024/QH15",
@@ -5142,7 +5824,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "31/2024/QH15",
@@ -5198,7 +5885,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "31/2024/QH15",
@@ -5313,7 +6005,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "31/2024/QH15",
@@ -5322,7 +6019,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "16/2023/QH15",
-          "ten": "Luật Giá số 16/2023/QH15"
+          "ten": "Luật Giá số 16/2023/QH15",
+          "docid": 208367,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=208367",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2023/7/luat16_2023.pdf",
+          "ngay_ban_hanh": "2023-06-19",
+          "co_quan": "Quốc hội"
         }
       ]
     },
@@ -5573,7 +6275,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "08/2017/QH14",
@@ -5813,11 +6520,21 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "15/2012/QH13",
-          "ten": "Luật Xử lý vi phạm hành chính năm 2012 (sửa đổi năm 2020)"
+          "ten": "Luật Xử lý vi phạm hành chính năm 2012 (sửa đổi năm 2020)",
+          "docid": 163070,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=163070",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2012/08/15_vphc.doc",
+          "ngay_ban_hanh": "2012-06-20",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "08/2017/QH14",
@@ -5826,7 +6543,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "33/2013/QH13",
-          "ten": "Luật Phòng, chống thiên tai (sửa đổi năm 2020)"
+          "ten": "Luật Phòng, chống thiên tai (sửa đổi năm 2020)",
+          "docid": 169372,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=169372",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2013/08/33.pdf",
+          "ngay_ban_hanh": "2013-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "79/2006/QH11",
@@ -5885,7 +6607,7 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "nguon": "https://vbpl.vn/TW/Pages/vbpq-timkiem.aspx?Keyword=1477%2FQ%C4%90-BTC",
+      "nguon": "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=1477/Q%C4%90-BTC",
       "search_q": "1477/QĐ-BTC",
       "key": "qd-1477-qd-btc",
       "pillar": "thuy-loi",
@@ -6288,7 +7010,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015"
+          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "08/2017/QH14",
@@ -6297,19 +7024,39 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "90/2015/QH13",
-          "ten": "Luật Khí tượng thủy văn ngày 23/11/2015"
+          "ten": "Luật Khí tượng thủy văn ngày 23/11/2015",
+          "docid": 183200,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=183200",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/90.signed_01.pdf",
+          "ngay_ban_hanh": "2015-11-23",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "50/2014/QH13",
-          "ten": "Luật Xây dựng ngày 18/06/2014"
+          "ten": "Luật Xây dựng ngày 18/06/2014",
+          "docid": 175348,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=175348",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2014/08/50_xaydung.signed.pdf",
+          "ngay_ban_hanh": "2014-06-18",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "33/2013/QH13",
-          "ten": "Luật Phòng, chống thiên tai ngày 19/06/2013"
+          "ten": "Luật Phòng, chống thiên tai ngày 19/06/2013",
+          "docid": 169372,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=169372",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2013/08/33.pdf",
+          "ngay_ban_hanh": "2013-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "17/2012/QH13",
-          "ten": "Luật Tài nguyên nước ngày 21/06/2012"
+          "ten": "Luật Tài nguyên nước ngày 21/06/2012",
+          "docid": 162986,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=162986",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2012/08/17_tainguyennuoc.doc",
+          "ngay_ban_hanh": "2012-06-21",
+          "co_quan": "Quốc hội"
         }
       ]
     },
@@ -6396,7 +7143,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015"
+          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "08/2017/QH14",
@@ -6405,11 +7157,21 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "11/2012/QH13",
-          "ten": "Luật Giá ngày 20/06/2012"
+          "ten": "Luật Giá ngày 20/06/2012",
+          "docid": 163069,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=163069",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2012/08/11_gia.doc",
+          "ngay_ban_hanh": "2012-06-20",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "83/2015/QH13",
-          "ten": "Luật Ngân sách nhà nước ngày 25/06/2015"
+          "ten": "Luật Ngân sách nhà nước ngày 25/06/2015",
+          "docid": 180627,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180627",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/83.signed.pdf",
+          "ngay_ban_hanh": "2015-06-25",
+          "co_quan": "Quốc hội"
         }
       ]
     },
@@ -6454,7 +7216,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015"
+          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "08/2017/QH14",
@@ -6463,7 +7230,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "83/2015/QH13",
-          "ten": "Luật Ngân sách nhà nước ngày 25/06/2015"
+          "ten": "Luật Ngân sách nhà nước ngày 25/06/2015",
+          "docid": 180627,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180627",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/83.signed.pdf",
+          "ngay_ban_hanh": "2015-06-25",
+          "co_quan": "Quốc hội"
         }
       ]
     },
@@ -6518,7 +7290,12 @@ window.HANDBOOK_MASTER = {
         },
         {
           "so": "15/2017/NĐ-CP",
-          "ten": "Nghị định 15/2017/NĐ-CP quy định chức năng, nhiệm vụ Bộ NN&PTNT"
+          "ten": "Nghị định 15/2017/NĐ-CP quy định chức năng, nhiệm vụ Bộ NN&PTNT",
+          "docid": 188321,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=188321",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2017/02/15.signed.pdf",
+          "ngay_ban_hanh": "2017-02-17",
+          "co_quan": "Chính phủ"
         }
       ]
     },
@@ -6568,7 +7345,12 @@ window.HANDBOOK_MASTER = {
       "van_ban_can_cu": [
         {
           "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015"
+          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015",
+          "docid": 180613,
+          "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=180613",
+          "pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2015/07/76.signed.pdf",
+          "ngay_ban_hanh": "2015-06-19",
+          "co_quan": "Quốc hội"
         },
         {
           "so": "08/2017/QH14",
@@ -6809,7 +7591,9 @@ window.HANDBOOK_MASTER = {
       "ngay_hieu_luc": "2007-07-01",
       "het_hieu_luc": "",
       "docid": 29595,
-      "files": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2007/07/30614_l79qh.doc"
+      ],
       "xac_minh": "chinh_thuc_cp",
       "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=29595)"
     }

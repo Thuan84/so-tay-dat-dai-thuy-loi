@@ -2561,14 +2561,9 @@
   const DRAWER_HISTORY = [];
   let _currentDrawerKey = null;
 
-  function cpSearchUrl(query) {
+  function cpGoogleUrl(query) {
     const q = String(query || "").trim();
-    return `https://vanban.chinhphu.vn/he-thong-van-ban?search=${encodeURIComponent(q)}`;
-  }
-
-  function vbplSearchUrl(query) {
-    const q = String(query || "").trim();
-    return `https://vbpl.vn/pages/vbpq-timkiem.aspx?dvid=13&Keyword=${encodeURIComponent(q)}`;
+    return `https://www.google.com/search?q=${encodeURIComponent(`site:vanban.chinhphu.vn "${q}"`)}`;
   }
 
   function getLegalBasisList(doc) {
@@ -2597,6 +2592,11 @@
         ten: ten || (targetDoc ? targetDoc.ten_ngan || targetDoc.trich_yeu : ""),
         key: resolvedKey,
         targetDoc,
+        docid: rawItem.docid || null,
+        url: rawItem.url || "",
+        pdf: rawItem.pdf || "",
+        ngay_ban_hanh: rawItem.ngay_ban_hanh || "",
+        co_quan: rawItem.co_quan || "",
         inferred: Boolean(rawItem.inferred),
       });
     };
@@ -2651,11 +2651,11 @@
     const prevDoc = prevKey ? DOC_MAP.get(prevKey) : null;
     const query = item.so || item.ten || "";
     const tvplLink = `https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=${encodeURIComponent(query)}`;
-    const cpLink = cpSearchUrl(query);
-    const vbplLink = vbplSearchUrl(query);
+    const hasVerifiedCp = Boolean(item.url && item.url.includes("docid="));
+    const cpDirectLink = hasVerifiedCp ? item.url : cpGoogleUrl(query);
 
     document.getElementById("drawerBadges").innerHTML =
-      `<span class="badge badge-upcoming">📜 Văn bản căn cứ liên ngành</span> <span class="badge badge-verify">Tra cứu nguồn chính thức</span>`;
+      `<span class="badge badge-upcoming">📜 Văn bản căn cứ liên ngành</span> ${hasVerifiedCp ? `<span class="badge badge-active">✓ Đã xác minh Cổng CP (docid=${esc(item.docid)})</span>` : `<span class="badge badge-verify">Tra cứu nguồn chính thức</span>`}`;
     document.getElementById("drawerTitle").textContent = item.so ? `${item.so} · ${item.ten}` : item.ten;
 
     const bodyEl = document.getElementById("drawerBody");
@@ -2671,17 +2671,33 @@
       <div style="padding:14px 16px;border-radius:11px;background:var(--bg-surface);border:1px solid var(--border);margin-bottom:14px;">
         <div style="font-size:0.8rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;margin-bottom:4px;">Thông tin văn bản căn cứ</div>
         <div style="font-size:1.02rem;font-weight:700;color:var(--accent-brand);margin-bottom:6px;">${esc(item.so || "Văn bản quy phạm pháp luật")}</div>
-        <div style="font-size:0.92rem;color:var(--ink);line-height:1.55;">${esc(item.ten)}</div>
-      </div>
-
-      <div style="padding:13px 15px;border-radius:11px;background:var(--bg-surface-2);border:1px solid var(--border);margin-bottom:16px;font-size:0.87rem;color:var(--ink-2);line-height:1.55;">
-        Văn bản này là <strong>luật / văn bản căn cứ liên ngành</strong> nằm ngoài nhóm chuyên sâu Đất đai &amp; Thủy lợi trong kho cục bộ. Chọn một trong 3 cổng chính thức dưới đây để đọc toàn văn &amp; tải PDF ngay:
+        <div style="font-size:0.92rem;color:var(--ink);line-height:1.55;margin-bottom:${item.ngay_ban_hanh || item.co_quan ? "8px" : "0"};">${esc(item.ten)}</div>
+        ${
+          item.ngay_ban_hanh || item.co_quan
+            ? `<div class="drawer-meta-grid">
+                ${item.co_quan ? `<div><strong>Cơ quan:</strong> ${esc(item.co_quan)}</div>` : ""}
+                ${item.ngay_ban_hanh ? `<div><strong>Ban hành:</strong> ${fmtDate(item.ngay_ban_hanh)}</div>` : ""}
+              </div>`
+            : ""
+        }
       </div>
 
       <div style="display:grid;gap:9px;">
-        <a href="${esc(cpLink)}" target="_blank" rel="noopener" class="btn btn-primary">🌐 Mở &amp; xem trên Cổng Thông tin Chính phủ (vanban.chinhphu.vn) ↗</a>
-        <a href="${esc(tvplLink)}" target="_blank" rel="noopener" class="btn btn-outline">📚 Xem toàn văn &amp; lược đồ trên Thư Viện Pháp Luật (TVPL) ↗</a>
-        <a href="${esc(vbplLink)}" target="_blank" rel="noopener" class="btn btn-outline">⚖️ Tra cứu trên CSDL Quốc gia về Pháp luật (vbpl.vn) ↗</a>
+        ${
+          item.pdf
+            ? `<a href="${esc(item.pdf)}" target="_blank" rel="noopener" class="btn btn-primary">📄 Mở / Tải toàn văn PDF gốc Cổng Chính phủ ↗</a>`
+            : ""
+        }
+        ${
+          hasVerifiedCp
+            ? `<a href="${esc(cpDirectLink)}" target="_blank" rel="noopener" class="btn ${item.pdf ? "btn-outline" : "btn-primary"}">🌐 Mở đúng trang văn bản trên Cổng Chính phủ (docid=${esc(item.docid)}) ↗</a>`
+            : `<a href="${esc(tvplLink)}" target="_blank" rel="noopener" class="btn btn-primary">📚 Xem toàn văn trên Thư Viện Pháp Luật (TVPL) ↗</a>`
+        }
+        ${
+          hasVerifiedCp
+            ? `<a href="${esc(tvplLink)}" target="_blank" rel="noopener" class="btn btn-outline">📚 Xem toàn văn &amp; lược đồ trên Thư Viện Pháp Luật (TVPL) ↗</a>`
+            : `<a href="${esc(cpDirectLink)}" target="_blank" rel="noopener" class="btn btn-outline">🔍 Tìm chính xác trên vanban.chinhphu.vn qua Google ↗</a>`
+        }
       </div>
     `;
     bodyEl.scrollTop = 0;
@@ -2809,11 +2825,11 @@
                   <div class="basis-item-main">
                     <div class="basis-item-top">
                       <span class="basis-item-code">${esc(b.so || "Văn bản căn cứ")}</span>
-                      <span class="badge badge-upcoming">🌐 Cổng CP / TVPL</span>
+                      ${b.pdf ? `<span class="badge badge-active">✓ Có PDF Cổng CP</span>` : b.url ? `<span class="badge badge-vbhn">✓ Cổng CP</span>` : `<span class="badge badge-upcoming">📚 Tra cứu TVPL</span>`}
                     </div>
                     <div class="basis-item-name">${esc(b.ten)}</div>
                   </div>
-                  <span class="basis-item-arrow">↗</span>
+                  <span class="basis-item-arrow">→</span>
                 </button>`;
               })
               .join("")}

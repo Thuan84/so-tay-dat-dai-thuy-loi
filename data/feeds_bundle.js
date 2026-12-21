@@ -17,7 +17,7 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Hướng dẫn các địa phương, đơn vị khai thác công trình thủy lợi rà soát phương án giá tối đa sản phẩm, dịch vụ công ích thủy lợi và xử lý chuyển tiếp kinh phí cấp bù thủy lợi phí theo Điều 30 NĐ 115/2026/NĐ-CP.",
       related_key: "nd-115-2026-nd-cp",
-      url_cp: "https://vanban.chinhphu.vn/he-thong-van-ban?search=115%2F2026%2FN%C4%90-CP",
+      url_cp: "https://www.google.com/search?q=site%3Avanban.chinhphu.vn+%22115%2F2026%2FN%C4%90-CP%22",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=h%C6%B0%E1%BB%9Bng+d%E1%BA%ABn+Ngh%E1%BB%8B+%C4%91%E1%BB%8Bnh+115%2F2026%2FN%C4%90-CP",
     },
     {
@@ -34,7 +34,7 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Đôn đốc UBND cấp tỉnh, chủ đập hoàn thành kiểm định an toàn đập, cập nhật quy trình vận hành, phương án ứng phó tình huống khẩn cấp và cắm mốc hành lang bảo vệ hồ chứa theo VBHN 118/2026.",
       related_key: "118-2026-vbhn-nd-bnnmt",
-      url_cp: "https://vanban.chinhphu.vn/he-thong-van-ban?search=an+to%C3%A0n+%C4%91%E1%BA%ADp",
+      url_cp: "https://www.google.com/search?q=site%3Avanban.chinhphu.vn+%22an+to%C3%A0n+%C4%91%E1%BA%ADp%22",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=an+to%C3%A0n+%C4%91%E1%BA%ADp+402%2F2026",
     },
     {
@@ -51,7 +51,7 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Hướng dẫn trình tự rà soát bảng giá đất hằng năm, xử lý chênh lệch khu vực giáp ranh và chuẩn hóa dữ liệu định giá đất trước thời điểm 01/01/2027 theo Luật Đất đai 47/2026/QH16.",
       related_key: "luat-47-2026-qh16",
-      url_cp: "https://vanban.chinhphu.vn/he-thong-van-ban?search=b%E1%BA%A3ng+gi%C3%A1+%C4%91%E1%BA%A5t",
+      url_cp: "https://www.google.com/search?q=site%3Avanban.chinhphu.vn+%22b%E1%BA%A3ng+gi%C3%A1+%C4%91%E1%BA%A5t%22",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=b%E1%BA%A3ng+gi%C3%A1+%C4%91%E1%BA%A5t+2027",
     },
     {
@@ -68,7 +68,7 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Chỉ đạo kiểm tra, lập biên bản xử phạt hành vi lấn chiếm phạm vi bảo vệ công trình thủy lợi theo NĐ 183/2026/NĐ-CP và hướng dẫn thẩm quyền cấp phép hoạt động trong phạm vi bảo vệ công trình thủy lợi.",
       related_key: "40-2026-nd-cp",
-      url_cp: "https://vanban.chinhphu.vn/he-thong-van-ban?search=h%C3%A0nh+lang+b%E1%BA%A3o+v%E1%BB%87+c%C3%B4ng+tr%C3%ACnh+th%E1%BB%A7y+l%E1%BB%A3i",
+      url_cp: "https://www.google.com/search?q=site%3Avanban.chinhphu.vn+%22h%C3%A0nh+lang+b%E1%BA%A3o+v%E1%BB%87+c%C3%B4ng+tr%C3%ACnh+th%E1%BB%A7y+l%E1%BB%A3i%22",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=h%C3%A0nh+lang+b%E1%BA%A3o+v%E1%BB%87+c%C3%B4ng+tr%C3%ACnh+th%E1%BB%A7y+l%E1%BB%A3i",
     },
     {
@@ -85,7 +85,7 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Hướng dẫn quy trình tiếp nhận hồ sơ đăng ký đất đai phi địa giới hành chính, chuẩn hóa mã QR trên Giấy chứng nhận theo NĐ 101/2024 và VBHN 46/VBHN-BNNMT.",
       related_key: "nd-101-2024",
-      url_cp: "https://vanban.chinhphu.vn/he-thong-van-ban?search=%C4%91%C4%83ng+k%C3%BD+%C4%91%E1%BA%A5t+%C4%91ai",
+      url_cp: "https://www.google.com/search?q=site%3Avanban.chinhphu.vn+%22%C4%91%C4%83ng+k%C3%BD+%C4%91%E1%BA%A5t+%C4%91ai%22",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=h%C6%B0%E1%BB%9Bng+d%E1%BA%ABn+%C4%91%C4%83ng+k%C3%BD+%C4%91%E1%BA%A5t+%C4%91ai+c%E1%BA%A5p+GCN",
     },
   ],
@@ -106,7 +106,7 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Quy định yêu cầu kỹ thuật thiết kế, lắp đặt, hiệu chuẩn và quản lý vận hành hệ thống quan trắc chuyển vị, thấm, mực nước, lượng mưa phục vụ giám sát an toàn đập, hồ chứa nước theo NĐ 114/2018 & VBHN 118/2026.",
       related_key: "118-2026-vbhn-nd-bnnmt",
-      url_cp: "https://tieuchuan.vsqi.gov.vn/tieuchuan/search?q=TCVN+14178",
+      url_cp: "https://www.google.com/search?q=%22TCVN+14178%22+to%C3%A0n+v%C4%83n+pdf",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=TCVN+14178%3A2024",
     },
     {
@@ -123,7 +123,7 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Chuẩn hóa trình tự khảo sát, thí nghiệm hiện trường, tính toán ổn định, kiểm tra lũ thiết kế/kiểm tra và lập báo cáo kiểm định an toàn đập định kỳ 5 năm/lần.",
       related_key: "nd-114-2018-nd-cp",
-      url_cp: "https://tieuchuan.vsqi.gov.vn/tieuchuan/search?q=TCVN+13972",
+      url_cp: "https://www.google.com/search?q=%22TCVN+13972%22+to%C3%A0n+v%C4%83n+pdf",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=TCVN+13972%3A2024",
     },
     {
@@ -140,7 +140,7 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Quy chuẩn bắt buộc về phân cấp công trình thủy lợi (cấp đặc biệt, I, II, III, IV), tần suất lũ thiết kế & kiểm tra, hệ số an toàn ổn định đập đất, đập bê tông, tràn xả lũ và cống.",
       related_key: "luat-08-2017-qh14",
-      url_cp: "https://vanban.chinhphu.vn/he-thong-van-ban?search=QCVN+04-05%3A2022",
+      url_cp: "https://www.google.com/search?q=site%3Avanban.chinhphu.vn+%22QCVN+04-05%3A2022%22",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=QCVN+04-05%3A2022",
     },
     {
@@ -157,7 +157,7 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Quy định mô hình dữ liệu địa chính số, hệ quy chiếu VN-2000, định dạng trao đổi thửa đất, tài sản gắn liền với đất phục vụ xây dựng Cơ sở dữ liệu quốc gia về đất đai.",
       related_key: "nd-101-2024",
-      url_cp: "https://tieuchuan.vsqi.gov.vn/tieuchuan/search?q=TCVN+13885",
+      url_cp: "https://www.google.com/search?q=%22TCVN+13885%22+to%C3%A0n+v%C4%83n+pdf",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=TCVN+13885%3A2023",
     },
     {
@@ -174,7 +174,7 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Yêu cầu thiết kế thủy lực, kết cấu, cửa van và hệ thống điều khiển cống vùng triều phòng chống hạn hán, xâm nhập mặn ở vùng ven biển và ĐBSCL.",
       related_key: "luat-08-2017-qh14",
-      url_cp: "https://tieuchuan.vsqi.gov.vn/tieuchuan/search?q=TCVN+13619",
+      url_cp: "https://www.google.com/search?q=%22TCVN+13619%22+to%C3%A0n+v%C4%83n+pdf",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=TCVN+13619%3A2023",
     },
     {
@@ -191,7 +191,7 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Tiêu chuẩn nền tảng thiết kế hệ thống kênh tưới, kênh tiêu, thủy lợi nội đồng, hệ số tưới thiết kế, chế độ tưới tiên tiến tiết kiệm nước cho cây trồng cạn và lúa.",
       related_key: "nd-77-2018-nd-cp",
-      url_cp: "https://tieuchuan.vsqi.gov.vn/tieuchuan/search?q=TCVN+4118",
+      url_cp: "https://www.google.com/search?q=%22TCVN+4118%22+to%C3%A0n+v%C4%83n+pdf",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=TCVN+4118%3A2021",
     },
     {
@@ -208,7 +208,7 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Quy định tính toán cột nước, lưu lượng, chọn tổ máy bơm, bể hút, bể xả và nhà trạm bơm tưới tiêu nông nghiệp.",
       related_key: "luat-08-2017-qh14",
-      url_cp: "https://tieuchuan.vsqi.gov.vn/tieuchuan/search?q=TCVN+12839",
+      url_cp: "https://www.google.com/search?q=%22TCVN+12839%22+to%C3%A0n+v%C4%83n+pdf",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=TCVN+12839%3A2020",
     },
     {
@@ -225,7 +225,7 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Tiêu chuẩn kỹ thuật kiểm kê đất đai, thành lập bản đồ hiện trạng và quy hoạch, kế hoạch sử dụng đất cấp tỉnh, cấp xã.",
       related_key: "nd-102-2024",
-      url_cp: "https://tieuchuan.vsqi.gov.vn/tieuchuan/search?q=TCVN+12109",
+      url_cp: "https://www.google.com/search?q=%22TCVN+12109%22+to%C3%A0n+v%C4%83n+pdf",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=TCVN+12109%3A2018",
     },
     {
@@ -242,7 +242,7 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Quy định chi tiết hạng mục bảo dưỡng thường xuyên, sửa chữa định kỳ, sửa chữa đột xuất thân đập, tràn xả lũ, cống lấy nước và thiết bị cơ khí thủy công.",
       related_key: "nd-114-2018-nd-cp",
-      url_cp: "https://tieuchuan.vsqi.gov.vn/tieuchuan/search?q=TCVN+10777",
+      url_cp: "https://www.google.com/search?q=%22TCVN+10777%22+to%C3%A0n+v%C4%83n+pdf",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=TCVN+10777%3A2015",
     },
     {
@@ -259,7 +259,7 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Tiêu chuẩn kỹ thuật đo lưới khống chế tọa độ, đo đạc ranh giới thửa đất và cắm mốc hành lang bảo vệ công trình bằng công nghệ GNSS/GPS.",
       related_key: "nd-101-2024",
-      url_cp: "https://tieuchuan.vsqi.gov.vn/tieuchuan/search?q=TCVN+9401",
+      url_cp: "https://www.google.com/search?q=%22TCVN+9401%22+to%C3%A0n+v%C4%83n+pdf",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=TCVN+9401%3A2012",
     },
     {
@@ -276,7 +276,7 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Quy định khối lượng, phương pháp khoan thăm dò, thí nghiệm địa chất phục vụ điều tra cơ bản, lập quy hoạch và thiết kế công trình thủy lợi.",
       related_key: "luat-08-2017-qh14",
-      url_cp: "https://tieuchuan.vsqi.gov.vn/tieuchuan/search?q=TCVN+8420",
+      url_cp: "https://www.google.com/search?q=%22TCVN+8420%22+to%C3%A0n+v%C4%83n+pdf",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=TCVN+8420%3A2010",
     },
   ],

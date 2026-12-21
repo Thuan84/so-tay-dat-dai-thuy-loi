@@ -36,9 +36,10 @@ jobs:
           echo "PLATFORM=$PLATFORM"
 
           rm -rf build_apk
-          mkdir -p build_apk/res/mipmap-xxxhdpi build_apk/res/values build_apk/gen build_apk/classes build_apk/dex
+          mkdir -p build_apk/res/mipmap-mdpi build_apk/res/mipmap-hdpi build_apk/res/mipmap-xhdpi build_apk/res/mipmap-xxhdpi build_apk/res/mipmap-xxxhdpi build_apk/res/values build_apk/gen build_apk/classes build_apk/dex
 
-          cp assets/icon-192.png build_apk/res/mipmap-xxxhdpi/ic_launcher.png
+          python3 -m pip install --quiet pillow || true
+          python3 -c 'from PIL import Image; im = Image.open("assets/icon-512.png").convert("RGBA"); [im.resize((sz, sz), Image.Resampling.LANCZOS).save(f"build_apk/res/{f}/ic_launcher.png", "PNG", optimize=True) for f, sz in [("mipmap-mdpi",48),("mipmap-hdpi",72),("mipmap-xhdpi",96),("mipmap-xxhdpi",144),("mipmap-xxxhdpi",192)]]'
           cp android/res/values/styles.xml build_apk/res/values/styles.xml
 
           # 1. Compile resources with aapt2
@@ -99,3 +100,4 @@ jobs:
               --notes "Bản cài đặt Android APK chính thức (truy cập trực tuyến & tự động cập nhật dữ liệu mới nhất từ Sổ tay Pháp luật Đất đai & Thủy lợi)." \
               --latest
           fi
+
