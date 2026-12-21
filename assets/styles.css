@@ -1651,6 +1651,16 @@ del.legal-del:hover, del.legal-del:focus {
 }
 
 /* ==================== INSTALL APK / PWA BANNER & MOBILE NATIVE NAV ==================== */
+.offline-bar {
+  display: none;
+  background: #b45309;
+  color: #fffbeb;
+  padding: 7px var(--page-pad);
+  font-size: 0.82rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.offline-bar.open { display: block; }
 .install-banner {
   display: none;
   background: linear-gradient(95deg, #063366 0%, #0a589c 100%);

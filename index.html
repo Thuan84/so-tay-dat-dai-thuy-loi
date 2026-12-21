@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=21">
+  <link rel="stylesheet" href="assets/styles.css?v=23">
 </head>
 <body>
   <!-- Header in A4 -->
@@ -64,6 +64,10 @@
           <span>📲</span>
           <span class="btn-txt">Cài APK</span>
         </button>
+        <button type="button" class="icon-btn" id="openSyncBtn" title="Chế độ Offline hiện trường &amp; Sao lưu / Đồng bộ PC ↔ Điện thoại">
+          <span>☁️</span>
+          <span class="btn-txt">Offline/ĐB</span>
+        </button>
         <button type="button" class="icon-btn" id="openBookmarksBtn" title="Văn bản đã đánh dấu &amp; ghi chú">
           <span>★</span>
           <span class="btn-txt">Đã lưu</span>
@@ -93,6 +97,11 @@
       </div>
     </nav>
   </header>
+
+  <!-- Thanh báo chế độ Offline khi mất sóng 4G đi hiện trường -->
+  <div class="offline-bar" id="offlineBar" role="status" aria-live="polite">
+    <span>📴 <strong>Chế độ Offline đi hiện trường:</strong> Đang sử dụng kho 135 văn bản, 806 điều luật, so sánh &amp; 5 công cụ tính đã lưu trên máy.</span>
+  </div>
 
   <!-- Banner tự động mời cài App / APK khi mở link -->
   <div class="install-banner" id="installBanner" role="region" aria-label="Cài đặt ứng dụng Android APK">
@@ -922,6 +931,7 @@
         <button type="button" class="mob-sheet-item" data-mob-jump="forms"><span>📄</span><strong>Biểu mẫu PDF</strong></button>
         <button type="button" class="mob-sheet-item" data-mob-jump="book"><span>📖</span><strong>Đọc Sách 2 Trang</strong></button>
         <button type="button" class="mob-sheet-item" data-mob-jump="radar"><span>📡</span><strong>Mốc &amp; Tự động Cập nhật</strong></button>
+        <button type="button" class="mob-sheet-item" id="mobSheetSyncBtn"><span>☁️</span><strong>Offline &amp; Đồng bộ</strong></button>
         <button type="button" class="mob-sheet-item accent" id="mobSheetInstallBtn"><span>📲</span><strong>Cài App / Tải APK</strong></button>
       </div>
     </div>
@@ -964,6 +974,62 @@
     </div>
   </div>
 
+  <!-- Modal Chế độ Offline hiện trường & Sao lưu / Đồng bộ PC ↔ Điện thoại -->
+  <div class="backdrop" id="syncModalBackdrop" role="dialog" aria-modal="true" aria-label="Chế độ Offline và Đồng bộ dữ liệu">
+    <div class="modal-box" style="max-width:580px;">
+      <div class="modal-head">
+        <strong style="font-family:var(--ff-serif);font-size:1.05rem;">☁️ Chế độ Offline Hiện trường &amp; Đồng bộ PC ↔ Điện thoại</strong>
+        <button type="button" class="btn btn-outline btn-sm" id="closeSyncModalBtn">Đóng ✕</button>
+      </div>
+      <div class="modal-body" style="display:grid;gap:13px;">
+        <!-- 1. Chế độ Offline -->
+        <div class="panel-box" style="margin:0;padding:13px 15px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <strong style="color:var(--accent-water);">📴 1. Gói dữ liệu Offline đi hiện trường (không cần 4G)</strong>
+            <span class="badge badge-active" id="syncNetBadge">🌐 Trực tuyến</span>
+          </div>
+          <p style="margin:0 0 9px;font-size:0.84rem;color:var(--ink-2);line-height:1.5;">
+            Lưu sẵn toàn bộ 135 văn bản, 806 điều luật toàn văn, biểu mẫu, bộ so sánh LCS và 5 công cụ tính vào bộ nhớ thiết bị để mở tra cứu bình thường khi kiểm tra hồ đập vùng mất sóng.
+          </p>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span id="offlineCacheInfo" style="font-size:0.8rem;color:var(--ink-muted);font-weight:600;">Đang kiểm tra bộ nhớ đệm...</span>
+            <button type="button" class="btn btn-primary btn-sm" id="btnCacheOffline">📥 Tải sẵn gói Offline (~2,6 MB)</button>
+          </div>
+        </div>
+
+        <!-- 2. Đồng bộ nhanh qua Zalo / Link 1 bấm / Mã đồng bộ -->
+        <div class="panel-box" style="margin:0;padding:13px 15px;">
+          <strong style="display:block;color:var(--accent-water);margin-bottom:4px;">🔄 2. Đồng bộ nhanh PC ↔ Điện thoại (qua Zalo / Mã đồng bộ)</strong>
+          <div id="syncPersonalSummary" style="font-size:0.82rem;color:var(--ink-2);margin-bottom:9px;padding:7px 10px;border-radius:8px;background:var(--bg-surface-2);"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <button type="button" class="btn btn-gold btn-sm" id="btnCopySyncLink">🔗 Tạo &amp; Chép Link đồng bộ (gửi Zalo)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnCopySyncCode">📋 Chép Mã đồng bộ</button>
+          </div>
+          <label class="field-lbl" for="syncCodeInput">Dán mã đồng bộ (<code>STPLNT1:...</code>) từ máy khác vào đây:</label>
+          <textarea id="syncCodeInput" class="field-ctrl" rows="2" placeholder="Dán mã STPLNT1:... để đồng bộ văn bản đã lưu, ghi chú và bảng theo dõi hồ sơ..."></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;">
+            <select id="syncImportMode" class="field-ctrl" style="flex:1;min-width:170px;font-size:0.82rem;padding:6px 8px;">
+              <option value="merge" selected>Gộp thông minh (giữ dữ liệu cả 2 máy)</option>
+              <option value="replace">Ghi đè hoàn toàn theo bản sao lưu</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="btnApplySyncCode">✅ Áp dụng đồng bộ</button>
+          </div>
+        </div>
+
+        <!-- 3. Xuất / Nhập file JSON -->
+        <div class="panel-box" style="margin:0;padding:13px 15px;">
+          <strong style="display:block;color:var(--accent-water);margin-bottom:4px;">💾 3. Sao lưu &amp; Khôi phục bằng tệp (.json)</strong>
+          <p style="margin:0 0 9px;font-size:0.82rem;color:var(--ink-2);">Xuất tệp sao lưu lưu trữ lâu dài hoặc gửi qua Zalo/Email để nhập sang thiết bị mới (100% riêng tư, không lưu trên máy chủ ngoài).</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnExportBackupJson">⬇️ Xuất file sao lưu (.json)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnImportBackupJson">⬆️ Nhập từ file (.json)</button>
+            <input type="file" id="inputImportBackupJson" accept=".json,application/json" style="display:none;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Popover TVPL-style khi chọn/rê chuột vào nội dung bôi vàng -->
   <div class="legal-popover" id="legalPopover" role="tooltip" aria-hidden="true"></div>
 
@@ -975,9 +1041,9 @@
   <script src="data/forms_bundle.js?v=7"></script>
   <script src="data/feeds_bundle.js?v=2"></script>
   <script src="assets/legal_diff.js?v=1"></script>
-  <script src="assets/docx_export.js?v=2"></script>
+  <script src="assets/docx_export.js?v=3"></script>
   <script src="assets/pdf_viewer.js?v=2"></script>
-  <script src="assets/app.js?v=21"></script>
+  <script src="assets/app.js?v=23"></script>
 </body>
 </html>
 

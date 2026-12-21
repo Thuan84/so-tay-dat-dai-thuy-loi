@@ -251,6 +251,20 @@
   }
 
   function triggerDownload(blob, filename) {
+    if (global.AndroidBridge && typeof global.AndroidBridge.saveBase64File === "function") {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const res = String(reader.result || "");
+        const b64 = res.includes(",") ? res.split(",")[1] : res;
+        global.AndroidBridge.saveBase64File(
+          filename,
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          b64
+        );
+      };
+      reader.readAsDataURL(blob);
+      return;
+    }
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;

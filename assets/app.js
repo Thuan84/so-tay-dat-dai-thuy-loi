@@ -3442,6 +3442,29 @@
     });
   }
 
+  function downloadFileBlob(blob, filename, mimeType) {
+    if (window.AndroidBridge && typeof window.AndroidBridge.saveBase64File === "function") {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const res = String(reader.result || "");
+        const b64 = res.includes(",") ? res.split(",")[1] : res;
+        window.AndroidBridge.saveBase64File(filename, mimeType || "application/octet-stream", b64);
+      };
+      reader.readAsDataURL(blob);
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      a.remove();
+      URL.revokeObjectURL(url);
+    }, 1200);
+  }
+
   function downloadCsv(filename, headers, rows) {
     const bom = "\uFEFF";
     const csv =
@@ -3450,10 +3473,7 @@
         .map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(","))
         .join("\r\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = filename;
-    a.click();
+    downloadFileBlob(blob, filename, "text/csv");
     toast("Đã xuất tệp Excel (.CSV): " + filename);
   }
 
@@ -3591,6 +3611,274 @@
     });
   }
 
+  /* ==================== OFFLINE HIỆN TRƯỜNG & ĐỒNG BỘ PC ↔ ĐIỆN THOẠI ==================== */
+  function buildPersonalBackupObj() {
+    return {
+      app: "so-tay-dat-dai-thuy-loi",
+      version: 1,
+      exported_at: new Date().toISOString(),
+      bookmarks: Array.isArray(STATE.bookmarks) ? STATE.bookmarks : [],
+      notes: STATE.notes && typeof STATE.notes === "object" ? STATE.notes : {},
+      tracker: Array.isArray(STATE.tracker) ? STATE.tracker : [],
+      themeIdx: STATE.themeIdx,
+      fontScale: STATE.fontScale,
+    };
+  }
+
+  function encodeSyncCode(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    const b64 = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    return "STPLNT1:" + b64;
+  }
+
+  function decodeSyncCode(rawStr) {
+    const clean = String(rawStr || "").trim();
+    if (!clean) throw new Error("Mã đồng bộ trống.");
+    // Hỗ trợ dán cả nguyên link chứa #sync=STPLNT1:... hoặc dán nguyên mã STPLNT1:... hoặc dán JSON thuần
+    let body = clean;
+    const hashIdx = body.indexOf("#sync=");
+    if (hashIdx !== -1) body = decodeURIComponent(body.slice(hashIdx + 6));
+    if (body.startsWith("{")) return JSON.parse(body);
+    if (!body.startsWith("STPLNT1:")) throw new Error("Định dạng mã đồng bộ không hợp lệ (cần bắt đầu bằng STPLNT1:).");
+    const b64 = body.slice(8).replace(/-/g, "+").replace(/_/g, "/");
+    const pad = b64.length % 4 ? "=".repeat(4 - (b64.length % 4)) : "";
+    const bin = atob(b64 + pad);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  function applyPersonalBackup(payload, mode = "merge") {
+    if (!payload || typeof payload !== "object") throw new Error("Gói dữ liệu không hợp lệ.");
+    const inBm = Array.isArray(payload.bookmarks) ? payload.bookmarks.filter((k) => typeof k === "string") : [];
+    const inNotes = payload.notes && typeof payload.notes === "object" ? payload.notes : {};
+    const inTracker = Array.isArray(payload.tracker) ? payload.tracker.filter((r) => r && typeof r === "object") : [];
+
+    if (mode === "replace") {
+      STATE.bookmarks = [...new Set(inBm)];
+      STATE.notes = { ...inNotes };
+      STATE.tracker = inTracker;
+    } else {
+      STATE.bookmarks = [...new Set([...(STATE.bookmarks || []), ...inBm])];
+      const mergedNotes = { ...(STATE.notes || {}) };
+      for (const [k, v] of Object.entries(inNotes)) {
+        if (String(v || "").trim()) mergedNotes[k] = String(v);
+      }
+      STATE.notes = mergedNotes;
+      const existingTracker = [...(STATE.tracker || [])];
+      const seenT = new Set(existingTracker.map((r) => `${r.code || ""}|${r.topic || ""}`.toLowerCase()));
+      for (const r of inTracker) {
+        const sig = `${r.code || ""}|${r.topic || ""}`.toLowerCase();
+        if (!seenT.has(sig)) {
+          existingTracker.push(r);
+          seenT.add(sig);
+        }
+      }
+      STATE.tracker = existingTracker;
+    }
+
+    if (typeof payload.themeIdx === "number" && THEMES[payload.themeIdx]) {
+      STATE.themeIdx = payload.themeIdx;
+      applyTheme();
+    }
+    if (typeof payload.fontScale === "number" && payload.fontScale >= 0.85 && payload.fontScale <= 1.25) {
+      STATE.fontScale = payload.fontScale;
+      applyFontScale();
+    }
+
+    saveLS(STORAGE_KEYS.bookmarks, STATE.bookmarks);
+    saveLS(STORAGE_KEYS.notes, STATE.notes);
+    saveLS(STORAGE_KEYS.tracker, STATE.tracker);
+    updateBookmarkBadge();
+    renderSyncSummary();
+    if (STATE.view === "advisor") renderTracker();
+    if (STATE.view === "library") renderLibrary();
+    if (STATE.view === "overview") renderOverview();
+
+    const noteCnt = Object.values(STATE.notes).filter((v) => String(v || "").trim()).length;
+    toast(`Đồng bộ thành công (${mode === "replace" ? "ghi đè" : "gộp"}): ★ ${STATE.bookmarks.length} VB · 📝 ${noteCnt} ghi chú · 📋 ${STATE.tracker.length} hồ sơ.`);
+  }
+
+  function renderSyncSummary() {
+    const el = document.getElementById("syncPersonalSummary");
+    if (!el) return;
+    const noteCnt = Object.values(STATE.notes || {}).filter((v) => String(v || "").trim()).length;
+    el.innerHTML = `Dữ liệu hiện có trên máy này: <strong>★ ${STATE.bookmarks.length} văn bản đã lưu</strong> · <strong>📝 ${noteCnt} ghi chú</strong> · <strong>📋 ${STATE.tracker.length} hồ sơ theo dõi</strong>`;
+  }
+
+  function updateNetworkIndicator() {
+    const online = navigator.onLine !== false;
+    const bar = document.getElementById("offlineBar");
+    const badge = document.getElementById("syncNetBadge");
+    if (bar) bar.classList.toggle("open", !online);
+    if (badge) {
+      badge.className = `badge ${online ? "badge-active" : "badge-upcoming"}`;
+      badge.textContent = online ? "🌐 Trực tuyến" : "📴 Đang Offline (dùng dữ liệu máy)";
+    }
+  }
+
+  function requestOfflineStatus() {
+    const info = document.getElementById("offlineCacheInfo");
+    if (!("serviceWorker" in navigator) || !navigator.serviceWorker.controller) {
+      if (info) info.textContent = "Mở qua HTTPS (Vercel/APK) để kích hoạt bộ nhớ đệm Offline.";
+      return;
+    }
+    navigator.serviceWorker.controller.postMessage({ type: "GET_OFFLINE_STATUS" });
+  }
+
+  function openSyncModal() {
+    closeMobMoreSheet();
+    renderSyncSummary();
+    updateNetworkIndicator();
+    requestOfflineStatus();
+    document.getElementById("syncModalBackdrop")?.classList.add("open");
+  }
+
+  function closeSyncModal() {
+    document.getElementById("syncModalBackdrop")?.classList.remove("open");
+  }
+
+  function initOfflineAndSync() {
+    updateNetworkIndicator();
+    window.addEventListener("online", () => {
+      updateNetworkIndicator();
+      toast("🌐 Đã kết nối lại Internet.");
+    });
+    window.addEventListener("offline", () => {
+      updateNetworkIndicator();
+      toast("📴 Mất kết nối mạng — đã tự động chuyển sang Chế độ Offline hiện trường.");
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.addEventListener("message", (event) => {
+        const msg = event.data || {};
+        const info = document.getElementById("offlineCacheInfo");
+        const btn = document.getElementById("btnCacheOffline");
+        if (msg.type === "OFFLINE_STATUS" && info) {
+          info.textContent =
+            msg.cachedCount >= msg.totalCore
+              ? `✓ Đã lưu đầy đủ ${msg.cachedCount} tệp — Sẵn sàng đi hiện trường không cần 4G`
+              : `Đã lưu ${msg.cachedCount} / ${msg.totalCore} tệp lõi (bấm nút bên cạnh để tải đủ)`;
+        } else if (msg.type === "OFFLINE_PACK_READY") {
+          const st = msg.stats || {};
+          const mb = ((st.totalBytes || 0) / (1024 * 1024)).toFixed(2);
+          if (info) info.textContent = `✓ Đã tải xong ${st.okCount}/${st.totalCount} tệp (${mb} MB) — Sẵn sàng chạy Offline 100%!`;
+          if (btn) { btn.disabled = false; btn.textContent = "✓ Đã cập nhật gói Offline"; }
+          toast(`Đã lưu xong gói Offline hiện trường (${mb} MB).`);
+        }
+      });
+    }
+
+    document.getElementById("openSyncBtn")?.addEventListener("click", openSyncModal);
+    document.getElementById("mobSheetSyncBtn")?.addEventListener("click", openSyncModal);
+    document.getElementById("closeSyncModalBtn")?.addEventListener("click", closeSyncModal);
+    document.getElementById("syncModalBackdrop")?.addEventListener("click", (e) => {
+      if (e.target.id === "syncModalBackdrop") closeSyncModal();
+    });
+
+    document.getElementById("btnCacheOffline")?.addEventListener("click", async () => {
+      const btn = document.getElementById("btnCacheOffline");
+      const info = document.getElementById("offlineCacheInfo");
+      if (!("serviceWorker" in navigator)) {
+        return toast("Trình duyệt không hỗ trợ lưu Offline.");
+      }
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ Đang tải gói Offline..."; }
+      if (info) info.textContent = "Đang tải toàn bộ 135 văn bản & 806 điều luật vào bộ nhớ máy...";
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        const worker = reg.active || navigator.serviceWorker.controller;
+        if (worker) {
+          worker.postMessage({ type: "CACHE_OFFLINE_PACK" });
+        } else {
+          if (btn) { btn.disabled = false; btn.textContent = "📥 Tải sẵn gói Offline (~2,6 MB)"; }
+          toast("Hãy tải lại trang 1 lần để kích hoạt Service Worker.");
+        }
+      } catch (err) {
+        if (btn) { btn.disabled = false; btn.textContent = "📥 Tải sẵn gói Offline (~2,6 MB)"; }
+        toast("Lỗi tải gói Offline: " + err.message);
+      }
+    });
+
+    document.getElementById("btnCopySyncCode")?.addEventListener("click", () => {
+      const code = encodeSyncCode(buildPersonalBackupObj());
+      navigator.clipboard?.writeText(code);
+      const inp = document.getElementById("syncCodeInput");
+      if (inp) inp.value = code;
+      toast("Đã tạo & sao chép Mã đồng bộ (dán gửi qua Zalo sang máy kia).");
+    });
+
+    document.getElementById("btnCopySyncLink")?.addEventListener("click", () => {
+      const code = encodeSyncCode(buildPersonalBackupObj());
+      if (code.length > 4500) {
+        navigator.clipboard?.writeText(code);
+        toast("Dữ liệu ghi chú khá lớn — đã chép Mã đồng bộ thay vì Link (hoặc dùng Xuất file .json).");
+        return;
+      }
+      const syncUrl = `${location.origin}${location.pathname}#sync=${encodeURIComponent(code)}`;
+      navigator.clipboard?.writeText(syncUrl);
+      toast("Đã sao chép Link đồng bộ 1 bấm! Gửi link này qua Zalo rồi bấm mở trên điện thoại/PC.");
+    });
+
+    document.getElementById("btnApplySyncCode")?.addEventListener("click", () => {
+      const raw = document.getElementById("syncCodeInput")?.value || "";
+      const mode = document.getElementById("syncImportMode")?.value || "merge";
+      try {
+        const obj = decodeSyncCode(raw);
+        applyPersonalBackup(obj, mode);
+        const inp = document.getElementById("syncCodeInput");
+        if (inp) inp.value = "";
+      } catch (err) {
+        toast("Lỗi mã đồng bộ: " + err.message);
+      }
+    });
+
+    document.getElementById("btnExportBackupJson")?.addEventListener("click", () => {
+      const obj = buildPersonalBackupObj();
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json;charset=utf-8;" });
+      const fname = `SoTayPhapLuat_Backup_${STATE.refDate}.json`;
+      downloadFileBlob(blob, fname, "application/json");
+      toast("Đã xuất file sao lưu: " + fname);
+    });
+
+    const fileInp = document.getElementById("inputImportBackupJson");
+    document.getElementById("btnImportBackupJson")?.addEventListener("click", () => fileInp?.click());
+    fileInp?.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const mode = document.getElementById("syncImportMode")?.value || "merge";
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const obj = JSON.parse(String(reader.result || "{}"));
+          applyPersonalBackup(obj, mode);
+        } catch (err) {
+          toast("File sao lưu không hợp lệ: " + err.message);
+        } finally {
+          fileInp.value = "";
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    // Tự động nhận diện Link đồng bộ 1 bấm (#sync=STPLNT1:...) khi mở từ Zalo
+    if (location.hash && location.hash.startsWith("#sync=")) {
+      try {
+        const payload = decodeSyncCode(location.hash);
+        const noteCnt = Object.values(payload.notes || {}).filter((v) => String(v || "").trim()).length;
+        const ok = window.confirm(
+          `Phát hiện gói đồng bộ từ thiết bị khác:\n• ★ ${(payload.bookmarks || []).length} văn bản đã lưu\n• 📝 ${noteCnt} ghi chú cá nhân\n• 📋 ${(payload.tracker || []).length} hồ sơ theo dõi\n\nBấm OK để GỘP thông minh vào máy này (không mất dữ liệu cũ).`
+        );
+        if (ok) applyPersonalBackup(payload, "merge");
+      } catch (err) {
+        toast("Link đồng bộ không hợp lệ: " + err.message);
+      } finally {
+        try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+      }
+    }
+  }
+
   /* ==================== INIT & EVENTS ==================== */
   function init() {
     STATE.themeIdx = loadLS(STORAGE_KEYS.theme, 0);
@@ -3603,6 +3891,7 @@
     renderOverview();
     checkLiveServerStatus();
     initAppInstall();
+    initOfflineAndSync();
 
     // Mobile Bottom Nav & More Sheet
     document.querySelectorAll("#mobileBottomNav [data-mob-view]").forEach((b) => {
@@ -3947,6 +4236,7 @@
         closeDrawer();
         closeViewerModal();
         closeInstallModal();
+        closeSyncModal();
         closeMobMoreSheet();
         hideLegalPopover();
       } else if (STATE.view === "book" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
