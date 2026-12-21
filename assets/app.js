@@ -550,11 +550,12 @@
       });
     }
 
-    // New additions grid
+    // New additions grid — luôn sắp xếp văn bản mới ban hành lên đầu (giảm dần)
     const newGrid = document.getElementById("newAdditionsGrid");
     if (newGrid) {
-      const newly = docs.filter((d) => d.is_new_added_to_site || d.is_new_2026).slice(0, 6);
-      newGrid.innerHTML = (newly.length ? newly : docs.slice(0, 6)).map(renderDocCard).join("");
+      const pool = docs.filter((d) => d.is_new_added_to_site || d.is_new_2026);
+      const newly = [...(pool.length ? pool : docs)].sort(compareDocsNewest).slice(0, 10);
+      newGrid.innerHTML = newly.map(renderDocCard).join("");
       bindDocCards(newGrid);
     }
 
@@ -575,6 +576,16 @@
   }
 
   /* ==================== 2. KHO VĂN BẢN ==================== */
+  function compareDocsNewest(a, b) {
+    const da = a?.ngay_ban_hanh || a?.ngay_hieu_luc || "";
+    const db = b?.ngay_ban_hanh || b?.ngay_hieu_luc || "";
+    if (db !== da) return db.localeCompare(da);
+    const ea = a?.ngay_hieu_luc || "";
+    const eb = b?.ngay_hieu_luc || "";
+    if (eb !== ea) return eb.localeCompare(ea);
+    return (Number(b?.docid) || 0) - (Number(a?.docid) || 0);
+  }
+
   function renderDocCard(d) {
     const st = computeStatus(d);
     const isSaved = STATE.bookmarks.includes(d.key);
@@ -632,7 +643,11 @@
         matched.push({ d, sc: 1 });
       }
     }
-    if (pq.groups.length) matched.sort((a, b) => b.sc - a.sc);
+    if (pq.groups.length) {
+      matched.sort((a, b) => (b.sc !== a.sc ? b.sc - a.sc : compareDocsNewest(a.d, b.d)));
+    } else {
+      matched.sort((a, b) => compareDocsNewest(a.d, b.d));
+    }
     return matched.map((x) => x.d);
   }
 
@@ -2666,7 +2681,7 @@
         return { d, sc: matchScore(f.full, pq, f.primary, f.code) };
       })
       .filter((x) => x.sc > 0)
-      .sort((a, b) => b.sc - a.sc)
+      .sort((a, b) => (b.sc !== a.sc ? b.sc - a.sc : compareDocsNewest(a.d, b.d)))
       .slice(0, 10)
       .map((x) => x.d);
 

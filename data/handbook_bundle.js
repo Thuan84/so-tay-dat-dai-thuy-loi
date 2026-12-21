@@ -112,265 +112,42 @@ window.HANDBOOK_MASTER = {
   ],
   "docs": [
     {
-      "key": "55-2023-qd-ubnd",
-      "pillar": "dat-dai",
-      "group": "dd-dangky",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc ban hành giá dịch vụ đăng ký đất đai, tài sản gắn liền với đất, cấp giấy chứng nhận …",
-      "tom_tat": "Về việc ban hành giá dịch vụ đăng ký đất đai, tài sản gắn liền với đất, cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất trên địa bàn tỉnh Bến Tre",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "55/2023/qd-ubnd ve viec ban hanh gia dich vu dang ky dat dai, tai san gan lien voi dat, cap giay chung nhan quyen su dung dat, quyen so huu nha o va tai san khac gan lien voi dat tren dia ban tinh ben tre ubnd tinh ben tre",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/01/55-2023-bt.signed.pdf"
-      ],
-      "docid": 209309,
-      "so": "55/2023/QĐ-UBND",
-      "trich_yeu": "Về việc ban hành giá dịch vụ đăng ký đất đai, tài sản gắn liền với đất, cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất trên địa bàn tỉnh Bến Tre",
-      "co_quan": "UBND Tỉnh Bến Tre",
-      "nguoi_ky": "Trần Ngọc Tam",
-      "ngay_ban_hanh": "2023-12-20",
-      "ngay_hieu_luc": "2023-12-30",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=209309",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=209309)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "55/2023/QĐ-UBND"
-    },
-    {
-      "key": "15-2025-qd-ubnd",
-      "pillar": "dat-dai",
-      "group": "dd-thuhoi",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Sửa đổi, bổ sung một số Điều của Quyết định số 42/2024/QĐ-UBND ngày 07 tháng 11 năm 2024 của…",
-      "tom_tat": "Sửa đổi, bổ sung một số Điều của Quyết định số 42/2024/QĐ-UBND ngày 07 tháng 11 năm 2024 của Ủy ban nhân dân tỉnh quy định đơn giá bồi thường thiệt hại về cây trồng khi Nhà nước thu hồi đất trên địa bàn tỉnh Lâm Đồng",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "15/2025/qd-ubnd sua doi, bo sung mot so dieu cua quyet dinh so 42/2024/qd-ubnd ngay 07 thang 11 nam 2024 cua uy ban nhan dan tinh quy dinh don gia boi thuong thiet hai ve cay trong khi nha nuoc thu hoi dat tren dia ban tinh lam dong ubnd tinh lam dong",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/15-ld.signed.pdf"
-      ],
-      "docid": 213186,
-      "so": "15/2025/QĐ-UBND",
-      "trich_yeu": "Sửa đổi, bổ sung một số Điều của Quyết định số 42/2024/QĐ-UBND ngày 07 tháng 11 năm 2024 của Ủy ban nhân dân tỉnh quy định đơn giá bồi thường thiệt hại về cây trồng khi Nhà nước thu hồi đất trên địa bàn tỉnh Lâm Đồng",
-      "co_quan": "UBND Tỉnh Lâm Đồng",
-      "nguoi_ky": "Trần Hồng Thái",
-      "ngay_ban_hanh": "2025-03-19",
-      "ngay_hieu_luc": "2025-03-19",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213186",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213186)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "15/2025/QĐ-UBND"
-    },
-    {
-      "key": "4531-vpcp-cn",
-      "pillar": "dat-dai",
-      "group": "dd-thuhoi",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "V/v diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án thu hồi đất CHKQT L…",
-      "tom_tat": "V/v diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án thu hồi đất CHKQT Long Thành",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "4531/vpcp-cn v/v dien tich dat phan khu iii - khu dan cu, tai dinh cu binh son, du an thu hoi dat chkqt long thanh van phong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/5/4531-cn.signed.pdf"
-      ],
-      "docid": 213714,
-      "so": "4531/VPCP-CN",
-      "trich_yeu": "V/v diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án thu hồi đất CHKQT Long Thành",
-      "co_quan": "Văn phòng Chính phủ",
-      "nguoi_ky": "Phạm Mạnh Cường",
-      "ngay_ban_hanh": "2025-05-22",
-      "ngay_hieu_luc": "2025-05-22",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213714",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213714)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "4531/VPCP-CN"
-    },
-    {
-      "key": "97-2019-nq-hdnd",
-      "pillar": "dat-dai",
-      "group": "dd-taichinh",
-      "loai": "Nghị quyết",
-      "ten_ngan": "Về việc thông qua Bảng giá đất 05 năm (2020 - 2024) trên địa bàn tỉnh Trà Vinh",
-      "tom_tat": "Về việc thông qua Bảng giá đất 05 năm (2020 - 2024) trên địa bàn tỉnh Trà Vinh",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "97/2019/nq-hdnd ve viec thong qua bang gia dat 05 nam (2020 - 2024) tren dia ban tinh tra vinh hdnd tra vinh",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/02/97tv.signed.pdf"
-      ],
-      "docid": 199261,
-      "so": "97/2019/NQ-HĐND",
-      "trich_yeu": "Về việc thông qua Bảng giá đất 05 năm (2020 - 2024) trên địa bàn tỉnh Trà Vinh",
-      "co_quan": "HĐND Trà Vinh",
-      "nguoi_ky": "Trần Trí Dũng",
-      "ngay_ban_hanh": "2019-12-10",
-      "ngay_hieu_luc": "2019-12-10",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=199261",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=199261)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "97/2019/NQ-HĐND"
-    },
-    {
-      "key": "48-2019-qd-ubnd",
-      "pillar": "dat-dai",
-      "group": "dd-taichinh",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "V/v ban hành Quy định tạm thời Bảng giá đất giai đoạn năm 2020-2024 trên địa bàn tỉnh Hà Nam",
-      "tom_tat": "V/v ban hành Quy định tạm thời Bảng giá đất giai đoạn năm 2020-2024 trên địa bàn tỉnh Hà Nam",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "48/2019/qd-ubnd v/v ban hanh quy dinh tam thoi bang gia dat giai doan nam 2020-2024 tren dia ban tinh ha nam ubnd tinh ha nam",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/02/48hnam.signed.pdf"
-      ],
-      "docid": 199262,
-      "so": "48/2019/QĐ-UBND",
-      "trich_yeu": "V/v ban hành Quy định tạm thời Bảng giá đất giai đoạn năm 2020-2024 trên địa bàn tỉnh Hà Nam",
-      "co_quan": "UBND Tỉnh Hà Nam",
-      "nguoi_ky": "Nguyễn Xuân Đông",
-      "ngay_ban_hanh": "2019-12-20",
-      "ngay_hieu_luc": "2019-12-20",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=199262",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=199262)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "48/2019/QĐ-UBND"
-    },
-    {
-      "key": "530-ttg-nn",
-      "pillar": "dat-dai",
-      "group": "dd-dangky",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "V/v tăng cường đẩy mạnh công tác đo đạc lập bản đồ địa chính, lập hồ sơ địa chính và hoàn th…",
-      "tom_tat": "V/v tăng cường đẩy mạnh công tác đo đạc lập bản đồ địa chính, lập hồ sơ địa chính và hoàn thành cơ sở dữ liệu quốc gia về đất đai",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "530/ttg-nn v/v tang cuong day manh cong tac do dac lap ban do dia chinh, lap ho so dia chinh va hoan thanh co so du lieu quoc gia ve dat dai thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/530-ttgnn.signed.pdf"
-      ],
-      "docid": 218163,
-      "so": "530/TTg-NN",
-      "trich_yeu": "V/v tăng cường đẩy mạnh công tác đo đạc lập bản đồ địa chính, lập hồ sơ địa chính và hoàn thành cơ sở dữ liệu quốc gia về đất đai",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Hồ Quốc Dũng",
-      "ngay_ban_hanh": "2026-05-19",
-      "ngay_hieu_luc": "2026-05-19",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=218163",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=218163)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "530/TTg-NN"
-    },
-    {
-      "key": "08-2026-tt-bnnmt",
+      "key": "vb-220631",
       "pillar": "thuy-loi",
       "group": "tl-quanly",
       "loai": "Thông tư",
-      "ten_ngan": "Quy định chi tiết một số điều của Luật Thủy lợi",
-      "tom_tat": "Quy định chi tiết một số điều của Luật Thủy lợi",
+      "ten_ngan": "Quy định chế độ, quy trình bảo trì tài sản kết cấu hạ tầng thủy lợi",
+      "tom_tat": "Quy định chế độ, quy trình bảo trì tài sản kết cấu hạ tầng thủy lợi",
       "ghi_chu": "",
       "chuyen_tiep": "",
-      "tu_khoa": "08/2026/tt-bnnmt quy dinh chi tiet mot so dieu cua luat thuy loi bo nong nghiep va moi truong",
+      "tu_khoa": " quy dinh che do, quy trinh bao tri tai san ket cau ha tang thuy loi bo nong nghiep va moi truong",
       "is_consolidated": false,
       "is_new_2026": true,
       "is_new_added_to_site": true,
       "quan_he": [],
       "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/08-bnnmt.pdf"
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/81-bnnmt.signed.pdf",
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/81-bnnmt-kem.signed.pdf"
       ],
-      "docid": 216848,
-      "so": "08/2026/TT-BNNMT",
-      "trich_yeu": "Quy định chi tiết một số điều của Luật Thủy lợi",
+      "docid": 220631,
+      "so": "81/2026/TT-BNNMT",
+      "trich_yeu": "Quy định chế độ, quy trình bảo trì tài sản kết cấu hạ tầng thủy lợi",
       "co_quan": "Bộ Nông nghiệp và Môi trường",
       "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2026-01-26",
-      "ngay_hieu_luc": "2026-01-26",
+      "ngay_ban_hanh": "2026-12-11",
+      "ngay_hieu_luc": "2027-02-01",
       "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216848",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220631",
       "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216848)",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220631)",
       "bi_sua_doi_boi": [],
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "08/2026/TT-BNNMT",
+      "search_q": "81/2026/TT-BNNMT",
       "van_ban_can_cu": [
-        {
-          "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
-        },
-        {
-          "so": "72/2025/QH15",
-          "ten": "Luật Tổ chức chính quyền địa phương số 72/2025/QH15"
-        },
         {
           "so": "08/2017/QH14",
           "ten": "Luật Thủy lợi số 08/2017/QH14",
@@ -406,1591 +183,27 @@ window.HANDBOOK_MASTER = {
           "ten": "Văn bản sửa đổi, bổ sung liên quan (146/2025/QH15)"
         },
         {
-          "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+          "so": "21/2026/QH16",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (21/2026/QH16)"
+        },
+        {
+          "so": "135/2025/QH15",
+          "ten": "Luật Xây dựng số 135/2025/QH15"
+        },
+        {
+          "so": "74/2026/NĐ-CP",
+          "ten": "Nghị định số 74/2026/NĐ-CP của Chính phủ quy định việc quản lý, sử dụng và khai thác tài sản kết cấu hạ tầng thủy lợi",
+          "key": "74-2026-nd-cp"
+        },
+        {
+          "so": "207/2026/NĐ-CP",
+          "ten": "Nghị định số 207/2026/NĐ-CP của Chính phủ quy định chi tiết một số điều của Luật Xây dựng về quản lý chất lượng, thi công xây dựng và bảo trì công trình xây dựng"
+        },
+        {
+          "so": "355/2026/NĐ-CP",
+          "ten": "Nghị định số 355/2026/NĐ-CP của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
         }
       ]
-    },
-    {
-      "key": "74-2026-nd-cp",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Nghị định",
-      "ten_ngan": "Quy định việc quản lý, sử dụng và khai thác tài sản kết cấu hạ tầng thủy lợi",
-      "tom_tat": "Quy định việc quản lý, sử dụng và khai thác tài sản kết cấu hạ tầng thủy lợi",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "74/2026/nd-cp quy dinh viec quan ly, su dung va khai thac tai san ket cau ha tang thuy loi chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/74-ndcp.signed.pdf"
-      ],
-      "docid": 217195,
-      "so": "74/2026/NĐ-CP",
-      "trich_yeu": "Quy định việc quản lý, sử dụng và khai thác tài sản kết cấu hạ tầng thủy lợi",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Trần Hồng Hà",
-      "ngay_ban_hanh": "2026-03-14",
-      "ngay_hieu_luc": "2026-03-14",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217195",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217195)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "74/2026/NĐ-CP"
-    },
-    {
-      "key": "61-2025-tt-bnnmt",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Thông tư",
-      "ten_ngan": "Quy định định mức kinh tế - kỹ thuật quan trắc tài nguyên nước và cảnh báo, dự báo nguồn nướ…",
-      "tom_tat": "Quy định định mức kinh tế - kỹ thuật quan trắc tài nguyên nước và cảnh báo, dự báo nguồn nước",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "61/2025/tt-bnnmt quy dinh dinh muc kinh te - ky thuat quan trac tai nguyen nuoc va canh bao, du bao nguon nuoc bo nong nghiep va moi truong",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/10/61-bnnmt.pdf"
-      ],
-      "docid": 215705,
-      "so": "61/2025/TT-BNNMT",
-      "trich_yeu": "Quy định định mức kinh tế - kỹ thuật quan trắc tài nguyên nước và cảnh báo, dự báo nguồn nước",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2025-10-17",
-      "ngay_hieu_luc": "2025-10-17",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=215705",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=215705)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "61/2025/TT-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "28/2023/QH15",
-          "ten": "Luật Tài nguyên nước ngày 27 tháng 11 năm 2023"
-        },
-        {
-          "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
-        },
-        {
-          "so": "53/2024/NĐ-CP",
-          "ten": "Nghị định số 53/2024/NĐ-CP ngày 16 tháng 5 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Tài nguyên nước"
-        }
-      ]
-    },
-    {
-      "key": "290-2025-nd-cp",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Nghị định",
-      "ten_ngan": "Quy định về xử phạt vi phạm hành chính trong lĩnh vực tài nguyên nước",
-      "tom_tat": "Quy định về xử phạt vi phạm hành chính trong lĩnh vực tài nguyên nước",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "290/2025/nd-cp quy dinh ve xu phat vi pham hanh chinh trong linh vuc tai nguyen nuoc chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/11/290nd.signed.pdf"
-      ],
-      "docid": 215804,
-      "so": "290/2025/NĐ-CP",
-      "trich_yeu": "Quy định về xử phạt vi phạm hành chính trong lĩnh vực tài nguyên nước",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Trần Hồng Hà",
-      "ngay_ban_hanh": "2025-11-06",
-      "ngay_hieu_luc": "2025-12-25",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=215804",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=215804)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "290/2025/NĐ-CP"
-    },
-    {
-      "key": "64-2025-tt-bnnmt",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Thông tư",
-      "ten_ngan": "Quy định kỹ thuật về cấu trúc, chuẩn dữ liệu quốc gia về tài nguyên nước",
-      "tom_tat": "Quy định kỹ thuật về cấu trúc, chuẩn dữ liệu quốc gia về tài nguyên nước",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "64/2025/tt-bnnmt quy dinh ky thuat ve cau truc, chuan du lieu quoc gia ve tai nguyen nuoc bo nong nghiep va moi truong",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/11/64-bnnmt.pdf"
-      ],
-      "docid": 215870,
-      "so": "64/2025/TT-BNNMT",
-      "trich_yeu": "Quy định kỹ thuật về cấu trúc, chuẩn dữ liệu quốc gia về tài nguyên nước",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2025-11-10",
-      "ngay_hieu_luc": "2025-12-26",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=215870",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=215870)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "64/2025/TT-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "28/2023/QH15",
-          "ten": "Luật Tài nguyên nước số 28/2023/QH15",
-          "key": "luat-28-2023-qh15"
-        },
-        {
-          "so": "53/2024/NĐ-CP",
-          "ten": "Nghị định số 53/2024/NĐ-CP ngày 16 tháng 5 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Tài nguyên nước"
-        },
-        {
-          "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
-        }
-      ]
-    },
-    {
-      "key": "06-2026-tt-bnnmt",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Thông tư",
-      "ten_ngan": "Sửa đổi, bổ sung một số điều của các thông tư trong lĩnh vực tài nguyên nước",
-      "tom_tat": "Sửa đổi, bổ sung một số điều của các thông tư trong lĩnh vực tài nguyên nước",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "06/2026/tt-bnnmt sua doi, bo sung mot so dieu cua cac thong tu trong linh vuc tai nguyen nuoc bo nong nghiep va moi truong",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/06-bnnmt.pdf"
-      ],
-      "docid": 216702,
-      "so": "06/2026/TT-BNNMT",
-      "trich_yeu": "Sửa đổi, bổ sung một số điều của các thông tư trong lĩnh vực tài nguyên nước",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2026-01-17",
-      "ngay_hieu_luc": "2026-01-17",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216702",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216702)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "06/2026/TT-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
-        },
-        {
-          "so": "72/2025/QH15",
-          "ten": "Luật Tổ chức chính quyền địa phương số 72/2025/QH15"
-        },
-        {
-          "so": "28/2023/QH15",
-          "ten": "Luật Tài nguyên nước số 28/2023/QH15",
-          "key": "luat-28-2023-qh15"
-        },
-        {
-          "so": "146/2025/QH15",
-          "ten": "Luật sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường số 146/2025/QH15"
-        },
-        {
-          "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
-        },
-        {
-          "so": "217/2025/NĐ-CP",
-          "ten": "Nghị định số 217/2025/NĐ-CP ngày 05 tháng 8 năm 2025 của Chính phủ về hoạt động kiểm tra chuyên ngành"
-        }
-      ]
-    },
-    {
-      "key": "23-2026-nd-cp",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Nghị định",
-      "ten_ngan": "Sửa đổi, bổ sung một số điều của các nghị định trong lĩnh vực tài nguyên nước",
-      "tom_tat": "Sửa đổi, bổ sung một số điều của các nghị định trong lĩnh vực tài nguyên nước",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "23/2026/nd-cp sua doi, bo sung mot so dieu cua cac nghi dinh trong linh vuc tai nguyen nuoc chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/23ndcp.signed.pdf"
-      ],
-      "docid": 216670,
-      "so": "23/2026/NĐ-CP",
-      "trich_yeu": "Sửa đổi, bổ sung một số điều của các nghị định trong lĩnh vực tài nguyên nước",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Trần Hồng Hà",
-      "ngay_ban_hanh": "2026-01-17",
-      "ngay_hieu_luc": "2026-01-17",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216670",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216670)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "23/2026/NĐ-CP"
-    },
-    {
-      "key": "09-vbhn-bnnmt",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "Quy định chi tiết thi hành một số điều của Luật Tài nguyên nước",
-      "tom_tat": "Quy định chi tiết thi hành một số điều của Luật Tài nguyên nước",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "09/vbhn-bnnmt quy dinh chi tiet thi hanh mot so dieu cua luat tai nguyen nuoc bo nong nghiep va moi truong",
-      "is_consolidated": true,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/09-vbhn-bnnmt.pdf"
-      ],
-      "docid": 216898,
-      "so": "09/VBHN-BNNMT",
-      "trich_yeu": "Quy định chi tiết thi hành một số điều của Luật Tài nguyên nước",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2026-02-05",
-      "ngay_hieu_luc": "2026-02-05",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216898",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216898)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "09/VBHN-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "28/2023/QH15",
-          "ten": "Luật Tài nguyên nước ngày 27 tháng 11 năm 2023"
-        },
-        {
-          "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
-        }
-      ]
-    },
-    {
-      "key": "10-vbhn-bnnmt",
-      "pillar": "thuy-loi",
-      "group": "tl-dieutra",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "Quy định việc kiểm tra việc chấp hành pháp luật về tài nguyên nước và thẩm định, nghiệm thu …",
-      "tom_tat": "Quy định việc kiểm tra việc chấp hành pháp luật về tài nguyên nước và thẩm định, nghiệm thu kết quả hoạt động điều tra cơ bản tài nguyên nước",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "10/vbhn-bnnmt quy dinh viec kiem tra viec chap hanh phap luat ve tai nguyen nuoc va tham dinh, nghiem thu ket qua hoat dong dieu tra co ban tai nguyen nuoc bo nong nghiep va moi truong",
-      "is_consolidated": true,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/10-vbhn-bnnmt.pdf"
-      ],
-      "docid": 216899,
-      "so": "10/VBHN-BNNMT",
-      "trich_yeu": "Quy định việc kiểm tra việc chấp hành pháp luật về tài nguyên nước và thẩm định, nghiệm thu kết quả hoạt động điều tra cơ bản tài nguyên nước",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2026-02-05",
-      "ngay_hieu_luc": "2026-02-05",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216899",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216899)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "10/VBHN-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "28/2023/QH15",
-          "ten": "Luật Tài nguyên nước ngày 27 tháng 11 năm 2023"
-        },
-        {
-          "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
-        }
-      ]
-    },
-    {
-      "key": "12-vbhn-bnnmt",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "Quy định việc di chuyển, thay đổi vị trí, giải thể trạm quan trắc tài nguyên nước dưới đất",
-      "tom_tat": "Quy định việc di chuyển, thay đổi vị trí, giải thể trạm quan trắc tài nguyên nước dưới đất",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "12/vbhn-bnnmt quy dinh viec di chuyen, thay doi vi tri, giai the tram quan trac tai nguyen nuoc duoi dat bo nong nghiep va moi truong",
-      "is_consolidated": true,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/12-vbhn-bnnmt.pdf"
-      ],
-      "docid": 216901,
-      "so": "12/VBHN-BNNMT",
-      "trich_yeu": "Quy định việc di chuyển, thay đổi vị trí, giải thể trạm quan trắc tài nguyên nước dưới đất",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2026-02-05",
-      "ngay_hieu_luc": "2026-02-05",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216901",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216901)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "12/VBHN-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "28/2023/QH15",
-          "ten": "Luật Tài nguyên nước ngày 27 tháng 11 năm 2023"
-        },
-        {
-          "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
-        }
-      ]
-    },
-    {
-      "key": "83-2026-vbhn-tt-bnnmt",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "Ban hành quy định kỹ thuật và định mức kinh tế - kỹ thuật khảo sát, đo đạc tài nguyên nước v…",
-      "tom_tat": "Ban hành quy định kỹ thuật và định mức kinh tế - kỹ thuật khảo sát, đo đạc tài nguyên nước và đánh giá, dự báo tài nguyên nước bằng mô hình dòng chảy",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "83/2026/vbhn-tt-bnnmt ban hanh quy dinh ky thuat va dinh muc kinh te - ky thuat khao sat, do dac tai nguyen nuoc va danh gia, du bao tai nguyen nuoc bang mo hinh dong chay bo nong nghiep va moi truong",
-      "is_consolidated": true,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/83-vbhn-bnnmt.signed.pdf"
-      ],
-      "docid": 219499,
-      "so": "83/2026/VBHN-TT-BNNMT",
-      "trich_yeu": "Ban hành quy định kỹ thuật và định mức kinh tế - kỹ thuật khảo sát, đo đạc tài nguyên nước và đánh giá, dự báo tài nguyên nước bằng mô hình dòng chảy",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2026-09-16",
-      "ngay_hieu_luc": "2026-09-16",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=219499",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=219499)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "83/2026/VBHN-TT-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "17/2012/QH13",
-          "ten": "Luật Tài nguyên nước số 17/2012/QH13 ngày 21 tháng 6 năm 2012"
-        },
-        {
-          "so": "36/2017/NĐ-CP",
-          "ten": "Nghị định số 36/2017/NĐ-CP ngày 04 tháng 4 năm 2017 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường"
-        }
-      ]
-    },
-    {
-      "key": "150-2026-vbhn-lq-vpqh",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "Luật Tài nguyên nước",
-      "tom_tat": "Luật Tài nguyên nước",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "150/2026/vbhn-lq-vpqh luat tai nguyen nuoc van phong quoc hoi",
-      "is_consolidated": true,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/150-vbhn-vpqh.signed.pdf"
-      ],
-      "docid": 219864,
-      "so": "150/2026/VBHN-LQ-VPQH",
-      "trich_yeu": "Luật Tài nguyên nước",
-      "co_quan": "Văn phòng Quốc hội",
-      "nguoi_ky": "Lê Quang Mạnh",
-      "ngay_ban_hanh": "2026-09-25",
-      "ngay_hieu_luc": "2026-09-25",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=219864",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=219864)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "150/2026/VBHN-LQ-VPQH",
-      "van_ban_can_cu": [
-        {
-          "so": "Hiến pháp 2013",
-          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
-        },
-        {
-          "so": "203/2025/QH15",
-          "ten": "ban hành như sau: “Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
-        }
-      ]
-    },
-    {
-      "key": "38-vbhn-bnnmt",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "Ban hành Định mức kinh tế - kỹ thuật lập quy hoạch đê điều và phòng, chống lũ của tuyến sông…",
-      "tom_tat": "Ban hành Định mức kinh tế - kỹ thuật lập quy hoạch đê điều và phòng, chống lũ của tuyến sông có đê",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "38/vbhn-bnnmt ban hanh dinh muc kinh te - ky thuat lap quy hoach de dieu va phong, chong lu cua tuyen song co de bo nong nghiep va moi truong",
-      "is_consolidated": true,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/38-vbhn-bnnmt.pdf"
-      ],
-      "docid": 217369,
-      "so": "38/VBHN-BNNMT",
-      "trich_yeu": "Ban hành Định mức kinh tế - kỹ thuật lập quy hoạch đê điều và phòng, chống lũ của tuyến sông có đê",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2026-03-27",
-      "ngay_hieu_luc": "2026-03-27",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217369",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217369)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "38/VBHN-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "",
-          "ten": "Luật Đê điều ngày 29 tháng 11 năm 2006"
-        },
-        {
-          "so": "33/2013/QH13",
-          "ten": "Luật sửa đổi, bổ sung một số điều của Luật phòng, chống thiên tai và Luật Đê điều ngày 17 tháng 6 năm 2020"
-        },
-        {
-          "so": "",
-          "ten": "Luật Quy hoạch ngày 24 tháng 11 năm 2017"
-        },
-        {
-          "so": "",
-          "ten": "Luật sửa đổi, bổ sung một số điều của 37 luật có liên quan đến quy hoạch ngày 20 tháng 11 năm 2018"
-        },
-        {
-          "so": "105/2022/NĐ-CP",
-          "ten": "Nghị định số 105/2022/NĐ-CP ngày 22 tháng 12 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Phát triển nông thôn"
-        },
-        {
-          "so": "113/2007/NĐ-CP",
-          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ về việc quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
-        },
-        {
-          "so": "53/2019/NĐ-CP",
-          "ten": "Nghị định số 53/2019/NĐ-CP ngày 17 tháng 6 năm 2019 của Chính phủ quy định chi tiết việc lập, thẩm định, phê duyệt và điều chỉnh quy hoạch thủy lợi"
-        },
-        {
-          "so": "05/2022/NĐ-CP",
-          "ten": "Nghị định số 05/2022/NĐ-CP ngày 07 tháng 01 năm 2022 sửa đổi, bổ sung một số điều của Nghị định số 53/2019/NĐ-CP ngày 17 tháng 6 năm 2019 của Chính phủ"
-        },
-        {
-          "so": "32/2019/NĐ-CP",
-          "ten": "Nghị định số 32/2019/NĐ-CP ngày 10 tháng 4 năm 2019 của Chính phủ quy định về giao nhiệm vụ, đặt hàng hoặc đấu thầu cung cấp sản phẩm, dịch vụ công sử dụng ngân sách nhà nước từ ng"
-        }
-      ]
-    },
-    {
-      "key": "42-vbhn-bnnmt",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "Hướng dẫn thực hiện việc chấp thuận, có ý kiến đối với các hoạt động liên quan đến đê điều",
-      "tom_tat": "Hướng dẫn thực hiện việc chấp thuận, có ý kiến đối với các hoạt động liên quan đến đê điều",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "42/vbhn-bnnmt huong dan thuc hien viec chap thuan, co y kien doi voi cac hoat dong lien quan den de dieu bo nong nghiep va moi truong",
-      "is_consolidated": true,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/42-vbhn-bnnmt.pdf"
-      ],
-      "docid": 217541,
-      "so": "42/VBHN-BNNMT",
-      "trich_yeu": "Hướng dẫn thực hiện việc chấp thuận, có ý kiến đối với các hoạt động liên quan đến đê điều",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2026-04-03",
-      "ngay_hieu_luc": "2026-04-03",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217541",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217541)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "42/VBHN-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "15/2017/NĐ-CP",
-          "ten": "Nghị định số 15/2017/NĐ-CP ngày 17 tháng 02 năm 2017 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Phát triển nông thôn"
-        },
-        {
-          "so": "",
-          "ten": "Luật Đê điều ngày 29 tháng 11 năm 2006"
-        },
-        {
-          "so": "",
-          "ten": "Luật sửa đổi, bổ sung một số điều của 37 Luật có liên quan đến quy hoạch ngày 20 tháng 11 năm 2018"
-        },
-        {
-          "so": "113/2007/NĐ-CP",
-          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
-        }
-      ]
-    },
-    {
-      "key": "01-2010-qd-ubnd",
-      "pillar": "thuy-loi",
-      "group": "tl-noidong",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc quy định mức thu thủy lợi phí, tiền nước và mức trần dịch vụ thủy lợi nội đồng trên …",
-      "tom_tat": "Về việc quy định mức thu thủy lợi phí, tiền nước và mức trần dịch vụ thủy lợi nội đồng trên địa bàn thành phố Hà Nội",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "01/2010/qd-ubnd ve viec quy dinh muc thu thuy loi phi, tien nuoc va muc tran dich vu thuy loi noi dong tren dia ban thanh pho ha noi ubnd tp ha noi",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2010/01/96896_qd1ub.doc"
-      ],
-      "docid": 92845,
-      "so": "01/2010/QĐ-UBND",
-      "trich_yeu": "Về việc quy định mức thu thủy lợi phí, tiền nước và mức trần dịch vụ thủy lợi nội đồng trên địa bàn thành phố Hà Nội",
-      "co_quan": "UBND TP Hà Nội",
-      "nguoi_ky": "Trịnh Duy Hùng",
-      "ngay_ban_hanh": "2010-01-11",
-      "ngay_hieu_luc": "2010-01-11",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=92845",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=92845)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "01/2010/QĐ-UBND"
-    },
-    {
-      "key": "14-2022-tt-bnnptnt",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Thông tư",
-      "ten_ngan": "Bãi bỏ một số Thông tư ban hành quy chuẩn kỹ thuật quốc gia lĩnh vực xây dựng công trình thủ…",
-      "tom_tat": "Bãi bỏ một số Thông tư ban hành quy chuẩn kỹ thuật quốc gia lĩnh vực xây dựng công trình thủy lợi",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "14/2022/tt-bnnptnt bai bo mot so thong tu ban hanh quy chuan ky thuat quoc gia linh vuc xay dung cong trinh thuy loi bo nong nghiep va phat trien nong thon",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/10/14-bnnptnt.signed.pdf"
-      ],
-      "docid": 206768,
-      "so": "14/2022/TT-BNNPTNT",
-      "trich_yeu": "Bãi bỏ một số Thông tư ban hành quy chuẩn kỹ thuật quốc gia lĩnh vực xây dựng công trình thủy lợi",
-      "co_quan": "Bộ Nông nghiệp và Phát triển nông thôn",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2022-10-19",
-      "ngay_hieu_luc": "2022-10-19",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=206768",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=206768)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "14/2022/TT-BNNPTNT"
-    },
-    {
-      "key": "29-2022-tt-bnnptnt",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Thông tư",
-      "ten_ngan": "Ban hành Quy chuẩn kỹ thuật quốc gia về Công trình thủy lợi, Phòng chống thiên tai - Phần I.…",
-      "tom_tat": "Ban hành Quy chuẩn kỹ thuật quốc gia về Công trình thủy lợi, Phòng chống thiên tai - Phần I. Công trình thủy lợi - Các quy định chủ yếu về thiết kế",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "29/2022/tt-bnnptnt ban hanh quy chuan ky thuat quoc gia ve cong trinh thuy loi, phong chong thien tai - phan i. cong trinh thuy loi - cac quy dinh chu yeu ve thiet ke bo nong nghiep va phat trien nong thon",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2023/01/29-bnnptnt.signed.pdf"
-      ],
-      "docid": 207276,
-      "so": "29/2022/TT-BNNPTNT",
-      "trich_yeu": "Ban hành Quy chuẩn kỹ thuật quốc gia về Công trình thủy lợi, Phòng chống thiên tai - Phần I. Công trình thủy lợi - Các quy định chủ yếu về thiết kế",
-      "co_quan": "Bộ Nông nghiệp và Phát triển nông thôn",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2022-12-30",
-      "ngay_hieu_luc": "2023-07-01",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=207276",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=207276)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "29/2022/TT-BNNPTNT"
-    },
-    {
-      "key": "315-tb-vpcp",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Kết luận của Phó Thủ tướng Chính phủ Trần Hồng Hà tại Hội nghị về xử lý ô nhiễm môi trường h…",
-      "tom_tat": "Kết luận của Phó Thủ tướng Chính phủ Trần Hồng Hà tại Hội nghị về xử lý ô nhiễm môi trường hệ thống công trình thủy lợi Bắc Hưng Hải",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "315/tb-vpcp ket luan cua pho thu tuong chinh phu tran hong ha tai hoi nghi ve xu ly o nhiem moi truong he thong cong trinh thuy loi bac hung hai van phong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2023/8/315tb.signed.pdf"
-      ],
-      "docid": 208444,
-      "so": "315/TB-VPCP",
-      "trich_yeu": "Kết luận của Phó Thủ tướng Chính phủ Trần Hồng Hà tại Hội nghị về xử lý ô nhiễm môi trường hệ thống công trình thủy lợi Bắc Hưng Hải",
-      "co_quan": "Văn phòng Chính phủ",
-      "nguoi_ky": "Mai Thị Thu Vân",
-      "ngay_ban_hanh": "2023-08-09",
-      "ngay_hieu_luc": "2023-08-09",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=208444",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=208444)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "315/TB-VPCP"
-    },
-    {
-      "key": "1502-qd-ttg",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc đưa 03 công trình thủy lợi vào Danh mục công trình quan trọng liên quan đến an ninh …",
-      "tom_tat": "Về việc đưa 03 công trình thủy lợi vào Danh mục công trình quan trọng liên quan đến an ninh quốc gia",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "1502/qd-ttg ve viec dua 03 cong trinh thuy loi vao danh muc cong trinh quan trong lien quan den an ninh quoc gia thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/11/1502-ttg.signed.pdf"
-      ],
-      "docid": 211865,
-      "so": "1502/QĐ-TTg",
-      "trich_yeu": "Về việc đưa 03 công trình thủy lợi vào Danh mục công trình quan trọng liên quan đến an ninh quốc gia",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Trần Hồng Hà",
-      "ngay_ban_hanh": "2024-12-02",
-      "ngay_hieu_luc": "2024-12-02",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=211865",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=211865)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "1502/QĐ-TTg"
-    },
-    {
-      "key": "900-qd-ubnd",
-      "pillar": "thuy-loi",
-      "group": "tl-dichvu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Định giá cụ thể sản phẩm, dịch vụ công ích thủy lợi đối với công trình thủy lợi sử dụng vốn …",
-      "tom_tat": "Định giá cụ thể sản phẩm, dịch vụ công ích thủy lợi đối với công trình thủy lợi sử dụng vốn nhà nước trên địa bàn tỉnh Bến Tre năm 2024",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "900/qd-ubnd dinh gia cu the san pham, dich vu cong ich thuy loi doi voi cong trinh thuy loi su dung von nha nuoc tren dia ban tinh ben tre nam 2024 ubnd tinh ben tre",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/900-btre.signed.pdf"
-      ],
-      "docid": 213294,
-      "so": "900/QĐ-UBND",
-      "trich_yeu": "Định giá cụ thể sản phẩm, dịch vụ công ích thủy lợi đối với công trình thủy lợi sử dụng vốn nhà nước trên địa bàn tỉnh Bến Tre năm 2024",
-      "co_quan": "UBND Tỉnh Bến Tre",
-      "nguoi_ky": "Trần Ngọc Tam",
-      "ngay_ban_hanh": "2025-03-25",
-      "ngay_hieu_luc": "2025-03-25",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213294",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213294)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "900/QĐ-UBND"
-    },
-    {
-      "key": "1803-qd-ubnd",
-      "pillar": "thuy-loi",
-      "group": "tl-dichvu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Định giá cụ thể sản phẩm, dịch vụ công ích thủy lợi đối với công trình thủy lợi sử dụng vốn …",
-      "tom_tat": "Định giá cụ thể sản phẩm, dịch vụ công ích thủy lợi đối với công trình thủy lợi sử dụng vốn nhà nước trên địa bàn tỉnh Bến Tre năm 2025",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "1803/qd-ubnd dinh gia cu the san pham, dich vu cong ich thuy loi doi voi cong trinh thuy loi su dung von nha nuoc tren dia ban tinh ben tre nam 2025 ubnd tinh ben tre",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/1803-ben-tre.signed.pdf"
-      ],
-      "docid": 213843,
-      "so": "1803/QĐ-UBND",
-      "trich_yeu": "Định giá cụ thể sản phẩm, dịch vụ công ích thủy lợi đối với công trình thủy lợi sử dụng vốn nhà nước trên địa bàn tỉnh Bến Tre năm 2025",
-      "co_quan": "UBND Tỉnh Bến Tre",
-      "nguoi_ky": "Trần Ngọc Tam",
-      "ngay_ban_hanh": "2025-05-29",
-      "ngay_hieu_luc": "2025-05-29",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213843",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213843)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "1803/QĐ-UBND"
-    },
-    {
-      "key": "04-2025-tt-bnnmt",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Thông tư",
-      "ten_ngan": "Ban hành định mức dự toán chuyên ngành xây dựng công trình thủy lợi và đê điều",
-      "tom_tat": "Ban hành định mức dự toán chuyên ngành xây dựng công trình thủy lợi và đê điều",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "04/2025/tt-bnnmt ban hanh dinh muc du toan chuyen nganh xay dung cong trinh thuy loi va de dieu bo nong nghiep va moi truong",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/04-bnnmt.pdf",
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/04-bnnmt-kem.pdf"
-      ],
-      "docid": 213848,
-      "so": "04/2025/TT-BNNMT",
-      "trich_yeu": "Ban hành định mức dự toán chuyên ngành xây dựng công trình thủy lợi và đê điều",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2025-06-02",
-      "ngay_hieu_luc": "2025-08-01",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213848",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213848)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "04/2025/TT-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
-        },
-        {
-          "so": "50/2014/QH13",
-          "ten": "Luật Xây dựng ngày 18 tháng 6 năm 2014"
-        },
-        {
-          "so": "10/2021/NĐ-CP",
-          "ten": "Nghị định số 10/2021/NĐ-CP ngày 09 tháng 02 năm 2021 của Chính phủ về quản lý chi phí đầu tư xây dựng"
-        }
-      ]
-    },
-    {
-      "key": "1509-ttg-nn",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "V/v chuyển mục đích sử dụng rừng sang mục đích khác để thực hiện dự án hệ thống hồ chứa nước…",
-      "tom_tat": "V/v chuyển mục đích sử dụng rừng sang mục đích khác để thực hiện dự án hệ thống hồ chứa nước Kiền Kiền, tỉnh Ninh Thuận",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "1509/ttg-nn v/v chuyen muc dich su dung rung sang muc dich khac de thuc hien du an he thong ho chua nuoc kien kien, tinh ninh thuan thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/11/1509.signed.pdf"
-      ],
-      "docid": 201473,
-      "so": "1509/TTg-NN",
-      "trich_yeu": "V/v chuyển mục đích sử dụng rừng sang mục đích khác để thực hiện dự án hệ thống hồ chứa nước Kiền Kiền, tỉnh Ninh Thuận",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Trịnh Đình Dũng",
-      "ngay_ban_hanh": "2020-10-31",
-      "ngay_hieu_luc": "2020-10-31",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=201473",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=201473)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "1509/TTg-NN"
-    },
-    {
-      "key": "23-nq-hdnd",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Nghị quyết",
-      "ten_ngan": "Về phê duyệt chủ trương đầu tư Dự án Hoàn chỉnh hệ thống kênh hồ chứa nước Sông Móng, huyện …",
-      "tom_tat": "Về phê duyệt chủ trương đầu tư Dự án Hoàn chỉnh hệ thống kênh hồ chứa nước Sông Móng, huyện Hàm Thuận Nam",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "23/nq-hdnd ve phe duyet chu truong dau tu du an hoan chinh he thong kenh ho chua nuoc song mong, huyen ham thuan nam hdnd tinh binh thuan",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2021/09/23bt.signed.pdf"
-      ],
-      "docid": 204091,
-      "so": "23/NQ-HĐND",
-      "trich_yeu": "Về phê duyệt chủ trương đầu tư Dự án Hoàn chỉnh hệ thống kênh hồ chứa nước Sông Móng, huyện Hàm Thuận Nam",
-      "co_quan": "HĐND tỉnh Bình Thuận",
-      "nguoi_ky": "Nguyễn Hoài Anh",
-      "ngay_ban_hanh": "2021-08-17",
-      "ngay_hieu_luc": "2021-08-17",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=204091",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=204091)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "23/NQ-HĐND"
-    },
-    {
-      "key": "06-nq-hdnd",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Nghị quyết",
-      "ten_ngan": "Về chủ trương điều chỉnh, bổ sung nguồn vốn thực hiện dự án Hồ chứa nước Ka Pét, huyện Hàm T…",
-      "tom_tat": "Về chủ trương điều chỉnh, bổ sung nguồn vốn thực hiện dự án Hồ chứa nước Ka Pét, huyện Hàm Thuận Nam",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "06/nq-hdnd ve chu truong dieu chinh, bo sung nguon von thuc hien du an ho chua nuoc ka pet, huyen ham thuan nam hdnd tinh binh thuan",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/06/06bt.signed.pdf"
-      ],
-      "docid": 205976,
-      "so": "06/NQ-HĐND",
-      "trich_yeu": "Về chủ trương điều chỉnh, bổ sung nguồn vốn thực hiện dự án Hồ chứa nước Ka Pét, huyện Hàm Thuận Nam",
-      "co_quan": "HĐND tỉnh Bình Thuận",
-      "nguoi_ky": "Nguyễn Hoài Anh",
-      "ngay_ban_hanh": "2022-05-25",
-      "ngay_hieu_luc": "2022-05-25",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=205976",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=205976)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "06/NQ-HĐND"
-    },
-    {
-      "key": "2131-qd-ttg",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Kôn - Hà Thanh",
-      "tom_tat": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Kôn - Hà Thanh",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "2131/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song kon - ha thanh thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2131_qdttg_06112026-signed.signed.pdf"
-      ],
-      "docid": 220219,
-      "so": "2131/QĐ-TTg",
-      "trich_yeu": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Kôn - Hà Thanh",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Hồ Quốc Dũng",
-      "ngay_ban_hanh": "2026-11-06",
-      "ngay_hieu_luc": "2026-11-06",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220219",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220219)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "2131/QĐ-TTg"
-    },
-    {
-      "key": "2136-qd-ttg",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Ba",
-      "tom_tat": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Ba",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "2136/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song ba thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2136-qdttg.signed.pdf"
-      ],
-      "docid": 220218,
-      "so": "2136/QĐ-TTg",
-      "trich_yeu": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Ba",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Hồ Quốc Dũng",
-      "ngay_ban_hanh": "2026-11-06",
-      "ngay_hieu_luc": "2026-11-06",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220218",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220218)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "2136/QĐ-TTg"
-    },
-    {
-      "key": "2137-qd-ttg",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Trà Khúc",
-      "tom_tat": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Trà Khúc",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "2137/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song tra khuc thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2137_qdttg_06112026-signed.signed.pdf"
-      ],
-      "docid": 220233,
-      "so": "2137/QĐ-TTg",
-      "trich_yeu": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Trà Khúc",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Hồ Quốc Dũng",
-      "ngay_ban_hanh": "2026-11-06",
-      "ngay_hieu_luc": "2026-11-06",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220233",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220233)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "2137/QĐ-TTg"
-    },
-    {
-      "key": "2138-qd-ttg",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Vu Gia - Thu Bồn",
-      "tom_tat": "Ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Vu Gia - Thu Bồn",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "2138/qd-ttg ban hanh quy trinh van hanh lien ho chua tren luu vuc song vu gia - thu bon thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2138-qdttg.signed.pdf"
-      ],
-      "docid": 220217,
-      "so": "2138/QĐ-TTg",
-      "trich_yeu": "Ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Vu Gia - Thu Bồn",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Hồ Quốc Dũng",
-      "ngay_ban_hanh": "2026-11-06",
-      "ngay_hieu_luc": "2026-11-06",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220217",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220217)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "2138/QĐ-TTg"
-    },
-    {
-      "key": "2213-qd-ttg",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Cả",
-      "tom_tat": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Cả",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "2213/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song ca thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2213-ttg.signed.pdf"
-      ],
-      "docid": 220272,
-      "so": "2213/QĐ-TTg",
-      "trich_yeu": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Cả",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Hồ Quốc Dũng",
-      "ngay_ban_hanh": "2026-11-13",
-      "ngay_hieu_luc": "2026-11-13",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220272",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220272)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "2213/QĐ-TTg"
-    },
-    {
-      "key": "2214-qd-ttg",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Srêpốk",
-      "tom_tat": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Srêpốk",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "2214/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song srepok thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2214-ttg.signed.pdf"
-      ],
-      "docid": 220273,
-      "so": "2214/QĐ-TTg",
-      "trich_yeu": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Srêpốk",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Hồ Quốc Dũng",
-      "ngay_ban_hanh": "2026-11-13",
-      "ngay_hieu_luc": "2026-11-13",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220273",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220273)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "2214/QĐ-TTg"
-    },
-    {
-      "key": "2215-qd-ttg",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Hương",
-      "tom_tat": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Hương",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "2215/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song huong thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2215-ttg.signed.pdf"
-      ],
-      "docid": 220274,
-      "so": "2215/QĐ-TTg",
-      "trich_yeu": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Hương",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Hồ Quốc Dũng",
-      "ngay_ban_hanh": "2026-11-13",
-      "ngay_hieu_luc": "2026-11-13",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220274",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220274)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "2215/QĐ-TTg"
-    },
-    {
-      "key": "2217-qd-ttg",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc ban hành quy trình vận hành liên hồ chứa trên lưu vực sông Đồng Nai",
-      "tom_tat": "Về việc ban hành quy trình vận hành liên hồ chứa trên lưu vực sông Đồng Nai",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "2217/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song dong nai thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2217-ttg.signed.pdf"
-      ],
-      "docid": 220275,
-      "so": "2217/QĐ-TTg",
-      "trich_yeu": "Về việc ban hành quy trình vận hành liên hồ chứa trên lưu vực sông Đồng Nai",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Hồ Quốc Dũng",
-      "ngay_ban_hanh": "2026-11-13",
-      "ngay_hieu_luc": "2026-11-13",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220275",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220275)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "2217/QĐ-TTg"
-    },
-    {
-      "key": "2220-qd-ttg",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Mã",
-      "tom_tat": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Mã",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "2220/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song ma thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2220-ttg.signed.pdf"
-      ],
-      "docid": 220276,
-      "so": "2220/QĐ-TTg",
-      "trich_yeu": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Mã",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Hồ Quốc Dũng",
-      "ngay_ban_hanh": "2026-11-13",
-      "ngay_hieu_luc": "2026-11-13",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220276",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220276)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "2220/QĐ-TTg"
-    },
-    {
-      "key": "2224-qd-ttg",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc ban hành quy trình vận hành liên hồ chứa trên lưu vực sông Sê San",
-      "tom_tat": "Về việc ban hành quy trình vận hành liên hồ chứa trên lưu vực sông Sê San",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "2224/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song se san thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2224-ttg.signed.pdf"
-      ],
-      "docid": 220289,
-      "so": "2224/QĐ-TTg",
-      "trich_yeu": "Về việc ban hành quy trình vận hành liên hồ chứa trên lưu vực sông Sê San",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Hồ Quốc Dũng",
-      "ngay_ban_hanh": "2026-11-13",
-      "ngay_hieu_luc": "2026-11-13",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220289",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220289)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "2224/QĐ-TTg"
-    },
-    {
-      "key": "22-ct-ttg",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc tăng cường quản lý, đảm bảo an toàn đập, hồ chứa nước",
-      "tom_tat": "Về việc tăng cường quản lý, đảm bảo an toàn đập, hồ chứa nước",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "22/ct-ttg ve viec tang cuong quan ly, dam bao an toan dap, ho chua nuoc thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2018/08/22.signed.pdf"
-      ],
-      "docid": 194366,
-      "so": "22/CT-TTg",
-      "trich_yeu": "Về việc tăng cường quản lý, đảm bảo an toàn đập, hồ chứa nước",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Nguyễn Xuân Phúc",
-      "ngay_ban_hanh": "2018-08-07",
-      "ngay_hieu_luc": "2018-08-07",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=194366",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=194366)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "22/CT-TTg"
-    },
-    {
-      "key": "09-2019-tt-bct",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Thông tư",
-      "ten_ngan": "Quy định về quản lý an toàn đập, hồ chứa thủy điện",
-      "tom_tat": "Quy định về quản lý an toàn đập, hồ chứa thủy điện",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "09/2019/tt-bct quy dinh ve quan ly an toan dap, ho chua thuy dien bo cong thuong",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2019/08/09-bct.signed.pdf"
-      ],
-      "docid": 197643,
-      "so": "09/2019/TT-BCT",
-      "trich_yeu": "Quy định về quản lý an toàn đập, hồ chứa thủy điện",
-      "co_quan": "Bộ Công thương",
-      "nguoi_ky": "Trần Tuấn Anh",
-      "ngay_ban_hanh": "2019-07-08",
-      "ngay_hieu_luc": "2019-08-21",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=197643",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=197643)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "09/2019/TT-BCT"
-    },
-    {
-      "key": "36-kl-tw",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về bảo đảm an ninh nguồn nước và an toàn đập, hồ chứa nước đến năm 2030, tầm nhìn đến năm 20…",
-      "tom_tat": "Về bảo đảm an ninh nguồn nước và an toàn đập, hồ chứa nước đến năm 2030, tầm nhìn đến năm 2045",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "36/kl/tw ve bao dam an ninh nguon nuoc va an toan dap, ho chua nuoc den nam 2030, tam nhin den nam 2045 ban chap hanh trung uong",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/06/36-kl-tu.signed.pdf"
-      ],
-      "docid": 206065,
-      "so": "36/KL/TW",
-      "trich_yeu": "Về bảo đảm an ninh nguồn nước và an toàn đập, hồ chứa nước đến năm 2030, tầm nhìn đến năm 2045",
-      "co_quan": "Ban Chấp hành Trung ương",
-      "nguoi_ky": "Võ Văn Thưởng",
-      "ngay_ban_hanh": "2022-06-23",
-      "ngay_hieu_luc": "2022-06-23",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=206065",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=206065)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "36/KL/TW"
-    },
-    {
-      "key": "1595-qd-ttg",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Ban hành Kế hoạch hành động thực hiện Kết luận số 36-KL/TW ngày 23 tháng 6 năm 2022 của Bộ C…",
-      "tom_tat": "Ban hành Kế hoạch hành động thực hiện Kết luận số 36-KL/TW ngày 23 tháng 6 năm 2022 của Bộ Chính trị về bảo đảm an ninh nguồn nước và an toàn đập, hồ chứa nước đến năm 2030, tầm nhìn đến năm 2045",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "1595/qd-ttg ban hanh ke hoach hanh dong thuc hien ket luan so 36-kl/tw ngay 23 thang 6 nam 2022 cua bo chinh tri ve bao dam an ninh nguon nuoc va an toan dap, ho chua nuoc den nam 2030, tam nhin den nam 2045 thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/12/1595-ttg.signed.pdf"
-      ],
-      "docid": 207050,
-      "so": "1595/QĐ-TTg",
-      "trich_yeu": "Ban hành Kế hoạch hành động thực hiện Kết luận số 36-KL/TW ngày 23 tháng 6 năm 2022 của Bộ Chính trị về bảo đảm an ninh nguồn nước và an toàn đập, hồ chứa nước đến năm 2030, tầm nhìn đến năm 2045",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Vũ Đức Đam",
-      "ngay_ban_hanh": "2022-12-23",
-      "ngay_hieu_luc": "2022-12-23",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=207050",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=207050)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "1595/QĐ-TTg"
-    },
-    {
-      "key": "12-2026-nq-cp",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Nghị quyết",
-      "ten_ngan": "Về thực hiện một số giải pháp cấp bách trong quản lý an toàn đập, hồ chứa nước",
-      "tom_tat": "Về thực hiện một số giải pháp cấp bách trong quản lý an toàn đập, hồ chứa nước",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "12/2026/nq-cp ve thuc hien mot so giai phap cap bach trong quan ly an toan dap, ho chua nuoc chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/12-nqcp.signed.pdf"
-      ],
-      "docid": 217512,
-      "so": "12/2026/NQ-CP",
-      "trich_yeu": "Về thực hiện một số giải pháp cấp bách trong quản lý an toàn đập, hồ chứa nước",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Trần Hồng Hà",
-      "ngay_ban_hanh": "2026-03-31",
-      "ngay_hieu_luc": "2026-03-31",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217512",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217512)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "12/2026/NQ-CP"
     },
     {
       "key": "2388-qd-ttg",
@@ -2090,183 +303,6 @@ window.HANDBOOK_MASTER = {
         {
           "so": "33/QĐ-TTg",
           "ten": "các Quyết định của Thủ tướng Chính phủ: số 33/QĐ-TTg ngày 07 tháng 01 năm 2020 phê duyệt Chiến lược thủy lợi Việt Nam đến năm 2030, tầm nhìn đến năm 2045"
-        }
-      ]
-    },
-    {
-      "key": "200-2025-nd-cp",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Nghị định",
-      "ten_ngan": "Quy định chi tiết một số điều của Luật Phòng thủ dân sự",
-      "tom_tat": "Quy định chi tiết một số điều của Luật Phòng thủ dân sự",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "200/2025/nd-cp quy dinh chi tiet mot so dieu cua luat phong thu dan su chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/200-ndcp.signed.pdf"
-      ],
-      "docid": 214504,
-      "so": "200/2025/NĐ-CP",
-      "trich_yeu": "Quy định chi tiết một số điều của Luật Phòng thủ dân sự",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Nguyễn Hòa Bình",
-      "ngay_ban_hanh": "2025-07-09",
-      "ngay_hieu_luc": "2025-08-23",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214504",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214504)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "200/2025/NĐ-CP"
-    },
-    {
-      "key": "40-2026-nd-cp",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Nghị định",
-      "ten_ngan": "Quy định chi tiết một số điều của Luật Thủy lợi",
-      "tom_tat": "Quy định chi tiết một số điều của Luật Thủy lợi",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "40/2026/nd-cp quy dinh chi tiet mot so dieu cua luat thuy loi chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [
-        {
-          "loai": "sua_doi",
-          "doi_tuong": "nd-67-2018-nd-cp",
-          "can_cu": "Quy định chi tiết Luật Thủy lợi (cập nhật NĐ 67/2018 & NĐ 40/2023)"
-        },
-        {
-          "loai": "sua_doi",
-          "doi_tuong": "nd-114-2018-nd-cp",
-          "can_cu": "Sửa đổi, bổ sung quy định an toàn đập, hồ chứa nước"
-        }
-      ],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/40-ndcp.signed.pdf"
-      ],
-      "docid": 216761,
-      "so": "40/2026/NĐ-CP",
-      "trich_yeu": "Quy định chi tiết một số điều của Luật Thủy lợi",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Trần Hồng Hà",
-      "ngay_ban_hanh": "2026-01-25",
-      "ngay_hieu_luc": "2026-01-25",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216761",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216761)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "40/2026/NĐ-CP",
-      "van_ban_can_cu": [
-        {
-          "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
-        },
-        {
-          "so": "08/2017/QH14",
-          "ten": "Luật Thủy lợi số 08/2017/QH14",
-          "key": "luat-08-2017-qh14"
-        },
-        {
-          "so": "146/2025/QH15",
-          "ten": "Luật số 146/2025/QH15 sửa đổi, bổ sung các Luật nông nghiệp và môi trường"
-        },
-        {
-          "so": "67/2018/NĐ-CP",
-          "ten": "Nghị định 67/2018/NĐ-CP quy định chi tiết Luật Thủy lợi",
-          "key": "nd-67-2018-nd-cp"
-        },
-        {
-          "so": "40/2023/NĐ-CP",
-          "ten": "Nghị định 40/2023/NĐ-CP sửa đổi, bổ sung NĐ 67/2018/NĐ-CP",
-          "key": "nd-40-2023-nd-cp"
-        }
-      ]
-    },
-    {
-      "key": "402-2026-nd-cp",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Nghị định",
-      "ten_ngan": "Sửa đổi, bổ sung một số điều của Nghị định số 114/2018/NĐ-CP ngày 04 tháng 9 năm 2018 của Ch…",
-      "tom_tat": "Sửa đổi, bổ sung một số điều của Nghị định số 114/2018/NĐ-CP ngày 04 tháng 9 năm 2018 của Chính phủ về quản lý an toàn đập, hồ chứa nước",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "402/2026/nd-cp sua doi, bo sung mot so dieu cua nghi dinh so 114/2018/nd-cp ngay 04 thang 9 nam 2018 cua chinh phu ve quan ly an toan dap, ho chua nuoc chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [
-        {
-          "loai": "sua_doi",
-          "doi_tuong": "nd-114-2018-nd-cp",
-          "can_cu": "Sửa đổi, bổ sung một số điều NĐ 114/2018/NĐ-CP (hiệu lực 20/12/2026)"
-        }
-      ],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/402_2026_ndcp_06112026_3-signed.signed.pdf",
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/402_2026_ndcp_06112026_5-signed.pdf"
-      ],
-      "docid": 220216,
-      "so": "402/2026/NĐ-CP",
-      "trich_yeu": "Sửa đổi, bổ sung một số điều của Nghị định số 114/2018/NĐ-CP ngày 04 tháng 9 năm 2018 của Chính phủ về quản lý an toàn đập, hồ chứa nước",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Hồ Quốc Dũng",
-      "ngay_ban_hanh": "2026-11-06",
-      "ngay_hieu_luc": "2026-12-20",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220216",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220216)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [
-        {
-          "key": "118-2026-vbhn-nd-bnnmt",
-          "so": "118/2026/VBHN-NĐ-BNNMT"
-        }
-      ],
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "402/2026/NĐ-CP",
-      "van_ban_can_cu": [
-        {
-          "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
-        },
-        {
-          "so": "08/2017/QH14",
-          "ten": "Luật Thủy lợi số 08/2017/QH14 (đã sửa đổi, bổ sung)",
-          "key": "luat-08-2017-qh14"
-        },
-        {
-          "so": "114/2018/NĐ-CP",
-          "ten": "Nghị định 114/2018/NĐ-CP về quản lý an toàn đập, hồ chứa nước",
-          "key": "nd-114-2018-nd-cp"
-        },
-        {
-          "so": "28/2023/QH15",
-          "ten": "Luật Tài nguyên nước số 28/2023/QH15",
-          "key": "luat-28-2023-qh15"
         }
       ]
     },
@@ -2375,615 +411,593 @@ window.HANDBOOK_MASTER = {
       ]
     },
     {
-      "key": "20-2024-qd-ubnd",
-      "pillar": "dat-dai",
-      "group": "dd-dangky",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Sửa đổi, bổ sung Điều 2 Quyết định số 13/2018/QĐ-UBND ngày 06 tháng 7 năm 2018 của Ủy ban nh…",
-      "tom_tat": "Sửa đổi, bổ sung Điều 2 Quyết định số 13/2018/QĐ-UBND ngày 06 tháng 7 năm 2018 của Ủy ban nhân dân tỉnh Phú Thọ về việc ban hành bộ đơn giá Đo đạc lập bản đồ địa chính, đăng ký đất đai, tài sản gắn liền với đất, lập hồ sơ địa chính, cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khắc gắn liền với đất trên địa bàn tỉnh Phú Thọ",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "20/2024/qd-ubnd sua doi, bo sung dieu 2 quyet dinh so 13/2018/qd-ubnd ngay 06 thang 7 nam 2018 cua uy ban nhan dan tinh phu tho ve viec ban hanh bo don gia do dac lap ban do dia chinh, dang ky dat dai, tai san gan lien voi dat, lap ho so dia chinh, cap giay chung nhan quyen su dung dat, quyen so huu nha o va tai san khac gan lien voi dat tren dia ban tinh phu tho ubnd tinh phu tho",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/8/20-pt.signed.pdf"
-      ],
-      "docid": 211013,
-      "so": "20/2024/QĐ-UBND",
-      "trich_yeu": "Sửa đổi, bổ sung Điều 2 Quyết định số 13/2018/QĐ-UBND ngày 06 tháng 7 năm 2018 của Ủy ban nhân dân tỉnh Phú Thọ về việc ban hành bộ đơn giá Đo đạc lập bản đồ địa chính, đăng ký đất đai, tài sản gắn liền với đất, lập hồ sơ địa chính, cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khắc gắn liền với đất trên địa bàn tỉnh Phú Thọ",
-      "co_quan": "UBND Tỉnh Phú Thọ",
-      "nguoi_ky": "Phan Trọng Tấn",
-      "ngay_ban_hanh": "2024-08-26",
-      "ngay_hieu_luc": "2024-09-05",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=211013",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=211013)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "20/2024/QĐ-UBND"
-    },
-    {
-      "key": "41-2025-qd-ubnd",
-      "pillar": "dat-dai",
-      "group": "dd-dangky",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Ban hành định mức kinh tế - kỹ thuật đăng ký đất đai, cấp Giấy chứng nhận quyền sử dụng đất,…",
-      "tom_tat": "Ban hành định mức kinh tế - kỹ thuật đăng ký đất đai, cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất trên địa bàn tỉnh Bến Tre",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "41/2025/qd-ubnd ban hanh dinh muc kinh te - ky thuat dang ky dat dai, cap giay chung nhan quyen su dung dat, quyen so huu tai san gan lien voi dat tren dia ban tinh ben tre ubnd tinh ben tre",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/vanbangoc_41.signed.pdf"
-      ],
-      "docid": 214080,
-      "so": "41/2025/QĐ-UBND",
-      "trich_yeu": "Ban hành định mức kinh tế - kỹ thuật đăng ký đất đai, cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất trên địa bàn tỉnh Bến Tre",
-      "co_quan": "UBND Tỉnh Bến Tre",
-      "nguoi_ky": "Trần Ngọc Tam",
-      "ngay_ban_hanh": "2025-06-10",
-      "ngay_hieu_luc": "2025-06-10",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214080",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214080)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "41/2025/QĐ-UBND"
-    },
-    {
-      "key": "5045-vpcp-cn",
-      "pillar": "dat-dai",
-      "group": "dd-thuhoi",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "V/v xử lý lý đối với diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án th…",
-      "tom_tat": "V/v xử lý lý đối với diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án thu hồi đất CHKQT Long Thành",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "5045/vpcp-cn v/v xu ly ly doi voi dien tich dat phan khu iii - khu dan cu, tai dinh cu binh son, du an thu hoi dat chkqt long thanh van phong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/5045-cn.signed.pdf"
-      ],
-      "docid": 213864,
-      "so": "5045/VPCP-CN",
-      "trich_yeu": "V/v xử lý lý đối với diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án thu hồi đất CHKQT Long Thành",
-      "co_quan": "Văn phòng Chính phủ",
-      "nguoi_ky": "Phạm Mạnh Cường",
-      "ngay_ban_hanh": "2025-06-09",
-      "ngay_hieu_luc": "2025-06-09",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213864",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213864)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "5045/VPCP-CN"
-    },
-    {
-      "key": "50-2025-qd-ubnd",
-      "pillar": "dat-dai",
-      "group": "dd-thuhoi",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Sửa đổi, bổ sung một số điều của Quy định ban hành kèm theo Quyết định số 44/2024/QĐ-UBND ng…",
-      "tom_tat": "Sửa đổi, bổ sung một số điều của Quy định ban hành kèm theo Quyết định số 44/2024/QĐ-UBND ngày 23/10/2024 của UBND tỉnh ban hành Quy định về bồi thường, hỗ trợ, tái định cư khi Nhà nước thu hồi đất trên địa bàn tỉnh Bến Tre",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "50/2025/qd-ubnd sua doi, bo sung mot so dieu cua quy dinh ban hanh kem theo quyet dinh so 44/2024/qd-ubnd ngay 23/10/2024 cua ubnd tinh ban hanh quy dinh ve boi thuong, ho tro, tai dinh cu khi nha nuoc thu hoi dat tren dia ban tinh ben tre ubnd tinh ben tre",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/qd-50_26062025025435.pdf"
-      ],
-      "docid": 214320,
-      "so": "50/2025/QĐ-UBND",
-      "trich_yeu": "Sửa đổi, bổ sung một số điều của Quy định ban hành kèm theo Quyết định số 44/2024/QĐ-UBND ngày 23/10/2024 của UBND tỉnh ban hành Quy định về bồi thường, hỗ trợ, tái định cư khi Nhà nước thu hồi đất trên địa bàn tỉnh Bến Tre",
-      "co_quan": "UBND Tỉnh Bến Tre",
-      "nguoi_ky": "Trần Ngọc Tam",
-      "ngay_ban_hanh": "2025-06-25",
-      "ngay_hieu_luc": "2025-06-25",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214320",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214320)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "50/2025/QĐ-UBND",
-      "van_ban_can_cu": [
-        {
-          "so": "",
-          "ten": "Luật tổ chức chính quyền địa phương ngày 16 tháng 6 năm 2025"
-        },
-        {
-          "so": "",
-          "ten": "Luật Ban hành văn bản quy phạm pháp luật ngày 19 tháng 02 năm 2025"
-        },
-        {
-          "so": "31/2024/QH15",
-          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
-          "key": "luat-31-2024-qh15"
-        },
-        {
-          "so": "31/2024/QH15",
-          "ten": "Luật sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024",
-          "key": "luat-31-2024-qh15"
-        },
-        {
-          "so": "27/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (27/2023/QH15)"
-        },
-        {
-          "so": "29/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (29/2023/QH15)"
-        },
-        {
-          "so": "32/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (32/2024/QH15)"
-        },
-        {
-          "so": "",
-          "ten": "Luật Điện lực ngày 30 tháng 11 năm 2024"
-        },
-        {
-          "so": "102/2024/NĐ-CP",
-          "ten": "Nghị định số 102/2024/NĐ-CP ngày 30 tháng 7 năm 2024 của Chính phủ về quy định chi tiết thi hành một số điều của Luật Đất đai",
-          "key": "nd-102-2024"
-        },
-        {
-          "so": "88/2024/NĐ-CP",
-          "ten": "Nghị định số 88/2024/NĐ-CP ngày 15 tháng 7 năm 2024 của Chính phủ quy định về bồi thường, hỗ trợ, tái định cư khi Nhà nước thu hồi đất",
-          "key": "nd-88-2024"
-        },
-        {
-          "so": "62/2025/NĐ-CP",
-          "ten": "Nghị định số 62/2025/NĐ-CP ngày 04 tháng 3 năm 2025 của Chính phủ quy định chi tiết thi hành Luật Điện lực về bảo vệ công trình điện lực và an toàn trong lĩnh vực điện lực"
-        },
-        {
-          "so": "151/2025/NĐ-CP",
-          "ten": "Nghị định số 151/2025/NĐ-CP ngày 12 tháng 6 năm 2025 của Chính phủ quy định về phân định thẩm quyền của chính quyền địa phương 02 cấp, phẩn quyền, phân cấp trong lĩnh vực đất đai",
-          "key": "nd-151-2025"
-        },
-        {
-          "so": "12/2024/QĐ-TTg",
-          "ten": "Quyết định số 12/2024/QĐ-TTg ngày 31 tháng 7 năm 2024 của Thủ tướng Chính phủ về cơ chế, chính sách giải quyết việc làm và đào tạo nghề cho người có đất thu hồi"
-        }
-      ]
-    },
-    {
-      "key": "777-ttg-nn",
-      "pillar": "dat-dai",
-      "group": "dd-thuhoi",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "V/v thu hồi đất an ninh trên địa bàn thành phố Đà Nẵng",
-      "tom_tat": "V/v thu hồi đất an ninh trên địa bàn thành phố Đà Nẵng",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "777/ttg-nn v/v thu hoi dat an ninh tren dia ban thanh pho da nang thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/777nn.signed.pdf"
-      ],
-      "docid": 214297,
-      "so": "777/TTg-NN",
-      "trich_yeu": "V/v thu hồi đất an ninh trên địa bàn thành phố Đà Nẵng",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Trần Hồng Hà",
-      "ngay_ban_hanh": "2025-06-28",
-      "ngay_hieu_luc": "2025-06-28",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214297",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214297)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "777/TTg-NN"
-    },
-    {
-      "key": "1025-qd-ubnd",
-      "pillar": "dat-dai",
-      "group": "dd-taichinh",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Ban hành Bảng giá đất giai đoạn 2020 - 2024 tỉnh Bắc Giang",
-      "tom_tat": "Ban hành Bảng giá đất giai đoạn 2020 - 2024 tỉnh Bắc Giang",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "1025/qd-ubnd ban hanh bang gia dat giai doan 2020 - 2024 tinh bac giang ubnd tinh bac giang",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/03/1025.signed.pdf"
-      ],
-      "docid": 199501,
-      "so": "1025/QĐ-UBND",
-      "trich_yeu": "Ban hành Bảng giá đất giai đoạn 2020 - 2024 tỉnh Bắc Giang",
-      "co_quan": "UBND Tỉnh Bắc Giang",
-      "nguoi_ky": "Lại Thanh Sơn",
-      "ngay_ban_hanh": "2019-12-30",
-      "ngay_hieu_luc": "2019-12-30",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=199501",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=199501)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "1025/QĐ-UBND"
-    },
-    {
-      "key": "03-2020-qd-ubnd",
-      "pillar": "dat-dai",
-      "group": "dd-taichinh",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Ban hành Quy định Bảng giá đất giai đoạn 2020 - 2024 trên địa bàn tỉnh Kiên Giang",
-      "tom_tat": "Ban hành Quy định Bảng giá đất giai đoạn 2020 - 2024 trên địa bàn tỉnh Kiên Giang",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "03/2020/qd-ubnd ban hanh quy dinh bang gia dat giai doan 2020 - 2024 tren dia ban tinh kien giang ubnd tinh kien giang",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/02/03kg.signed.pdf"
-      ],
-      "docid": 199168,
-      "so": "03/2020/QĐ-UBND",
-      "trich_yeu": "Ban hành Quy định Bảng giá đất giai đoạn 2020 - 2024 trên địa bàn tỉnh Kiên Giang",
-      "co_quan": "UBND Tỉnh Kiên Giang",
-      "nguoi_ky": "Phạm Vũ Hồng",
-      "ngay_ban_hanh": "2020-01-13",
-      "ngay_hieu_luc": "2020-01-13",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=199168",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=199168)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "03/2020/QĐ-UBND"
-    },
-    {
-      "key": "12-2020-qd-ubnd",
-      "pillar": "dat-dai",
-      "group": "dd-taichinh",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "V/v ban hành Quy định Bảng giá đất giai đoạn năm 2020-2024 trên địa bàn tỉnh Hà Nam",
-      "tom_tat": "V/v ban hành Quy định Bảng giá đất giai đoạn năm 2020-2024 trên địa bàn tỉnh Hà Nam",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "12/2020/qd-ubnd v/v ban hanh quy dinh bang gia dat giai doan nam 2020-2024 tren dia ban tinh ha nam ubnd tinh ha nam",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/07/12hnam.signed.pdf"
-      ],
-      "docid": 200424,
-      "so": "12/2020/QĐ-UBND",
-      "trich_yeu": "V/v ban hành Quy định Bảng giá đất giai đoạn năm 2020-2024 trên địa bàn tỉnh Hà Nam",
-      "co_quan": "UBND Tỉnh Hà Nam",
-      "nguoi_ky": "Nguyễn Xuân Đông",
-      "ngay_ban_hanh": "2020-05-20",
-      "ngay_hieu_luc": "2020-05-20",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=200424",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=200424)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "12/2020/QĐ-UBND"
-    },
-    {
-      "key": "1020-qd-ttg",
-      "pillar": "dat-dai",
-      "group": "dd-sohuu",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Ban hành Kế hoạch triển khai thi hành Nghị quyết số 29/2026/QH16 ngày 24 tháng 4 năm 2026 củ…",
-      "tom_tat": "Ban hành Kế hoạch triển khai thi hành Nghị quyết số 29/2026/QH16 ngày 24 tháng 4 năm 2026 của Quốc hội về cơ chế, chính sách đặc thù để xử lý vi phạm pháp luật về đất đai của tổ chức, cá nhân xảy ra trước khi Luật Đất đai năm 2024 có hiệu lực và tháo gỡ khó khăn, vướng mắc cho các dự án tồn đọng, kéo dài",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "1020/qd-ttg ban hanh ke hoach trien khai thi hanh nghi quyet so 29/2026/qh16 ngay 24 thang 4 nam 2026 cua quoc hoi ve co che, chinh sach dac thu de xu ly vi pham phap luat ve dat dai cua to chuc, ca nhan xay ra truoc khi luat dat dai nam 2024 co hieu luc va thao go kho khan, vuong mac cho cac du an ton dong, keo dai thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/1020-ttg.signed.pdf"
-      ],
-      "docid": 218382,
-      "so": "1020/QĐ-TTg",
-      "trich_yeu": "Ban hành Kế hoạch triển khai thi hành Nghị quyết số 29/2026/QH16 ngày 24 tháng 4 năm 2026 của Quốc hội về cơ chế, chính sách đặc thù để xử lý vi phạm pháp luật về đất đai của tổ chức, cá nhân xảy ra trước khi Luật Đất đai năm 2024 có hiệu lực và tháo gỡ khó khăn, vướng mắc cho các dự án tồn đọng, kéo dài",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Nguyễn Văn Thắng",
-      "ngay_ban_hanh": "2026-06-09",
-      "ngay_hieu_luc": "2026-06-09",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=218382",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=218382)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "1020/QĐ-TTg"
-    },
-    {
-      "key": "161-nq-cp",
-      "pillar": "dat-dai",
-      "group": "dd-dangky",
-      "loai": "Nghị quyết",
-      "ten_ngan": "Về việc bãi bỏ các quy định có liên quan đến việc dành tối thiểu 10% số thu ngân sách từ đất…",
-      "tom_tat": "Về việc bãi bỏ các quy định có liên quan đến việc dành tối thiểu 10% số thu ngân sách từ đất đai để thực hiện công tác đo đạc, đăng ký đất đai, cấp Giấy chứng nhận, xây dựng cơ sở dữ liệu đất đai và đăng ký biến động, chỉnh lý hồ sơ địa chính",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "161/nq-cp ve viec bai bo cac quy dinh co lien quan den viec danh toi thieu 10% so thu ngan sach tu dat dai de thuc hien cong tac do dac, dang ky dat dai, cap giay chung nhan, xay dung co so du lieu dat dai va dang ky bien dong, chinh ly ho so dia chinh chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/161-nqcp.signed.pdf"
-      ],
-      "docid": 218538,
-      "so": "161/NQ-CP",
-      "trich_yeu": "Về việc bãi bỏ các quy định có liên quan đến việc dành tối thiểu 10% số thu ngân sách từ đất đai để thực hiện công tác đo đạc, đăng ký đất đai, cấp Giấy chứng nhận, xây dựng cơ sở dữ liệu đất đai và đăng ký biến động, chỉnh lý hồ sơ địa chính",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Nguyễn Văn Thắng",
-      "ngay_ban_hanh": "2026-06-22",
-      "ngay_hieu_luc": "2026-06-22",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=218538",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=218538)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "161/NQ-CP"
-    },
-    {
-      "key": "43-vbhn-bnnmt",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "Hướng dẫn tuần tra, canh gác bảo vệ đê điều trong mùa lũ",
-      "tom_tat": "Hướng dẫn tuần tra, canh gác bảo vệ đê điều trong mùa lũ",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "43/vbhn-bnnmt huong dan tuan tra, canh gac bao ve de dieu trong mua lu bo nong nghiep va moi truong",
-      "is_consolidated": true,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/43-vbhn-bnnmt.pdf"
-      ],
-      "docid": 217542,
-      "so": "43/VBHN-BNNMT",
-      "trich_yeu": "Hướng dẫn tuần tra, canh gác bảo vệ đê điều trong mùa lũ",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2026-04-03",
-      "ngay_hieu_luc": "2026-04-03",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217542",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217542)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "43/VBHN-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "",
-          "ten": "Luật Đê điều ngày 29 tháng 11 năm 2006"
-        },
-        {
-          "so": "",
-          "ten": "Pháp lệnh Phòng, chống lụt, bão ngày 20 tháng 3 năm 1993 và Pháp lệnh sửa đổi, bổ sung một số điều của Pháp lệnh Phòng, chống lụt, bão ngày 24 tháng 8 năm 2000"
-        },
-        {
-          "so": "113/2007/NĐ-CP",
-          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
-        }
-      ]
-    },
-    {
-      "key": "44-vbhn-bnnmt",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "Hướng dẫn quy trình duy tu, bảo dưỡng đê điều và xử lý khẩn cấp (cấp bách) sự cố đê điều",
-      "tom_tat": "Hướng dẫn quy trình duy tu, bảo dưỡng đê điều và xử lý khẩn cấp (cấp bách) sự cố đê điều",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "44/vbhn-bnnmt huong dan quy trinh duy tu, bao duong de dieu va xu ly khan cap (cap bach) su co de dieu bo nong nghiep va moi truong",
-      "is_consolidated": true,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/44-vbhn-bnnmt.pdf"
-      ],
-      "docid": 217543,
-      "so": "44/VBHN-BNNMT",
-      "trich_yeu": "Hướng dẫn quy trình duy tu, bảo dưỡng đê điều và xử lý khẩn cấp (cấp bách) sự cố đê điều",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2026-04-03",
-      "ngay_hieu_luc": "2026-04-03",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217543",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217543)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "44/VBHN-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "105/2022/NĐ-CP",
-          "ten": "Nghị định số 105/2022/NĐ-CP ngày 22 tháng 12 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Phát triển nông thôn"
-        },
-        {
-          "so": "",
-          "ten": "Luật Đê điều ngày 29 tháng 11 năm 2006"
-        },
-        {
-          "so": "113/2007/NĐ-CP",
-          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
-        },
-        {
-          "so": "66/2021/NĐ-CP",
-          "ten": "Nghị định số 66/2021/NĐ-CP ngày 06 tháng 7 năm 2021 của Chính phủ quy định chi tiết thi hành một số điều của Luật Phòng, chống thiên tai và Luật sửa đổi, bổ sung một số điều của Lu"
-        }
-      ]
-    },
-    {
-      "key": "16-2026-tt-byt",
+      "key": "vb-220387",
       "pillar": "thuy-loi",
       "group": "tl-tuoitieu",
       "loai": "Thông tư",
-      "ten_ngan": "Quy định thực hiện chương trình hỗ trợ thuốc miễn phí cho cơ sở khám bệnh, chữa bệnh để điều…",
-      "tom_tat": "Quy định thực hiện chương trình hỗ trợ thuốc miễn phí cho cơ sở khám bệnh, chữa bệnh để điều trị cho người bệnh",
+      "ten_ngan": "Quy định kỹ thuật và định mức kinh tế - kỹ thuật cho một số hoạt động điều tra cơ bản về đê …",
+      "tom_tat": "Quy định kỹ thuật và định mức kinh tế - kỹ thuật cho một số hoạt động điều tra cơ bản về đê điều và phòng, chống thiên tai",
       "ghi_chu": "",
       "chuyen_tiep": "",
-      "tu_khoa": "16/2026/tt-byt quy dinh thuc hien chuong trinh ho tro thuoc mien phi cho co so kham benh, chua benh de dieu tri cho nguoi benh bo y te",
+      "tu_khoa": " quy dinh ky thuat va dinh muc kinh te - ky thuat cho mot so hoat dong dieu tra co ban ve de dieu va phong, chong thien tai bo nong nghiep va moi truong",
       "is_consolidated": false,
       "is_new_2026": true,
       "is_new_added_to_site": true,
       "quan_he": [],
       "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/16-byt.pdf",
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/16-byt-1.pdf",
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/16-byt-2.pdf"
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/58-bnnmt.signed.pdf"
       ],
-      "docid": 218260,
-      "so": "16/2026/TT-BYT",
-      "trich_yeu": "Quy định thực hiện chương trình hỗ trợ thuốc miễn phí cho cơ sở khám bệnh, chữa bệnh để điều trị cho người bệnh",
-      "co_quan": "Bộ Y tế",
-      "nguoi_ky": "Vũ Mạnh Hà",
-      "ngay_ban_hanh": "2026-05-25",
-      "ngay_hieu_luc": "2026-07-10",
+      "docid": 220387,
+      "so": "58/2026/TT-BNNMT",
+      "trich_yeu": "Quy định kỹ thuật và định mức kinh tế - kỹ thuật cho một số hoạt động điều tra cơ bản về đê điều và phòng, chống thiên tai",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2026-11-27",
+      "ngay_hieu_luc": "2027-03-01",
       "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=218260",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220387",
       "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=218260)",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220387)",
       "bi_sua_doi_boi": [],
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "16/2026/TT-BYT",
+      "search_q": "58/2026/TT-BNNMT",
       "van_ban_can_cu": [
         {
-          "so": "105/2016/QH13",
-          "ten": "Luật Dược số 105/2016/QH13"
+          "so": "79/2006/QH11",
+          "ten": "Luật Đê điều số 79/2006/QH11",
+          "key": "luat-79-2006-qh11"
         },
         {
-          "so": "44/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (44/2024/QH15)"
+          "so": "15/2008/QH12",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (15/2008/QH12)"
         },
         {
-          "so": "42/2025/NĐ-CP",
-          "ten": "Nghị định số 42/2025/NĐ-CP quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Y tế"
+          "so": "35/2018/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (35/2018/QH14)"
+        },
+        {
+          "so": "60/2020/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (60/2020/QH14)"
+        },
+        {
+          "so": "18/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (18/2023/QH15)"
+        },
+        {
+          "so": "47/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (47/2024/QH15)"
+        },
+        {
+          "so": "84/2025/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (84/2025/QH15)"
+        },
+        {
+          "so": "146/2025/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (146/2025/QH15)"
+        },
+        {
+          "so": "21/2026/QH16",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (21/2026/QH16)"
+        },
+        {
+          "so": "33/2013/QH13",
+          "ten": "Luật Phòng, chống thiên tai số 33/2013/QH13"
+        },
+        {
+          "so": "55/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (55/2024/QH15)"
+        },
+        {
+          "so": "355/2026/NĐ-CP",
+          "ten": "Nghị định số 355/2026/NĐ-CP của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        },
+        {
+          "so": "66/2021/NĐ-CP",
+          "ten": "Nghị định số 66/2021/NĐ-CP của Chính phủ quy định chi tiết thi hành một số điều của Luật Phòng, chống thiên tai và Luật sửa đổi, bổ sung một số điều của Luật Phòng, chống thiên tai"
+        },
+        {
+          "so": "200/2025/NĐ-CP",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (200/2025/NĐ-CP)",
+          "key": "200-2025-nd-cp"
+        },
+        {
+          "so": "53/2026/NĐ-CP",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (53/2026/NĐ-CP)"
+        },
+        {
+          "so": "113/2007/NĐ-CP",
+          "ten": "Nghị định số 113/2007/NĐ-CP của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
         }
       ]
     },
     {
-      "key": "94-vbhn-vpqh",
+      "key": "luat-47-2026-qh16",
+      "pillar": "dat-dai",
+      "group": "dd-taichinh",
+      "loai": "Luật",
+      "ten_ngan": "Luật Đất đai 2026 (Luật số 47/2026/QH16 — 13 Chương, 112 Điều)",
+      "tom_tat": "Đạo luật tinh gọn 13 chương, 112 điều. Ba mốc hiệu lực (Điều 109): 01/01/2027 (Điều 108 sửa Luật Công chứng); 01/07/2027 (hiệu lực chung); 01/01/2028 (bảng giá đất và hệ số điều chỉnh giá đất mới). Điều 54 khoản 4–5 (2 trường hợp chuyển sang đất ở không phải xin phép/nộp TSDĐ — KHÔNG áp dụng cho đất lâm nghiệp/đất lúa); Điều 83–84 (chế độ sử dụng đất, đất nông lâm trường); Điều 110–112 (chuyển tiếp hồ sơ, tài chính, giá đất).",
+      "ghi_chu": "",
+      "chuyen_tiep": "Điều 109–112: Mọi hồ sơ phát sinh trước 01/07/2027 tiếp tục áp dụng Luật Đất đai 31/2024/QH15, NQ 254/2025/QH15 và quy định chuyển tiếp.",
+      "tu_khoa": "47/2026/qh16 luật đất đai 2026 01/07/2027 01/01/2028 điều 54 điều 83 84 điều 109 110 111 112",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": false,
+      "quan_he": [
+        {
+          "loai": "thay_the",
+          "doi_tuong": "luat-31-2024-qh15",
+          "can_cu": "Điều 109 Luật Đất đai 47/2026/QH16 (hiệu lực chung 01/07/2027)"
+        }
+      ],
+      "files": [
+        {
+          "label": "Toàn văn ký số Luật Đất đai 47/2026/QH16",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat47datdaiqh16.signed.pdf"
+        }
+      ],
+      "docid": 220660,
+      "so": "47/2026/QH16 (Luật Đất đai 2026)",
+      "trich_yeu": "Luật Đất đai năm 2026 (13 Chương, 112 Điều — Quốc hội khóa XVI thông qua ngày 21/11/2026 tại Kỳ họp thứ 2)",
+      "co_quan": "Quốc hội khóa XVI",
+      "nguoi_ky": null,
+      "ngay_ban_hanh": "2026-11-21",
+      "ngay_hieu_luc": "2027-07-01",
+      "het_hieu_luc": null,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220660",
+      "xac_minh": "chinh_thuc_pdf_goc",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220660 · PDF ký số)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "47/2026/qh16 (luat dat dai 2026) luat dat dai 2026 (luat so 47/2026/qh16 — 13 chuong, 112 dieu) luat dat dai nam 2026 (13 chuong, 112 dieu — quoc hoi khoa xvi thong qua ngay 21/11/2026 tai ky hop thu 2) dao luat tinh gon 13 chuong, 112 dieu. ba moc hieu luc (dieu 109): 01/01/2027 (dieu 108 sua luat cong chung); 01/07/2027 (hieu luc chung); 01/01/2028 (bang gia dat va he so dieu chinh gia dat moi). dieu 54 khoan 4–5 (2 truong hop chuyen sang dat o khong phai xin phep/nop tsdd — khong ap dung cho dat lam nghiep/dat lua); dieu 83–84 (che do su dung dat, dat nong lam truong); dieu 110–112 (chuyen tiep ho so, tai chinh, gia dat). 47/2026/qh16 luat dat dai 2026 01/07/2027 01/01/2028 dieu 54 dieu 83 84 dieu 109 110 111 112 quoc hoi khoa xvi dieu 109–112: moi ho so phat sinh truoc 01/07/2027 tiep tuc ap dung luat dat dai 31/2024/qh15, nq 254/2025/qh15 va quy dinh chuyen tiep. luat",
+      "van_ban_can_cu": [
+        {
+          "so": "Hiến pháp 2013",
+          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam (sửa đổi năm 2025)"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Kế thừa & thay thế Luật Đất đai số 31/2024/QH15",
+          "key": "luat-31-2024-qh15"
+        }
+      ]
+    },
+    {
+      "key": "2224-qd-ttg",
       "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "Luật Thủy lợi",
-      "tom_tat": "Luật Thủy lợi",
+      "group": "tl-tuoitieu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc ban hành quy trình vận hành liên hồ chứa trên lưu vực sông Sê San",
+      "tom_tat": "Về việc ban hành quy trình vận hành liên hồ chứa trên lưu vực sông Sê San",
       "ghi_chu": "",
       "chuyen_tiep": "",
-      "tu_khoa": "94/vbhn-vpqh luat thuy loi van phong quoc hoi",
-      "is_consolidated": true,
+      "tu_khoa": "2224/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song se san thu tuong chinh phu",
+      "is_consolidated": false,
       "is_new_2026": true,
       "is_new_added_to_site": true,
       "quan_he": [],
       "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/94-vbhn-vpqh.pdf"
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2224-ttg.signed.pdf"
       ],
-      "docid": 217380,
-      "so": "94/VBHN-VPQH",
-      "trich_yeu": "Luật Thủy lợi",
-      "co_quan": "Văn phòng Quốc hội",
-      "nguoi_ky": "Lê Quang Mạnh",
-      "ngay_ban_hanh": "2026-03-31",
-      "ngay_hieu_luc": "2026-03-31",
+      "docid": 220289,
+      "so": "2224/QĐ-TTg",
+      "trich_yeu": "Về việc ban hành quy trình vận hành liên hồ chứa trên lưu vực sông Sê San",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Hồ Quốc Dũng",
+      "ngay_ban_hanh": "2026-11-13",
+      "ngay_hieu_luc": "2026-11-13",
       "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217380",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220289",
       "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217380)",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220289)",
       "bi_sua_doi_boi": [],
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "94/VBHN-VPQH"
+      "search_q": "2224/QĐ-TTg"
+    },
+    {
+      "key": "2220-qd-ttg",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Mã",
+      "tom_tat": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Mã",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "2220/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song ma thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2220-ttg.signed.pdf"
+      ],
+      "docid": 220276,
+      "so": "2220/QĐ-TTg",
+      "trich_yeu": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Mã",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Hồ Quốc Dũng",
+      "ngay_ban_hanh": "2026-11-13",
+      "ngay_hieu_luc": "2026-11-13",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220276",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220276)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "2220/QĐ-TTg"
+    },
+    {
+      "key": "2217-qd-ttg",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc ban hành quy trình vận hành liên hồ chứa trên lưu vực sông Đồng Nai",
+      "tom_tat": "Về việc ban hành quy trình vận hành liên hồ chứa trên lưu vực sông Đồng Nai",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "2217/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song dong nai thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2217-ttg.signed.pdf"
+      ],
+      "docid": 220275,
+      "so": "2217/QĐ-TTg",
+      "trich_yeu": "Về việc ban hành quy trình vận hành liên hồ chứa trên lưu vực sông Đồng Nai",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Hồ Quốc Dũng",
+      "ngay_ban_hanh": "2026-11-13",
+      "ngay_hieu_luc": "2026-11-13",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220275",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220275)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "2217/QĐ-TTg"
+    },
+    {
+      "key": "2215-qd-ttg",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Hương",
+      "tom_tat": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Hương",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "2215/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song huong thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2215-ttg.signed.pdf"
+      ],
+      "docid": 220274,
+      "so": "2215/QĐ-TTg",
+      "trich_yeu": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Hương",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Hồ Quốc Dũng",
+      "ngay_ban_hanh": "2026-11-13",
+      "ngay_hieu_luc": "2026-11-13",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220274",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220274)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "2215/QĐ-TTg"
+    },
+    {
+      "key": "2214-qd-ttg",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Srêpốk",
+      "tom_tat": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Srêpốk",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "2214/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song srepok thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2214-ttg.signed.pdf"
+      ],
+      "docid": 220273,
+      "so": "2214/QĐ-TTg",
+      "trich_yeu": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Srêpốk",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Hồ Quốc Dũng",
+      "ngay_ban_hanh": "2026-11-13",
+      "ngay_hieu_luc": "2026-11-13",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220273",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220273)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "2214/QĐ-TTg"
+    },
+    {
+      "key": "2213-qd-ttg",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Cả",
+      "tom_tat": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Cả",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "2213/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song ca thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2213-ttg.signed.pdf"
+      ],
+      "docid": 220272,
+      "so": "2213/QĐ-TTg",
+      "trich_yeu": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Cả",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Hồ Quốc Dũng",
+      "ngay_ban_hanh": "2026-11-13",
+      "ngay_hieu_luc": "2026-11-13",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220272",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220272)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "2213/QĐ-TTg"
+    },
+    {
+      "key": "402-2026-nd-cp",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Nghị định",
+      "ten_ngan": "Sửa đổi, bổ sung một số điều của Nghị định số 114/2018/NĐ-CP ngày 04 tháng 9 năm 2018 của Ch…",
+      "tom_tat": "Sửa đổi, bổ sung một số điều của Nghị định số 114/2018/NĐ-CP ngày 04 tháng 9 năm 2018 của Chính phủ về quản lý an toàn đập, hồ chứa nước",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "402/2026/nd-cp sua doi, bo sung mot so dieu cua nghi dinh so 114/2018/nd-cp ngay 04 thang 9 nam 2018 cua chinh phu ve quan ly an toan dap, ho chua nuoc chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [
+        {
+          "loai": "sua_doi",
+          "doi_tuong": "nd-114-2018-nd-cp",
+          "can_cu": "Sửa đổi, bổ sung một số điều NĐ 114/2018/NĐ-CP (hiệu lực 20/12/2026)"
+        }
+      ],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/402_2026_ndcp_06112026_3-signed.signed.pdf",
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/402_2026_ndcp_06112026_5-signed.pdf"
+      ],
+      "docid": 220216,
+      "so": "402/2026/NĐ-CP",
+      "trich_yeu": "Sửa đổi, bổ sung một số điều của Nghị định số 114/2018/NĐ-CP ngày 04 tháng 9 năm 2018 của Chính phủ về quản lý an toàn đập, hồ chứa nước",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Hồ Quốc Dũng",
+      "ngay_ban_hanh": "2026-11-06",
+      "ngay_hieu_luc": "2026-12-20",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220216",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220216)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [
+        {
+          "key": "118-2026-vbhn-nd-bnnmt",
+          "so": "118/2026/VBHN-NĐ-BNNMT"
+        }
+      ],
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "402/2026/NĐ-CP",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14 (đã sửa đổi, bổ sung)",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "114/2018/NĐ-CP",
+          "ten": "Nghị định 114/2018/NĐ-CP về quản lý an toàn đập, hồ chứa nước",
+          "key": "nd-114-2018-nd-cp"
+        },
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước số 28/2023/QH15",
+          "key": "luat-28-2023-qh15"
+        }
+      ]
+    },
+    {
+      "key": "2137-qd-ttg",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Trà Khúc",
+      "tom_tat": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Trà Khúc",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "2137/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song tra khuc thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2137_qdttg_06112026-signed.signed.pdf"
+      ],
+      "docid": 220233,
+      "so": "2137/QĐ-TTg",
+      "trich_yeu": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Trà Khúc",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Hồ Quốc Dũng",
+      "ngay_ban_hanh": "2026-11-06",
+      "ngay_hieu_luc": "2026-11-06",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220233",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220233)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "2137/QĐ-TTg"
+    },
+    {
+      "key": "2131-qd-ttg",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Kôn - Hà Thanh",
+      "tom_tat": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Kôn - Hà Thanh",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "2131/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song kon - ha thanh thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2131_qdttg_06112026-signed.signed.pdf"
+      ],
+      "docid": 220219,
+      "so": "2131/QĐ-TTg",
+      "trich_yeu": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Kôn - Hà Thanh",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Hồ Quốc Dũng",
+      "ngay_ban_hanh": "2026-11-06",
+      "ngay_hieu_luc": "2026-11-06",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220219",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220219)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "2131/QĐ-TTg"
+    },
+    {
+      "key": "2136-qd-ttg",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Ba",
+      "tom_tat": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Ba",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "2136/qd-ttg ve viec ban hanh quy trinh van hanh lien ho chua tren luu vuc song ba thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2136-qdttg.signed.pdf"
+      ],
+      "docid": 220218,
+      "so": "2136/QĐ-TTg",
+      "trich_yeu": "Về việc ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Ba",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Hồ Quốc Dũng",
+      "ngay_ban_hanh": "2026-11-06",
+      "ngay_hieu_luc": "2026-11-06",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220218",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220218)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "2136/QĐ-TTg"
+    },
+    {
+      "key": "2138-qd-ttg",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Vu Gia - Thu Bồn",
+      "tom_tat": "Ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Vu Gia - Thu Bồn",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "2138/qd-ttg ban hanh quy trinh van hanh lien ho chua tren luu vuc song vu gia - thu bon thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/2138-qdttg.signed.pdf"
+      ],
+      "docid": 220217,
+      "so": "2138/QĐ-TTg",
+      "trich_yeu": "Ban hành Quy trình vận hành liên hồ chứa trên lưu vực sông Vu Gia - Thu Bồn",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Hồ Quốc Dũng",
+      "ngay_ban_hanh": "2026-11-06",
+      "ngay_hieu_luc": "2026-11-06",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220217",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220217)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "2138/QĐ-TTg"
     },
     {
       "key": "2062-qd-ttg",
@@ -3020,679 +1034,6 @@ window.HANDBOOK_MASTER = {
       "so_dieu": 0,
       "co_toan_van": false,
       "search_q": "2062/QĐ-TTg"
-    },
-    {
-      "key": "vb-214082",
-      "pillar": "dat-dai",
-      "group": "dd-dangky",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Quy định việc phối hợp cung cấp thông tin về nhà ở giữa cơ quan nhà nước có thẩm quyền làm t…",
-      "tom_tat": "Quy định việc phối hợp cung cấp thông tin về nhà ở giữa cơ quan nhà nước có thẩm quyền làm thủ tục cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất và cơ quan quản lý nhà ở trên địa bàn tỉnh Bến Tre",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " quy dinh viec phoi hop cung cap thong tin ve nha o giua co quan nha nuoc co tham quyen lam thu tuc cap giay chung nhan quyen su dung dat, quyen so huu nha o va tai san khac gan lien voi dat va co quan quan ly nha o tren dia ban tinh ben tre ubnd tinh ben tre",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/vanbangoc_45.signed.pdf"
-      ],
-      "docid": 214082,
-      "so": "45/2025/QĐ-UBND",
-      "trich_yeu": "Quy định việc phối hợp cung cấp thông tin về nhà ở giữa cơ quan nhà nước có thẩm quyền làm thủ tục cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất và cơ quan quản lý nhà ở trên địa bàn tỉnh Bến Tre",
-      "co_quan": "UBND Tỉnh Bến Tre",
-      "nguoi_ky": "Trần Ngọc Tam",
-      "ngay_ban_hanh": "2025-06-10",
-      "ngay_hieu_luc": "2025-06-20",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214082",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214082)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "45/2025/QĐ-UBND"
-    },
-    {
-      "key": "vb-214854",
-      "pillar": "dat-dai",
-      "group": "dd-dangky",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "Quy định về hồ sơ địa chính, Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liề…",
-      "tom_tat": "Quy định về hồ sơ địa chính, Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " quy dinh ve ho so dia chinh, giay chung nhan quyen su dung dat, quyen so huu tai san gan lien voi dat bo nong nghiep va moi truong",
-      "is_consolidated": true,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [
-        {
-          "loai": "hop_nhat_tu",
-          "doi_tuong": "tt-10-2024-btnmt",
-          "can_cu": "32/VBHN-BNNMT hợp nhất TT 10/2024/TT-BTNMT & TT sửa đổi"
-        }
-      ],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/8/32-vbhn-bnnmt.pdf"
-      ],
-      "docid": 214854,
-      "so": "32/VBHN-BNNMT",
-      "trich_yeu": "Quy định về hồ sơ địa chính, Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Lê Minh Ngân",
-      "ngay_ban_hanh": "2025-08-07",
-      "ngay_hieu_luc": "2025-08-07",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214854",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214854)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "32/VBHN-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "31/2024/QH15",
-          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
-          "key": "luat-31-2024-qh15"
-        },
-        {
-          "so": "101/2024/NĐ-CP",
-          "ten": "Nghị định số 101/2024/NĐ-CP ngày 29 tháng 7 năm 2024 của Chính phủ quy định về điều tra cơ bản đất đai",
-          "key": "nd-101-2024"
-        },
-        {
-          "so": "102/2024/NĐ-CP",
-          "ten": "Nghị định số 102/2024/NĐ-CP ngày 30 tháng 7 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Đất đai",
-          "key": "nd-102-2024"
-        },
-        {
-          "so": "68/2022/NĐ-CP",
-          "ten": "Nghị định số 68/2022/NĐ-CP ngày 22 tháng 9 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường"
-        }
-      ]
-    },
-    {
-      "key": "vb-216160",
-      "pillar": "dat-dai",
-      "group": "dd-dangky",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "Quy định về điều tra cơ bản đất đai; đăng ký, cấp Giấy chứng nhận quyền sử dụng đất, quyền s…",
-      "tom_tat": "Quy định về điều tra cơ bản đất đai; đăng ký, cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất và Hệ thống thông tin đất đai",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " quy dinh ve dieu tra co ban dat dai; dang ky, cap giay chung nhan quyen su dung dat, quyen so huu tai san gan lien voi dat va he thong thong tin dat dai bo nong nghiep va moi truong",
-      "is_consolidated": true,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [
-        {
-          "loai": "hop_nhat_tu",
-          "doi_tuong": "nd-101-2024",
-          "can_cu": "83/VBHN-BNNMT hợp nhất NĐ 101/2024/NĐ-CP & các NĐ sửa đổi"
-        }
-      ],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/12/83-vbhn-bnnmt.pdf"
-      ],
-      "docid": 216160,
-      "so": "83/VBHN-BNNMT",
-      "trich_yeu": "Quy định về điều tra cơ bản đất đai; đăng ký, cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất và Hệ thống thông tin đất đai",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Thị Phương Hoa",
-      "ngay_ban_hanh": "2025-12-09",
-      "ngay_hieu_luc": "2025-12-09",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216160",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216160)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "83/VBHN-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015"
-        },
-        {
-          "so": "31/2024/QH15",
-          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
-          "key": "luat-31-2024-qh15"
-        }
-      ]
-    },
-    {
-      "key": "vb-216878",
-      "pillar": "dat-dai",
-      "group": "dd-dangky",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc công bố và hướng dẫn kết nối để khai thác, sử dụng dữ liệu thông tin về Giấy chứng n…",
-      "tom_tat": "Về việc công bố và hướng dẫn kết nối để khai thác, sử dụng dữ liệu thông tin về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất thay thế thành phần hồ sơ trong giải quyết thủ tục hành chính",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " ve viec cong bo va huong dan ket noi de khai thac, su dung du lieu thong tin ve giay chung nhan quyen su dung dat, quyen so huu tai san gan lien voi dat thay the thanh phan ho so trong giai quyet thu tuc hanh chinh bo nong nghiep va moi truong",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/441-bnnmt.pdf",
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/441-bnnmt-kem.pdf"
-      ],
-      "docid": 216878,
-      "so": "441/QĐ-BNNMT",
-      "trich_yeu": "Về việc công bố và hướng dẫn kết nối để khai thác, sử dụng dữ liệu thông tin về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất thay thế thành phần hồ sơ trong giải quyết thủ tục hành chính",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Thị Phương Hoa",
-      "ngay_ban_hanh": "2026-02-02",
-      "ngay_hieu_luc": "2026-02-02",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216878",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216878)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "441/QĐ-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "31/2024/QH15",
-          "ten": "Luật Đất đai số 31/2024/QH15 (",
-          "key": "luat-31-2024-qh15"
-        },
-        {
-          "so": "43/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (43/2024/QH15)",
-          "key": "luat-43-2024-qh15"
-        },
-        {
-          "so": "254/2025/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (254/2025/QH15)",
-          "key": "nq-254-2025-qh15"
-        },
-        {
-          "so": "60/2024/QH15",
-          "ten": "Luật Dữ liệu số 60/2024/QH15"
-        },
-        {
-          "so": "101/2024/NĐ-CP",
-          "ten": "Nghị định số 101/2024/NĐ-CP ngày 29 tháng 7 năm 2024 của Chính phủ quy định về điều tra cơ bản đất đai",
-          "key": "nd-101-2024"
-        },
-        {
-          "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
-        },
-        {
-          "so": "278/2025/NĐ-CP",
-          "ten": "Nghị định số 278/2025/NĐ-CP ngày 22 tháng 10 năm 2025 của Chính phủ về quy định về kết nối, chia sẻ dữ liệu bắt buộc giữa các cơ quan thuộc hệ thống chính trị"
-        },
-        {
-          "so": "66.7/2025/NQ-CP",
-          "ten": "Nghị quyết 66.7/2025/NQ-CP ngày 15 tháng 11 năm 2025 của Chính phủ về cắt giảm và đơn giản hóa thủ tục hành chính dựa trên dữ liệu"
-        },
-        {
-          "so": "09/2024/TT-BTNMT",
-          "ten": "Thông tư số 09/2024/TT-BTNMT ngày 31 tháng 7 năm 2024 của Bộ Tài nguyên và Môi trường quy định về nội dung, cấu trúc, kiểu thông tin cơ sở dữ liệu quốc gia về đất đai và yêu cầu kỹ",
-          "key": "tt-09-2024-btnmt"
-        },
-        {
-          "so": "10/2024/TT-BTNMT",
-          "ten": "Thông tư 10/2024/TT-BTNMT ngày 31 tháng 7 năm 2024 của Bộ Trưởng Bộ Tài nguyên và Môi trường quy định về hồ sơ địa chính, Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắ",
-          "key": "tt-10-2024-btnmt"
-        }
-      ]
-    },
-    {
-      "key": "vb-214519",
-      "pillar": "dat-dai",
-      "group": "dd-thuhoi",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "V/v xử lý đối với diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án thu h…",
-      "tom_tat": "V/v xử lý đối với diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án thu hồi đất CHKQT Long Thành",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " v/v xu ly doi voi dien tich dat phan khu iii - khu dan cu, tai dinh cu binh son, du an thu hoi dat chkqt long thanh van phong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/6392-cv.signed.pdf"
-      ],
-      "docid": 214519,
-      "so": "6392/VPCP-CN",
-      "trich_yeu": "V/v xử lý đối với diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án thu hồi đất CHKQT Long Thành",
-      "co_quan": "Văn phòng Chính phủ",
-      "nguoi_ky": "Phạm Mạnh Cường",
-      "ngay_ban_hanh": "2025-07-10",
-      "ngay_hieu_luc": "2025-07-10",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214519",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214519)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "6392/VPCP-CN"
-    },
-    {
-      "key": "vb-214727",
-      "pillar": "dat-dai",
-      "group": "dd-thuhoi",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "V/v chấp thuận việc thu hồi đất, tài sản gắn liền với đất để thực hiện tuyến đường dây 110 k…",
-      "tom_tat": "V/v chấp thuận việc thu hồi đất, tài sản gắn liền với đất để thực hiện tuyến đường dây 110 kV thuộc Dự án Trạm biến áp 110kV Sân bay Cam Ranh và đấu nối",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " v/v chap thuan viec thu hoi dat, tai san gan lien voi dat de thuc hien tuyen duong day 110 kv thuoc du an tram bien ap 110kv san bay cam ranh va dau noi thu tuong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/897-nn.signed.pdf"
-      ],
-      "docid": 214727,
-      "so": "897/TTg-NN",
-      "trich_yeu": "V/v chấp thuận việc thu hồi đất, tài sản gắn liền với đất để thực hiện tuyến đường dây 110 kV thuộc Dự án Trạm biến áp 110kV Sân bay Cam Ranh và đấu nối",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Trần Hồng Hà",
-      "ngay_ban_hanh": "2025-07-26",
-      "ngay_hieu_luc": "2025-07-26",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214727",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214727)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "897/TTg-NN"
-    },
-    {
-      "key": "vb-214780",
-      "pillar": "dat-dai",
-      "group": "dd-thuhoi",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc ban hành Quy chế phối hợp trong công tác bồi thường, hỗ trợ và tái định cư khi Nhà n…",
-      "tom_tat": "Về việc ban hành Quy chế phối hợp trong công tác bồi thường, hỗ trợ và tái định cư khi Nhà nước thu hồi đất trên địa bàn thành phố Hải Phòng",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " ve viec ban hanh quy che phoi hop trong cong tac boi thuong, ho tro va tai dinh cu khi nha nuoc thu hoi dat tren dia ban thanh pho hai phong ubnd tp hai phong",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/8/77-ubnd.pdf"
-      ],
-      "docid": 214780,
-      "so": "77/2025/QĐ-UBND",
-      "trich_yeu": "Về việc ban hành Quy chế phối hợp trong công tác bồi thường, hỗ trợ và tái định cư khi Nhà nước thu hồi đất trên địa bàn thành phố Hải Phòng",
-      "co_quan": "UBND TP Hải Phòng",
-      "nguoi_ky": "Lê Anh Quân",
-      "ngay_ban_hanh": "2025-07-29",
-      "ngay_hieu_luc": "2025-07-29",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214780",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214780)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "77/2025/QĐ-UBND"
-    },
-    {
-      "key": "vb-215798",
-      "pillar": "dat-dai",
-      "group": "dd-thuhoi",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "V/v điều chỉnh Dự án thu hồi đất, bồi thường, hỗ trợ, tái định cư Cảng hàng không quốc tế Lo…",
-      "tom_tat": "V/v điều chỉnh Dự án thu hồi đất, bồi thường, hỗ trợ, tái định cư Cảng hàng không quốc tế Long Thành",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " v/v dieu chinh du an thu hoi dat, boi thuong, ho tro, tai dinh cu cang hang khong quoc te long thanh van phong chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/11/10724-cn.signed.pdf"
-      ],
-      "docid": 215798,
-      "so": "10724/VPCP-CN",
-      "trich_yeu": "V/v điều chỉnh Dự án thu hồi đất, bồi thường, hỗ trợ, tái định cư Cảng hàng không quốc tế Long Thành",
-      "co_quan": "Văn phòng Chính phủ",
-      "nguoi_ky": "Nguyễn Sỹ Hiệp",
-      "ngay_ban_hanh": "2025-11-05",
-      "ngay_hieu_luc": "2025-11-05",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=215798",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=215798)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "10724/VPCP-CN"
-    },
-    {
-      "key": "vb-219375",
-      "pillar": "dat-dai",
-      "group": "dd-thuhoi",
-      "loai": "Nghị quyết",
-      "ten_ngan": "Về hỗ trợ bảo đảm sinh kế, ổn định đời sống và tái định cư cho người sử dụng đất khi Nhà nướ…",
-      "tom_tat": "Về hỗ trợ bảo đảm sinh kế, ổn định đời sống và tái định cư cho người sử dụng đất khi Nhà nước thu hồi đất thực hiện dự án điện hạt nhân đã được Quốc hội quyết định chủ trương đầu tư",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " ve ho tro bao dam sinh ke, on dinh doi song va tai dinh cu cho nguoi su dung dat khi nha nuoc thu hoi dat thuc hien du an dien hat nhan da duoc quoc hoi quyet dinh chu truong dau tu chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/66.26_2026_nq-cp_05092026-signed.signed.pdf"
-      ],
-      "docid": 219375,
-      "so": "66.26/2026/NQ-CP",
-      "trich_yeu": "Về hỗ trợ bảo đảm sinh kế, ổn định đời sống và tái định cư cho người sử dụng đất khi Nhà nước thu hồi đất thực hiện dự án điện hạt nhân đã được Quốc hội quyết định chủ trương đầu tư",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Hồ Quốc Dũng",
-      "ngay_ban_hanh": "2026-09-05",
-      "ngay_hieu_luc": "2026-09-05",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=219375",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=219375)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "66.26/2026/NQ-CP"
-    },
-    {
-      "key": "vb-202130",
-      "pillar": "dat-dai",
-      "group": "dd-taichinh",
-      "loai": "Nghị quyết",
-      "ten_ngan": "Sửa đổi, bổ sung một số điều Bảng giá đất 05 năm (2020-2024) trên địa bàn tỉnh Trà Vinh ban …",
-      "tom_tat": "Sửa đổi, bổ sung một số điều Bảng giá đất 05 năm (2020-2024) trên địa bàn tỉnh Trà Vinh ban hành kèm theo Nghị quyết số 97/2019/NQ-HĐND ngày 10 tháng 12 năm 2019 của Hội đồng nhân dân tỉnh Trà Vinh",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " sua doi, bo sung mot so dieu bang gia dat 05 nam (2020-2024) tren dia ban tinh tra vinh ban hanh kem theo nghi quyet so 97/2019/nq-hdnd ngay 10 thang 12 nam 2019 cua hoi dong nhan dan tinh tra vinh hdnd tra vinh",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/12/17tv.signed.pdf"
-      ],
-      "docid": 202130,
-      "so": "17/2020/NQ-HĐND",
-      "trich_yeu": "Sửa đổi, bổ sung một số điều Bảng giá đất 05 năm (2020-2024) trên địa bàn tỉnh Trà Vinh ban hành kèm theo Nghị quyết số 97/2019/NQ-HĐND ngày 10 tháng 12 năm 2019 của Hội đồng nhân dân tỉnh Trà Vinh",
-      "co_quan": "HĐND Trà Vinh",
-      "nguoi_ky": "Kim Ngọc Thái",
-      "ngay_ban_hanh": "2020-12-09",
-      "ngay_hieu_luc": "2020-12-09",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=202130",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=202130)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "17/2020/NQ-HĐND"
-    },
-    {
-      "key": "vb-212017",
-      "pillar": "dat-dai",
-      "group": "dd-taichinh",
-      "loai": "Nghị quyết",
-      "ten_ngan": "Sửa đổi, bổ sung một số Điều của các Nghị quyết của Hội đồng nhân dân tỉnh về Bảng giá đất 0…",
-      "tom_tat": "Sửa đổi, bổ sung một số Điều của các Nghị quyết của Hội đồng nhân dân tỉnh về Bảng giá đất 05 năm (2020 - 2024) trên địa bàn tỉnh Trà Vinh",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " sua doi, bo sung mot so dieu cua cac nghi quyet cua hoi dong nhan dan tinh ve bang gia dat 05 nam (2020 - 2024) tren dia ban tinh tra vinh hdnd tra vinh",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/12/23.pdf"
-      ],
-      "docid": 212017,
-      "so": "23/2024/NQ-HĐND",
-      "trich_yeu": "Sửa đổi, bổ sung một số Điều của các Nghị quyết của Hội đồng nhân dân tỉnh về Bảng giá đất 05 năm (2020 - 2024) trên địa bàn tỉnh Trà Vinh",
-      "co_quan": "HĐND Trà Vinh",
-      "nguoi_ky": "Kim Ngọc Thái",
-      "ngay_ban_hanh": "2024-12-09",
-      "ngay_hieu_luc": "2024-12-19",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=212017",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=212017)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "23/2024/NQ-HĐND"
-    },
-    {
-      "key": "vb-213299",
-      "pillar": "dat-dai",
-      "group": "dd-taichinh",
-      "loai": "Nghị quyết",
-      "ten_ngan": "Quy định tiêu chí cụ thể để xác định vị trí đối với từng loại đất; số lượng vị trí đất trong…",
-      "tom_tat": "Quy định tiêu chí cụ thể để xác định vị trí đối với từng loại đất; số lượng vị trí đất trong bảng giá đất tại tỉnh Ninh Bình",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " quy dinh tieu chi cu the de xac dinh vi tri doi voi tung loai dat; so luong vi tri dat trong bang gia dat tai tinh ninh binh hdnd tinh ninh binh",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/03-nb.signed.pdf"
-      ],
-      "docid": 213299,
-      "so": "03/2025/NQ-HĐND",
-      "trich_yeu": "Quy định tiêu chí cụ thể để xác định vị trí đối với từng loại đất; số lượng vị trí đất trong bảng giá đất tại tỉnh Ninh Bình",
-      "co_quan": "HĐND tỉnh Ninh Bình",
-      "nguoi_ky": "Mai Văn Tuất",
-      "ngay_ban_hanh": "2025-03-27",
-      "ngay_hieu_luc": "2025-04-05",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213299",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213299)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "03/2025/NQ-HĐND"
-    },
-    {
-      "key": "vb-213499",
-      "pillar": "dat-dai",
-      "group": "dd-taichinh",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Điều chỉnh, bổ sung Bảng giá đất trên địa bàn tỉnh Hà Nam ban hành kèm theo Quyết định số 12…",
-      "tom_tat": "Điều chỉnh, bổ sung Bảng giá đất trên địa bàn tỉnh Hà Nam ban hành kèm theo Quyết định số 12/2020/QĐ-UBND ngày 20 tháng 5 năm 2020 Ủy ban nhân dân tỉnh Hà Nam về việc ban hành quy định Bảng giá đất giai đoạn năm 2020-2024 trên địa bàn tỉnh",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " dieu chinh, bo sung bang gia dat tren dia ban tinh ha nam ban hanh kem theo quyet dinh so 12/2020/qd-ubnd ngay 20 thang 5 nam 2020 uy ban nhan dan tinh ha nam ve viec ban hanh quy dinh bang gia dat giai doan nam 2020-2024 tren dia ban tinh ubnd tinh ha nam",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/4/vanbangoc_qd-28.-09.4.2025.-ubnd.pdf",
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/4/vanbangoc_phu-luc-1-2025-.pdf",
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/4/vanbangoc_phu-luc-2-2025-.pdf",
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/4/vanbangoc_phu-luc-3-2025-.pdf"
-      ],
-      "docid": 213499,
-      "so": "28/2025/QĐ-UBND",
-      "trich_yeu": "Điều chỉnh, bổ sung Bảng giá đất trên địa bàn tỉnh Hà Nam ban hành kèm theo Quyết định số 12/2020/QĐ-UBND ngày 20 tháng 5 năm 2020 Ủy ban nhân dân tỉnh Hà Nam về việc ban hành quy định Bảng giá đất giai đoạn năm 2020-2024 trên địa bàn tỉnh",
-      "co_quan": "UBND Tỉnh Hà Nam",
-      "nguoi_ky": "Nguyễn Đức Vượng",
-      "ngay_ban_hanh": "2025-04-09",
-      "ngay_hieu_luc": "2025-04-10",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213499",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213499)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "28/2025/QĐ-UBND",
-      "van_ban_can_cu": [
-        {
-          "so": "",
-          "ten": "Luật Tổ chức chính quyền địa phương ngày 19 tháng 02 năm 2025"
-        },
-        {
-          "so": "",
-          "ten": "Luật Ban hành văn bản quy phạm pháp luật ngày 19 tháng 02 năm 2025"
-        },
-        {
-          "so": "31/2024/QH15",
-          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
-          "key": "luat-31-2024-qh15"
-        },
-        {
-          "so": "31/2024/QH15",
-          "ten": "Luật sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024",
-          "key": "luat-31-2024-qh15"
-        },
-        {
-          "so": "27/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (27/2023/QH15)"
-        },
-        {
-          "so": "29/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (29/2023/QH15)"
-        },
-        {
-          "so": "32/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (32/2024/QH15)"
-        },
-        {
-          "so": "71/2024/NĐ-CP",
-          "ten": "Nghị định số 71/2024/NĐ-CP ngày 27 tháng 6 năm 2024 của Chính phủ quy định về giá đất",
-          "key": "nd-71-2024"
-        }
-      ]
-    },
-    {
-      "key": "vb-215302",
-      "pillar": "dat-dai",
-      "group": "dd-taichinh",
-      "loai": "Thông tư",
-      "ten_ngan": "Bãi bỏ Thông tư liên tịch số 87/2016/TTLT-BTC-BNNMT ngày 22 tháng 6 năm 2016 giữa Bộ trưởng …",
-      "tom_tat": "Bãi bỏ Thông tư liên tịch số 87/2016/TTLT-BTC-BNNMT ngày 22 tháng 6 năm 2016 giữa Bộ trưởng Bộ Tài chính và Bộ trưởng Bộ Tài nguyên và môi trường hướng dẫn việc thẩm định dự thảo bảng giá đất của Hội đồng thẩm định bảng giá đất, thẩm định phương án giá đất của Hội đồng thẩm định giá đất",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " bai bo thong tu lien tich so 87/2016/ttlt-btc-bnnmt ngay 22 thang 6 nam 2016 giua bo truong bo tai chinh va bo truong bo tai nguyen va moi truong huong dan viec tham dinh du thao bang gia dat cua hoi dong tham dinh bang gia dat, tham dinh phuong an gia dat cua hoi dong tham dinh gia dat bo tai chinh",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/89-btc.pdf"
-      ],
-      "docid": 215302,
-      "so": "89/2025/TT-BTC",
-      "trich_yeu": "Bãi bỏ Thông tư liên tịch số 87/2016/TTLT-BTC-BNNMT ngày 22 tháng 6 năm 2016 giữa Bộ trưởng Bộ Tài chính và Bộ trưởng Bộ Tài nguyên và môi trường hướng dẫn việc thẩm định dự thảo bảng giá đất của Hội đồng thẩm định bảng giá đất, thẩm định phương án giá đất của Hội đồng thẩm định giá đất",
-      "co_quan": "Bộ Tài chính",
-      "nguoi_ky": "Lê Tấn Cận",
-      "ngay_ban_hanh": "2025-09-08",
-      "ngay_hieu_luc": "2025-10-22",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=215302",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=215302)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "89/2025/TT-BTC"
-    },
-    {
-      "key": "vb-219199",
-      "pillar": "dat-dai",
-      "group": "dd-sohuu",
-      "loai": "Nghị quyết",
-      "ten_ngan": "Về việc ban hành Kế hoạch của Chính phủ thực hiện Nghị quyết số 21-NQ/TW ngày 28 tháng 7 năm…",
-      "tom_tat": "Về việc ban hành Kế hoạch của Chính phủ thực hiện Nghị quyết số 21-NQ/TW ngày 28 tháng 7 năm 2026 của Ban Chấp hành Trung ương Đảng khóa XIV về quan điểm, định hướng sửa đổi Luật Đất đai và các luật có liên quan và Kế hoạch số 07-KH/TW ngày 28 tháng 7 năm 2026 của Bộ Chính trị thực hiện Nghị quyết số 21-NQ/TW",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " ve viec ban hanh ke hoach cua chinh phu thuc hien nghi quyet so 21-nq/tw ngay 28 thang 7 nam 2026 cua ban chap hanh trung uong dang khoa xiv ve quan diem, dinh huong sua doi luat dat dai va cac luat co lien quan va ke hoach so 07-kh/tw ngay 28 thang 7 nam 2026 cua bo chinh tri thuc hien nghi quyet so 21-nq/tw chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/229_nq-cp_13082026-signed.signed.pdf"
-      ],
-      "docid": 219199,
-      "so": "229/NQ-CP",
-      "trich_yeu": "Về việc ban hành Kế hoạch của Chính phủ thực hiện Nghị quyết số 21-NQ/TW ngày 28 tháng 7 năm 2026 của Ban Chấp hành Trung ương Đảng khóa XIV về quan điểm, định hướng sửa đổi Luật Đất đai và các luật có liên quan và Kế hoạch số 07-KH/TW ngày 28 tháng 7 năm 2026 của Bộ Chính trị thực hiện Nghị quyết số 21-NQ/TW",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Hồ Quốc Dũng",
-      "ngay_ban_hanh": "2026-08-13",
-      "ngay_hieu_luc": "2026-08-13",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=219199",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=219199)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "229/NQ-CP"
     },
     {
       "key": "vb-219927",
@@ -3806,67 +1147,6 @@ window.HANDBOOK_MASTER = {
       "search_q": "08/2026/VBHN-QĐ-UBND"
     },
     {
-      "key": "vb-218249",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Nghị định",
-      "ten_ngan": "Sửa đổi, bổ sung một số điều của Nghị định số 03/2022/NĐ-CР ngày 06 tháng 01 năm 2022 của Ch…",
-      "tom_tat": "Sửa đổi, bổ sung một số điều của Nghị định số 03/2022/NĐ-CР ngày 06 tháng 01 năm 2022 của Chính phủ quy định xử phạt vi phạm hành chính trong lĩnh vực phòng, chống thiên tai; thủy lợi; đê điều",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " sua doi, bo sung mot so dieu cua nghi dinh so 03/2022/nd-cр ngay 06 thang 01 nam 2022 cua chinh phu quy dinh xu phat vi pham hanh chinh trong linh vuc phong, chong thien tai; thuy loi; de dieu chinh phu",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/183-ndcp.signed.pdf"
-      ],
-      "docid": 218249,
-      "so": "183/2026/NĐ-CP",
-      "trich_yeu": "Sửa đổi, bổ sung một số điều của Nghị định số 03/2022/NĐ-CР ngày 06 tháng 01 năm 2022 của Chính phủ quy định xử phạt vi phạm hành chính trong lĩnh vực phòng, chống thiên tai; thủy lợi; đê điều",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Hồ Quốc Dũng",
-      "ngay_ban_hanh": "2026-05-25",
-      "ngay_hieu_luc": "2026-07-10",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=218249",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=218249)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [
-        {
-          "key": "vb-218495",
-          "so": "68/VBHN-BNNMT"
-        }
-      ],
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "183/2026/NĐ-CP",
-      "van_ban_can_cu": [
-        {
-          "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
-        },
-        {
-          "so": "15/2012/QH13",
-          "ten": "Luật Xử lý vi phạm hành chính (sửa đổi, bổ sung năm 2020, 2025)"
-        },
-        {
-          "so": "08/2017/QH14",
-          "ten": "Luật Thủy lợi số 08/2017/QH14",
-          "key": "luat-08-2017-qh14"
-        },
-        {
-          "so": "03/2022/NĐ-CP",
-          "ten": "Nghị định 03/2022/NĐ-CP quy định xử phạt VPHC trong lĩnh vực PCTT, thủy lợi, đê điều",
-          "key": "nd-03-2022-nd-cp"
-        }
-      ]
-    },
-    {
       "key": "vb-219885",
       "pillar": "thuy-loi",
       "group": "tl-tuoitieu",
@@ -3923,392 +1203,188 @@ window.HANDBOOK_MASTER = {
       ]
     },
     {
-      "key": "vb-220387",
+      "key": "vb-219871",
       "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
-      "loai": "Thông tư",
-      "ten_ngan": "Quy định kỹ thuật và định mức kinh tế - kỹ thuật cho một số hoạt động điều tra cơ bản về đê …",
-      "tom_tat": "Quy định kỹ thuật và định mức kinh tế - kỹ thuật cho một số hoạt động điều tra cơ bản về đê điều và phòng, chống thiên tai",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " quy dinh ky thuat va dinh muc kinh te - ky thuat cho mot so hoat dong dieu tra co ban ve de dieu va phong, chong thien tai bo nong nghiep va moi truong",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/58-bnnmt.signed.pdf"
-      ],
-      "docid": 220387,
-      "so": "58/2026/TT-BNNMT",
-      "trich_yeu": "Quy định kỹ thuật và định mức kinh tế - kỹ thuật cho một số hoạt động điều tra cơ bản về đê điều và phòng, chống thiên tai",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2026-11-27",
-      "ngay_hieu_luc": "2027-03-01",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220387",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220387)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "58/2026/TT-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "79/2006/QH11",
-          "ten": "Luật Đê điều số 79/2006/QH11",
-          "key": "luat-79-2006-qh11"
-        },
-        {
-          "so": "15/2008/QH12",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (15/2008/QH12)"
-        },
-        {
-          "so": "35/2018/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (35/2018/QH14)"
-        },
-        {
-          "so": "60/2020/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (60/2020/QH14)"
-        },
-        {
-          "so": "18/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (18/2023/QH15)"
-        },
-        {
-          "so": "47/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (47/2024/QH15)"
-        },
-        {
-          "so": "84/2025/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (84/2025/QH15)"
-        },
-        {
-          "so": "146/2025/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (146/2025/QH15)"
-        },
-        {
-          "so": "21/2026/QH16",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (21/2026/QH16)"
-        },
-        {
-          "so": "33/2013/QH13",
-          "ten": "Luật Phòng, chống thiên tai số 33/2013/QH13"
-        },
-        {
-          "so": "55/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (55/2024/QH15)"
-        },
-        {
-          "so": "355/2026/NĐ-CP",
-          "ten": "Nghị định số 355/2026/NĐ-CP của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
-        },
-        {
-          "so": "66/2021/NĐ-CP",
-          "ten": "Nghị định số 66/2021/NĐ-CP của Chính phủ quy định chi tiết thi hành một số điều của Luật Phòng, chống thiên tai và Luật sửa đổi, bổ sung một số điều của Luật Phòng, chống thiên tai"
-        },
-        {
-          "so": "200/2025/NĐ-CP",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (200/2025/NĐ-CP)",
-          "key": "200-2025-nd-cp"
-        },
-        {
-          "so": "53/2026/NĐ-CP",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (53/2026/NĐ-CP)"
-        },
-        {
-          "so": "113/2007/NĐ-CP",
-          "ten": "Nghị định số 113/2007/NĐ-CP của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
-        }
-      ]
-    },
-    {
-      "key": "vb-169804",
-      "pillar": "thuy-loi",
-      "group": "tl-noidong",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc ban hành Quy định mức thu thủy lợi phí, tiền nước và mức trần dịch vụ thủy lợi nội đ…",
-      "tom_tat": "Về việc ban hành Quy định mức thu thủy lợi phí, tiền nước và mức trần dịch vụ thủy lợi nội đồng trên địa bàn thành phố Hà Nội",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " ve viec ban hanh quy dinh muc thu thuy loi phi, tien nuoc va muc tran dich vu thuy loi noi dong tren dia ban thanh pho ha noi ubnd tp ha noi",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2013/09/36-13.pdf"
-      ],
-      "docid": 169804,
-      "so": "36/2013/QĐ-UBND",
-      "trich_yeu": "Về việc ban hành Quy định mức thu thủy lợi phí, tiền nước và mức trần dịch vụ thủy lợi nội đồng trên địa bàn thành phố Hà Nội",
-      "co_quan": "UBND TP Hà Nội",
-      "nguoi_ky": "Nguyễn Huy Tưởng",
-      "ngay_ban_hanh": "2013-09-10",
-      "ngay_hieu_luc": "2013-09-10",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=169804",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=169804)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "36/2013/QĐ-UBND"
-    },
-    {
-      "key": "vb-174936",
-      "pillar": "thuy-loi",
-      "group": "tl-noidong",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Về việc quy định mức thu thủy lợi phí, tiền nước, phí dịch vụ thủy lợi nội đồng trên địa bàn…",
-      "tom_tat": "Về việc quy định mức thu thủy lợi phí, tiền nước, phí dịch vụ thủy lợi nội đồng trên địa bàn tỉnh Thừa Thiên Huế",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " ve viec quy dinh muc thu thuy loi phi, tien nuoc, phi dich vu thuy loi noi dong tren dia ban tinh thua thien hue ubnd tinh thua thien - hue",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2014/07/30tth.signed.pdf"
-      ],
-      "docid": 174936,
-      "so": "30/2014/QĐ-UBND",
-      "trich_yeu": "Về việc quy định mức thu thủy lợi phí, tiền nước, phí dịch vụ thủy lợi nội đồng trên địa bàn tỉnh Thừa Thiên Huế",
-      "co_quan": "UBND Tỉnh Thừa Thiên - Huế",
-      "nguoi_ky": "Lê Trường Lưu",
-      "ngay_ban_hanh": "2014-06-25",
-      "ngay_hieu_luc": "2014-06-25",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=174936",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=174936)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "30/2014/QĐ-UBND"
-    },
-    {
-      "key": "vb-199534",
-      "pillar": "thuy-loi",
-      "group": "tl-dichvu",
-      "loai": "Thông tư",
-      "ten_ngan": "Quy định khung giá sản phẩm, dịch vụ thủy lợi khác",
-      "tom_tat": "Quy định khung giá sản phẩm, dịch vụ thủy lợi khác",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " quy dinh khung gia san pham, dich vu thuy loi khac bo tai chinh",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/03/09-btc.pdf"
-      ],
-      "docid": 199534,
-      "so": "09/2020/TT-BTC",
-      "trich_yeu": "Quy định khung giá sản phẩm, dịch vụ thủy lợi khác",
-      "co_quan": "Bộ Tài chính",
-      "nguoi_ky": "Trần Văn Hiếu",
-      "ngay_ban_hanh": "2020-02-18",
-      "ngay_hieu_luc": "2020-04-03",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=199534",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=199534)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "09/2020/TT-BTC"
-    },
-    {
-      "ghi_chu": "",
-      "chuyen_tiep": "Khoản 2 Điều 30: Kinh phí hỗ trợ sử dụng sản phẩm, dịch vụ công ích thủy lợi năm 2026 đã được cấp phát, thanh toán bằng lệnh chi tiền theo NĐ 96/2018/NĐ-CP trước ngày 02/04/2026 được tiếp tục thực hiện đến hết năm tài chính 2026.",
-      "tu_khoa": "115/2026/nd-cp nd 115/2026/nd-cp ve gia san pham, dich vu thuy loi & chinh sach ho tro (thay nd 96/2018) quy dinh gia san pham, dich vu thuy loi va chinh sach ho tro cua nha nuoc trong quan ly, khai thac cong trinh thuy loi. thay the nd 96/2018/nd-cp ke tu ngay 02/04/2026. quy dinh cach xac dinh gia san pham, dich vu thuy loi theo luat gia 16/2023/qh15; doi tuong, pham vi, muc ho tro 100% tien su dung san pham, dich vu cong ich thuy loi (dieu 15–16); ho tro phong, chong han han, thieu nuoc, xam nhap man, ngap lut, ung.",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [
-        {
-          "loai": "thay_the",
-          "doi_tuong": "nd-96-2018-nd-cp",
-          "can_cu": "Khoản 2 Điều 31 NĐ 115/2026/NĐ-CP"
-        }
-      ],
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 4,
-      "co_toan_van": true,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217692",
-      "search_q": "115/2026/NĐ-CP",
-      "key": "nd-115-2026-nd-cp",
-      "pillar": "thuy-loi",
-      "group": "tl-dichvu",
-      "loai": "Nghị định",
-      "so": "115/2026/NĐ-CP",
-      "ten_ngan": "NĐ 115/2026/NĐ-CP về Giá sản phẩm, dịch vụ thủy lợi & Chính sách hỗ trợ (Thay NĐ 96/2018)",
-      "trich_yeu": "Quy định giá sản phẩm, dịch vụ thủy lợi và chính sách hỗ trợ của Nhà nước trong quản lý, khai thác công trình thủy lợi.",
-      "tom_tat": "Thay thế NĐ 96/2018/NĐ-CP kể từ ngày 02/04/2026. Quy định cách xác định giá sản phẩm, dịch vụ thủy lợi theo Luật Giá 16/2023/QH15; đối tượng, phạm vi, mức hỗ trợ 100% tiền sử dụng sản phẩm, dịch vụ công ích thủy lợi (Điều 15–16); hỗ trợ phòng, chống hạn hán, thiếu nước, xâm nhập mặn, ngập lụt, úng.",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Hồ Đức Phớc",
-      "ngay_ban_hanh": "2026-04-02",
-      "ngay_hieu_luc": "2026-04-02",
-      "het_hieu_luc": "",
-      "docid": 217692,
-      "files": [
-        {
-          "label": "Toàn văn ký số NĐ 115/2026/NĐ-CP",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/115-ndcp.signed.pdf",
-          "pages": 23
-        }
-      ],
-      "xac_minh": "chinh_thuc_pdf_goc",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217692 · PDF ký số)",
-      "van_ban_can_cu": [
-        {
-          "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
-        },
-        {
-          "so": "08/2017/QH14",
-          "ten": "Luật Thủy lợi số 08/2017/QH14",
-          "key": "luat-08-2017-qh14"
-        },
-        {
-          "so": "35/2018/QH14",
-          "ten": "Luật số 35/2018/QH14 (sửa đổi, bổ sung một số điều Luật Thủy lợi)"
-        },
-        {
-          "so": "59/2020/QH14",
-          "ten": "Luật Doanh nghiệp số 59/2020/QH14 (sửa đổi, bổ sung Luật Thủy lợi)"
-        },
-        {
-          "so": "72/2020/QH14",
-          "ten": "Luật Bảo vệ môi trường số 72/2020/QH14 (sửa đổi, bổ sung Luật Thủy lợi)"
-        },
-        {
-          "so": "16/2023/QH15",
-          "ten": "Luật Giá số 16/2023/QH15"
-        },
-        {
-          "so": "28/2023/QH15",
-          "ten": "Luật Tài nguyên nước số 28/2023/QH15 (sửa đổi, bổ sung Luật Thủy lợi)",
-          "key": "luat-28-2023-qh15"
-        },
-        {
-          "so": "54/2024/QH15",
-          "ten": "Luật số 54/2024/QH15 (sửa đổi, bổ sung Luật Thủy lợi)"
-        },
-        {
-          "so": "146/2025/QH15",
-          "ten": "Luật số 146/2025/QH15 (sửa đổi, bổ sung các Luật nông nghiệp và môi trường)"
-        },
-        {
-          "so": "44/2024/QH15",
-          "ten": "Luật số 44/2024/QH15 (sửa đổi, bổ sung Luật Giá)"
-        },
-        {
-          "so": "61/2024/QH15",
-          "ten": "Luật số 61/2024/QH15 (sửa đổi, bổ sung Luật Giá)"
-        },
-        {
-          "so": "95/2025/QH15",
-          "ten": "Luật số 95/2025/QH15 (sửa đổi, bổ sung Luật Giá)"
-        },
-        {
-          "so": "140/2025/QH15",
-          "ten": "Luật số 140/2025/QH15 (sửa đổi, bổ sung Luật Giá)"
-        }
-      ]
-    },
-    {
-      "key": "vb-218495",
-      "pillar": "thuy-loi",
-      "group": "tl-tuoitieu",
+      "group": "tl-quanly",
       "loai": "Văn bản hợp nhất",
-      "ten_ngan": "Quy định xử phạt vi phạm hành chính trong lĩnh vực phòng, chống thiên tai; thủy lợi; đê điều",
-      "tom_tat": "Quy định xử phạt vi phạm hành chính trong lĩnh vực phòng, chống thiên tai; thủy lợi; đê điều",
+      "ten_ngan": "Luật Thủy lợi",
+      "tom_tat": "Luật Thủy lợi",
       "ghi_chu": "",
       "chuyen_tiep": "",
-      "tu_khoa": " quy dinh xu phat vi pham hanh chinh trong linh vuc phong, chong thien tai; thuy loi; de dieu bo nong nghiep va moi truong",
+      "tu_khoa": " luat thuy loi van phong quoc hoi",
       "is_consolidated": true,
       "is_new_2026": true,
       "is_new_added_to_site": true,
       "quan_he": [
         {
           "loai": "hop_nhat_tu",
-          "doi_tuong": "nd-03-2022-nd-cp",
-          "can_cu": "68/VBHN-BNNMT hợp nhất NĐ 03/2022/NĐ-CP"
-        },
-        {
-          "loai": "hop_nhat_tu",
-          "doi_tuong": "vb-218249",
-          "can_cu": "Hợp nhất sửa đổi từ NĐ 183/2026/NĐ-CP"
+          "doi_tuong": "luat-08-2017-qh14",
+          "can_cu": "155/2026/VBHN-LQ-VPQH hợp nhất Luật Thủy lợi & các Luật sửa đổi"
         }
       ],
       "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/68-vbhn-bnnmt.pdf"
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/155-vbhn-vpqh.signed.pdf"
       ],
-      "docid": 218495,
-      "so": "68/VBHN-BNNMT",
-      "trich_yeu": "Quy định xử phạt vi phạm hành chính trong lĩnh vực phòng, chống thiên tai; thủy lợi; đê điều",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2026-06-16",
-      "ngay_hieu_luc": "2026-06-16",
+      "docid": 219871,
+      "so": "155/2026/VBHN-LQ-VPQH",
+      "trich_yeu": "Luật Thủy lợi",
+      "co_quan": "Văn phòng Quốc hội",
+      "nguoi_ky": "Lê Quang Mạnh",
+      "ngay_ban_hanh": "2026-09-28",
+      "ngay_hieu_luc": "2026-09-28",
       "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=218495",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=219871",
       "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=218495)",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=219871)",
       "bi_sua_doi_boi": [],
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "68/VBHN-BNNMT",
+      "search_q": "155/2026/VBHN-LQ-VPQH",
       "van_ban_can_cu": [
         {
-          "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015"
+          "so": "Hiến pháp 2013",
+          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
         },
         {
-          "so": "",
-          "ten": "Luật Xử lý vi phạm hành chính ngày 20 tháng 6 năm 2012 và Luật sửa đổi, bổ sung một số điều của Luật Xử lý vi phạm hành chính ngày 13 tháng 11 năm 2020"
+          "so": "Hiến pháp 2013",
+          "ten": "ban hành như sau: “Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
         },
         {
-          "so": "",
-          "ten": "Luật Đê điều ngày 29 tháng 11 năm 2006"
-        },
-        {
-          "so": "33/2013/QH13",
-          "ten": "Luật Phòng, chống thiên tai ngày 19 tháng 6 năm 2013"
-        },
-        {
-          "so": "08/2017/QH14",
-          "ten": "Luật Thủy lợi ngày 19 tháng 6 năm 2017",
-          "key": "luat-08-2017-qh14"
-        },
-        {
-          "so": "33/2013/QH13",
-          "ten": "Luật sửa đổi, bổ sung một số điều của Luật Phòng, chống thiên tai và Luật Đê điều ngày 17 tháng 6 năm 2020"
+          "so": "203/2025/QH15",
+          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
         }
       ]
+    },
+    {
+      "key": "150-2026-vbhn-lq-vpqh",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "Luật Tài nguyên nước",
+      "tom_tat": "Luật Tài nguyên nước",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "150/2026/vbhn-lq-vpqh luat tai nguyen nuoc van phong quoc hoi",
+      "is_consolidated": true,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/150-vbhn-vpqh.signed.pdf"
+      ],
+      "docid": 219864,
+      "so": "150/2026/VBHN-LQ-VPQH",
+      "trich_yeu": "Luật Tài nguyên nước",
+      "co_quan": "Văn phòng Quốc hội",
+      "nguoi_ky": "Lê Quang Mạnh",
+      "ngay_ban_hanh": "2026-09-25",
+      "ngay_hieu_luc": "2026-09-25",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=219864",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=219864)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "150/2026/VBHN-LQ-VPQH",
+      "van_ban_can_cu": [
+        {
+          "so": "Hiến pháp 2013",
+          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+        },
+        {
+          "so": "203/2025/QH15",
+          "ten": "ban hành như sau: “Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+        }
+      ]
+    },
+    {
+      "key": "83-2026-vbhn-tt-bnnmt",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "Ban hành quy định kỹ thuật và định mức kinh tế - kỹ thuật khảo sát, đo đạc tài nguyên nước v…",
+      "tom_tat": "Ban hành quy định kỹ thuật và định mức kinh tế - kỹ thuật khảo sát, đo đạc tài nguyên nước và đánh giá, dự báo tài nguyên nước bằng mô hình dòng chảy",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "83/2026/vbhn-tt-bnnmt ban hanh quy dinh ky thuat va dinh muc kinh te - ky thuat khao sat, do dac tai nguyen nuoc va danh gia, du bao tai nguyen nuoc bang mo hinh dong chay bo nong nghiep va moi truong",
+      "is_consolidated": true,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/83-vbhn-bnnmt.signed.pdf"
+      ],
+      "docid": 219499,
+      "so": "83/2026/VBHN-TT-BNNMT",
+      "trich_yeu": "Ban hành quy định kỹ thuật và định mức kinh tế - kỹ thuật khảo sát, đo đạc tài nguyên nước và đánh giá, dự báo tài nguyên nước bằng mô hình dòng chảy",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2026-09-16",
+      "ngay_hieu_luc": "2026-09-16",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=219499",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=219499)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "83/2026/VBHN-TT-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "17/2012/QH13",
+          "ten": "Luật Tài nguyên nước số 17/2012/QH13 ngày 21 tháng 6 năm 2012"
+        },
+        {
+          "so": "36/2017/NĐ-CP",
+          "ten": "Nghị định số 36/2017/NĐ-CP ngày 04 tháng 4 năm 2017 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường"
+        }
+      ]
+    },
+    {
+      "key": "vb-219375",
+      "pillar": "dat-dai",
+      "group": "dd-thuhoi",
+      "loai": "Nghị quyết",
+      "ten_ngan": "Về hỗ trợ bảo đảm sinh kế, ổn định đời sống và tái định cư cho người sử dụng đất khi Nhà nướ…",
+      "tom_tat": "Về hỗ trợ bảo đảm sinh kế, ổn định đời sống và tái định cư cho người sử dụng đất khi Nhà nước thu hồi đất thực hiện dự án điện hạt nhân đã được Quốc hội quyết định chủ trương đầu tư",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " ve ho tro bao dam sinh ke, on dinh doi song va tai dinh cu cho nguoi su dung dat khi nha nuoc thu hoi dat thuc hien du an dien hat nhan da duoc quoc hoi quyet dinh chu truong dau tu chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/66.26_2026_nq-cp_05092026-signed.signed.pdf"
+      ],
+      "docid": 219375,
+      "so": "66.26/2026/NQ-CP",
+      "trich_yeu": "Về hỗ trợ bảo đảm sinh kế, ổn định đời sống và tái định cư cho người sử dụng đất khi Nhà nước thu hồi đất thực hiện dự án điện hạt nhân đã được Quốc hội quyết định chủ trương đầu tư",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Hồ Quốc Dũng",
+      "ngay_ban_hanh": "2026-09-05",
+      "ngay_hieu_luc": "2026-09-05",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=219375",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=219375)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "66.26/2026/NQ-CP"
     },
     {
       "key": "vb-219382",
@@ -4421,653 +1497,40 @@ window.HANDBOOK_MASTER = {
       ]
     },
     {
-      "key": "vb-219871",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "Luật Thủy lợi",
-      "tom_tat": "Luật Thủy lợi",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " luat thuy loi van phong quoc hoi",
-      "is_consolidated": true,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [
-        {
-          "loai": "hop_nhat_tu",
-          "doi_tuong": "luat-08-2017-qh14",
-          "can_cu": "155/2026/VBHN-LQ-VPQH hợp nhất Luật Thủy lợi & các Luật sửa đổi"
-        }
-      ],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/155-vbhn-vpqh.signed.pdf"
-      ],
-      "docid": 219871,
-      "so": "155/2026/VBHN-LQ-VPQH",
-      "trich_yeu": "Luật Thủy lợi",
-      "co_quan": "Văn phòng Quốc hội",
-      "nguoi_ky": "Lê Quang Mạnh",
-      "ngay_ban_hanh": "2026-09-28",
-      "ngay_hieu_luc": "2026-09-28",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=219871",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=219871)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "155/2026/VBHN-LQ-VPQH",
-      "van_ban_can_cu": [
-        {
-          "so": "Hiến pháp 2013",
-          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
-        },
-        {
-          "so": "Hiến pháp 2013",
-          "ten": "ban hành như sau: “Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
-        },
-        {
-          "so": "203/2025/QH15",
-          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
-        }
-      ]
-    },
-    {
-      "key": "vb-220631",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Thông tư",
-      "ten_ngan": "Quy định chế độ, quy trình bảo trì tài sản kết cấu hạ tầng thủy lợi",
-      "tom_tat": "Quy định chế độ, quy trình bảo trì tài sản kết cấu hạ tầng thủy lợi",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": " quy dinh che do, quy trinh bao tri tai san ket cau ha tang thuy loi bo nong nghiep va moi truong",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/81-bnnmt.signed.pdf",
-        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/81-bnnmt-kem.signed.pdf"
-      ],
-      "docid": 220631,
-      "so": "81/2026/TT-BNNMT",
-      "trich_yeu": "Quy định chế độ, quy trình bảo trì tài sản kết cấu hạ tầng thủy lợi",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Hoàng Hiệp",
-      "ngay_ban_hanh": "2026-12-11",
-      "ngay_hieu_luc": "2027-02-01",
-      "het_hieu_luc": "",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220631",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220631)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "search_q": "81/2026/TT-BNNMT",
-      "van_ban_can_cu": [
-        {
-          "so": "08/2017/QH14",
-          "ten": "Luật Thủy lợi số 08/2017/QH14",
-          "key": "luat-08-2017-qh14"
-        },
-        {
-          "so": "35/2018/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (35/2018/QH14)"
-        },
-        {
-          "so": "59/2020/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (59/2020/QH14)"
-        },
-        {
-          "so": "72/2020/QH14",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (72/2020/QH14)"
-        },
-        {
-          "so": "16/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (16/2023/QH15)"
-        },
-        {
-          "so": "28/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (28/2023/QH15)",
-          "key": "luat-28-2023-qh15"
-        },
-        {
-          "so": "54/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (54/2024/QH15)"
-        },
-        {
-          "so": "146/2025/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (146/2025/QH15)"
-        },
-        {
-          "so": "21/2026/QH16",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (21/2026/QH16)"
-        },
-        {
-          "so": "135/2025/QH15",
-          "ten": "Luật Xây dựng số 135/2025/QH15"
-        },
-        {
-          "so": "74/2026/NĐ-CP",
-          "ten": "Nghị định số 74/2026/NĐ-CP của Chính phủ quy định việc quản lý, sử dụng và khai thác tài sản kết cấu hạ tầng thủy lợi",
-          "key": "74-2026-nd-cp"
-        },
-        {
-          "so": "207/2026/NĐ-CP",
-          "ten": "Nghị định số 207/2026/NĐ-CP của Chính phủ quy định chi tiết một số điều của Luật Xây dựng về quản lý chất lượng, thi công xây dựng và bảo trì công trình xây dựng"
-        },
-        {
-          "so": "355/2026/NĐ-CP",
-          "ten": "Nghị định số 355/2026/NĐ-CP của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
-        }
-      ]
-    },
-    {
-      "key": "vbhn-44-2026-vpqh",
-      "pillar": "dat-dai",
-      "group": "dd-giaodat",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "VBHN 44/VBHN-VPQH Luật Đất đai 2024 (hợp nhất 2026)",
-      "tom_tat": "Bản hợp nhất Luật Đất đai 2024 đang áp dụng đến khi Luật Đất đai 2026 (47/2026/QH16) có hiệu lực chung từ 01/07/2027. Lưu ý các Điều 121 (chuyển mục đích), Điều 184–186 (đất rừng đặc dụng, phòng hộ, sản xuất), Điều 248 (sửa Luật Lâm nghiệp).",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "44/vbhn-vpqh luật đất đai hợp nhất 2024 đất rừng điều 184 185 186 121",
-      "is_consolidated": true,
-      "is_new_2026": true,
-      "is_new_added_to_site": false,
-      "quan_he": [
-        {
-          "loai": "hop_nhat_tu",
-          "doi_tuong": "luat-31-2024-qh15",
-          "can_cu": "44/VBHN-VPQH ngày 16/03/2026"
-        },
-        {
-          "loai": "hop_nhat_tu",
-          "doi_tuong": "luat-43-2024-qh15",
-          "can_cu": "44/VBHN-VPQH ngày 16/03/2026"
-        }
-      ],
-      "files": [],
-      "docid": null,
-      "so": "44/VBHN-VPQH",
-      "trich_yeu": "Văn bản hợp nhất Luật Đất đai (hợp nhất Luật Đất đai số 31/2024/QH15 và các luật sửa đổi, bổ sung)",
-      "co_quan": "Văn phòng Quốc hội",
-      "nguoi_ky": null,
-      "ngay_ban_hanh": "2026-03-16",
-      "ngay_hieu_luc": null,
-      "het_hieu_luc": null,
-      "nguon": "https://vbpl.vn/TW/Pages/vbpq-timkiem.aspx?Keyword=44/VBHN-VPQH",
-      "xac_minh": "da_nguon",
-      "nguon_xac_minh": "CSDL Quốc gia VBPL (vbpl.vn) · hợp nhất từ Luật 31/2024/QH15",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "44/vbhn-vpqh vbhn 44/vbhn-vpqh luat dat dai 2024 (hop nhat 2026) van ban hop nhat luat dat dai (hop nhat luat dat dai so 31/2024/qh15 va cac luat sua doi, bo sung) ban hop nhat luat dat dai 2024 dang ap dung den khi luat dat dai 2026 (47/2026/qh16) co hieu luc chung tu 01/07/2027. luu y cac dieu 121 (chuyen muc dich), dieu 184–186 (dat rung dac dung, phong ho, san xuat), dieu 248 (sua luat lam nghiep). 44/vbhn-vpqh luat dat dai hop nhat 2024 dat rung dieu 184 185 186 121 van phong quoc hoi van ban hop nhat",
-      "van_ban_can_cu": [
-        {
-          "so": "31/2024/QH15",
-          "ten": "Luật Đất đai số 31/2024/QH15 (văn bản gốc hợp nhất)",
-          "key": "luat-31-2024-qh15"
-        },
-        {
-          "so": "43/2024/QH15",
-          "ten": "Luật số 43/2024/QH15 sửa đổi hiệu lực thi hành Luật Đất đai",
-          "key": "luat-43-2024-qh15"
-        },
-        {
-          "so": "146/2025/QH15",
-          "ten": "Luật số 146/2025/QH15 sửa đổi, bổ sung các Luật nông nghiệp và môi trường"
-        }
-      ]
-    },
-    {
-      "key": "luat-31-2024-qh15",
-      "pillar": "dat-dai",
-      "group": "dd-giaodat",
-      "loai": "Luật",
-      "ten_ngan": "Luật Đất đai 2024 (31/2024/QH15)",
-      "tom_tat": "Luật Đất đai đang áp dụng (có hiệu lực sớm từ 01/08/2024 theo Luật 43/2024/QH15). Điều 248 sửa đổi Luật Lâm nghiệp về giao rừng, cho thuê rừng, chuyển mục đích sử dụng rừng; Điều 184–186 quy định chế độ sử dụng đất rừng phòng hộ, đặc dụng, sản xuất.",
-      "ghi_chu": "Trên Cổng CP ghi mốc hiệu lực ban đầu 01/01/2025; thực tế đã có hiệu lực sớm từ 01/08/2024 theo Luật 43/2024/QH15.",
-      "chuyen_tiep": "",
-      "tu_khoa": "31/2024/qh15 luật đất đai 2024 điều 248 điều 184 185 186 đất rừng",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": false,
-      "quan_he": [],
-      "files": [
-        {
-          "name": "31-2024-qh15_1.pdf",
-          "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/31-2024-qh15_1.pdf"
-        },
-        {
-          "name": "31-2024-qh15_2.pdf",
-          "label": "Phụ lục / Tệp 1",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/31-2024-qh15_2.pdf"
-        },
-        {
-          "name": "31-2024-qh15_3.pdf",
-          "label": "Phụ lục / Tệp 2",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/31-2024-qh15_3.pdf"
-        }
-      ],
-      "docid": 211189,
-      "so": "31/2024/QH15",
-      "trich_yeu": "Luật Đất đai",
-      "co_quan": "Quốc hội",
-      "nguoi_ky": "Vương Đình Huệ",
-      "ngay_ban_hanh": "2024-01-18",
-      "ngay_hieu_luc": "2024-08-01",
-      "het_hieu_luc": "2027-06-30",
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=211189",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=211189)",
-      "bi_sua_doi_boi": [
-        {
-          "key": "luat-43-2024-qh15",
-          "so": "43/2024/QH15",
-          "tu_ngay": "2024-08-01",
-          "can_cu": "Luật 43/2024/QH15"
-        }
-      ],
-      "bi_thay_the_boi": [
-        {
-          "key": "luat-47-2026-qh16",
-          "so": "47/2026/QH16 (Luật Đất đai 2026)",
-          "tu_ngay": "2027-07-01",
-          "can_cu": "Điều 109 Luật Đất đai 47/2026/QH16 (hiệu lực chung 01/07/2027)"
-        }
-      ],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [
-        {
-          "key": "vbhn-68-2026-vpqh",
-          "so": "68/VBHN-VPQH",
-          "ngay_ban_hanh": "2026-03-24",
-          "can_cu": "Điều 248 Luật Đất đai 31/2024/QH15"
-        },
-        {
-          "key": "vbhn-44-2026-vpqh",
-          "so": "44/VBHN-VPQH",
-          "ngay_ban_hanh": "2026-03-16",
-          "can_cu": "44/VBHN-VPQH ngày 16/03/2026"
-        }
-      ],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "31/2024/qh15 luat dat dai 2024 (31/2024/qh15) luat dat dai luat dat dai dang ap dung (co hieu luc som tu 01/08/2024 theo luat 43/2024/qh15). dieu 248 sua doi luat lam nghiep ve giao rung, cho thue rung, chuyen muc dich su dung rung; dieu 184–186 quy dinh che do su dung dat rung phong ho, dac dung, san xuat. 31/2024/qh15 luat dat dai 2024 dieu 248 dieu 184 185 186 dat rung quoc hoi luat",
-      "van_ban_can_cu": [
-        {
-          "so": "Hiến pháp 2013",
-          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam năm 2013"
-        }
-      ]
-    },
-    {
-      "key": "luat-43-2024-qh15",
-      "pillar": "dat-dai",
-      "group": "dd-sohuu",
-      "loai": "Luật",
-      "ten_ngan": "Luật 43/2024/QH15 (Điều chỉnh hiệu lực Luật Đất đai từ 01/08/2024)",
-      "tom_tat": "Sửa đổi, bổ sung một số điều của Luật Đất đai 31/2024/QH15, Luật Nhà ở, Luật Kinh doanh BĐS và Luật Các TCTD, đưa Luật Đất đai 2024 có hiệu lực từ 01/08/2024.",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "43/2024/qh15 hiệu lực sớm luật đất đai 01/08/2024",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": false,
-      "quan_he": [
-        {
-          "loai": "sua_doi",
-          "doi_tuong": "luat-31-2024-qh15",
-          "can_cu": "Luật 43/2024/QH15"
-        }
-      ],
-      "files": [
-        {
-          "name": "43-2024-qh15.pdf",
-          "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/43-2024-qh15.pdf"
-        }
-      ],
-      "docid": 211201,
-      "so": "43/2024/QH15",
-      "trich_yeu": "Luật sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024/QH15",
-      "co_quan": "Quốc hội",
-      "nguoi_ky": "Trần Thanh Mẫn",
-      "ngay_ban_hanh": "2024-06-29",
-      "ngay_hieu_luc": "2024-08-01",
-      "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=211201",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=211201)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [
-        {
-          "key": "vbhn-44-2026-vpqh",
-          "so": "44/VBHN-VPQH",
-          "ngay_ban_hanh": "2026-03-16",
-          "can_cu": "44/VBHN-VPQH ngày 16/03/2026"
-        }
-      ],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "43/2024/qh15 luat 43/2024/qh15 (dieu chinh hieu luc luat dat dai tu 01/08/2024) luat sua doi, bo sung mot so dieu cua luat dat dai so 31/2024/qh15, luat nha o so 27/2023/qh15, luat kinh doanh bat dong san so 29/2023/qh15 va luat cac to chuc tin dung so 32/2024/qh15 sua doi, bo sung mot so dieu cua luat dat dai 31/2024/qh15, luat nha o, luat kinh doanh bds va luat cac tctd, dua luat dat dai 2024 co hieu luc tu 01/08/2024. 43/2024/qh15 hieu luc som luat dat dai 01/08/2024 quoc hoi luat",
-      "van_ban_can_cu": [
-        {
-          "so": "Hiến pháp 2013",
-          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
-        }
-      ]
-    },
-    {
-      "key": "luat-47-2026-qh16",
-      "pillar": "dat-dai",
-      "group": "dd-taichinh",
-      "loai": "Luật",
-      "ten_ngan": "Luật Đất đai 2026 (Luật số 47/2026/QH16 — 13 Chương, 112 Điều)",
-      "tom_tat": "Đạo luật tinh gọn 13 chương, 112 điều. Ba mốc hiệu lực (Điều 109): 01/01/2027 (Điều 108 sửa Luật Công chứng); 01/07/2027 (hiệu lực chung); 01/01/2028 (bảng giá đất và hệ số điều chỉnh giá đất mới). Điều 54 khoản 4–5 (2 trường hợp chuyển sang đất ở không phải xin phép/nộp TSDĐ — KHÔNG áp dụng cho đất lâm nghiệp/đất lúa); Điều 83–84 (chế độ sử dụng đất, đất nông lâm trường); Điều 110–112 (chuyển tiếp hồ sơ, tài chính, giá đất).",
-      "ghi_chu": "",
-      "chuyen_tiep": "Điều 109–112: Mọi hồ sơ phát sinh trước 01/07/2027 tiếp tục áp dụng Luật Đất đai 31/2024/QH15, NQ 254/2025/QH15 và quy định chuyển tiếp.",
-      "tu_khoa": "47/2026/qh16 luật đất đai 2026 01/07/2027 01/01/2028 điều 54 điều 83 84 điều 109 110 111 112",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": false,
-      "quan_he": [
-        {
-          "loai": "thay_the",
-          "doi_tuong": "luat-31-2024-qh15",
-          "can_cu": "Điều 109 Luật Đất đai 47/2026/QH16 (hiệu lực chung 01/07/2027)"
-        }
-      ],
-      "files": [
-        {
-          "label": "Toàn văn ký số Luật Đất đai 47/2026/QH16",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat47datdaiqh16.signed.pdf"
-        }
-      ],
-      "docid": 220660,
-      "so": "47/2026/QH16 (Luật Đất đai 2026)",
-      "trich_yeu": "Luật Đất đai năm 2026 (13 Chương, 112 Điều — Quốc hội khóa XVI thông qua ngày 21/11/2026 tại Kỳ họp thứ 2)",
-      "co_quan": "Quốc hội khóa XVI",
-      "nguoi_ky": null,
-      "ngay_ban_hanh": "2026-11-21",
-      "ngay_hieu_luc": "2027-07-01",
-      "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=220660",
-      "xac_minh": "chinh_thuc_pdf_goc",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=220660 · PDF ký số)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "47/2026/qh16 (luat dat dai 2026) luat dat dai 2026 (luat so 47/2026/qh16 — 13 chuong, 112 dieu) luat dat dai nam 2026 (13 chuong, 112 dieu — quoc hoi khoa xvi thong qua ngay 21/11/2026 tai ky hop thu 2) dao luat tinh gon 13 chuong, 112 dieu. ba moc hieu luc (dieu 109): 01/01/2027 (dieu 108 sua luat cong chung); 01/07/2027 (hieu luc chung); 01/01/2028 (bang gia dat va he so dieu chinh gia dat moi). dieu 54 khoan 4–5 (2 truong hop chuyen sang dat o khong phai xin phep/nop tsdd — khong ap dung cho dat lam nghiep/dat lua); dieu 83–84 (che do su dung dat, dat nong lam truong); dieu 110–112 (chuyen tiep ho so, tai chinh, gia dat). 47/2026/qh16 luat dat dai 2026 01/07/2027 01/01/2028 dieu 54 dieu 83 84 dieu 109 110 111 112 quoc hoi khoa xvi dieu 109–112: moi ho so phat sinh truoc 01/07/2027 tiep tuc ap dung luat dat dai 31/2024/qh15, nq 254/2025/qh15 va quy dinh chuyen tiep. luat",
-      "van_ban_can_cu": [
-        {
-          "so": "Hiến pháp 2013",
-          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam (sửa đổi năm 2025)"
-        },
-        {
-          "so": "31/2024/QH15",
-          "ten": "Kế thừa & thay thế Luật Đất đai số 31/2024/QH15",
-          "key": "luat-31-2024-qh15"
-        }
-      ]
-    },
-    {
-      "key": "nq-254-2025-qh15",
-      "pillar": "dat-dai",
-      "group": "dd-taichinh",
-      "loai": "Nghị quyết",
-      "ten_ngan": "NQ 254/2025/QH15 Tháo gỡ vướng mắc thi hành Luật Đất đai",
-      "tom_tat": "Nghị quyết của Quốc hội ban hành cơ chế tháo gỡ vướng mắc trong tổ chức thi hành Luật Đất đai 2024 (giá đất, tiền sử dụng đất, tiền thuê đất, thủ tục), được quy định chi tiết tại NĐ 49/2026 và NĐ 50/2026/NĐ-CP.",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "254/2025/qh15 nghị quyết tháo gỡ vướng mắc đất đai tiền sử dụng đất",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": false,
-      "quan_he": [],
-      "files": [],
-      "docid": null,
-      "so": "254/2025/QH15",
-      "trich_yeu": "Nghị quyết quy định một số cơ chế, chính sách tháo gỡ khó khăn, vướng mắc trong tổ chức thi hành Luật Đất đai",
-      "co_quan": "Quốc hội",
-      "nguoi_ky": null,
-      "ngay_ban_hanh": "2025-12-11",
-      "ngay_hieu_luc": "2026-01-01",
-      "het_hieu_luc": null,
-      "nguon": "https://vbpl.vn/TW/Pages/vbpq-timkiem.aspx?Keyword=254/2025/QH15",
-      "xac_minh": "da_nguon",
-      "nguon_xac_minh": "CSDL Quốc gia VBPL (vbpl.vn) · đối chiếu NĐ 49/2026/NĐ-CP",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "254/2025/qh15 nq 254/2025/qh15 thao go vuong mac thi hanh luat dat dai nghi quyet quy dinh mot so co che, chinh sach thao go kho khan, vuong mac trong to chuc thi hanh luat dat dai nghi quyet cua quoc hoi ban hanh co che thao go vuong mac trong to chuc thi hanh luat dat dai 2024 (gia dat, tien su dung dat, tien thue dat, thu tuc), duoc quy dinh chi tiet tai nd 49/2026 va nd 50/2026/nd-cp. 254/2025/qh15 nghi quyet thao go vuong mac dat dai tien su dung dat quoc hoi nghi quyet"
-    },
-    {
-      "key": "nq-29-2026-qh16",
+      "key": "vb-219199",
       "pillar": "dat-dai",
       "group": "dd-sohuu",
       "loai": "Nghị quyết",
-      "ten_ngan": "NQ 29/2026/QH16 Cơ chế đặc thù xử lý vi phạm đất đai trước Luật mới",
-      "tom_tat": "MỚI PHÁT HIỆN (24/04/2026, hiệu lực 01/05/2026): Nghị quyết Quốc hội khóa XVI về cơ chế, chính sách đặc thù xử lý vi phạm pháp luật về đất đai của tổ chức, cá nhân xảy ra trước khi Luật Đất đai có hiệu lực (triển khai theo QĐ 1020/QĐ-TTg ngày 09/06/2026).",
+      "ten_ngan": "Về việc ban hành Kế hoạch của Chính phủ thực hiện Nghị quyết số 21-NQ/TW ngày 28 tháng 7 năm…",
+      "tom_tat": "Về việc ban hành Kế hoạch của Chính phủ thực hiện Nghị quyết số 21-NQ/TW ngày 28 tháng 7 năm 2026 của Ban Chấp hành Trung ương Đảng khóa XIV về quan điểm, định hướng sửa đổi Luật Đất đai và các luật có liên quan và Kế hoạch số 07-KH/TW ngày 28 tháng 7 năm 2026 của Bộ Chính trị thực hiện Nghị quyết số 21-NQ/TW",
       "ghi_chu": "",
       "chuyen_tiep": "",
-      "tu_khoa": "29/2026/qh16 nghị quyết đặc thù xử lý vi phạm đất đai 1020/qđ-ttg",
+      "tu_khoa": " ve viec ban hanh ke hoach cua chinh phu thuc hien nghi quyet so 21-nq/tw ngay 28 thang 7 nam 2026 cua ban chap hanh trung uong dang khoa xiv ve quan diem, dinh huong sua doi luat dat dai va cac luat co lien quan va ke hoach so 07-kh/tw ngay 28 thang 7 nam 2026 cua bo chinh tri thuc hien nghi quyet so 21-nq/tw chinh phu",
       "is_consolidated": false,
       "is_new_2026": true,
       "is_new_added_to_site": true,
       "quan_he": [],
       "files": [
-        {
-          "name": "d20_nq29_nqchechexulyvpdatdai.pdf",
-          "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/d20_nq29_nqchechexulyvpdatdai.pdf"
-        }
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/229_nq-cp_13082026-signed.signed.pdf"
       ],
-      "docid": 218062,
-      "so": "29/2026/QH16",
-      "trich_yeu": "Cơ chế, chính sách đặc thù để xử lý vi phạm pháp luật về đất đai của tổ chức, cá nhân xảy ra trước khi Luật Đất đai năm 2024 có hiệu lực và tháo gỡ khó khăn, vướng mắc cho các dự án tồn đọng, kéo dài",
-      "co_quan": "Quốc hội",
-      "nguoi_ky": "Trần Thanh Mẫn",
-      "ngay_ban_hanh": "2026-04-24",
-      "ngay_hieu_luc": "2026-05-01",
-      "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=218062",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=218062 · Radar 12/2026)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "29/2026/qh16 nq 29/2026/qh16 co che dac thu xu ly vi pham dat dai truoc luat moi co che, chinh sach dac thu de xu ly vi pham phap luat ve dat dai cua to chuc, ca nhan xay ra truoc khi luat dat dai nam 2024 co hieu luc va thao go kho khan, vuong mac cho cac du an ton dong, keo dai moi phat hien (24/04/2026, hieu luc 01/05/2026): nghi quyet quoc hoi khoa xvi ve co che, chinh sach dac thu xu ly vi pham phap luat ve dat dai cua to chuc, ca nhan xay ra truoc khi luat dat dai co hieu luc (trien khai theo qd 1020/qd-ttg ngay 09/06/2026). 29/2026/qh16 nghi quyet dac thu xu ly vi pham dat dai 1020/qd-ttg quoc hoi nghi quyet"
-    },
-    {
-      "key": "nq-6611-2026-cp",
-      "pillar": "dat-dai",
-      "group": "dd-taichinh",
-      "loai": "Nghị quyết",
-      "ten_ngan": "NQ 66.11/2026/NQ-CP Xử lý vướng mắc đấu giá quyền sử dụng đất",
-      "tom_tat": "MỚI PHÁT HIỆN (06/01/2026): Nghị quyết của Chính phủ xử lý khó khăn, vướng mắc về đấu giá quyền sử dụng đất trong trường hợp giao đất ở theo quy định của Luật Đất đai.",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "66.11/2026/nq-cp đấu giá quyền sử dụng đất",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        {
-          "name": "66.11-ndcp.signed.pdf",
-          "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/66.11-ndcp.signed.pdf"
-        }
-      ],
-      "docid": 216474,
-      "so": "66.11/2026/NQ-CP",
-      "trich_yeu": "Quy định xử lý khó khăn, vướng mắc về đấu giá quyền sử dụng đất trong trường hợp giao đất ở theo quy định của Luật Đất đai",
+      "docid": 219199,
+      "so": "229/NQ-CP",
+      "trich_yeu": "Về việc ban hành Kế hoạch của Chính phủ thực hiện Nghị quyết số 21-NQ/TW ngày 28 tháng 7 năm 2026 của Ban Chấp hành Trung ương Đảng khóa XIV về quan điểm, định hướng sửa đổi Luật Đất đai và các luật có liên quan và Kế hoạch số 07-KH/TW ngày 28 tháng 7 năm 2026 của Bộ Chính trị thực hiện Nghị quyết số 21-NQ/TW",
       "co_quan": "Chính phủ",
       "nguoi_ky": "Hồ Quốc Dũng",
-      "ngay_ban_hanh": "2026-01-06",
-      "ngay_hieu_luc": "2026-01-06",
-      "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216474",
+      "ngay_ban_hanh": "2026-08-13",
+      "ngay_hieu_luc": "2026-08-13",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=219199",
       "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216474 · Radar 12/2026)",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=219199)",
       "bi_sua_doi_boi": [],
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
+      "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
-      "search_q": "66.11/2026/nq-cp nq 66.11/2026/nq-cp xu ly vuong mac dau gia quyen su dung dat quy dinh xu ly kho khan, vuong mac ve dau gia quyen su dung dat trong truong hop giao dat o theo quy dinh cua luat dat dai moi phat hien (06/01/2026): nghi quyet cua chinh phu xu ly kho khan, vuong mac ve dau gia quyen su dung dat trong truong hop giao dat o theo quy dinh cua luat dat dai. 66.11/2026/nq-cp dau gia quyen su dung dat chinh phu nghi quyet"
-    },
-    {
-      "key": "vbhn-46-2026-bnnmt",
-      "pillar": "dat-dai",
-      "group": "dd-sohuu",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "VBHN 46/VBHN-BNNMT Thi hành Luật Đất đai (NĐ 102 hợp nhất)",
-      "tom_tat": "MỚI PHÁT HIỆN (03/04/2026): Văn bản hợp nhất Nghị định quy định chi tiết thi hành một số điều của Luật Đất đai (hợp nhất NĐ 102/2024 và các nghị định sửa đổi 2025–2026).",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "46/vbhn-bnnmt nghị định 102 hợp nhất thi hành luật đất đai",
-      "is_consolidated": true,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [
-        {
-          "loai": "hop_nhat_tu",
-          "doi_tuong": "nd-102-2024",
-          "can_cu": "46/VBHN-BNNMT ngày 03/04/2026"
-        },
-        {
-          "loai": "hop_nhat_tu",
-          "doi_tuong": "nd-226-2025",
-          "can_cu": "46/VBHN-BNNMT ngày 03/04/2026"
-        }
-      ],
-      "files": [
-        {
-          "name": "46-vbhn-bnnmt.pdf",
-          "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/46-vbhn-bnnmt.pdf"
-        }
-      ],
-      "docid": 217546,
-      "so": "46/VBHN-BNNMT",
-      "trich_yeu": "Quy định chi tiết thi hành một số điều của Luật Đất đai",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Thị Phương Hoa",
-      "ngay_ban_hanh": "2026-04-03",
-      "ngay_hieu_luc": null,
-      "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217546",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217546 · Radar 12/2026)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [],
       "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "46/vbhn-bnnmt vbhn 46/vbhn-bnnmt thi hanh luat dat dai (nd 102 hop nhat) quy dinh chi tiet thi hanh mot so dieu cua luat dat dai moi phat hien (03/04/2026): van ban hop nhat nghi dinh quy dinh chi tiet thi hanh mot so dieu cua luat dat dai (hop nhat nd 102/2024 va cac nghi dinh sua doi 2025–2026). 46/vbhn-bnnmt nghi dinh 102 hop nhat thi hanh luat dat dai bo nong nghiep va moi truong van ban hop nhat",
-      "van_ban_can_cu": [
-        {
-          "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015"
-        },
-        {
-          "so": "31/2024/QH15",
-          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
-          "key": "luat-31-2024-qh15"
-        },
-        {
-          "so": "",
-          "ten": "Luật Quy hoạch ngày 24 tháng 11 năm 2017"
-        }
-      ]
-    },
-    {
-      "key": "vbhn-41-2026-bnnmt",
-      "pillar": "dat-dai",
-      "group": "dd-sohuu",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "VBHN 41/VBHN-BNNMT Phân định thẩm quyền 02 cấp về đất đai",
-      "tom_tat": "Hợp nhất Nghị định 151/2025/NĐ-CP và các sửa đổi về phân định thẩm quyền của chính quyền địa phương 02 cấp, phân quyền, phân cấp trong lĩnh vực đất đai.",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "41/vbhn-bnnmt phân định thẩm quyền hai cấp đất đai hợp nhất",
-      "is_consolidated": true,
-      "is_new_2026": true,
-      "is_new_added_to_site": false,
-      "quan_he": [
-        {
-          "loai": "hop_nhat_tu",
-          "doi_tuong": "nd-151-2025",
-          "can_cu": "41/VBHN-BNNMT ngày 02/04/2026"
-        }
-      ],
-      "files": [
-        {
-          "name": "41-vbhn-bnnmt.pdf",
-          "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/41-vbhn-bnnmt.pdf"
-        }
-      ],
-      "docid": 217453,
-      "so": "41/VBHN-BNNMT",
-      "trich_yeu": "Quy định về phân định thẩm quyền của chính quyền địa phương 02 cấp, phân quyền, phân cấp trong lĩnh vực đất đai",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Nguyễn Thị Phương Hoa",
-      "ngay_ban_hanh": "2026-04-02",
-      "ngay_hieu_luc": null,
-      "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217453",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217453)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "41/vbhn-bnnmt vbhn 41/vbhn-bnnmt phan dinh tham quyen 02 cap ve dat dai quy dinh ve phan dinh tham quyen cua chinh quyen dia phuong 02 cap, phan quyen, phan cap trong linh vuc dat dai hop nhat nghi dinh 151/2025/nd-cp va cac sua doi ve phan dinh tham quyen cua chinh quyen dia phuong 02 cap, phan quyen, phan cap trong linh vuc dat dai. 41/vbhn-bnnmt phan dinh tham quyen hai cap dat dai hop nhat bo nong nghiep va moi truong van ban hop nhat",
-      "van_ban_can_cu": [
-        {
-          "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ năm 2025"
-        },
-        {
-          "so": "",
-          "ten": "Luật Tổ chức chính quyền địa phương năm 2025"
-        },
-        {
-          "so": "190/2025/QH15",
-          "ten": "Nghị quyết số 190/2025/QH15 ngày 19 tháng 02 năm 2025 của Quốc hội quy định về xử lý một số vấn đề liên quan đến sắp xếp tổ chức bộ máy nhà nước"
-        }
-      ]
+      "search_q": "229/NQ-CP"
     },
     {
       "key": "vbhn-73-2026-bnnmt",
@@ -5209,6 +1672,3099 @@ window.HANDBOOK_MASTER = {
       ]
     },
     {
+      "key": "161-nq-cp",
+      "pillar": "dat-dai",
+      "group": "dd-dangky",
+      "loai": "Nghị quyết",
+      "ten_ngan": "Về việc bãi bỏ các quy định có liên quan đến việc dành tối thiểu 10% số thu ngân sách từ đất…",
+      "tom_tat": "Về việc bãi bỏ các quy định có liên quan đến việc dành tối thiểu 10% số thu ngân sách từ đất đai để thực hiện công tác đo đạc, đăng ký đất đai, cấp Giấy chứng nhận, xây dựng cơ sở dữ liệu đất đai và đăng ký biến động, chỉnh lý hồ sơ địa chính",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "161/nq-cp ve viec bai bo cac quy dinh co lien quan den viec danh toi thieu 10% so thu ngan sach tu dat dai de thuc hien cong tac do dac, dang ky dat dai, cap giay chung nhan, xay dung co so du lieu dat dai va dang ky bien dong, chinh ly ho so dia chinh chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/161-nqcp.signed.pdf"
+      ],
+      "docid": 218538,
+      "so": "161/NQ-CP",
+      "trich_yeu": "Về việc bãi bỏ các quy định có liên quan đến việc dành tối thiểu 10% số thu ngân sách từ đất đai để thực hiện công tác đo đạc, đăng ký đất đai, cấp Giấy chứng nhận, xây dựng cơ sở dữ liệu đất đai và đăng ký biến động, chỉnh lý hồ sơ địa chính",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Nguyễn Văn Thắng",
+      "ngay_ban_hanh": "2026-06-22",
+      "ngay_hieu_luc": "2026-06-22",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=218538",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=218538)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "161/NQ-CP"
+    },
+    {
+      "key": "vb-218495",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "Quy định xử phạt vi phạm hành chính trong lĩnh vực phòng, chống thiên tai; thủy lợi; đê điều",
+      "tom_tat": "Quy định xử phạt vi phạm hành chính trong lĩnh vực phòng, chống thiên tai; thủy lợi; đê điều",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " quy dinh xu phat vi pham hanh chinh trong linh vuc phong, chong thien tai; thuy loi; de dieu bo nong nghiep va moi truong",
+      "is_consolidated": true,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [
+        {
+          "loai": "hop_nhat_tu",
+          "doi_tuong": "nd-03-2022-nd-cp",
+          "can_cu": "68/VBHN-BNNMT hợp nhất NĐ 03/2022/NĐ-CP"
+        },
+        {
+          "loai": "hop_nhat_tu",
+          "doi_tuong": "vb-218249",
+          "can_cu": "Hợp nhất sửa đổi từ NĐ 183/2026/NĐ-CP"
+        }
+      ],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/68-vbhn-bnnmt.pdf"
+      ],
+      "docid": 218495,
+      "so": "68/VBHN-BNNMT",
+      "trich_yeu": "Quy định xử phạt vi phạm hành chính trong lĩnh vực phòng, chống thiên tai; thủy lợi; đê điều",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2026-06-16",
+      "ngay_hieu_luc": "2026-06-16",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=218495",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=218495)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "68/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015"
+        },
+        {
+          "so": "",
+          "ten": "Luật Xử lý vi phạm hành chính ngày 20 tháng 6 năm 2012 và Luật sửa đổi, bổ sung một số điều của Luật Xử lý vi phạm hành chính ngày 13 tháng 11 năm 2020"
+        },
+        {
+          "so": "",
+          "ten": "Luật Đê điều ngày 29 tháng 11 năm 2006"
+        },
+        {
+          "so": "33/2013/QH13",
+          "ten": "Luật Phòng, chống thiên tai ngày 19 tháng 6 năm 2013"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi ngày 19 tháng 6 năm 2017",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "33/2013/QH13",
+          "ten": "Luật sửa đổi, bổ sung một số điều của Luật Phòng, chống thiên tai và Luật Đê điều ngày 17 tháng 6 năm 2020"
+        }
+      ]
+    },
+    {
+      "key": "1020-qd-ttg",
+      "pillar": "dat-dai",
+      "group": "dd-sohuu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Ban hành Kế hoạch triển khai thi hành Nghị quyết số 29/2026/QH16 ngày 24 tháng 4 năm 2026 củ…",
+      "tom_tat": "Ban hành Kế hoạch triển khai thi hành Nghị quyết số 29/2026/QH16 ngày 24 tháng 4 năm 2026 của Quốc hội về cơ chế, chính sách đặc thù để xử lý vi phạm pháp luật về đất đai của tổ chức, cá nhân xảy ra trước khi Luật Đất đai năm 2024 có hiệu lực và tháo gỡ khó khăn, vướng mắc cho các dự án tồn đọng, kéo dài",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "1020/qd-ttg ban hanh ke hoach trien khai thi hanh nghi quyet so 29/2026/qh16 ngay 24 thang 4 nam 2026 cua quoc hoi ve co che, chinh sach dac thu de xu ly vi pham phap luat ve dat dai cua to chuc, ca nhan xay ra truoc khi luat dat dai nam 2024 co hieu luc va thao go kho khan, vuong mac cho cac du an ton dong, keo dai thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/1020-ttg.signed.pdf"
+      ],
+      "docid": 218382,
+      "so": "1020/QĐ-TTg",
+      "trich_yeu": "Ban hành Kế hoạch triển khai thi hành Nghị quyết số 29/2026/QH16 ngày 24 tháng 4 năm 2026 của Quốc hội về cơ chế, chính sách đặc thù để xử lý vi phạm pháp luật về đất đai của tổ chức, cá nhân xảy ra trước khi Luật Đất đai năm 2024 có hiệu lực và tháo gỡ khó khăn, vướng mắc cho các dự án tồn đọng, kéo dài",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Nguyễn Văn Thắng",
+      "ngay_ban_hanh": "2026-06-09",
+      "ngay_hieu_luc": "2026-06-09",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=218382",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=218382)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "1020/QĐ-TTg"
+    },
+    {
+      "key": "16-2026-tt-byt",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Thông tư",
+      "ten_ngan": "Quy định thực hiện chương trình hỗ trợ thuốc miễn phí cho cơ sở khám bệnh, chữa bệnh để điều…",
+      "tom_tat": "Quy định thực hiện chương trình hỗ trợ thuốc miễn phí cho cơ sở khám bệnh, chữa bệnh để điều trị cho người bệnh",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "16/2026/tt-byt quy dinh thuc hien chuong trinh ho tro thuoc mien phi cho co so kham benh, chua benh de dieu tri cho nguoi benh bo y te",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/16-byt.pdf",
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/16-byt-1.pdf",
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/16-byt-2.pdf"
+      ],
+      "docid": 218260,
+      "so": "16/2026/TT-BYT",
+      "trich_yeu": "Quy định thực hiện chương trình hỗ trợ thuốc miễn phí cho cơ sở khám bệnh, chữa bệnh để điều trị cho người bệnh",
+      "co_quan": "Bộ Y tế",
+      "nguoi_ky": "Vũ Mạnh Hà",
+      "ngay_ban_hanh": "2026-05-25",
+      "ngay_hieu_luc": "2026-07-10",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=218260",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=218260)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "16/2026/TT-BYT",
+      "van_ban_can_cu": [
+        {
+          "so": "105/2016/QH13",
+          "ten": "Luật Dược số 105/2016/QH13"
+        },
+        {
+          "so": "44/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (44/2024/QH15)"
+        },
+        {
+          "so": "42/2025/NĐ-CP",
+          "ten": "Nghị định số 42/2025/NĐ-CP quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Y tế"
+        }
+      ]
+    },
+    {
+      "key": "vb-218249",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Nghị định",
+      "ten_ngan": "Sửa đổi, bổ sung một số điều của Nghị định số 03/2022/NĐ-CР ngày 06 tháng 01 năm 2022 của Ch…",
+      "tom_tat": "Sửa đổi, bổ sung một số điều của Nghị định số 03/2022/NĐ-CР ngày 06 tháng 01 năm 2022 của Chính phủ quy định xử phạt vi phạm hành chính trong lĩnh vực phòng, chống thiên tai; thủy lợi; đê điều",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " sua doi, bo sung mot so dieu cua nghi dinh so 03/2022/nd-cр ngay 06 thang 01 nam 2022 cua chinh phu quy dinh xu phat vi pham hanh chinh trong linh vuc phong, chong thien tai; thuy loi; de dieu chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/183-ndcp.signed.pdf"
+      ],
+      "docid": 218249,
+      "so": "183/2026/NĐ-CP",
+      "trich_yeu": "Sửa đổi, bổ sung một số điều của Nghị định số 03/2022/NĐ-CР ngày 06 tháng 01 năm 2022 của Chính phủ quy định xử phạt vi phạm hành chính trong lĩnh vực phòng, chống thiên tai; thủy lợi; đê điều",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Hồ Quốc Dũng",
+      "ngay_ban_hanh": "2026-05-25",
+      "ngay_hieu_luc": "2026-07-10",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=218249",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=218249)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [
+        {
+          "key": "vb-218495",
+          "so": "68/VBHN-BNNMT"
+        }
+      ],
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "183/2026/NĐ-CP",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+        },
+        {
+          "so": "15/2012/QH13",
+          "ten": "Luật Xử lý vi phạm hành chính (sửa đổi, bổ sung năm 2020, 2025)"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "03/2022/NĐ-CP",
+          "ten": "Nghị định 03/2022/NĐ-CP quy định xử phạt VPHC trong lĩnh vực PCTT, thủy lợi, đê điều",
+          "key": "nd-03-2022-nd-cp"
+        }
+      ]
+    },
+    {
+      "key": "530-ttg-nn",
+      "pillar": "dat-dai",
+      "group": "dd-dangky",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "V/v tăng cường đẩy mạnh công tác đo đạc lập bản đồ địa chính, lập hồ sơ địa chính và hoàn th…",
+      "tom_tat": "V/v tăng cường đẩy mạnh công tác đo đạc lập bản đồ địa chính, lập hồ sơ địa chính và hoàn thành cơ sở dữ liệu quốc gia về đất đai",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "530/ttg-nn v/v tang cuong day manh cong tac do dac lap ban do dia chinh, lap ho so dia chinh va hoan thanh co so du lieu quoc gia ve dat dai thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/530-ttgnn.signed.pdf"
+      ],
+      "docid": 218163,
+      "so": "530/TTg-NN",
+      "trich_yeu": "V/v tăng cường đẩy mạnh công tác đo đạc lập bản đồ địa chính, lập hồ sơ địa chính và hoàn thành cơ sở dữ liệu quốc gia về đất đai",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Hồ Quốc Dũng",
+      "ngay_ban_hanh": "2026-05-19",
+      "ngay_hieu_luc": "2026-05-19",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=218163",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=218163)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "530/TTg-NN"
+    },
+    {
+      "key": "nq-29-2026-qh16",
+      "pillar": "dat-dai",
+      "group": "dd-sohuu",
+      "loai": "Nghị quyết",
+      "ten_ngan": "NQ 29/2026/QH16 Cơ chế đặc thù xử lý vi phạm đất đai trước Luật mới",
+      "tom_tat": "MỚI PHÁT HIỆN (24/04/2026, hiệu lực 01/05/2026): Nghị quyết Quốc hội khóa XVI về cơ chế, chính sách đặc thù xử lý vi phạm pháp luật về đất đai của tổ chức, cá nhân xảy ra trước khi Luật Đất đai có hiệu lực (triển khai theo QĐ 1020/QĐ-TTg ngày 09/06/2026).",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "29/2026/qh16 nghị quyết đặc thù xử lý vi phạm đất đai 1020/qđ-ttg",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        {
+          "name": "d20_nq29_nqchechexulyvpdatdai.pdf",
+          "label": "Toàn văn (PDF Cổng CP)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/d20_nq29_nqchechexulyvpdatdai.pdf"
+        }
+      ],
+      "docid": 218062,
+      "so": "29/2026/QH16",
+      "trich_yeu": "Cơ chế, chính sách đặc thù để xử lý vi phạm pháp luật về đất đai của tổ chức, cá nhân xảy ra trước khi Luật Đất đai năm 2024 có hiệu lực và tháo gỡ khó khăn, vướng mắc cho các dự án tồn đọng, kéo dài",
+      "co_quan": "Quốc hội",
+      "nguoi_ky": "Trần Thanh Mẫn",
+      "ngay_ban_hanh": "2026-04-24",
+      "ngay_hieu_luc": "2026-05-01",
+      "het_hieu_luc": null,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=218062",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=218062 · Radar 12/2026)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "29/2026/qh16 nq 29/2026/qh16 co che dac thu xu ly vi pham dat dai truoc luat moi co che, chinh sach dac thu de xu ly vi pham phap luat ve dat dai cua to chuc, ca nhan xay ra truoc khi luat dat dai nam 2024 co hieu luc va thao go kho khan, vuong mac cho cac du an ton dong, keo dai moi phat hien (24/04/2026, hieu luc 01/05/2026): nghi quyet quoc hoi khoa xvi ve co che, chinh sach dac thu xu ly vi pham phap luat ve dat dai cua to chuc, ca nhan xay ra truoc khi luat dat dai co hieu luc (trien khai theo qd 1020/qd-ttg ngay 09/06/2026). 29/2026/qh16 nghi quyet dac thu xu ly vi pham dat dai 1020/qd-ttg quoc hoi nghi quyet"
+    },
+    {
+      "key": "44-vbhn-bnnmt",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "Hướng dẫn quy trình duy tu, bảo dưỡng đê điều và xử lý khẩn cấp (cấp bách) sự cố đê điều",
+      "tom_tat": "Hướng dẫn quy trình duy tu, bảo dưỡng đê điều và xử lý khẩn cấp (cấp bách) sự cố đê điều",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "44/vbhn-bnnmt huong dan quy trinh duy tu, bao duong de dieu va xu ly khan cap (cap bach) su co de dieu bo nong nghiep va moi truong",
+      "is_consolidated": true,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/44-vbhn-bnnmt.pdf"
+      ],
+      "docid": 217543,
+      "so": "44/VBHN-BNNMT",
+      "trich_yeu": "Hướng dẫn quy trình duy tu, bảo dưỡng đê điều và xử lý khẩn cấp (cấp bách) sự cố đê điều",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2026-04-03",
+      "ngay_hieu_luc": "2026-04-03",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217543",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217543)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "44/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "105/2022/NĐ-CP",
+          "ten": "Nghị định số 105/2022/NĐ-CP ngày 22 tháng 12 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Phát triển nông thôn"
+        },
+        {
+          "so": "",
+          "ten": "Luật Đê điều ngày 29 tháng 11 năm 2006"
+        },
+        {
+          "so": "113/2007/NĐ-CP",
+          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
+        },
+        {
+          "so": "66/2021/NĐ-CP",
+          "ten": "Nghị định số 66/2021/NĐ-CP ngày 06 tháng 7 năm 2021 của Chính phủ quy định chi tiết thi hành một số điều của Luật Phòng, chống thiên tai và Luật sửa đổi, bổ sung một số điều của Lu"
+        }
+      ]
+    },
+    {
+      "key": "43-vbhn-bnnmt",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "Hướng dẫn tuần tra, canh gác bảo vệ đê điều trong mùa lũ",
+      "tom_tat": "Hướng dẫn tuần tra, canh gác bảo vệ đê điều trong mùa lũ",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "43/vbhn-bnnmt huong dan tuan tra, canh gac bao ve de dieu trong mua lu bo nong nghiep va moi truong",
+      "is_consolidated": true,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/43-vbhn-bnnmt.pdf"
+      ],
+      "docid": 217542,
+      "so": "43/VBHN-BNNMT",
+      "trich_yeu": "Hướng dẫn tuần tra, canh gác bảo vệ đê điều trong mùa lũ",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2026-04-03",
+      "ngay_hieu_luc": "2026-04-03",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217542",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217542)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "43/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "",
+          "ten": "Luật Đê điều ngày 29 tháng 11 năm 2006"
+        },
+        {
+          "so": "",
+          "ten": "Pháp lệnh Phòng, chống lụt, bão ngày 20 tháng 3 năm 1993 và Pháp lệnh sửa đổi, bổ sung một số điều của Pháp lệnh Phòng, chống lụt, bão ngày 24 tháng 8 năm 2000"
+        },
+        {
+          "so": "113/2007/NĐ-CP",
+          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
+        }
+      ]
+    },
+    {
+      "key": "42-vbhn-bnnmt",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "Hướng dẫn thực hiện việc chấp thuận, có ý kiến đối với các hoạt động liên quan đến đê điều",
+      "tom_tat": "Hướng dẫn thực hiện việc chấp thuận, có ý kiến đối với các hoạt động liên quan đến đê điều",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "42/vbhn-bnnmt huong dan thuc hien viec chap thuan, co y kien doi voi cac hoat dong lien quan den de dieu bo nong nghiep va moi truong",
+      "is_consolidated": true,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/42-vbhn-bnnmt.pdf"
+      ],
+      "docid": 217541,
+      "so": "42/VBHN-BNNMT",
+      "trich_yeu": "Hướng dẫn thực hiện việc chấp thuận, có ý kiến đối với các hoạt động liên quan đến đê điều",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2026-04-03",
+      "ngay_hieu_luc": "2026-04-03",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217541",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217541)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "42/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "15/2017/NĐ-CP",
+          "ten": "Nghị định số 15/2017/NĐ-CP ngày 17 tháng 02 năm 2017 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Phát triển nông thôn"
+        },
+        {
+          "so": "",
+          "ten": "Luật Đê điều ngày 29 tháng 11 năm 2006"
+        },
+        {
+          "so": "",
+          "ten": "Luật sửa đổi, bổ sung một số điều của 37 Luật có liên quan đến quy hoạch ngày 20 tháng 11 năm 2018"
+        },
+        {
+          "so": "113/2007/NĐ-CP",
+          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
+        }
+      ]
+    },
+    {
+      "key": "vbhn-46-2026-bnnmt",
+      "pillar": "dat-dai",
+      "group": "dd-sohuu",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "VBHN 46/VBHN-BNNMT Thi hành Luật Đất đai (NĐ 102 hợp nhất)",
+      "tom_tat": "MỚI PHÁT HIỆN (03/04/2026): Văn bản hợp nhất Nghị định quy định chi tiết thi hành một số điều của Luật Đất đai (hợp nhất NĐ 102/2024 và các nghị định sửa đổi 2025–2026).",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "46/vbhn-bnnmt nghị định 102 hợp nhất thi hành luật đất đai",
+      "is_consolidated": true,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [
+        {
+          "loai": "hop_nhat_tu",
+          "doi_tuong": "nd-102-2024",
+          "can_cu": "46/VBHN-BNNMT ngày 03/04/2026"
+        },
+        {
+          "loai": "hop_nhat_tu",
+          "doi_tuong": "nd-226-2025",
+          "can_cu": "46/VBHN-BNNMT ngày 03/04/2026"
+        }
+      ],
+      "files": [
+        {
+          "name": "46-vbhn-bnnmt.pdf",
+          "label": "Toàn văn (PDF Cổng CP)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/46-vbhn-bnnmt.pdf"
+        }
+      ],
+      "docid": 217546,
+      "so": "46/VBHN-BNNMT",
+      "trich_yeu": "Quy định chi tiết thi hành một số điều của Luật Đất đai",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Thị Phương Hoa",
+      "ngay_ban_hanh": "2026-04-03",
+      "ngay_hieu_luc": null,
+      "het_hieu_luc": null,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217546",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217546 · Radar 12/2026)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "46/vbhn-bnnmt vbhn 46/vbhn-bnnmt thi hanh luat dat dai (nd 102 hop nhat) quy dinh chi tiet thi hanh mot so dieu cua luat dat dai moi phat hien (03/04/2026): van ban hop nhat nghi dinh quy dinh chi tiet thi hanh mot so dieu cua luat dat dai (hop nhat nd 102/2024 va cac nghi dinh sua doi 2025–2026). 46/vbhn-bnnmt nghi dinh 102 hop nhat thi hanh luat dat dai bo nong nghiep va moi truong van ban hop nhat",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "",
+          "ten": "Luật Quy hoạch ngày 24 tháng 11 năm 2017"
+        }
+      ]
+    },
+    {
+      "ghi_chu": "",
+      "chuyen_tiep": "Khoản 2 Điều 30: Kinh phí hỗ trợ sử dụng sản phẩm, dịch vụ công ích thủy lợi năm 2026 đã được cấp phát, thanh toán bằng lệnh chi tiền theo NĐ 96/2018/NĐ-CP trước ngày 02/04/2026 được tiếp tục thực hiện đến hết năm tài chính 2026.",
+      "tu_khoa": "115/2026/nd-cp nd 115/2026/nd-cp ve gia san pham, dich vu thuy loi & chinh sach ho tro (thay nd 96/2018) quy dinh gia san pham, dich vu thuy loi va chinh sach ho tro cua nha nuoc trong quan ly, khai thac cong trinh thuy loi. thay the nd 96/2018/nd-cp ke tu ngay 02/04/2026. quy dinh cach xac dinh gia san pham, dich vu thuy loi theo luat gia 16/2023/qh15; doi tuong, pham vi, muc ho tro 100% tien su dung san pham, dich vu cong ich thuy loi (dieu 15–16); ho tro phong, chong han han, thieu nuoc, xam nhap man, ngap lut, ung.",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [
+        {
+          "loai": "thay_the",
+          "doi_tuong": "nd-96-2018-nd-cp",
+          "can_cu": "Khoản 2 Điều 31 NĐ 115/2026/NĐ-CP"
+        }
+      ],
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 4,
+      "co_toan_van": true,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217692",
+      "search_q": "115/2026/NĐ-CP",
+      "key": "nd-115-2026-nd-cp",
+      "pillar": "thuy-loi",
+      "group": "tl-dichvu",
+      "loai": "Nghị định",
+      "so": "115/2026/NĐ-CP",
+      "ten_ngan": "NĐ 115/2026/NĐ-CP về Giá sản phẩm, dịch vụ thủy lợi & Chính sách hỗ trợ (Thay NĐ 96/2018)",
+      "trich_yeu": "Quy định giá sản phẩm, dịch vụ thủy lợi và chính sách hỗ trợ của Nhà nước trong quản lý, khai thác công trình thủy lợi.",
+      "tom_tat": "Thay thế NĐ 96/2018/NĐ-CP kể từ ngày 02/04/2026. Quy định cách xác định giá sản phẩm, dịch vụ thủy lợi theo Luật Giá 16/2023/QH15; đối tượng, phạm vi, mức hỗ trợ 100% tiền sử dụng sản phẩm, dịch vụ công ích thủy lợi (Điều 15–16); hỗ trợ phòng, chống hạn hán, thiếu nước, xâm nhập mặn, ngập lụt, úng.",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Hồ Đức Phớc",
+      "ngay_ban_hanh": "2026-04-02",
+      "ngay_hieu_luc": "2026-04-02",
+      "het_hieu_luc": "",
+      "docid": 217692,
+      "files": [
+        {
+          "label": "Toàn văn ký số NĐ 115/2026/NĐ-CP",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/115-ndcp.signed.pdf",
+          "pages": 23
+        }
+      ],
+      "xac_minh": "chinh_thuc_pdf_goc",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217692 · PDF ký số)",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "35/2018/QH14",
+          "ten": "Luật số 35/2018/QH14 (sửa đổi, bổ sung một số điều Luật Thủy lợi)"
+        },
+        {
+          "so": "59/2020/QH14",
+          "ten": "Luật Doanh nghiệp số 59/2020/QH14 (sửa đổi, bổ sung Luật Thủy lợi)"
+        },
+        {
+          "so": "72/2020/QH14",
+          "ten": "Luật Bảo vệ môi trường số 72/2020/QH14 (sửa đổi, bổ sung Luật Thủy lợi)"
+        },
+        {
+          "so": "16/2023/QH15",
+          "ten": "Luật Giá số 16/2023/QH15"
+        },
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước số 28/2023/QH15 (sửa đổi, bổ sung Luật Thủy lợi)",
+          "key": "luat-28-2023-qh15"
+        },
+        {
+          "so": "54/2024/QH15",
+          "ten": "Luật số 54/2024/QH15 (sửa đổi, bổ sung Luật Thủy lợi)"
+        },
+        {
+          "so": "146/2025/QH15",
+          "ten": "Luật số 146/2025/QH15 (sửa đổi, bổ sung các Luật nông nghiệp và môi trường)"
+        },
+        {
+          "so": "44/2024/QH15",
+          "ten": "Luật số 44/2024/QH15 (sửa đổi, bổ sung Luật Giá)"
+        },
+        {
+          "so": "61/2024/QH15",
+          "ten": "Luật số 61/2024/QH15 (sửa đổi, bổ sung Luật Giá)"
+        },
+        {
+          "so": "95/2025/QH15",
+          "ten": "Luật số 95/2025/QH15 (sửa đổi, bổ sung Luật Giá)"
+        },
+        {
+          "so": "140/2025/QH15",
+          "ten": "Luật số 140/2025/QH15 (sửa đổi, bổ sung Luật Giá)"
+        }
+      ]
+    },
+    {
+      "key": "vbhn-41-2026-bnnmt",
+      "pillar": "dat-dai",
+      "group": "dd-sohuu",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "VBHN 41/VBHN-BNNMT Phân định thẩm quyền 02 cấp về đất đai",
+      "tom_tat": "Hợp nhất Nghị định 151/2025/NĐ-CP và các sửa đổi về phân định thẩm quyền của chính quyền địa phương 02 cấp, phân quyền, phân cấp trong lĩnh vực đất đai.",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "41/vbhn-bnnmt phân định thẩm quyền hai cấp đất đai hợp nhất",
+      "is_consolidated": true,
+      "is_new_2026": true,
+      "is_new_added_to_site": false,
+      "quan_he": [
+        {
+          "loai": "hop_nhat_tu",
+          "doi_tuong": "nd-151-2025",
+          "can_cu": "41/VBHN-BNNMT ngày 02/04/2026"
+        }
+      ],
+      "files": [
+        {
+          "name": "41-vbhn-bnnmt.pdf",
+          "label": "Toàn văn (PDF Cổng CP)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/41-vbhn-bnnmt.pdf"
+        }
+      ],
+      "docid": 217453,
+      "so": "41/VBHN-BNNMT",
+      "trich_yeu": "Quy định về phân định thẩm quyền của chính quyền địa phương 02 cấp, phân quyền, phân cấp trong lĩnh vực đất đai",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Thị Phương Hoa",
+      "ngay_ban_hanh": "2026-04-02",
+      "ngay_hieu_luc": null,
+      "het_hieu_luc": null,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217453",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217453)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "41/vbhn-bnnmt vbhn 41/vbhn-bnnmt phan dinh tham quyen 02 cap ve dat dai quy dinh ve phan dinh tham quyen cua chinh quyen dia phuong 02 cap, phan quyen, phan cap trong linh vuc dat dai hop nhat nghi dinh 151/2025/nd-cp va cac sua doi ve phan dinh tham quyen cua chinh quyen dia phuong 02 cap, phan quyen, phan cap trong linh vuc dat dai. 41/vbhn-bnnmt phan dinh tham quyen hai cap dat dai hop nhat bo nong nghiep va moi truong van ban hop nhat",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ năm 2025"
+        },
+        {
+          "so": "",
+          "ten": "Luật Tổ chức chính quyền địa phương năm 2025"
+        },
+        {
+          "so": "190/2025/QH15",
+          "ten": "Nghị quyết số 190/2025/QH15 ngày 19 tháng 02 năm 2025 của Quốc hội quy định về xử lý một số vấn đề liên quan đến sắp xếp tổ chức bộ máy nhà nước"
+        }
+      ]
+    },
+    {
+      "key": "12-2026-nq-cp",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Nghị quyết",
+      "ten_ngan": "Về thực hiện một số giải pháp cấp bách trong quản lý an toàn đập, hồ chứa nước",
+      "tom_tat": "Về thực hiện một số giải pháp cấp bách trong quản lý an toàn đập, hồ chứa nước",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "12/2026/nq-cp ve thuc hien mot so giai phap cap bach trong quan ly an toan dap, ho chua nuoc chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/12-nqcp.signed.pdf"
+      ],
+      "docid": 217512,
+      "so": "12/2026/NQ-CP",
+      "trich_yeu": "Về thực hiện một số giải pháp cấp bách trong quản lý an toàn đập, hồ chứa nước",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Trần Hồng Hà",
+      "ngay_ban_hanh": "2026-03-31",
+      "ngay_hieu_luc": "2026-03-31",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217512",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217512)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "12/2026/NQ-CP"
+    },
+    {
+      "key": "94-vbhn-vpqh",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "Luật Thủy lợi",
+      "tom_tat": "Luật Thủy lợi",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "94/vbhn-vpqh luat thuy loi van phong quoc hoi",
+      "is_consolidated": true,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/94-vbhn-vpqh.pdf"
+      ],
+      "docid": 217380,
+      "so": "94/VBHN-VPQH",
+      "trich_yeu": "Luật Thủy lợi",
+      "co_quan": "Văn phòng Quốc hội",
+      "nguoi_ky": "Lê Quang Mạnh",
+      "ngay_ban_hanh": "2026-03-31",
+      "ngay_hieu_luc": "2026-03-31",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217380",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217380)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "94/VBHN-VPQH"
+    },
+    {
+      "key": "tt-19-2026-dd",
+      "pillar": "dat-dai",
+      "group": "dd-dangky",
+      "loai": "Thông tư",
+      "ten_ngan": "TT 19/2026 Lồng ghép đo đạc bản đồ địa chính & CSDL đất đai",
+      "tom_tat": "Quy định kỹ thuật thực hiện lồng ghép nội dung đo đạc lập bản đồ địa chính, đăng ký đất đai, lập hồ sơ địa chính và xây dựng cơ sở dữ liệu quốc gia về đất đai.",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "19/2026/tt-bnnmt đo đạc bản đồ địa chính hồ sơ địa chính csdl đất đai",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": false,
+      "quan_he": [],
+      "files": [
+        {
+          "name": "19-bnnmt.pdf",
+          "label": "Toàn văn (PDF Cổng CP)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/19-bnnmt.pdf"
+        }
+      ],
+      "docid": 217452,
+      "so": "19/2026/TT-BNNMT",
+      "trich_yeu": "Quy định kỹ thuật thực hiện lồng ghép nội dung đo đạc lập bản đồ địa chính, đăng ký đất đai, lập hồ sơ địa chính và xây dựng cơ sở dữ liệu quốc gia về đất đai",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Trần Đức Thắng",
+      "ngay_ban_hanh": "2026-03-30",
+      "ngay_hieu_luc": "2026-03-30",
+      "het_hieu_luc": null,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217452",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217452)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "19/2026/tt-bnnmt tt 19/2026 long ghep do dac ban do dia chinh & csdl dat dai quy dinh ky thuat thuc hien long ghep noi dung do dac lap ban do dia chinh, dang ky dat dai, lap ho so dia chinh va xay dung co so du lieu quoc gia ve dat dai quy dinh ky thuat thuc hien long ghep noi dung do dac lap ban do dia chinh, dang ky dat dai, lap ho so dia chinh va xay dung co so du lieu quoc gia ve dat dai. 19/2026/tt-bnnmt do dac ban do dia chinh ho so dia chinh csdl dat dai bo nong nghiep va moi truong thong tu"
+    },
+    {
+      "key": "38-vbhn-bnnmt",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "Ban hành Định mức kinh tế - kỹ thuật lập quy hoạch đê điều và phòng, chống lũ của tuyến sông…",
+      "tom_tat": "Ban hành Định mức kinh tế - kỹ thuật lập quy hoạch đê điều và phòng, chống lũ của tuyến sông có đê",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "38/vbhn-bnnmt ban hanh dinh muc kinh te - ky thuat lap quy hoach de dieu va phong, chong lu cua tuyen song co de bo nong nghiep va moi truong",
+      "is_consolidated": true,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/38-vbhn-bnnmt.pdf"
+      ],
+      "docid": 217369,
+      "so": "38/VBHN-BNNMT",
+      "trich_yeu": "Ban hành Định mức kinh tế - kỹ thuật lập quy hoạch đê điều và phòng, chống lũ của tuyến sông có đê",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2026-03-27",
+      "ngay_hieu_luc": "2026-03-27",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217369",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217369)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "38/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "",
+          "ten": "Luật Đê điều ngày 29 tháng 11 năm 2006"
+        },
+        {
+          "so": "33/2013/QH13",
+          "ten": "Luật sửa đổi, bổ sung một số điều của Luật phòng, chống thiên tai và Luật Đê điều ngày 17 tháng 6 năm 2020"
+        },
+        {
+          "so": "",
+          "ten": "Luật Quy hoạch ngày 24 tháng 11 năm 2017"
+        },
+        {
+          "so": "",
+          "ten": "Luật sửa đổi, bổ sung một số điều của 37 luật có liên quan đến quy hoạch ngày 20 tháng 11 năm 2018"
+        },
+        {
+          "so": "105/2022/NĐ-CP",
+          "ten": "Nghị định số 105/2022/NĐ-CP ngày 22 tháng 12 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Phát triển nông thôn"
+        },
+        {
+          "so": "113/2007/NĐ-CP",
+          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ về việc quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
+        },
+        {
+          "so": "53/2019/NĐ-CP",
+          "ten": "Nghị định số 53/2019/NĐ-CP ngày 17 tháng 6 năm 2019 của Chính phủ quy định chi tiết việc lập, thẩm định, phê duyệt và điều chỉnh quy hoạch thủy lợi"
+        },
+        {
+          "so": "05/2022/NĐ-CP",
+          "ten": "Nghị định số 05/2022/NĐ-CP ngày 07 tháng 01 năm 2022 sửa đổi, bổ sung một số điều của Nghị định số 53/2019/NĐ-CP ngày 17 tháng 6 năm 2019 của Chính phủ"
+        },
+        {
+          "so": "32/2019/NĐ-CP",
+          "ten": "Nghị định số 32/2019/NĐ-CP ngày 10 tháng 4 năm 2019 của Chính phủ quy định về giao nhiệm vụ, đặt hàng hoặc đấu thầu cung cấp sản phẩm, dịch vụ công sử dụng ngân sách nhà nước từ ng"
+        }
+      ]
+    },
+    {
+      "key": "vbhn-44-2026-vpqh",
+      "pillar": "dat-dai",
+      "group": "dd-giaodat",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "VBHN 44/VBHN-VPQH Luật Đất đai 2024 (hợp nhất 2026)",
+      "tom_tat": "Bản hợp nhất Luật Đất đai 2024 đang áp dụng đến khi Luật Đất đai 2026 (47/2026/QH16) có hiệu lực chung từ 01/07/2027. Lưu ý các Điều 121 (chuyển mục đích), Điều 184–186 (đất rừng đặc dụng, phòng hộ, sản xuất), Điều 248 (sửa Luật Lâm nghiệp).",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "44/vbhn-vpqh luật đất đai hợp nhất 2024 đất rừng điều 184 185 186 121",
+      "is_consolidated": true,
+      "is_new_2026": true,
+      "is_new_added_to_site": false,
+      "quan_he": [
+        {
+          "loai": "hop_nhat_tu",
+          "doi_tuong": "luat-31-2024-qh15",
+          "can_cu": "44/VBHN-VPQH ngày 16/03/2026"
+        },
+        {
+          "loai": "hop_nhat_tu",
+          "doi_tuong": "luat-43-2024-qh15",
+          "can_cu": "44/VBHN-VPQH ngày 16/03/2026"
+        }
+      ],
+      "files": [],
+      "docid": null,
+      "so": "44/VBHN-VPQH",
+      "trich_yeu": "Văn bản hợp nhất Luật Đất đai (hợp nhất Luật Đất đai số 31/2024/QH15 và các luật sửa đổi, bổ sung)",
+      "co_quan": "Văn phòng Quốc hội",
+      "nguoi_ky": null,
+      "ngay_ban_hanh": "2026-03-16",
+      "ngay_hieu_luc": null,
+      "het_hieu_luc": null,
+      "nguon": "https://vbpl.vn/TW/Pages/vbpq-timkiem.aspx?Keyword=44/VBHN-VPQH",
+      "xac_minh": "da_nguon",
+      "nguon_xac_minh": "CSDL Quốc gia VBPL (vbpl.vn) · hợp nhất từ Luật 31/2024/QH15",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "44/vbhn-vpqh vbhn 44/vbhn-vpqh luat dat dai 2024 (hop nhat 2026) van ban hop nhat luat dat dai (hop nhat luat dat dai so 31/2024/qh15 va cac luat sua doi, bo sung) ban hop nhat luat dat dai 2024 dang ap dung den khi luat dat dai 2026 (47/2026/qh16) co hieu luc chung tu 01/07/2027. luu y cac dieu 121 (chuyen muc dich), dieu 184–186 (dat rung dac dung, phong ho, san xuat), dieu 248 (sua luat lam nghiep). 44/vbhn-vpqh luat dat dai hop nhat 2024 dat rung dieu 184 185 186 121 van phong quoc hoi van ban hop nhat",
+      "van_ban_can_cu": [
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai số 31/2024/QH15 (văn bản gốc hợp nhất)",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "43/2024/QH15",
+          "ten": "Luật số 43/2024/QH15 sửa đổi hiệu lực thi hành Luật Đất đai",
+          "key": "luat-43-2024-qh15"
+        },
+        {
+          "so": "146/2025/QH15",
+          "ten": "Luật số 146/2025/QH15 sửa đổi, bổ sung các Luật nông nghiệp và môi trường"
+        }
+      ]
+    },
+    {
+      "key": "74-2026-nd-cp",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Nghị định",
+      "ten_ngan": "Quy định việc quản lý, sử dụng và khai thác tài sản kết cấu hạ tầng thủy lợi",
+      "tom_tat": "Quy định việc quản lý, sử dụng và khai thác tài sản kết cấu hạ tầng thủy lợi",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "74/2026/nd-cp quy dinh viec quan ly, su dung va khai thac tai san ket cau ha tang thuy loi chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/74-ndcp.signed.pdf"
+      ],
+      "docid": 217195,
+      "so": "74/2026/NĐ-CP",
+      "trich_yeu": "Quy định việc quản lý, sử dụng và khai thác tài sản kết cấu hạ tầng thủy lợi",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Trần Hồng Hà",
+      "ngay_ban_hanh": "2026-03-14",
+      "ngay_hieu_luc": "2026-03-14",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217195",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217195)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "74/2026/NĐ-CP"
+    },
+    {
+      "key": "ct-05-2026-ttg",
+      "pillar": "dat-dai",
+      "group": "dd-dangky",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Chỉ thị 05/CT-TTg Đẩy nhanh đo đạc bản đồ & hồ sơ địa chính",
+      "tom_tat": "MỚI PHÁT HIỆN (13/02/2026): Chỉ thị Thủ tướng về việc khẩn trương tập trung nguồn lực đẩy nhanh tiến độ đo đạc lập bản đồ địa chính, đăng ký đất đai, lập hồ sơ địa chính và xây dựng CSDL đất đai.",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "05/ct-ttg chỉ thị đo đạc bản đồ địa chính đăng ký đất đai",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        {
+          "name": "05ct.signed.pdf",
+          "label": "Toàn văn (PDF Cổng CP)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/02/05ct.signed.pdf"
+        }
+      ],
+      "docid": 216964,
+      "so": "05/CT-TTg",
+      "trich_yeu": "Về việc khẩn trương tập trung nguồn lực đẩy nhanh tiến độ đo đạc lập bản đồ địa chính; đăng ký đất đai; lập hồ sơ địa chính và xây dựng cơ sở dữ liệu quốc gia về đất đai",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Trần Hồng Hà",
+      "ngay_ban_hanh": "2026-02-13",
+      "ngay_hieu_luc": null,
+      "het_hieu_luc": null,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216964",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216964 · Radar 12/2026)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "05/ct-ttg chi thi 05/ct-ttg day nhanh do dac ban do & ho so dia chinh ve viec khan truong tap trung nguon luc day nhanh tien do do dac lap ban do dia chinh; dang ky dat dai; lap ho so dia chinh va xay dung co so du lieu quoc gia ve dat dai moi phat hien (13/02/2026): chi thi thu tuong ve viec khan truong tap trung nguon luc day nhanh tien do do dac lap ban do dia chinh, dang ky dat dai, lap ho so dia chinh va xay dung csdl dat dai. 05/ct-ttg chi thi do dac ban do dia chinh dang ky dat dai thu tuong chinh phu quyet dinh / cong dien"
+    },
+    {
+      "key": "12-vbhn-bnnmt",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "Quy định việc di chuyển, thay đổi vị trí, giải thể trạm quan trắc tài nguyên nước dưới đất",
+      "tom_tat": "Quy định việc di chuyển, thay đổi vị trí, giải thể trạm quan trắc tài nguyên nước dưới đất",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "12/vbhn-bnnmt quy dinh viec di chuyen, thay doi vi tri, giai the tram quan trac tai nguyen nuoc duoi dat bo nong nghiep va moi truong",
+      "is_consolidated": true,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/12-vbhn-bnnmt.pdf"
+      ],
+      "docid": 216901,
+      "so": "12/VBHN-BNNMT",
+      "trich_yeu": "Quy định việc di chuyển, thay đổi vị trí, giải thể trạm quan trắc tài nguyên nước dưới đất",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2026-02-05",
+      "ngay_hieu_luc": "2026-02-05",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216901",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216901)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "12/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước ngày 27 tháng 11 năm 2023"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        }
+      ]
+    },
+    {
+      "key": "10-vbhn-bnnmt",
+      "pillar": "thuy-loi",
+      "group": "tl-dieutra",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "Quy định việc kiểm tra việc chấp hành pháp luật về tài nguyên nước và thẩm định, nghiệm thu …",
+      "tom_tat": "Quy định việc kiểm tra việc chấp hành pháp luật về tài nguyên nước và thẩm định, nghiệm thu kết quả hoạt động điều tra cơ bản tài nguyên nước",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "10/vbhn-bnnmt quy dinh viec kiem tra viec chap hanh phap luat ve tai nguyen nuoc va tham dinh, nghiem thu ket qua hoat dong dieu tra co ban tai nguyen nuoc bo nong nghiep va moi truong",
+      "is_consolidated": true,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/10-vbhn-bnnmt.pdf"
+      ],
+      "docid": 216899,
+      "so": "10/VBHN-BNNMT",
+      "trich_yeu": "Quy định việc kiểm tra việc chấp hành pháp luật về tài nguyên nước và thẩm định, nghiệm thu kết quả hoạt động điều tra cơ bản tài nguyên nước",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2026-02-05",
+      "ngay_hieu_luc": "2026-02-05",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216899",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216899)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "10/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước ngày 27 tháng 11 năm 2023"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        }
+      ]
+    },
+    {
+      "key": "09-vbhn-bnnmt",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "Quy định chi tiết thi hành một số điều của Luật Tài nguyên nước",
+      "tom_tat": "Quy định chi tiết thi hành một số điều của Luật Tài nguyên nước",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "09/vbhn-bnnmt quy dinh chi tiet thi hanh mot so dieu cua luat tai nguyen nuoc bo nong nghiep va moi truong",
+      "is_consolidated": true,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/09-vbhn-bnnmt.pdf"
+      ],
+      "docid": 216898,
+      "so": "09/VBHN-BNNMT",
+      "trich_yeu": "Quy định chi tiết thi hành một số điều của Luật Tài nguyên nước",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2026-02-05",
+      "ngay_hieu_luc": "2026-02-05",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216898",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216898)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "09/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước ngày 27 tháng 11 năm 2023"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        }
+      ]
+    },
+    {
+      "key": "vb-216878",
+      "pillar": "dat-dai",
+      "group": "dd-dangky",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc công bố và hướng dẫn kết nối để khai thác, sử dụng dữ liệu thông tin về Giấy chứng n…",
+      "tom_tat": "Về việc công bố và hướng dẫn kết nối để khai thác, sử dụng dữ liệu thông tin về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất thay thế thành phần hồ sơ trong giải quyết thủ tục hành chính",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " ve viec cong bo va huong dan ket noi de khai thac, su dung du lieu thong tin ve giay chung nhan quyen su dung dat, quyen so huu tai san gan lien voi dat thay the thanh phan ho so trong giai quyet thu tuc hanh chinh bo nong nghiep va moi truong",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/441-bnnmt.pdf",
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/441-bnnmt-kem.pdf"
+      ],
+      "docid": 216878,
+      "so": "441/QĐ-BNNMT",
+      "trich_yeu": "Về việc công bố và hướng dẫn kết nối để khai thác, sử dụng dữ liệu thông tin về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất thay thế thành phần hồ sơ trong giải quyết thủ tục hành chính",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Thị Phương Hoa",
+      "ngay_ban_hanh": "2026-02-02",
+      "ngay_hieu_luc": "2026-02-02",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216878",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216878)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "441/QĐ-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai số 31/2024/QH15 (",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "43/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (43/2024/QH15)",
+          "key": "luat-43-2024-qh15"
+        },
+        {
+          "so": "254/2025/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (254/2025/QH15)",
+          "key": "nq-254-2025-qh15"
+        },
+        {
+          "so": "60/2024/QH15",
+          "ten": "Luật Dữ liệu số 60/2024/QH15"
+        },
+        {
+          "so": "101/2024/NĐ-CP",
+          "ten": "Nghị định số 101/2024/NĐ-CP ngày 29 tháng 7 năm 2024 của Chính phủ quy định về điều tra cơ bản đất đai",
+          "key": "nd-101-2024"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        },
+        {
+          "so": "278/2025/NĐ-CP",
+          "ten": "Nghị định số 278/2025/NĐ-CP ngày 22 tháng 10 năm 2025 của Chính phủ về quy định về kết nối, chia sẻ dữ liệu bắt buộc giữa các cơ quan thuộc hệ thống chính trị"
+        },
+        {
+          "so": "66.7/2025/NQ-CP",
+          "ten": "Nghị quyết 66.7/2025/NQ-CP ngày 15 tháng 11 năm 2025 của Chính phủ về cắt giảm và đơn giản hóa thủ tục hành chính dựa trên dữ liệu"
+        },
+        {
+          "so": "09/2024/TT-BTNMT",
+          "ten": "Thông tư số 09/2024/TT-BTNMT ngày 31 tháng 7 năm 2024 của Bộ Tài nguyên và Môi trường quy định về nội dung, cấu trúc, kiểu thông tin cơ sở dữ liệu quốc gia về đất đai và yêu cầu kỹ",
+          "key": "tt-09-2024-btnmt"
+        },
+        {
+          "so": "10/2024/TT-BTNMT",
+          "ten": "Thông tư 10/2024/TT-BTNMT ngày 31 tháng 7 năm 2024 của Bộ Trưởng Bộ Tài nguyên và Môi trường quy định về hồ sơ địa chính, Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắ",
+          "key": "tt-10-2024-btnmt"
+        }
+      ]
+    },
+    {
+      "key": "nd-50-2026",
+      "pillar": "dat-dai",
+      "group": "dd-taichinh",
+      "loai": "Nghị định",
+      "ten_ngan": "NĐ 50/2026 Tiền sử dụng đất, tiền thuê đất theo NQ 254",
+      "tom_tat": "Quy định chi tiết cơ chế tính tiền sử dụng đất, tiền thuê đất theo Nghị quyết 254/2025/QH15, đọc song song với NĐ 103/2024 và bảng giá đất địa phương từ 01/01/2026.",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "50/2026/nđ-cp tiền sử dụng đất tiền thuê đất bảng giá đất",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": false,
+      "quan_he": [],
+      "files": [
+        {
+          "name": "50-ndcp.signed.pdf",
+          "label": "Toàn văn (PDF Cổng CP)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/50-ndcp.signed.pdf"
+        }
+      ],
+      "docid": 216861,
+      "so": "50/2026/NĐ-CP",
+      "trich_yeu": "Quy định chi tiết một số điều của Nghị quyết số 254/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội quy định một số cơ chế, chính sách tháo gỡ khó khăn, vướng mắc trong tổ chức thi hành Luật Đất đai về tiền sử dụng đất, tiền thuê đất",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Trần Hồng Hà",
+      "ngay_ban_hanh": "2026-01-31",
+      "ngay_hieu_luc": "2026-01-31",
+      "het_hieu_luc": null,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216861",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216861)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "50/2026/nd-cp nd 50/2026 tien su dung dat, tien thue dat theo nq 254 quy dinh chi tiet mot so dieu cua nghi quyet so 254/2025/qh15 ngay 11 thang 12 nam 2025 cua quoc hoi quy dinh mot so co che, chinh sach thao go kho khan, vuong mac trong to chuc thi hanh luat dat dai ve tien su dung dat, tien thue dat quy dinh chi tiet co che tinh tien su dung dat, tien thue dat theo nghi quyet 254/2025/qh15, doc song song voi nd 103/2024 va bang gia dat dia phuong tu 01/01/2026. 50/2026/nd-cp tien su dung dat tien thue dat bang gia dat chinh phu nghi dinh"
+    },
+    {
+      "key": "nd-49-2026",
+      "pillar": "dat-dai",
+      "group": "dd-sohuu",
+      "loai": "Nghị định",
+      "ten_ngan": "NĐ 49/2026 Chi tiết NQ 254/2025/QH15 về đất đai",
+      "tom_tat": "Quy định chi tiết và hướng dẫn một số điều của Nghị quyết 254/2025/QH15 nhằm tháo gỡ khó khăn, vướng mắc trong tổ chức thi hành Luật Đất đai.",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "49/2026/nđ-cp hướng dẫn nghị quyết 254 đất đai",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": false,
+      "quan_he": [],
+      "files": [
+        {
+          "name": "49-2026ndcp.signed.pdf",
+          "label": "Toàn văn (PDF Cổng CP)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/49-2026ndcp.signed.pdf"
+        }
+      ],
+      "docid": 216860,
+      "so": "49/2026/NĐ-CP",
+      "trich_yeu": "Quy định chi tiết và hướng dẫn một số điều của Nghị quyết số 254/2025/QH15 của Quốc hội quy định một số cơ chế, chính sách tháo gỡ khó khăn, vướng mắc trong tổ chức thi hành Luật Đất đai",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Trần Hồng Hà",
+      "ngay_ban_hanh": "2026-01-31",
+      "ngay_hieu_luc": "2026-01-31",
+      "het_hieu_luc": null,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216860",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216860)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "49/2026/nd-cp nd 49/2026 chi tiet nq 254/2025/qh15 ve dat dai quy dinh chi tiet va huong dan mot so dieu cua nghi quyet so 254/2025/qh15 cua quoc hoi quy dinh mot so co che, chinh sach thao go kho khan, vuong mac trong to chuc thi hanh luat dat dai quy dinh chi tiet va huong dan mot so dieu cua nghi quyet 254/2025/qh15 nham thao go kho khan, vuong mac trong to chuc thi hanh luat dat dai. 49/2026/nd-cp huong dan nghi quyet 254 dat dai chinh phu nghi dinh"
+    },
+    {
+      "key": "08-2026-tt-bnnmt",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Thông tư",
+      "ten_ngan": "Quy định chi tiết một số điều của Luật Thủy lợi",
+      "tom_tat": "Quy định chi tiết một số điều của Luật Thủy lợi",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "08/2026/tt-bnnmt quy dinh chi tiet mot so dieu cua luat thuy loi bo nong nghiep va moi truong",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/08-bnnmt.pdf"
+      ],
+      "docid": 216848,
+      "so": "08/2026/TT-BNNMT",
+      "trich_yeu": "Quy định chi tiết một số điều của Luật Thủy lợi",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2026-01-26",
+      "ngay_hieu_luc": "2026-01-26",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216848",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216848)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "08/2026/TT-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+        },
+        {
+          "so": "72/2025/QH15",
+          "ten": "Luật Tổ chức chính quyền địa phương số 72/2025/QH15"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "35/2018/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (35/2018/QH14)"
+        },
+        {
+          "so": "59/2020/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (59/2020/QH14)"
+        },
+        {
+          "so": "72/2020/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (72/2020/QH14)"
+        },
+        {
+          "so": "16/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (16/2023/QH15)"
+        },
+        {
+          "so": "28/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (28/2023/QH15)",
+          "key": "luat-28-2023-qh15"
+        },
+        {
+          "so": "54/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (54/2024/QH15)"
+        },
+        {
+          "so": "146/2025/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (146/2025/QH15)"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        }
+      ]
+    },
+    {
+      "key": "40-2026-nd-cp",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Nghị định",
+      "ten_ngan": "Quy định chi tiết một số điều của Luật Thủy lợi",
+      "tom_tat": "Quy định chi tiết một số điều của Luật Thủy lợi",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "40/2026/nd-cp quy dinh chi tiet mot so dieu cua luat thuy loi chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [
+        {
+          "loai": "sua_doi",
+          "doi_tuong": "nd-67-2018-nd-cp",
+          "can_cu": "Quy định chi tiết Luật Thủy lợi (cập nhật NĐ 67/2018 & NĐ 40/2023)"
+        },
+        {
+          "loai": "sua_doi",
+          "doi_tuong": "nd-114-2018-nd-cp",
+          "can_cu": "Sửa đổi, bổ sung quy định an toàn đập, hồ chứa nước"
+        }
+      ],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/40-ndcp.signed.pdf"
+      ],
+      "docid": 216761,
+      "so": "40/2026/NĐ-CP",
+      "trich_yeu": "Quy định chi tiết một số điều của Luật Thủy lợi",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Trần Hồng Hà",
+      "ngay_ban_hanh": "2026-01-25",
+      "ngay_hieu_luc": "2026-01-25",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216761",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216761)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "40/2026/NĐ-CP",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "146/2025/QH15",
+          "ten": "Luật số 146/2025/QH15 sửa đổi, bổ sung các Luật nông nghiệp và môi trường"
+        },
+        {
+          "so": "67/2018/NĐ-CP",
+          "ten": "Nghị định 67/2018/NĐ-CP quy định chi tiết Luật Thủy lợi",
+          "key": "nd-67-2018-nd-cp"
+        },
+        {
+          "so": "40/2023/NĐ-CP",
+          "ten": "Nghị định 40/2023/NĐ-CP sửa đổi, bổ sung NĐ 67/2018/NĐ-CP",
+          "key": "nd-40-2023-nd-cp"
+        }
+      ]
+    },
+    {
+      "key": "06-2026-tt-bnnmt",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Thông tư",
+      "ten_ngan": "Sửa đổi, bổ sung một số điều của các thông tư trong lĩnh vực tài nguyên nước",
+      "tom_tat": "Sửa đổi, bổ sung một số điều của các thông tư trong lĩnh vực tài nguyên nước",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "06/2026/tt-bnnmt sua doi, bo sung mot so dieu cua cac thong tu trong linh vuc tai nguyen nuoc bo nong nghiep va moi truong",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/06-bnnmt.pdf"
+      ],
+      "docid": 216702,
+      "so": "06/2026/TT-BNNMT",
+      "trich_yeu": "Sửa đổi, bổ sung một số điều của các thông tư trong lĩnh vực tài nguyên nước",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2026-01-17",
+      "ngay_hieu_luc": "2026-01-17",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216702",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216702)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "06/2026/TT-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+        },
+        {
+          "so": "72/2025/QH15",
+          "ten": "Luật Tổ chức chính quyền địa phương số 72/2025/QH15"
+        },
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước số 28/2023/QH15",
+          "key": "luat-28-2023-qh15"
+        },
+        {
+          "so": "146/2025/QH15",
+          "ten": "Luật sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường số 146/2025/QH15"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        },
+        {
+          "so": "217/2025/NĐ-CP",
+          "ten": "Nghị định số 217/2025/NĐ-CP ngày 05 tháng 8 năm 2025 của Chính phủ về hoạt động kiểm tra chuyên ngành"
+        }
+      ]
+    },
+    {
+      "key": "23-2026-nd-cp",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Nghị định",
+      "ten_ngan": "Sửa đổi, bổ sung một số điều của các nghị định trong lĩnh vực tài nguyên nước",
+      "tom_tat": "Sửa đổi, bổ sung một số điều của các nghị định trong lĩnh vực tài nguyên nước",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "23/2026/nd-cp sua doi, bo sung mot so dieu cua cac nghi dinh trong linh vuc tai nguyen nuoc chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/23ndcp.signed.pdf"
+      ],
+      "docid": 216670,
+      "so": "23/2026/NĐ-CP",
+      "trich_yeu": "Sửa đổi, bổ sung một số điều của các nghị định trong lĩnh vực tài nguyên nước",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Trần Hồng Hà",
+      "ngay_ban_hanh": "2026-01-17",
+      "ngay_hieu_luc": "2026-01-17",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216670",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216670)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "23/2026/NĐ-CP"
+    },
+    {
+      "key": "nq-6611-2026-cp",
+      "pillar": "dat-dai",
+      "group": "dd-taichinh",
+      "loai": "Nghị quyết",
+      "ten_ngan": "NQ 66.11/2026/NQ-CP Xử lý vướng mắc đấu giá quyền sử dụng đất",
+      "tom_tat": "MỚI PHÁT HIỆN (06/01/2026): Nghị quyết của Chính phủ xử lý khó khăn, vướng mắc về đấu giá quyền sử dụng đất trong trường hợp giao đất ở theo quy định của Luật Đất đai.",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "66.11/2026/nq-cp đấu giá quyền sử dụng đất",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        {
+          "name": "66.11-ndcp.signed.pdf",
+          "label": "Toàn văn (PDF Cổng CP)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/66.11-ndcp.signed.pdf"
+        }
+      ],
+      "docid": 216474,
+      "so": "66.11/2026/NQ-CP",
+      "trich_yeu": "Quy định xử lý khó khăn, vướng mắc về đấu giá quyền sử dụng đất trong trường hợp giao đất ở theo quy định của Luật Đất đai",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Hồ Quốc Dũng",
+      "ngay_ban_hanh": "2026-01-06",
+      "ngay_hieu_luc": "2026-01-06",
+      "het_hieu_luc": null,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216474",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216474 · Radar 12/2026)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "66.11/2026/nq-cp nq 66.11/2026/nq-cp xu ly vuong mac dau gia quyen su dung dat quy dinh xu ly kho khan, vuong mac ve dau gia quyen su dung dat trong truong hop giao dat o theo quy dinh cua luat dat dai moi phat hien (06/01/2026): nghi quyet cua chinh phu xu ly kho khan, vuong mac ve dau gia quyen su dung dat trong truong hop giao dat o theo quy dinh cua luat dat dai. 66.11/2026/nq-cp dau gia quyen su dung dat chinh phu nghi quyet"
+    },
+    {
+      "key": "nq-254-2025-qh15",
+      "pillar": "dat-dai",
+      "group": "dd-taichinh",
+      "loai": "Nghị quyết",
+      "ten_ngan": "NQ 254/2025/QH15 Tháo gỡ vướng mắc thi hành Luật Đất đai",
+      "tom_tat": "Nghị quyết của Quốc hội ban hành cơ chế tháo gỡ vướng mắc trong tổ chức thi hành Luật Đất đai 2024 (giá đất, tiền sử dụng đất, tiền thuê đất, thủ tục), được quy định chi tiết tại NĐ 49/2026 và NĐ 50/2026/NĐ-CP.",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "254/2025/qh15 nghị quyết tháo gỡ vướng mắc đất đai tiền sử dụng đất",
+      "is_consolidated": false,
+      "is_new_2026": true,
+      "is_new_added_to_site": false,
+      "quan_he": [],
+      "files": [],
+      "docid": null,
+      "so": "254/2025/QH15",
+      "trich_yeu": "Nghị quyết quy định một số cơ chế, chính sách tháo gỡ khó khăn, vướng mắc trong tổ chức thi hành Luật Đất đai",
+      "co_quan": "Quốc hội",
+      "nguoi_ky": null,
+      "ngay_ban_hanh": "2025-12-11",
+      "ngay_hieu_luc": "2026-01-01",
+      "het_hieu_luc": null,
+      "nguon": "https://vbpl.vn/TW/Pages/vbpq-timkiem.aspx?Keyword=254/2025/QH15",
+      "xac_minh": "da_nguon",
+      "nguon_xac_minh": "CSDL Quốc gia VBPL (vbpl.vn) · đối chiếu NĐ 49/2026/NĐ-CP",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "254/2025/qh15 nq 254/2025/qh15 thao go vuong mac thi hanh luat dat dai nghi quyet quy dinh mot so co che, chinh sach thao go kho khan, vuong mac trong to chuc thi hanh luat dat dai nghi quyet cua quoc hoi ban hanh co che thao go vuong mac trong to chuc thi hanh luat dat dai 2024 (gia dat, tien su dung dat, tien thue dat, thu tuc), duoc quy dinh chi tiet tai nd 49/2026 va nd 50/2026/nd-cp. 254/2025/qh15 nghi quyet thao go vuong mac dat dai tien su dung dat quoc hoi nghi quyet"
+    },
+    {
+      "key": "vb-216160",
+      "pillar": "dat-dai",
+      "group": "dd-dangky",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "Quy định về điều tra cơ bản đất đai; đăng ký, cấp Giấy chứng nhận quyền sử dụng đất, quyền s…",
+      "tom_tat": "Quy định về điều tra cơ bản đất đai; đăng ký, cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất và Hệ thống thông tin đất đai",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " quy dinh ve dieu tra co ban dat dai; dang ky, cap giay chung nhan quyen su dung dat, quyen so huu tai san gan lien voi dat va he thong thong tin dat dai bo nong nghiep va moi truong",
+      "is_consolidated": true,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [
+        {
+          "loai": "hop_nhat_tu",
+          "doi_tuong": "nd-101-2024",
+          "can_cu": "83/VBHN-BNNMT hợp nhất NĐ 101/2024/NĐ-CP & các NĐ sửa đổi"
+        }
+      ],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/12/83-vbhn-bnnmt.pdf"
+      ],
+      "docid": 216160,
+      "so": "83/VBHN-BNNMT",
+      "trich_yeu": "Quy định về điều tra cơ bản đất đai; đăng ký, cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất và Hệ thống thông tin đất đai",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Thị Phương Hoa",
+      "ngay_ban_hanh": "2025-12-09",
+      "ngay_hieu_luc": "2025-12-09",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216160",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216160)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "83/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
+          "key": "luat-31-2024-qh15"
+        }
+      ]
+    },
+    {
+      "key": "64-2025-tt-bnnmt",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Thông tư",
+      "ten_ngan": "Quy định kỹ thuật về cấu trúc, chuẩn dữ liệu quốc gia về tài nguyên nước",
+      "tom_tat": "Quy định kỹ thuật về cấu trúc, chuẩn dữ liệu quốc gia về tài nguyên nước",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "64/2025/tt-bnnmt quy dinh ky thuat ve cau truc, chuan du lieu quoc gia ve tai nguyen nuoc bo nong nghiep va moi truong",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/11/64-bnnmt.pdf"
+      ],
+      "docid": 215870,
+      "so": "64/2025/TT-BNNMT",
+      "trich_yeu": "Quy định kỹ thuật về cấu trúc, chuẩn dữ liệu quốc gia về tài nguyên nước",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2025-11-10",
+      "ngay_hieu_luc": "2025-12-26",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=215870",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=215870)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "64/2025/TT-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước số 28/2023/QH15",
+          "key": "luat-28-2023-qh15"
+        },
+        {
+          "so": "53/2024/NĐ-CP",
+          "ten": "Nghị định số 53/2024/NĐ-CP ngày 16 tháng 5 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Tài nguyên nước"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        }
+      ]
+    },
+    {
+      "key": "290-2025-nd-cp",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Nghị định",
+      "ten_ngan": "Quy định về xử phạt vi phạm hành chính trong lĩnh vực tài nguyên nước",
+      "tom_tat": "Quy định về xử phạt vi phạm hành chính trong lĩnh vực tài nguyên nước",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "290/2025/nd-cp quy dinh ve xu phat vi pham hanh chinh trong linh vuc tai nguyen nuoc chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/11/290nd.signed.pdf"
+      ],
+      "docid": 215804,
+      "so": "290/2025/NĐ-CP",
+      "trich_yeu": "Quy định về xử phạt vi phạm hành chính trong lĩnh vực tài nguyên nước",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Trần Hồng Hà",
+      "ngay_ban_hanh": "2025-11-06",
+      "ngay_hieu_luc": "2025-12-25",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=215804",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=215804)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "290/2025/NĐ-CP"
+    },
+    {
+      "key": "nd-291-2025",
+      "pillar": "dat-dai",
+      "group": "dd-taichinh",
+      "loai": "Nghị định",
+      "ten_ngan": "NĐ 291/2025 sửa NĐ 103/2024 (Tiền sử dụng đất, tiền thuê đất)",
+      "tom_tat": "Sửa đổi, bổ sung một số điều của Nghị định 103/2024/NĐ-CP quy định về tiền sử dụng đất, tiền thuê đất.",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "291/2025/nđ-cp sửa 103/2024 tiền sử dụng đất tiền thuê đất",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": false,
+      "quan_he": [
+        {
+          "loai": "sua_doi",
+          "doi_tuong": "nd-103-2024",
+          "can_cu": "NĐ 291/2025/NĐ-CP"
+        }
+      ],
+      "files": [
+        {
+          "name": "291-nd.signed.pdf",
+          "label": "Toàn văn (PDF Cổng CP)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/11/291-nd.signed.pdf"
+        }
+      ],
+      "docid": 215808,
+      "so": "291/2025/NĐ-CP",
+      "trich_yeu": "Sửa đổi, bổ sung một số điều của Nghị định số 103/2024/NĐ-CP ngày 30 tháng 7 năm 2024 của Chính phủ quy định về tiền sử dụng đất, tiền thuê đất và Nghị định số 104/2024/NĐ-CP ngày 31 tháng 7 năm 2024 của Chính phủ quy định về Quỹ phát triển đất",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Trần Hồng Hà",
+      "ngay_ban_hanh": "2025-11-06",
+      "ngay_hieu_luc": "2025-11-06",
+      "het_hieu_luc": null,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=215808",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=215808)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "291/2025/nd-cp nd 291/2025 sua nd 103/2024 (tien su dung dat, tien thue dat) sua doi, bo sung mot so dieu cua nghi dinh so 103/2024/nd-cp ngay 30 thang 7 nam 2024 cua chinh phu quy dinh ve tien su dung dat, tien thue dat va nghi dinh so 104/2024/nd-cp ngay 31 thang 7 nam 2024 cua chinh phu quy dinh ve quy phat trien dat sua doi, bo sung mot so dieu cua nghi dinh 103/2024/nd-cp quy dinh ve tien su dung dat, tien thue dat. 291/2025/nd-cp sua 103/2024 tien su dung dat tien thue dat chinh phu nghi dinh"
+    },
+    {
+      "key": "vb-215798",
+      "pillar": "dat-dai",
+      "group": "dd-thuhoi",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "V/v điều chỉnh Dự án thu hồi đất, bồi thường, hỗ trợ, tái định cư Cảng hàng không quốc tế Lo…",
+      "tom_tat": "V/v điều chỉnh Dự án thu hồi đất, bồi thường, hỗ trợ, tái định cư Cảng hàng không quốc tế Long Thành",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " v/v dieu chinh du an thu hoi dat, boi thuong, ho tro, tai dinh cu cang hang khong quoc te long thanh van phong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/11/10724-cn.signed.pdf"
+      ],
+      "docid": 215798,
+      "so": "10724/VPCP-CN",
+      "trich_yeu": "V/v điều chỉnh Dự án thu hồi đất, bồi thường, hỗ trợ, tái định cư Cảng hàng không quốc tế Long Thành",
+      "co_quan": "Văn phòng Chính phủ",
+      "nguoi_ky": "Nguyễn Sỹ Hiệp",
+      "ngay_ban_hanh": "2025-11-05",
+      "ngay_hieu_luc": "2025-11-05",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=215798",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=215798)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "10724/VPCP-CN"
+    },
+    {
+      "key": "61-2025-tt-bnnmt",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Thông tư",
+      "ten_ngan": "Quy định định mức kinh tế - kỹ thuật quan trắc tài nguyên nước và cảnh báo, dự báo nguồn nướ…",
+      "tom_tat": "Quy định định mức kinh tế - kỹ thuật quan trắc tài nguyên nước và cảnh báo, dự báo nguồn nước",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "61/2025/tt-bnnmt quy dinh dinh muc kinh te - ky thuat quan trac tai nguyen nuoc va canh bao, du bao nguon nuoc bo nong nghiep va moi truong",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/10/61-bnnmt.pdf"
+      ],
+      "docid": 215705,
+      "so": "61/2025/TT-BNNMT",
+      "trich_yeu": "Quy định định mức kinh tế - kỹ thuật quan trắc tài nguyên nước và cảnh báo, dự báo nguồn nước",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2025-10-17",
+      "ngay_hieu_luc": "2025-10-17",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=215705",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=215705)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "61/2025/TT-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước ngày 27 tháng 11 năm 2023"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        },
+        {
+          "so": "53/2024/NĐ-CP",
+          "ten": "Nghị định số 53/2024/NĐ-CP ngày 16 tháng 5 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Tài nguyên nước"
+        }
+      ]
+    },
+    {
+      "key": "vb-215302",
+      "pillar": "dat-dai",
+      "group": "dd-taichinh",
+      "loai": "Thông tư",
+      "ten_ngan": "Bãi bỏ Thông tư liên tịch số 87/2016/TTLT-BTC-BNNMT ngày 22 tháng 6 năm 2016 giữa Bộ trưởng …",
+      "tom_tat": "Bãi bỏ Thông tư liên tịch số 87/2016/TTLT-BTC-BNNMT ngày 22 tháng 6 năm 2016 giữa Bộ trưởng Bộ Tài chính và Bộ trưởng Bộ Tài nguyên và môi trường hướng dẫn việc thẩm định dự thảo bảng giá đất của Hội đồng thẩm định bảng giá đất, thẩm định phương án giá đất của Hội đồng thẩm định giá đất",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " bai bo thong tu lien tich so 87/2016/ttlt-btc-bnnmt ngay 22 thang 6 nam 2016 giua bo truong bo tai chinh va bo truong bo tai nguyen va moi truong huong dan viec tham dinh du thao bang gia dat cua hoi dong tham dinh bang gia dat, tham dinh phuong an gia dat cua hoi dong tham dinh gia dat bo tai chinh",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/89-btc.pdf"
+      ],
+      "docid": 215302,
+      "so": "89/2025/TT-BTC",
+      "trich_yeu": "Bãi bỏ Thông tư liên tịch số 87/2016/TTLT-BTC-BNNMT ngày 22 tháng 6 năm 2016 giữa Bộ trưởng Bộ Tài chính và Bộ trưởng Bộ Tài nguyên và môi trường hướng dẫn việc thẩm định dự thảo bảng giá đất của Hội đồng thẩm định bảng giá đất, thẩm định phương án giá đất của Hội đồng thẩm định giá đất",
+      "co_quan": "Bộ Tài chính",
+      "nguoi_ky": "Lê Tấn Cận",
+      "ngay_ban_hanh": "2025-09-08",
+      "ngay_hieu_luc": "2025-10-22",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=215302",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=215302)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "89/2025/TT-BTC"
+    },
+    {
+      "key": "nd-226-2025",
+      "pillar": "dat-dai",
+      "group": "dd-sohuu",
+      "loai": "Nghị định",
+      "ten_ngan": "NĐ 226/2025 sửa đổi các Nghị định thi hành Luật Đất đai",
+      "tom_tat": "Sửa đổi, bổ sung một số điều của các nghị định quy định chi tiết thi hành Luật Đất đai (hợp nhất tại 46/VBHN-BNNMT).",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "226/2025/nđ-cp sửa các nghị định đất đai",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": false,
+      "quan_he": [
+        {
+          "loai": "sua_doi",
+          "doi_tuong": "nd-102-2024",
+          "can_cu": "NĐ 226/2025/NĐ-CP"
+        }
+      ],
+      "files": [
+        {
+          "name": "226nd.signed.pdf",
+          "label": "Toàn văn (PDF Cổng CP)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/8/226nd.signed.pdf"
+        }
+      ],
+      "docid": 214955,
+      "so": "226/2025/NĐ-CP",
+      "trich_yeu": "Sửa đổi, bổ sung một số điều của các nghị định quy định chi tiết thi hành Luật Đất đai",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Trần Hồng Hà",
+      "ngay_ban_hanh": "2025-08-15",
+      "ngay_hieu_luc": "2025-08-15",
+      "het_hieu_luc": null,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214955",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214955)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [
+        {
+          "key": "vbhn-46-2026-bnnmt",
+          "so": "46/VBHN-BNNMT",
+          "ngay_ban_hanh": "2026-04-03",
+          "can_cu": "46/VBHN-BNNMT ngày 03/04/2026"
+        }
+      ],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "226/2025/nd-cp nd 226/2025 sua doi cac nghi dinh thi hanh luat dat dai sua doi, bo sung mot so dieu cua cac nghi dinh quy dinh chi tiet thi hanh luat dat dai sua doi, bo sung mot so dieu cua cac nghi dinh quy dinh chi tiet thi hanh luat dat dai (hop nhat tai 46/vbhn-bnnmt). 226/2025/nd-cp sua cac nghi dinh dat dai chinh phu nghi dinh"
+    },
+    {
+      "key": "vbhn-37-2025-bnnmt",
+      "pillar": "dat-dai",
+      "group": "dd-sohuu",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "VBHN 37/VBHN-BNNMT (2025) Thống kê, kiểm kê đất đai",
+      "tom_tat": "Hợp nhất Thông tư 08/2024/TT-BTNMT về thống kê, kiểm kê đất đai và lập bản đồ hiện trạng sử dụng đất — đối chiếu trực tiếp với kiểm kê rừng 10 năm một lần (Điều 34 Luật Lâm nghiệp).",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "37/vbhn-bnnmt kiểm kê đất đai thống kê bản đồ hiện trạng sử dụng đất",
+      "is_consolidated": true,
+      "is_new_2026": false,
+      "is_new_added_to_site": false,
+      "quan_he": [],
+      "files": [],
+      "docid": null,
+      "so": "37/VBHN-BNNMT (11/08/2025)",
+      "trich_yeu": "Văn bản hợp nhất Thông tư quy định về thống kê, kiểm kê đất đai và lập bản đồ hiện trạng sử dụng đất (hợp nhất TT 08/2024/TT-BTNMT và sửa đổi)",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": null,
+      "ngay_ban_hanh": "2025-08-11",
+      "ngay_hieu_luc": null,
+      "het_hieu_luc": null,
+      "nguon": "https://vbpl.vn/TW/Pages/vbpq-timkiem.aspx?Keyword=37/VBHN-BNNMT",
+      "xac_minh": "da_nguon",
+      "nguon_xac_minh": "CSDL Quốc gia VBPL (vbpl.vn)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "37/vbhn-bnnmt (11/08/2025) vbhn 37/vbhn-bnnmt (2025) thong ke, kiem ke dat dai van ban hop nhat thong tu quy dinh ve thong ke, kiem ke dat dai va lap ban do hien trang su dung dat (hop nhat tt 08/2024/tt-btnmt va sua doi) hop nhat thong tu 08/2024/tt-btnmt ve thong ke, kiem ke dat dai va lap ban do hien trang su dung dat — doi chieu truc tiep voi kiem ke rung 10 nam mot lan (dieu 34 luat lam nghiep). 37/vbhn-bnnmt kiem ke dat dai thong ke ban do hien trang su dung dat bo nong nghiep va moi truong van ban hop nhat"
+    },
+    {
+      "key": "vb-214854",
+      "pillar": "dat-dai",
+      "group": "dd-dangky",
+      "loai": "Văn bản hợp nhất",
+      "ten_ngan": "Quy định về hồ sơ địa chính, Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liề…",
+      "tom_tat": "Quy định về hồ sơ địa chính, Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " quy dinh ve ho so dia chinh, giay chung nhan quyen su dung dat, quyen so huu tai san gan lien voi dat bo nong nghiep va moi truong",
+      "is_consolidated": true,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [
+        {
+          "loai": "hop_nhat_tu",
+          "doi_tuong": "tt-10-2024-btnmt",
+          "can_cu": "32/VBHN-BNNMT hợp nhất TT 10/2024/TT-BTNMT & TT sửa đổi"
+        }
+      ],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/8/32-vbhn-bnnmt.pdf"
+      ],
+      "docid": 214854,
+      "so": "32/VBHN-BNNMT",
+      "trich_yeu": "Quy định về hồ sơ địa chính, Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Lê Minh Ngân",
+      "ngay_ban_hanh": "2025-08-07",
+      "ngay_hieu_luc": "2025-08-07",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214854",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214854)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "32/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "101/2024/NĐ-CP",
+          "ten": "Nghị định số 101/2024/NĐ-CP ngày 29 tháng 7 năm 2024 của Chính phủ quy định về điều tra cơ bản đất đai",
+          "key": "nd-101-2024"
+        },
+        {
+          "so": "102/2024/NĐ-CP",
+          "ten": "Nghị định số 102/2024/NĐ-CP ngày 30 tháng 7 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Đất đai",
+          "key": "nd-102-2024"
+        },
+        {
+          "so": "68/2022/NĐ-CP",
+          "ten": "Nghị định số 68/2022/NĐ-CP ngày 22 tháng 9 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường"
+        }
+      ]
+    },
+    {
+      "key": "vb-214780",
+      "pillar": "dat-dai",
+      "group": "dd-thuhoi",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc ban hành Quy chế phối hợp trong công tác bồi thường, hỗ trợ và tái định cư khi Nhà n…",
+      "tom_tat": "Về việc ban hành Quy chế phối hợp trong công tác bồi thường, hỗ trợ và tái định cư khi Nhà nước thu hồi đất trên địa bàn thành phố Hải Phòng",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " ve viec ban hanh quy che phoi hop trong cong tac boi thuong, ho tro va tai dinh cu khi nha nuoc thu hoi dat tren dia ban thanh pho hai phong ubnd tp hai phong",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/8/77-ubnd.pdf"
+      ],
+      "docid": 214780,
+      "so": "77/2025/QĐ-UBND",
+      "trich_yeu": "Về việc ban hành Quy chế phối hợp trong công tác bồi thường, hỗ trợ và tái định cư khi Nhà nước thu hồi đất trên địa bàn thành phố Hải Phòng",
+      "co_quan": "UBND TP Hải Phòng",
+      "nguoi_ky": "Lê Anh Quân",
+      "ngay_ban_hanh": "2025-07-29",
+      "ngay_hieu_luc": "2025-07-29",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214780",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214780)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "77/2025/QĐ-UBND"
+    },
+    {
+      "key": "vb-214727",
+      "pillar": "dat-dai",
+      "group": "dd-thuhoi",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "V/v chấp thuận việc thu hồi đất, tài sản gắn liền với đất để thực hiện tuyến đường dây 110 k…",
+      "tom_tat": "V/v chấp thuận việc thu hồi đất, tài sản gắn liền với đất để thực hiện tuyến đường dây 110 kV thuộc Dự án Trạm biến áp 110kV Sân bay Cam Ranh và đấu nối",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " v/v chap thuan viec thu hoi dat, tai san gan lien voi dat de thuc hien tuyen duong day 110 kv thuoc du an tram bien ap 110kv san bay cam ranh va dau noi thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/897-nn.signed.pdf"
+      ],
+      "docid": 214727,
+      "so": "897/TTg-NN",
+      "trich_yeu": "V/v chấp thuận việc thu hồi đất, tài sản gắn liền với đất để thực hiện tuyến đường dây 110 kV thuộc Dự án Trạm biến áp 110kV Sân bay Cam Ranh và đấu nối",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Trần Hồng Hà",
+      "ngay_ban_hanh": "2025-07-26",
+      "ngay_hieu_luc": "2025-07-26",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214727",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214727)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "897/TTg-NN"
+    },
+    {
+      "key": "vb-214519",
+      "pillar": "dat-dai",
+      "group": "dd-thuhoi",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "V/v xử lý đối với diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án thu h…",
+      "tom_tat": "V/v xử lý đối với diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án thu hồi đất CHKQT Long Thành",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " v/v xu ly doi voi dien tich dat phan khu iii - khu dan cu, tai dinh cu binh son, du an thu hoi dat chkqt long thanh van phong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/6392-cv.signed.pdf"
+      ],
+      "docid": 214519,
+      "so": "6392/VPCP-CN",
+      "trich_yeu": "V/v xử lý đối với diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án thu hồi đất CHKQT Long Thành",
+      "co_quan": "Văn phòng Chính phủ",
+      "nguoi_ky": "Phạm Mạnh Cường",
+      "ngay_ban_hanh": "2025-07-10",
+      "ngay_hieu_luc": "2025-07-10",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214519",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214519)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "6392/VPCP-CN"
+    },
+    {
+      "key": "200-2025-nd-cp",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Nghị định",
+      "ten_ngan": "Quy định chi tiết một số điều của Luật Phòng thủ dân sự",
+      "tom_tat": "Quy định chi tiết một số điều của Luật Phòng thủ dân sự",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "200/2025/nd-cp quy dinh chi tiet mot so dieu cua luat phong thu dan su chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/200-ndcp.signed.pdf"
+      ],
+      "docid": 214504,
+      "so": "200/2025/NĐ-CP",
+      "trich_yeu": "Quy định chi tiết một số điều của Luật Phòng thủ dân sự",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Nguyễn Hòa Bình",
+      "ngay_ban_hanh": "2025-07-09",
+      "ngay_hieu_luc": "2025-08-23",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214504",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214504)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "200/2025/NĐ-CP"
+    },
+    {
+      "key": "777-ttg-nn",
+      "pillar": "dat-dai",
+      "group": "dd-thuhoi",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "V/v thu hồi đất an ninh trên địa bàn thành phố Đà Nẵng",
+      "tom_tat": "V/v thu hồi đất an ninh trên địa bàn thành phố Đà Nẵng",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "777/ttg-nn v/v thu hoi dat an ninh tren dia ban thanh pho da nang thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/777nn.signed.pdf"
+      ],
+      "docid": 214297,
+      "so": "777/TTg-NN",
+      "trich_yeu": "V/v thu hồi đất an ninh trên địa bàn thành phố Đà Nẵng",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Trần Hồng Hà",
+      "ngay_ban_hanh": "2025-06-28",
+      "ngay_hieu_luc": "2025-06-28",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214297",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214297)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "777/TTg-NN"
+    },
+    {
+      "key": "50-2025-qd-ubnd",
+      "pillar": "dat-dai",
+      "group": "dd-thuhoi",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Sửa đổi, bổ sung một số điều của Quy định ban hành kèm theo Quyết định số 44/2024/QĐ-UBND ng…",
+      "tom_tat": "Sửa đổi, bổ sung một số điều của Quy định ban hành kèm theo Quyết định số 44/2024/QĐ-UBND ngày 23/10/2024 của UBND tỉnh ban hành Quy định về bồi thường, hỗ trợ, tái định cư khi Nhà nước thu hồi đất trên địa bàn tỉnh Bến Tre",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "50/2025/qd-ubnd sua doi, bo sung mot so dieu cua quy dinh ban hanh kem theo quyet dinh so 44/2024/qd-ubnd ngay 23/10/2024 cua ubnd tinh ban hanh quy dinh ve boi thuong, ho tro, tai dinh cu khi nha nuoc thu hoi dat tren dia ban tinh ben tre ubnd tinh ben tre",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/qd-50_26062025025435.pdf"
+      ],
+      "docid": 214320,
+      "so": "50/2025/QĐ-UBND",
+      "trich_yeu": "Sửa đổi, bổ sung một số điều của Quy định ban hành kèm theo Quyết định số 44/2024/QĐ-UBND ngày 23/10/2024 của UBND tỉnh ban hành Quy định về bồi thường, hỗ trợ, tái định cư khi Nhà nước thu hồi đất trên địa bàn tỉnh Bến Tre",
+      "co_quan": "UBND Tỉnh Bến Tre",
+      "nguoi_ky": "Trần Ngọc Tam",
+      "ngay_ban_hanh": "2025-06-25",
+      "ngay_hieu_luc": "2025-06-25",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214320",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214320)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "50/2025/QĐ-UBND",
+      "van_ban_can_cu": [
+        {
+          "so": "",
+          "ten": "Luật tổ chức chính quyền địa phương ngày 16 tháng 6 năm 2025"
+        },
+        {
+          "so": "",
+          "ten": "Luật Ban hành văn bản quy phạm pháp luật ngày 19 tháng 02 năm 2025"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "27/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (27/2023/QH15)"
+        },
+        {
+          "so": "29/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (29/2023/QH15)"
+        },
+        {
+          "so": "32/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (32/2024/QH15)"
+        },
+        {
+          "so": "",
+          "ten": "Luật Điện lực ngày 30 tháng 11 năm 2024"
+        },
+        {
+          "so": "102/2024/NĐ-CP",
+          "ten": "Nghị định số 102/2024/NĐ-CP ngày 30 tháng 7 năm 2024 của Chính phủ về quy định chi tiết thi hành một số điều của Luật Đất đai",
+          "key": "nd-102-2024"
+        },
+        {
+          "so": "88/2024/NĐ-CP",
+          "ten": "Nghị định số 88/2024/NĐ-CP ngày 15 tháng 7 năm 2024 của Chính phủ quy định về bồi thường, hỗ trợ, tái định cư khi Nhà nước thu hồi đất",
+          "key": "nd-88-2024"
+        },
+        {
+          "so": "62/2025/NĐ-CP",
+          "ten": "Nghị định số 62/2025/NĐ-CP ngày 04 tháng 3 năm 2025 của Chính phủ quy định chi tiết thi hành Luật Điện lực về bảo vệ công trình điện lực và an toàn trong lĩnh vực điện lực"
+        },
+        {
+          "so": "151/2025/NĐ-CP",
+          "ten": "Nghị định số 151/2025/NĐ-CP ngày 12 tháng 6 năm 2025 của Chính phủ quy định về phân định thẩm quyền của chính quyền địa phương 02 cấp, phẩn quyền, phân cấp trong lĩnh vực đất đai",
+          "key": "nd-151-2025"
+        },
+        {
+          "so": "12/2024/QĐ-TTg",
+          "ten": "Quyết định số 12/2024/QĐ-TTg ngày 31 tháng 7 năm 2024 của Thủ tướng Chính phủ về cơ chế, chính sách giải quyết việc làm và đào tạo nghề cho người có đất thu hồi"
+        }
+      ]
+    },
+    {
+      "key": "tt-23-2025-dd",
+      "pillar": "dat-dai",
+      "group": "dd-sohuu",
+      "loai": "Thông tư",
+      "ten_ngan": "TT 23/2025 Phân cấp, phân định thẩm quyền lĩnh vực đất đai",
+      "tom_tat": "Quy định phân cấp, phân định thẩm quyền quản lý nhà nước trong lĩnh vực đất đai theo chính quyền 02 cấp.",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "23/2025/tt-bnnmt phân cấp thẩm quyền đất đai",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": false,
+      "quan_he": [],
+      "files": [
+        {
+          "name": "23-bnnmt.pdf",
+          "label": "Toàn văn (PDF Cổng CP)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/23-bnnmt.pdf"
+        },
+        {
+          "name": "23-bnnmt-kem.pdf",
+          "label": "Phụ lục / Tệp 1",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/23-bnnmt-kem.pdf"
+        }
+      ],
+      "docid": 214094,
+      "so": "23/2025/TT-BNNMT",
+      "trich_yeu": "Quy định phân cấp, phân định thẩm quyền quản lý nhà nước trong lĩnh vực đất đai",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Lê Minh Ngân",
+      "ngay_ban_hanh": "2025-06-20",
+      "ngay_hieu_luc": "2025-07-01",
+      "het_hieu_luc": null,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214094",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214094)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "23/2025/tt-bnnmt tt 23/2025 phan cap, phan dinh tham quyen linh vuc dat dai quy dinh phan cap, phan dinh tham quyen quan ly nha nuoc trong linh vuc dat dai quy dinh phan cap, phan dinh tham quyen quan ly nha nuoc trong linh vuc dat dai theo chinh quyen 02 cap. 23/2025/tt-bnnmt phan cap tham quyen dat dai bo nong nghiep va moi truong thong tu",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ năm 2025"
+        },
+        {
+          "so": "",
+          "ten": "Luật Tổ chức Chính quyền địa phương năm 2025"
+        },
+        {
+          "so": "190/2025/QH15",
+          "ten": "Nghị quyết số 190/2025/QH15 ngày 19 tháng 02 năm 2025 của Quốc hội quy định về xử lý một số vấn đề liên quan đến sắp xếp tổ chức bộ máy nhà nước"
+        },
+        {
+          "so": "202/2025/QH15",
+          "ten": "Nghị quyết số 202/2025/QH15 ngày 12 tháng 6 năm 2025 của Quốc hội về việc sắp xếp đơn vị hành chính cấp tỉnh"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        },
+        {
+          "so": "151/2025/NĐ-CP",
+          "ten": "Nghị định số 151/2025/NĐ-CP ngày 12 tháng 6 năm 2025 của Chính phủ quy định về phân định thẩm quyền của chính quyền địa phương 02 cấp, phân quyền, phân cấp trong lĩnh vực đất đai",
+          "key": "nd-151-2025"
+        }
+      ]
+    },
+    {
+      "key": "nd-151-2025",
+      "pillar": "dat-dai",
+      "group": "dd-sohuu",
+      "loai": "Nghị định",
+      "ten_ngan": "NĐ 151/2025 Phân định thẩm quyền 02 cấp lĩnh vực đất đai",
+      "tom_tat": "Phân định thẩm quyền chính quyền địa phương 02 cấp, phân quyền phân cấp trong lĩnh vực đất đai (hợp nhất tại 41/VBHN-BNNMT).",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "151/2025/nđ-cp phân định thẩm quyền hai cấp đất đai",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": false,
+      "quan_he": [],
+      "files": [
+        {
+          "name": "151-ndcp.signed.pdf",
+          "label": "Toàn văn (PDF Cổng CP)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/151-ndcp.signed.pdf"
+        }
+      ],
+      "docid": 213927,
+      "so": "151/2025/NĐ-CP",
+      "trich_yeu": "Quy định về phân định thẩm quyền của chính quyền địa phương 02 cấp, phân quyền, phân cấp trong lĩnh vực đất đai",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Nguyễn Hòa Bình",
+      "ngay_ban_hanh": "2025-06-12",
+      "ngay_hieu_luc": "2025-07-01",
+      "het_hieu_luc": null,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213927",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213927)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [
+        {
+          "key": "vbhn-41-2026-bnnmt",
+          "so": "41/VBHN-BNNMT",
+          "ngay_ban_hanh": "2026-04-02",
+          "can_cu": "41/VBHN-BNNMT ngày 02/04/2026"
+        }
+      ],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "151/2025/nd-cp nd 151/2025 phan dinh tham quyen 02 cap linh vuc dat dai quy dinh ve phan dinh tham quyen cua chinh quyen dia phuong 02 cap, phan quyen, phan cap trong linh vuc dat dai phan dinh tham quyen chinh quyen dia phuong 02 cap, phan quyen phan cap trong linh vuc dat dai (hop nhat tai 41/vbhn-bnnmt). 151/2025/nd-cp phan dinh tham quyen hai cap dat dai chinh phu nghi dinh"
+    },
+    {
+      "key": "vb-214082",
+      "pillar": "dat-dai",
+      "group": "dd-dangky",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Quy định việc phối hợp cung cấp thông tin về nhà ở giữa cơ quan nhà nước có thẩm quyền làm t…",
+      "tom_tat": "Quy định việc phối hợp cung cấp thông tin về nhà ở giữa cơ quan nhà nước có thẩm quyền làm thủ tục cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất và cơ quan quản lý nhà ở trên địa bàn tỉnh Bến Tre",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " quy dinh viec phoi hop cung cap thong tin ve nha o giua co quan nha nuoc co tham quyen lam thu tuc cap giay chung nhan quyen su dung dat, quyen so huu nha o va tai san khac gan lien voi dat va co quan quan ly nha o tren dia ban tinh ben tre ubnd tinh ben tre",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/vanbangoc_45.signed.pdf"
+      ],
+      "docid": 214082,
+      "so": "45/2025/QĐ-UBND",
+      "trich_yeu": "Quy định việc phối hợp cung cấp thông tin về nhà ở giữa cơ quan nhà nước có thẩm quyền làm thủ tục cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất và cơ quan quản lý nhà ở trên địa bàn tỉnh Bến Tre",
+      "co_quan": "UBND Tỉnh Bến Tre",
+      "nguoi_ky": "Trần Ngọc Tam",
+      "ngay_ban_hanh": "2025-06-10",
+      "ngay_hieu_luc": "2025-06-20",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214082",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214082)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "45/2025/QĐ-UBND"
+    },
+    {
+      "key": "41-2025-qd-ubnd",
+      "pillar": "dat-dai",
+      "group": "dd-dangky",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Ban hành định mức kinh tế - kỹ thuật đăng ký đất đai, cấp Giấy chứng nhận quyền sử dụng đất,…",
+      "tom_tat": "Ban hành định mức kinh tế - kỹ thuật đăng ký đất đai, cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất trên địa bàn tỉnh Bến Tre",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "41/2025/qd-ubnd ban hanh dinh muc kinh te - ky thuat dang ky dat dai, cap giay chung nhan quyen su dung dat, quyen so huu tai san gan lien voi dat tren dia ban tinh ben tre ubnd tinh ben tre",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/vanbangoc_41.signed.pdf"
+      ],
+      "docid": 214080,
+      "so": "41/2025/QĐ-UBND",
+      "trich_yeu": "Ban hành định mức kinh tế - kỹ thuật đăng ký đất đai, cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất trên địa bàn tỉnh Bến Tre",
+      "co_quan": "UBND Tỉnh Bến Tre",
+      "nguoi_ky": "Trần Ngọc Tam",
+      "ngay_ban_hanh": "2025-06-10",
+      "ngay_hieu_luc": "2025-06-10",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214080",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214080)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "41/2025/QĐ-UBND"
+    },
+    {
+      "key": "5045-vpcp-cn",
+      "pillar": "dat-dai",
+      "group": "dd-thuhoi",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "V/v xử lý lý đối với diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án th…",
+      "tom_tat": "V/v xử lý lý đối với diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án thu hồi đất CHKQT Long Thành",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "5045/vpcp-cn v/v xu ly ly doi voi dien tich dat phan khu iii - khu dan cu, tai dinh cu binh son, du an thu hoi dat chkqt long thanh van phong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/5045-cn.signed.pdf"
+      ],
+      "docid": 213864,
+      "so": "5045/VPCP-CN",
+      "trich_yeu": "V/v xử lý lý đối với diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án thu hồi đất CHKQT Long Thành",
+      "co_quan": "Văn phòng Chính phủ",
+      "nguoi_ky": "Phạm Mạnh Cường",
+      "ngay_ban_hanh": "2025-06-09",
+      "ngay_hieu_luc": "2025-06-09",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213864",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213864)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "5045/VPCP-CN"
+    },
+    {
+      "key": "04-2025-tt-bnnmt",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Thông tư",
+      "ten_ngan": "Ban hành định mức dự toán chuyên ngành xây dựng công trình thủy lợi và đê điều",
+      "tom_tat": "Ban hành định mức dự toán chuyên ngành xây dựng công trình thủy lợi và đê điều",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "04/2025/tt-bnnmt ban hanh dinh muc du toan chuyen nganh xay dung cong trinh thuy loi va de dieu bo nong nghiep va moi truong",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/04-bnnmt.pdf",
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/04-bnnmt-kem.pdf"
+      ],
+      "docid": 213848,
+      "so": "04/2025/TT-BNNMT",
+      "trich_yeu": "Ban hành định mức dự toán chuyên ngành xây dựng công trình thủy lợi và đê điều",
+      "co_quan": "Bộ Nông nghiệp và Môi trường",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2025-06-02",
+      "ngay_hieu_luc": "2025-08-01",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213848",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213848)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "04/2025/TT-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        },
+        {
+          "so": "50/2014/QH13",
+          "ten": "Luật Xây dựng ngày 18 tháng 6 năm 2014"
+        },
+        {
+          "so": "10/2021/NĐ-CP",
+          "ten": "Nghị định số 10/2021/NĐ-CP ngày 09 tháng 02 năm 2021 của Chính phủ về quản lý chi phí đầu tư xây dựng"
+        }
+      ]
+    },
+    {
+      "key": "1803-qd-ubnd",
+      "pillar": "thuy-loi",
+      "group": "tl-dichvu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Định giá cụ thể sản phẩm, dịch vụ công ích thủy lợi đối với công trình thủy lợi sử dụng vốn …",
+      "tom_tat": "Định giá cụ thể sản phẩm, dịch vụ công ích thủy lợi đối với công trình thủy lợi sử dụng vốn nhà nước trên địa bàn tỉnh Bến Tre năm 2025",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "1803/qd-ubnd dinh gia cu the san pham, dich vu cong ich thuy loi doi voi cong trinh thuy loi su dung von nha nuoc tren dia ban tinh ben tre nam 2025 ubnd tinh ben tre",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/1803-ben-tre.signed.pdf"
+      ],
+      "docid": 213843,
+      "so": "1803/QĐ-UBND",
+      "trich_yeu": "Định giá cụ thể sản phẩm, dịch vụ công ích thủy lợi đối với công trình thủy lợi sử dụng vốn nhà nước trên địa bàn tỉnh Bến Tre năm 2025",
+      "co_quan": "UBND Tỉnh Bến Tre",
+      "nguoi_ky": "Trần Ngọc Tam",
+      "ngay_ban_hanh": "2025-05-29",
+      "ngay_hieu_luc": "2025-05-29",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213843",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213843)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "1803/QĐ-UBND"
+    },
+    {
+      "key": "4531-vpcp-cn",
+      "pillar": "dat-dai",
+      "group": "dd-thuhoi",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "V/v diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án thu hồi đất CHKQT L…",
+      "tom_tat": "V/v diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án thu hồi đất CHKQT Long Thành",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "4531/vpcp-cn v/v dien tich dat phan khu iii - khu dan cu, tai dinh cu binh son, du an thu hoi dat chkqt long thanh van phong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/5/4531-cn.signed.pdf"
+      ],
+      "docid": 213714,
+      "so": "4531/VPCP-CN",
+      "trich_yeu": "V/v diện tích đất Phân khu III - Khu dân cư, tái định cư Bình Sơn, Dự án thu hồi đất CHKQT Long Thành",
+      "co_quan": "Văn phòng Chính phủ",
+      "nguoi_ky": "Phạm Mạnh Cường",
+      "ngay_ban_hanh": "2025-05-22",
+      "ngay_hieu_luc": "2025-05-22",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213714",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213714)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "4531/VPCP-CN"
+    },
+    {
+      "key": "vb-213499",
+      "pillar": "dat-dai",
+      "group": "dd-taichinh",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Điều chỉnh, bổ sung Bảng giá đất trên địa bàn tỉnh Hà Nam ban hành kèm theo Quyết định số 12…",
+      "tom_tat": "Điều chỉnh, bổ sung Bảng giá đất trên địa bàn tỉnh Hà Nam ban hành kèm theo Quyết định số 12/2020/QĐ-UBND ngày 20 tháng 5 năm 2020 Ủy ban nhân dân tỉnh Hà Nam về việc ban hành quy định Bảng giá đất giai đoạn năm 2020-2024 trên địa bàn tỉnh",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " dieu chinh, bo sung bang gia dat tren dia ban tinh ha nam ban hanh kem theo quyet dinh so 12/2020/qd-ubnd ngay 20 thang 5 nam 2020 uy ban nhan dan tinh ha nam ve viec ban hanh quy dinh bang gia dat giai doan nam 2020-2024 tren dia ban tinh ubnd tinh ha nam",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/4/vanbangoc_qd-28.-09.4.2025.-ubnd.pdf",
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/4/vanbangoc_phu-luc-1-2025-.pdf",
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/4/vanbangoc_phu-luc-2-2025-.pdf",
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/4/vanbangoc_phu-luc-3-2025-.pdf"
+      ],
+      "docid": 213499,
+      "so": "28/2025/QĐ-UBND",
+      "trich_yeu": "Điều chỉnh, bổ sung Bảng giá đất trên địa bàn tỉnh Hà Nam ban hành kèm theo Quyết định số 12/2020/QĐ-UBND ngày 20 tháng 5 năm 2020 Ủy ban nhân dân tỉnh Hà Nam về việc ban hành quy định Bảng giá đất giai đoạn năm 2020-2024 trên địa bàn tỉnh",
+      "co_quan": "UBND Tỉnh Hà Nam",
+      "nguoi_ky": "Nguyễn Đức Vượng",
+      "ngay_ban_hanh": "2025-04-09",
+      "ngay_hieu_luc": "2025-04-10",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213499",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213499)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "28/2025/QĐ-UBND",
+      "van_ban_can_cu": [
+        {
+          "so": "",
+          "ten": "Luật Tổ chức chính quyền địa phương ngày 19 tháng 02 năm 2025"
+        },
+        {
+          "so": "",
+          "ten": "Luật Ban hành văn bản quy phạm pháp luật ngày 19 tháng 02 năm 2025"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "27/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (27/2023/QH15)"
+        },
+        {
+          "so": "29/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (29/2023/QH15)"
+        },
+        {
+          "so": "32/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (32/2024/QH15)"
+        },
+        {
+          "so": "71/2024/NĐ-CP",
+          "ten": "Nghị định số 71/2024/NĐ-CP ngày 27 tháng 6 năm 2024 của Chính phủ quy định về giá đất",
+          "key": "nd-71-2024"
+        }
+      ]
+    },
+    {
+      "key": "vb-213299",
+      "pillar": "dat-dai",
+      "group": "dd-taichinh",
+      "loai": "Nghị quyết",
+      "ten_ngan": "Quy định tiêu chí cụ thể để xác định vị trí đối với từng loại đất; số lượng vị trí đất trong…",
+      "tom_tat": "Quy định tiêu chí cụ thể để xác định vị trí đối với từng loại đất; số lượng vị trí đất trong bảng giá đất tại tỉnh Ninh Bình",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " quy dinh tieu chi cu the de xac dinh vi tri doi voi tung loai dat; so luong vi tri dat trong bang gia dat tai tinh ninh binh hdnd tinh ninh binh",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/03-nb.signed.pdf"
+      ],
+      "docid": 213299,
+      "so": "03/2025/NQ-HĐND",
+      "trich_yeu": "Quy định tiêu chí cụ thể để xác định vị trí đối với từng loại đất; số lượng vị trí đất trong bảng giá đất tại tỉnh Ninh Bình",
+      "co_quan": "HĐND tỉnh Ninh Bình",
+      "nguoi_ky": "Mai Văn Tuất",
+      "ngay_ban_hanh": "2025-03-27",
+      "ngay_hieu_luc": "2025-04-05",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213299",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213299)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "03/2025/NQ-HĐND"
+    },
+    {
+      "key": "900-qd-ubnd",
+      "pillar": "thuy-loi",
+      "group": "tl-dichvu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Định giá cụ thể sản phẩm, dịch vụ công ích thủy lợi đối với công trình thủy lợi sử dụng vốn …",
+      "tom_tat": "Định giá cụ thể sản phẩm, dịch vụ công ích thủy lợi đối với công trình thủy lợi sử dụng vốn nhà nước trên địa bàn tỉnh Bến Tre năm 2024",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "900/qd-ubnd dinh gia cu the san pham, dich vu cong ich thuy loi doi voi cong trinh thuy loi su dung von nha nuoc tren dia ban tinh ben tre nam 2024 ubnd tinh ben tre",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/900-btre.signed.pdf"
+      ],
+      "docid": 213294,
+      "so": "900/QĐ-UBND",
+      "trich_yeu": "Định giá cụ thể sản phẩm, dịch vụ công ích thủy lợi đối với công trình thủy lợi sử dụng vốn nhà nước trên địa bàn tỉnh Bến Tre năm 2024",
+      "co_quan": "UBND Tỉnh Bến Tre",
+      "nguoi_ky": "Trần Ngọc Tam",
+      "ngay_ban_hanh": "2025-03-25",
+      "ngay_hieu_luc": "2025-03-25",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213294",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213294)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "900/QĐ-UBND"
+    },
+    {
+      "key": "15-2025-qd-ubnd",
+      "pillar": "dat-dai",
+      "group": "dd-thuhoi",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Sửa đổi, bổ sung một số Điều của Quyết định số 42/2024/QĐ-UBND ngày 07 tháng 11 năm 2024 của…",
+      "tom_tat": "Sửa đổi, bổ sung một số Điều của Quyết định số 42/2024/QĐ-UBND ngày 07 tháng 11 năm 2024 của Ủy ban nhân dân tỉnh quy định đơn giá bồi thường thiệt hại về cây trồng khi Nhà nước thu hồi đất trên địa bàn tỉnh Lâm Đồng",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "15/2025/qd-ubnd sua doi, bo sung mot so dieu cua quyet dinh so 42/2024/qd-ubnd ngay 07 thang 11 nam 2024 cua uy ban nhan dan tinh quy dinh don gia boi thuong thiet hai ve cay trong khi nha nuoc thu hoi dat tren dia ban tinh lam dong ubnd tinh lam dong",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/3/15-ld.signed.pdf"
+      ],
+      "docid": 213186,
+      "so": "15/2025/QĐ-UBND",
+      "trich_yeu": "Sửa đổi, bổ sung một số Điều của Quyết định số 42/2024/QĐ-UBND ngày 07 tháng 11 năm 2024 của Ủy ban nhân dân tỉnh quy định đơn giá bồi thường thiệt hại về cây trồng khi Nhà nước thu hồi đất trên địa bàn tỉnh Lâm Đồng",
+      "co_quan": "UBND Tỉnh Lâm Đồng",
+      "nguoi_ky": "Trần Hồng Thái",
+      "ngay_ban_hanh": "2025-03-19",
+      "ngay_hieu_luc": "2025-03-19",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213186",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213186)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "15/2025/QĐ-UBND"
+    },
+    {
+      "key": "vb-212017",
+      "pillar": "dat-dai",
+      "group": "dd-taichinh",
+      "loai": "Nghị quyết",
+      "ten_ngan": "Sửa đổi, bổ sung một số Điều của các Nghị quyết của Hội đồng nhân dân tỉnh về Bảng giá đất 0…",
+      "tom_tat": "Sửa đổi, bổ sung một số Điều của các Nghị quyết của Hội đồng nhân dân tỉnh về Bảng giá đất 05 năm (2020 - 2024) trên địa bàn tỉnh Trà Vinh",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " sua doi, bo sung mot so dieu cua cac nghi quyet cua hoi dong nhan dan tinh ve bang gia dat 05 nam (2020 - 2024) tren dia ban tinh tra vinh hdnd tra vinh",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/12/23.pdf"
+      ],
+      "docid": 212017,
+      "so": "23/2024/NQ-HĐND",
+      "trich_yeu": "Sửa đổi, bổ sung một số Điều của các Nghị quyết của Hội đồng nhân dân tỉnh về Bảng giá đất 05 năm (2020 - 2024) trên địa bàn tỉnh Trà Vinh",
+      "co_quan": "HĐND Trà Vinh",
+      "nguoi_ky": "Kim Ngọc Thái",
+      "ngay_ban_hanh": "2024-12-09",
+      "ngay_hieu_luc": "2024-12-19",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=212017",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=212017)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "23/2024/NQ-HĐND"
+    },
+    {
+      "key": "1502-qd-ttg",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc đưa 03 công trình thủy lợi vào Danh mục công trình quan trọng liên quan đến an ninh …",
+      "tom_tat": "Về việc đưa 03 công trình thủy lợi vào Danh mục công trình quan trọng liên quan đến an ninh quốc gia",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "1502/qd-ttg ve viec dua 03 cong trinh thuy loi vao danh muc cong trinh quan trong lien quan den an ninh quoc gia thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/11/1502-ttg.signed.pdf"
+      ],
+      "docid": 211865,
+      "so": "1502/QĐ-TTg",
+      "trich_yeu": "Về việc đưa 03 công trình thủy lợi vào Danh mục công trình quan trọng liên quan đến an ninh quốc gia",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Trần Hồng Hà",
+      "ngay_ban_hanh": "2024-12-02",
+      "ngay_hieu_luc": "2024-12-02",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=211865",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=211865)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "1502/QĐ-TTg"
+    },
+    {
+      "key": "tt-26-2024-btnmt",
+      "pillar": "dat-dai",
+      "group": "dd-giaodat",
+      "loai": "Thông tư",
+      "ten_ngan": "TT 26/2024 Quy định kỹ thuật đo đạc lập bản đồ địa chính",
+      "tom_tat": "Chuẩn kỹ thuật quốc gia về đo đạc lập bản đồ địa chính (hệ tọa độ VN-2000), liên kết chặt chẽ với bản đồ hiện trạng rừng và giao đất gắn giao rừng.",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "26/2024/tt-btnmt bản đồ địa chính đo đạc vn-2000",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": false,
+      "quan_he": [],
+      "files": [
+        {
+          "name": "26-btnmt.pdf",
+          "label": "Toàn văn (PDF Cổng CP)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/26-btnmt.pdf"
+        }
+      ],
+      "docid": 212227,
+      "so": "26/2024/TT-BTNMT",
+      "trich_yeu": "Quy định kỹ thuật về đo đạc lập bản đồ địa chính",
+      "co_quan": "Bộ Tài nguyên và Môi trường",
+      "nguoi_ky": "Lê Minh Ngân",
+      "ngay_ban_hanh": "2024-11-26",
+      "ngay_hieu_luc": "2025-01-15",
+      "het_hieu_luc": null,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=212227",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=212227)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "26/2024/tt-btnmt tt 26/2024 quy dinh ky thuat do dac lap ban do dia chinh quy dinh ky thuat ve do dac lap ban do dia chinh chuan ky thuat quoc gia ve do dac lap ban do dia chinh (he toa do vn-2000), lien ket chat che voi ban do hien trang rung va giao dat gan giao rung. 26/2024/tt-btnmt ban do dia chinh do dac vn-2000 bo tai nguyen va moi truong thong tu",
+      "van_ban_can_cu": [
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "27/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (27/2023/QH15)"
+        },
+        {
+          "so": "29/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (29/2023/QH15)"
+        },
+        {
+          "so": "32/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (32/2024/QH15)"
+        },
+        {
+          "so": "101/2024/NĐ-CP",
+          "ten": "Nghị định số 101/2024/NĐ-CP ngày 29 tháng 7 năm 2024 của Chính phủ quy định về điều tra cơ bản đất đai",
+          "key": "nd-101-2024"
+        },
+        {
+          "so": "102/2024/NĐ-CP",
+          "ten": "Nghị định số 102/2024/NĐ-CP ngày 30 tháng 7 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Đất đai",
+          "key": "nd-102-2024"
+        },
+        {
+          "so": "68/2022/NĐ-CP",
+          "ten": "Nghị định số 68/2022/NĐ-CP ngày 22 tháng 9 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường"
+        }
+      ]
+    },
+    {
       "key": "nd-123-2024",
       "pillar": "dat-dai",
       "group": "dd-sohuu",
@@ -5278,230 +4834,191 @@ window.HANDBOOK_MASTER = {
       ]
     },
     {
-      "key": "nd-49-2026",
+      "key": "20-2024-qd-ubnd",
       "pillar": "dat-dai",
-      "group": "dd-sohuu",
-      "loai": "Nghị định",
-      "ten_ngan": "NĐ 49/2026 Chi tiết NQ 254/2025/QH15 về đất đai",
-      "tom_tat": "Quy định chi tiết và hướng dẫn một số điều của Nghị quyết 254/2025/QH15 nhằm tháo gỡ khó khăn, vướng mắc trong tổ chức thi hành Luật Đất đai.",
+      "group": "dd-dangky",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Sửa đổi, bổ sung Điều 2 Quyết định số 13/2018/QĐ-UBND ngày 06 tháng 7 năm 2018 của Ủy ban nh…",
+      "tom_tat": "Sửa đổi, bổ sung Điều 2 Quyết định số 13/2018/QĐ-UBND ngày 06 tháng 7 năm 2018 của Ủy ban nhân dân tỉnh Phú Thọ về việc ban hành bộ đơn giá Đo đạc lập bản đồ địa chính, đăng ký đất đai, tài sản gắn liền với đất, lập hồ sơ địa chính, cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khắc gắn liền với đất trên địa bàn tỉnh Phú Thọ",
       "ghi_chu": "",
       "chuyen_tiep": "",
-      "tu_khoa": "49/2026/nđ-cp hướng dẫn nghị quyết 254 đất đai",
+      "tu_khoa": "20/2024/qd-ubnd sua doi, bo sung dieu 2 quyet dinh so 13/2018/qd-ubnd ngay 06 thang 7 nam 2018 cua uy ban nhan dan tinh phu tho ve viec ban hanh bo don gia do dac lap ban do dia chinh, dang ky dat dai, tai san gan lien voi dat, lap ho so dia chinh, cap giay chung nhan quyen su dung dat, quyen so huu nha o va tai san khac gan lien voi dat tren dia ban tinh phu tho ubnd tinh phu tho",
       "is_consolidated": false,
-      "is_new_2026": true,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/8/20-pt.signed.pdf"
+      ],
+      "docid": 211013,
+      "so": "20/2024/QĐ-UBND",
+      "trich_yeu": "Sửa đổi, bổ sung Điều 2 Quyết định số 13/2018/QĐ-UBND ngày 06 tháng 7 năm 2018 của Ủy ban nhân dân tỉnh Phú Thọ về việc ban hành bộ đơn giá Đo đạc lập bản đồ địa chính, đăng ký đất đai, tài sản gắn liền với đất, lập hồ sơ địa chính, cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khắc gắn liền với đất trên địa bàn tỉnh Phú Thọ",
+      "co_quan": "UBND Tỉnh Phú Thọ",
+      "nguoi_ky": "Phan Trọng Tấn",
+      "ngay_ban_hanh": "2024-08-26",
+      "ngay_hieu_luc": "2024-09-05",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=211013",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=211013)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "20/2024/QĐ-UBND"
+    },
+    {
+      "key": "tt-10-2024-btnmt",
+      "pillar": "dat-dai",
+      "group": "dd-dangky",
+      "loai": "Thông tư",
+      "ten_ngan": "TT 10/2024 Hồ sơ địa chính & Giấy chứng nhận QSDĐ",
+      "tom_tat": "Quy định về hồ sơ địa chính, mẫu Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất.",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "10/2024/tt-btnmt hồ sơ địa chính giấy chứng nhận sổ đỏ",
+      "is_consolidated": false,
+      "is_new_2026": false,
       "is_new_added_to_site": false,
       "quan_he": [],
       "files": [
         {
-          "name": "49-2026ndcp.signed.pdf",
+          "name": "10-btnmt.pdf",
           "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/49-2026ndcp.signed.pdf"
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/8/10-btnmt.pdf"
         }
       ],
-      "docid": 216860,
-      "so": "49/2026/NĐ-CP",
-      "trich_yeu": "Quy định chi tiết và hướng dẫn một số điều của Nghị quyết số 254/2025/QH15 của Quốc hội quy định một số cơ chế, chính sách tháo gỡ khó khăn, vướng mắc trong tổ chức thi hành Luật Đất đai",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Trần Hồng Hà",
-      "ngay_ban_hanh": "2026-01-31",
-      "ngay_hieu_luc": "2026-01-31",
+      "docid": 210905,
+      "so": "10/2024/TT-BTNMT",
+      "trich_yeu": "Quy định về hồ sơ địa chính, Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất",
+      "co_quan": "Bộ Tài nguyên và Môi trường",
+      "nguoi_ky": "Lê Minh Ngân",
+      "ngay_ban_hanh": "2024-07-31",
+      "ngay_hieu_luc": "2024-08-01",
       "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216860",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=210905",
       "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216860)",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=210905)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [
+        {
+          "key": "vb-214854",
+          "so": "32/VBHN-BNNMT"
+        }
+      ],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "10/2024/tt-btnmt tt 10/2024 ho so dia chinh & giay chung nhan qsdd quy dinh ve ho so dia chinh, giay chung nhan quyen su dung dat, quyen so huu tai san gan lien voi dat quy dinh ve ho so dia chinh, mau giay chung nhan quyen su dung dat, quyen so huu tai san gan lien voi dat. 10/2024/tt-btnmt ho so dia chinh giay chung nhan so do bo tai nguyen va moi truong thong tu"
+    },
+    {
+      "key": "tt-09-2024-btnmt",
+      "pillar": "dat-dai",
+      "group": "dd-sohuu",
+      "loai": "Thông tư",
+      "ten_ngan": "TT 09/2024 Nội dung, cấu trúc CSDL quốc gia về đất đai",
+      "tom_tat": "Quy định nội dung, cấu trúc, kiểu thông tin cơ sở dữ liệu quốc gia về đất đai và yêu cầu kỹ thuật phần mềm ứng dụng.",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "09/2024/tt-btnmt cơ sở dữ liệu quốc gia về đất đai",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": false,
+      "quan_he": [],
+      "files": [
+        {
+          "name": "09-btnmt.pdf",
+          "label": "Toàn văn (PDF Cổng CP)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/8/09-btnmt.pdf"
+        }
+      ],
+      "docid": 210903,
+      "so": "09/2024/TT-BTNMT",
+      "trich_yeu": "Quy định về nội dung, cấu trúc, kiểu thông tin cơ sở dữ liệu quốc gia về đất đai và yêu cầu kỹ thuật đối với phần mềm ứng dụng của Hệ thống thông tin quốc gia về đất đai",
+      "co_quan": "Bộ Tài nguyên và Môi trường",
+      "nguoi_ky": "Lê Minh Ngân",
+      "ngay_ban_hanh": "2024-07-31",
+      "ngay_hieu_luc": "2024-08-01",
+      "het_hieu_luc": null,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=210903",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=210903)",
       "bi_sua_doi_boi": [],
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": [],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "49/2026/nd-cp nd 49/2026 chi tiet nq 254/2025/qh15 ve dat dai quy dinh chi tiet va huong dan mot so dieu cua nghi quyet so 254/2025/qh15 cua quoc hoi quy dinh mot so co che, chinh sach thao go kho khan, vuong mac trong to chuc thi hanh luat dat dai quy dinh chi tiet va huong dan mot so dieu cua nghi quyet 254/2025/qh15 nham thao go kho khan, vuong mac trong to chuc thi hanh luat dat dai. 49/2026/nd-cp huong dan nghi quyet 254 dat dai chinh phu nghi dinh"
+      "search_q": "09/2024/tt-btnmt tt 09/2024 noi dung, cau truc csdl quoc gia ve dat dai quy dinh ve noi dung, cau truc, kieu thong tin co so du lieu quoc gia ve dat dai va yeu cau ky thuat doi voi phan mem ung dung cua he thong thong tin quoc gia ve dat dai quy dinh noi dung, cau truc, kieu thong tin co so du lieu quoc gia ve dat dai va yeu cau ky thuat phan mem ung dung. 09/2024/tt-btnmt co so du lieu quoc gia ve dat dai bo tai nguyen va moi truong thong tu"
     },
     {
-      "key": "nd-50-2026",
+      "key": "nd-103-2024",
       "pillar": "dat-dai",
       "group": "dd-taichinh",
       "loai": "Nghị định",
-      "ten_ngan": "NĐ 50/2026 Tiền sử dụng đất, tiền thuê đất theo NQ 254",
-      "tom_tat": "Quy định chi tiết cơ chế tính tiền sử dụng đất, tiền thuê đất theo Nghị quyết 254/2025/QH15, đọc song song với NĐ 103/2024 và bảng giá đất địa phương từ 01/01/2026.",
+      "ten_ngan": "NĐ 103/2024 Tiền sử dụng đất, tiền thuê đất",
+      "tom_tat": "Quy định về tính, thu, nộp, miễn, giảm tiền sử dụng đất, tiền thuê đất (đọc kèm NĐ 291/2025 và NĐ 50/2026).",
       "ghi_chu": "",
       "chuyen_tiep": "",
-      "tu_khoa": "50/2026/nđ-cp tiền sử dụng đất tiền thuê đất bảng giá đất",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": false,
-      "quan_he": [],
-      "files": [
-        {
-          "name": "50-ndcp.signed.pdf",
-          "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/50-ndcp.signed.pdf"
-        }
-      ],
-      "docid": 216861,
-      "so": "50/2026/NĐ-CP",
-      "trich_yeu": "Quy định chi tiết một số điều của Nghị quyết số 254/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội quy định một số cơ chế, chính sách tháo gỡ khó khăn, vướng mắc trong tổ chức thi hành Luật Đất đai về tiền sử dụng đất, tiền thuê đất",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Trần Hồng Hà",
-      "ngay_ban_hanh": "2026-01-31",
-      "ngay_hieu_luc": "2026-01-31",
-      "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216861",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216861)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "50/2026/nd-cp nd 50/2026 tien su dung dat, tien thue dat theo nq 254 quy dinh chi tiet mot so dieu cua nghi quyet so 254/2025/qh15 ngay 11 thang 12 nam 2025 cua quoc hoi quy dinh mot so co che, chinh sach thao go kho khan, vuong mac trong to chuc thi hanh luat dat dai ve tien su dung dat, tien thue dat quy dinh chi tiet co che tinh tien su dung dat, tien thue dat theo nghi quyet 254/2025/qh15, doc song song voi nd 103/2024 va bang gia dat dia phuong tu 01/01/2026. 50/2026/nd-cp tien su dung dat tien thue dat bang gia dat chinh phu nghi dinh"
-    },
-    {
-      "key": "nd-151-2025",
-      "pillar": "dat-dai",
-      "group": "dd-sohuu",
-      "loai": "Nghị định",
-      "ten_ngan": "NĐ 151/2025 Phân định thẩm quyền 02 cấp lĩnh vực đất đai",
-      "tom_tat": "Phân định thẩm quyền chính quyền địa phương 02 cấp, phân quyền phân cấp trong lĩnh vực đất đai (hợp nhất tại 41/VBHN-BNNMT).",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "151/2025/nđ-cp phân định thẩm quyền hai cấp đất đai",
+      "tu_khoa": "103/2024/nđ-cp tiền sử dụng đất tiền thuê đất",
       "is_consolidated": false,
       "is_new_2026": false,
       "is_new_added_to_site": false,
       "quan_he": [],
       "files": [
         {
-          "name": "151-ndcp.signed.pdf",
+          "name": "103-nd.signed.pdf",
           "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/151-ndcp.signed.pdf"
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/8/103-nd.signed.pdf"
         }
       ],
-      "docid": 213927,
-      "so": "151/2025/NĐ-CP",
-      "trich_yeu": "Quy định về phân định thẩm quyền của chính quyền địa phương 02 cấp, phân quyền, phân cấp trong lĩnh vực đất đai",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Nguyễn Hòa Bình",
-      "ngay_ban_hanh": "2025-06-12",
-      "ngay_hieu_luc": "2025-07-01",
-      "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=213927",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=213927)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [
-        {
-          "key": "vbhn-41-2026-bnnmt",
-          "so": "41/VBHN-BNNMT",
-          "ngay_ban_hanh": "2026-04-02",
-          "can_cu": "41/VBHN-BNNMT ngày 02/04/2026"
-        }
-      ],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "151/2025/nd-cp nd 151/2025 phan dinh tham quyen 02 cap linh vuc dat dai quy dinh ve phan dinh tham quyen cua chinh quyen dia phuong 02 cap, phan quyen, phan cap trong linh vuc dat dai phan dinh tham quyen chinh quyen dia phuong 02 cap, phan quyen phan cap trong linh vuc dat dai (hop nhat tai 41/vbhn-bnnmt). 151/2025/nd-cp phan dinh tham quyen hai cap dat dai chinh phu nghi dinh"
-    },
-    {
-      "key": "nd-226-2025",
-      "pillar": "dat-dai",
-      "group": "dd-sohuu",
-      "loai": "Nghị định",
-      "ten_ngan": "NĐ 226/2025 sửa đổi các Nghị định thi hành Luật Đất đai",
-      "tom_tat": "Sửa đổi, bổ sung một số điều của các nghị định quy định chi tiết thi hành Luật Đất đai (hợp nhất tại 46/VBHN-BNNMT).",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "226/2025/nđ-cp sửa các nghị định đất đai",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": false,
-      "quan_he": [
-        {
-          "loai": "sua_doi",
-          "doi_tuong": "nd-102-2024",
-          "can_cu": "NĐ 226/2025/NĐ-CP"
-        }
-      ],
-      "files": [
-        {
-          "name": "226nd.signed.pdf",
-          "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/8/226nd.signed.pdf"
-        }
-      ],
-      "docid": 214955,
-      "so": "226/2025/NĐ-CP",
-      "trich_yeu": "Sửa đổi, bổ sung một số điều của các nghị định quy định chi tiết thi hành Luật Đất đai",
+      "docid": 210797,
+      "so": "103/2024/NĐ-CP",
+      "trich_yeu": "Quy định về tiền sử dụng đất, tiền thuê đất",
       "co_quan": "Chính phủ",
       "nguoi_ky": "Trần Hồng Hà",
-      "ngay_ban_hanh": "2025-08-15",
-      "ngay_hieu_luc": "2025-08-15",
+      "ngay_ban_hanh": "2024-07-30",
+      "ngay_hieu_luc": "2024-08-01",
       "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214955",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=210797",
       "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214955)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=210797)",
+      "bi_sua_doi_boi": [
         {
-          "key": "vbhn-46-2026-bnnmt",
-          "so": "46/VBHN-BNNMT",
-          "ngay_ban_hanh": "2026-04-03",
-          "can_cu": "46/VBHN-BNNMT ngày 03/04/2026"
-        }
-      ],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "226/2025/nd-cp nd 226/2025 sua doi cac nghi dinh thi hanh luat dat dai sua doi, bo sung mot so dieu cua cac nghi dinh quy dinh chi tiet thi hanh luat dat dai sua doi, bo sung mot so dieu cua cac nghi dinh quy dinh chi tiet thi hanh luat dat dai (hop nhat tai 46/vbhn-bnnmt). 226/2025/nd-cp sua cac nghi dinh dat dai chinh phu nghi dinh"
-    },
-    {
-      "key": "nd-291-2025",
-      "pillar": "dat-dai",
-      "group": "dd-taichinh",
-      "loai": "Nghị định",
-      "ten_ngan": "NĐ 291/2025 sửa NĐ 103/2024 (Tiền sử dụng đất, tiền thuê đất)",
-      "tom_tat": "Sửa đổi, bổ sung một số điều của Nghị định 103/2024/NĐ-CP quy định về tiền sử dụng đất, tiền thuê đất.",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "291/2025/nđ-cp sửa 103/2024 tiền sử dụng đất tiền thuê đất",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": false,
-      "quan_he": [
-        {
-          "loai": "sua_doi",
-          "doi_tuong": "nd-103-2024",
+          "key": "nd-291-2025",
+          "so": "291/2025/NĐ-CP",
+          "tu_ngay": "2025-11-06",
           "can_cu": "NĐ 291/2025/NĐ-CP"
         }
       ],
-      "files": [
-        {
-          "name": "291-nd.signed.pdf",
-          "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/11/291-nd.signed.pdf"
-        }
-      ],
-      "docid": 215808,
-      "so": "291/2025/NĐ-CP",
-      "trich_yeu": "Sửa đổi, bổ sung một số điều của Nghị định số 103/2024/NĐ-CP ngày 30 tháng 7 năm 2024 của Chính phủ quy định về tiền sử dụng đất, tiền thuê đất và Nghị định số 104/2024/NĐ-CP ngày 31 tháng 7 năm 2024 của Chính phủ quy định về Quỹ phát triển đất",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Trần Hồng Hà",
-      "ngay_ban_hanh": "2025-11-06",
-      "ngay_hieu_luc": "2025-11-06",
-      "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=215808",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=215808)",
-      "bi_sua_doi_boi": [],
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": [],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "291/2025/nd-cp nd 291/2025 sua nd 103/2024 (tien su dung dat, tien thue dat) sua doi, bo sung mot so dieu cua nghi dinh so 103/2024/nd-cp ngay 30 thang 7 nam 2024 cua chinh phu quy dinh ve tien su dung dat, tien thue dat va nghi dinh so 104/2024/nd-cp ngay 31 thang 7 nam 2024 cua chinh phu quy dinh ve quy phat trien dat sua doi, bo sung mot so dieu cua nghi dinh 103/2024/nd-cp quy dinh ve tien su dung dat, tien thue dat. 291/2025/nd-cp sua 103/2024 tien su dung dat tien thue dat chinh phu nghi dinh"
+      "search_q": "103/2024/nd-cp nd 103/2024 tien su dung dat, tien thue dat quy dinh ve tien su dung dat, tien thue dat quy dinh ve tinh, thu, nop, mien, giam tien su dung dat, tien thue dat (doc kem nd 291/2025 va nd 50/2026). 103/2024/nd-cp tien su dung dat tien thue dat chinh phu nghi dinh",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai số 31/2024/QH15 ngày 18/01/2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "38/2019/QH14",
+          "ten": "Luật Quản lý thuế số 38/2019/QH14"
+        },
+        {
+          "so": "83/2015/QH13",
+          "ten": "Luật Ngân sách nhà nước số 83/2015/QH13"
+        }
+      ]
     },
     {
       "key": "nd-102-2024",
@@ -5696,6 +5213,65 @@ window.HANDBOOK_MASTER = {
       ]
     },
     {
+      "key": "luat-43-2024-qh15",
+      "pillar": "dat-dai",
+      "group": "dd-sohuu",
+      "loai": "Luật",
+      "ten_ngan": "Luật 43/2024/QH15 (Điều chỉnh hiệu lực Luật Đất đai từ 01/08/2024)",
+      "tom_tat": "Sửa đổi, bổ sung một số điều của Luật Đất đai 31/2024/QH15, Luật Nhà ở, Luật Kinh doanh BĐS và Luật Các TCTD, đưa Luật Đất đai 2024 có hiệu lực từ 01/08/2024.",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "43/2024/qh15 hiệu lực sớm luật đất đai 01/08/2024",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": false,
+      "quan_he": [
+        {
+          "loai": "sua_doi",
+          "doi_tuong": "luat-31-2024-qh15",
+          "can_cu": "Luật 43/2024/QH15"
+        }
+      ],
+      "files": [
+        {
+          "name": "43-2024-qh15.pdf",
+          "label": "Toàn văn (PDF Cổng CP)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/43-2024-qh15.pdf"
+        }
+      ],
+      "docid": 211201,
+      "so": "43/2024/QH15",
+      "trich_yeu": "Luật sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024/QH15",
+      "co_quan": "Quốc hội",
+      "nguoi_ky": "Trần Thanh Mẫn",
+      "ngay_ban_hanh": "2024-06-29",
+      "ngay_hieu_luc": "2024-08-01",
+      "het_hieu_luc": null,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=211201",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=211201)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [
+        {
+          "key": "vbhn-44-2026-vpqh",
+          "so": "44/VBHN-VPQH",
+          "ngay_ban_hanh": "2026-03-16",
+          "can_cu": "44/VBHN-VPQH ngày 16/03/2026"
+        }
+      ],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "43/2024/qh15 luat 43/2024/qh15 (dieu chinh hieu luc luat dat dai tu 01/08/2024) luat sua doi, bo sung mot so dieu cua luat dat dai so 31/2024/qh15, luat nha o so 27/2023/qh15, luat kinh doanh bat dong san so 29/2023/qh15 va luat cac to chuc tin dung so 32/2024/qh15 sua doi, bo sung mot so dieu cua luat dat dai 31/2024/qh15, luat nha o, luat kinh doanh bds va luat cac tctd, dua luat dat dai 2024 co hieu luc tu 01/08/2024. 43/2024/qh15 hieu luc som luat dat dai 01/08/2024 quoc hoi luat",
+      "van_ban_can_cu": [
+        {
+          "so": "Hiến pháp 2013",
+          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+        }
+      ]
+    },
+    {
       "key": "nd-71-2024",
       "pillar": "dat-dai",
       "group": "dd-taichinh",
@@ -5751,469 +5327,123 @@ window.HANDBOOK_MASTER = {
       ]
     },
     {
-      "key": "nd-103-2024",
-      "pillar": "dat-dai",
-      "group": "dd-taichinh",
-      "loai": "Nghị định",
-      "ten_ngan": "NĐ 103/2024 Tiền sử dụng đất, tiền thuê đất",
-      "tom_tat": "Quy định về tính, thu, nộp, miễn, giảm tiền sử dụng đất, tiền thuê đất (đọc kèm NĐ 291/2025 và NĐ 50/2026).",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "103/2024/nđ-cp tiền sử dụng đất tiền thuê đất",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": false,
-      "quan_he": [],
-      "files": [
-        {
-          "name": "103-nd.signed.pdf",
-          "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/8/103-nd.signed.pdf"
-        }
-      ],
-      "docid": 210797,
-      "so": "103/2024/NĐ-CP",
-      "trich_yeu": "Quy định về tiền sử dụng đất, tiền thuê đất",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Trần Hồng Hà",
-      "ngay_ban_hanh": "2024-07-30",
-      "ngay_hieu_luc": "2024-08-01",
-      "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=210797",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=210797)",
-      "bi_sua_doi_boi": [
-        {
-          "key": "nd-291-2025",
-          "so": "291/2025/NĐ-CP",
-          "tu_ngay": "2025-11-06",
-          "can_cu": "NĐ 291/2025/NĐ-CP"
-        }
-      ],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "103/2024/nd-cp nd 103/2024 tien su dung dat, tien thue dat quy dinh ve tien su dung dat, tien thue dat quy dinh ve tinh, thu, nop, mien, giam tien su dung dat, tien thue dat (doc kem nd 291/2025 va nd 50/2026). 103/2024/nd-cp tien su dung dat tien thue dat chinh phu nghi dinh",
-      "van_ban_can_cu": [
-        {
-          "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
-        },
-        {
-          "so": "31/2024/QH15",
-          "ten": "Luật Đất đai số 31/2024/QH15 ngày 18/01/2024",
-          "key": "luat-31-2024-qh15"
-        },
-        {
-          "so": "38/2019/QH14",
-          "ten": "Luật Quản lý thuế số 38/2019/QH14"
-        },
-        {
-          "so": "83/2015/QH13",
-          "ten": "Luật Ngân sách nhà nước số 83/2015/QH13"
-        }
-      ]
-    },
-    {
-      "key": "tt-19-2026-dd",
-      "pillar": "dat-dai",
-      "group": "dd-dangky",
-      "loai": "Thông tư",
-      "ten_ngan": "TT 19/2026 Lồng ghép đo đạc bản đồ địa chính & CSDL đất đai",
-      "tom_tat": "Quy định kỹ thuật thực hiện lồng ghép nội dung đo đạc lập bản đồ địa chính, đăng ký đất đai, lập hồ sơ địa chính và xây dựng cơ sở dữ liệu quốc gia về đất đai.",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "19/2026/tt-bnnmt đo đạc bản đồ địa chính hồ sơ địa chính csdl đất đai",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": false,
-      "quan_he": [],
-      "files": [
-        {
-          "name": "19-bnnmt.pdf",
-          "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/19-bnnmt.pdf"
-        }
-      ],
-      "docid": 217452,
-      "so": "19/2026/TT-BNNMT",
-      "trich_yeu": "Quy định kỹ thuật thực hiện lồng ghép nội dung đo đạc lập bản đồ địa chính, đăng ký đất đai, lập hồ sơ địa chính và xây dựng cơ sở dữ liệu quốc gia về đất đai",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Trần Đức Thắng",
-      "ngay_ban_hanh": "2026-03-30",
-      "ngay_hieu_luc": "2026-03-30",
-      "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=217452",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217452)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "19/2026/tt-bnnmt tt 19/2026 long ghep do dac ban do dia chinh & csdl dat dai quy dinh ky thuat thuc hien long ghep noi dung do dac lap ban do dia chinh, dang ky dat dai, lap ho so dia chinh va xay dung co so du lieu quoc gia ve dat dai quy dinh ky thuat thuc hien long ghep noi dung do dac lap ban do dia chinh, dang ky dat dai, lap ho so dia chinh va xay dung co so du lieu quoc gia ve dat dai. 19/2026/tt-bnnmt do dac ban do dia chinh ho so dia chinh csdl dat dai bo nong nghiep va moi truong thong tu"
-    },
-    {
-      "key": "ct-05-2026-ttg",
-      "pillar": "dat-dai",
-      "group": "dd-dangky",
-      "loai": "Quyết định / Công điện",
-      "ten_ngan": "Chỉ thị 05/CT-TTg Đẩy nhanh đo đạc bản đồ & hồ sơ địa chính",
-      "tom_tat": "MỚI PHÁT HIỆN (13/02/2026): Chỉ thị Thủ tướng về việc khẩn trương tập trung nguồn lực đẩy nhanh tiến độ đo đạc lập bản đồ địa chính, đăng ký đất đai, lập hồ sơ địa chính và xây dựng CSDL đất đai.",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "05/ct-ttg chỉ thị đo đạc bản đồ địa chính đăng ký đất đai",
-      "is_consolidated": false,
-      "is_new_2026": true,
-      "is_new_added_to_site": true,
-      "quan_he": [],
-      "files": [
-        {
-          "name": "05ct.signed.pdf",
-          "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/02/05ct.signed.pdf"
-        }
-      ],
-      "docid": 216964,
-      "so": "05/CT-TTg",
-      "trich_yeu": "Về việc khẩn trương tập trung nguồn lực đẩy nhanh tiến độ đo đạc lập bản đồ địa chính; đăng ký đất đai; lập hồ sơ địa chính và xây dựng cơ sở dữ liệu quốc gia về đất đai",
-      "co_quan": "Thủ tướng Chính phủ",
-      "nguoi_ky": "Trần Hồng Hà",
-      "ngay_ban_hanh": "2026-02-13",
-      "ngay_hieu_luc": null,
-      "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=216964",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=216964 · Radar 12/2026)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "05/ct-ttg chi thi 05/ct-ttg day nhanh do dac ban do & ho so dia chinh ve viec khan truong tap trung nguon luc day nhanh tien do do dac lap ban do dia chinh; dang ky dat dai; lap ho so dia chinh va xay dung co so du lieu quoc gia ve dat dai moi phat hien (13/02/2026): chi thi thu tuong ve viec khan truong tap trung nguon luc day nhanh tien do do dac lap ban do dia chinh, dang ky dat dai, lap ho so dia chinh va xay dung csdl dat dai. 05/ct-ttg chi thi do dac ban do dia chinh dang ky dat dai thu tuong chinh phu quyet dinh / cong dien"
-    },
-    {
-      "key": "tt-23-2025-dd",
-      "pillar": "dat-dai",
-      "group": "dd-sohuu",
-      "loai": "Thông tư",
-      "ten_ngan": "TT 23/2025 Phân cấp, phân định thẩm quyền lĩnh vực đất đai",
-      "tom_tat": "Quy định phân cấp, phân định thẩm quyền quản lý nhà nước trong lĩnh vực đất đai theo chính quyền 02 cấp.",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "23/2025/tt-bnnmt phân cấp thẩm quyền đất đai",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": false,
-      "quan_he": [],
-      "files": [
-        {
-          "name": "23-bnnmt.pdf",
-          "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/23-bnnmt.pdf"
-        },
-        {
-          "name": "23-bnnmt-kem.pdf",
-          "label": "Phụ lục / Tệp 1",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/23-bnnmt-kem.pdf"
-        }
-      ],
-      "docid": 214094,
-      "so": "23/2025/TT-BNNMT",
-      "trich_yeu": "Quy định phân cấp, phân định thẩm quyền quản lý nhà nước trong lĩnh vực đất đai",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": "Lê Minh Ngân",
-      "ngay_ban_hanh": "2025-06-20",
-      "ngay_hieu_luc": "2025-07-01",
-      "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=214094",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=214094)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "23/2025/tt-bnnmt tt 23/2025 phan cap, phan dinh tham quyen linh vuc dat dai quy dinh phan cap, phan dinh tham quyen quan ly nha nuoc trong linh vuc dat dai quy dinh phan cap, phan dinh tham quyen quan ly nha nuoc trong linh vuc dat dai theo chinh quyen 02 cap. 23/2025/tt-bnnmt phan cap tham quyen dat dai bo nong nghiep va moi truong thong tu",
-      "van_ban_can_cu": [
-        {
-          "so": "63/2025/QH15",
-          "ten": "Luật Tổ chức Chính phủ năm 2025"
-        },
-        {
-          "so": "",
-          "ten": "Luật Tổ chức Chính quyền địa phương năm 2025"
-        },
-        {
-          "so": "190/2025/QH15",
-          "ten": "Nghị quyết số 190/2025/QH15 ngày 19 tháng 02 năm 2025 của Quốc hội quy định về xử lý một số vấn đề liên quan đến sắp xếp tổ chức bộ máy nhà nước"
-        },
-        {
-          "so": "202/2025/QH15",
-          "ten": "Nghị quyết số 202/2025/QH15 ngày 12 tháng 6 năm 2025 của Quốc hội về việc sắp xếp đơn vị hành chính cấp tỉnh"
-        },
-        {
-          "so": "35/2025/NĐ-CP",
-          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
-        },
-        {
-          "so": "151/2025/NĐ-CP",
-          "ten": "Nghị định số 151/2025/NĐ-CP ngày 12 tháng 6 năm 2025 của Chính phủ quy định về phân định thẩm quyền của chính quyền địa phương 02 cấp, phân quyền, phân cấp trong lĩnh vực đất đai",
-          "key": "nd-151-2025"
-        }
-      ]
-    },
-    {
-      "key": "tt-26-2024-btnmt",
+      "key": "luat-31-2024-qh15",
       "pillar": "dat-dai",
       "group": "dd-giaodat",
-      "loai": "Thông tư",
-      "ten_ngan": "TT 26/2024 Quy định kỹ thuật đo đạc lập bản đồ địa chính",
-      "tom_tat": "Chuẩn kỹ thuật quốc gia về đo đạc lập bản đồ địa chính (hệ tọa độ VN-2000), liên kết chặt chẽ với bản đồ hiện trạng rừng và giao đất gắn giao rừng.",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "26/2024/tt-btnmt bản đồ địa chính đo đạc vn-2000",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": false,
-      "quan_he": [],
-      "files": [
-        {
-          "name": "26-btnmt.pdf",
-          "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/26-btnmt.pdf"
-        }
-      ],
-      "docid": 212227,
-      "so": "26/2024/TT-BTNMT",
-      "trich_yeu": "Quy định kỹ thuật về đo đạc lập bản đồ địa chính",
-      "co_quan": "Bộ Tài nguyên và Môi trường",
-      "nguoi_ky": "Lê Minh Ngân",
-      "ngay_ban_hanh": "2024-11-26",
-      "ngay_hieu_luc": "2025-01-15",
-      "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=212227",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=212227)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "26/2024/tt-btnmt tt 26/2024 quy dinh ky thuat do dac lap ban do dia chinh quy dinh ky thuat ve do dac lap ban do dia chinh chuan ky thuat quoc gia ve do dac lap ban do dia chinh (he toa do vn-2000), lien ket chat che voi ban do hien trang rung va giao dat gan giao rung. 26/2024/tt-btnmt ban do dia chinh do dac vn-2000 bo tai nguyen va moi truong thong tu",
-      "van_ban_can_cu": [
-        {
-          "so": "31/2024/QH15",
-          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
-          "key": "luat-31-2024-qh15"
-        },
-        {
-          "so": "31/2024/QH15",
-          "ten": "Luật sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024",
-          "key": "luat-31-2024-qh15"
-        },
-        {
-          "so": "27/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (27/2023/QH15)"
-        },
-        {
-          "so": "29/2023/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (29/2023/QH15)"
-        },
-        {
-          "so": "32/2024/QH15",
-          "ten": "Văn bản sửa đổi, bổ sung liên quan (32/2024/QH15)"
-        },
-        {
-          "so": "101/2024/NĐ-CP",
-          "ten": "Nghị định số 101/2024/NĐ-CP ngày 29 tháng 7 năm 2024 của Chính phủ quy định về điều tra cơ bản đất đai",
-          "key": "nd-101-2024"
-        },
-        {
-          "so": "102/2024/NĐ-CP",
-          "ten": "Nghị định số 102/2024/NĐ-CP ngày 30 tháng 7 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Đất đai",
-          "key": "nd-102-2024"
-        },
-        {
-          "so": "68/2022/NĐ-CP",
-          "ten": "Nghị định số 68/2022/NĐ-CP ngày 22 tháng 9 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường"
-        }
-      ]
-    },
-    {
-      "key": "tt-10-2024-btnmt",
-      "pillar": "dat-dai",
-      "group": "dd-dangky",
-      "loai": "Thông tư",
-      "ten_ngan": "TT 10/2024 Hồ sơ địa chính & Giấy chứng nhận QSDĐ",
-      "tom_tat": "Quy định về hồ sơ địa chính, mẫu Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất.",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "10/2024/tt-btnmt hồ sơ địa chính giấy chứng nhận sổ đỏ",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": false,
-      "quan_he": [],
-      "files": [
-        {
-          "name": "10-btnmt.pdf",
-          "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/8/10-btnmt.pdf"
-        }
-      ],
-      "docid": 210905,
-      "so": "10/2024/TT-BTNMT",
-      "trich_yeu": "Quy định về hồ sơ địa chính, Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất",
-      "co_quan": "Bộ Tài nguyên và Môi trường",
-      "nguoi_ky": "Lê Minh Ngân",
-      "ngay_ban_hanh": "2024-07-31",
-      "ngay_hieu_luc": "2024-08-01",
-      "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=210905",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=210905)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [
-        {
-          "key": "vb-214854",
-          "so": "32/VBHN-BNNMT"
-        }
-      ],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "10/2024/tt-btnmt tt 10/2024 ho so dia chinh & giay chung nhan qsdd quy dinh ve ho so dia chinh, giay chung nhan quyen su dung dat, quyen so huu tai san gan lien voi dat quy dinh ve ho so dia chinh, mau giay chung nhan quyen su dung dat, quyen so huu tai san gan lien voi dat. 10/2024/tt-btnmt ho so dia chinh giay chung nhan so do bo tai nguyen va moi truong thong tu"
-    },
-    {
-      "key": "tt-09-2024-btnmt",
-      "pillar": "dat-dai",
-      "group": "dd-sohuu",
-      "loai": "Thông tư",
-      "ten_ngan": "TT 09/2024 Nội dung, cấu trúc CSDL quốc gia về đất đai",
-      "tom_tat": "Quy định nội dung, cấu trúc, kiểu thông tin cơ sở dữ liệu quốc gia về đất đai và yêu cầu kỹ thuật phần mềm ứng dụng.",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "09/2024/tt-btnmt cơ sở dữ liệu quốc gia về đất đai",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": false,
-      "quan_he": [],
-      "files": [
-        {
-          "name": "09-btnmt.pdf",
-          "label": "Toàn văn (PDF Cổng CP)",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/8/09-btnmt.pdf"
-        }
-      ],
-      "docid": 210903,
-      "so": "09/2024/TT-BTNMT",
-      "trich_yeu": "Quy định về nội dung, cấu trúc, kiểu thông tin cơ sở dữ liệu quốc gia về đất đai và yêu cầu kỹ thuật đối với phần mềm ứng dụng của Hệ thống thông tin quốc gia về đất đai",
-      "co_quan": "Bộ Tài nguyên và Môi trường",
-      "nguoi_ky": "Lê Minh Ngân",
-      "ngay_ban_hanh": "2024-07-31",
-      "ngay_hieu_luc": "2024-08-01",
-      "het_hieu_luc": null,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=210903",
-      "xac_minh": "chinh_thuc_cp",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=210903)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "09/2024/tt-btnmt tt 09/2024 noi dung, cau truc csdl quoc gia ve dat dai quy dinh ve noi dung, cau truc, kieu thong tin co so du lieu quoc gia ve dat dai va yeu cau ky thuat doi voi phan mem ung dung cua he thong thong tin quoc gia ve dat dai quy dinh noi dung, cau truc, kieu thong tin co so du lieu quoc gia ve dat dai va yeu cau ky thuat phan mem ung dung. 09/2024/tt-btnmt co so du lieu quoc gia ve dat dai bo tai nguyen va moi truong thong tu"
-    },
-    {
-      "key": "vbhn-37-2025-bnnmt",
-      "pillar": "dat-dai",
-      "group": "dd-sohuu",
-      "loai": "Văn bản hợp nhất",
-      "ten_ngan": "VBHN 37/VBHN-BNNMT (2025) Thống kê, kiểm kê đất đai",
-      "tom_tat": "Hợp nhất Thông tư 08/2024/TT-BTNMT về thống kê, kiểm kê đất đai và lập bản đồ hiện trạng sử dụng đất — đối chiếu trực tiếp với kiểm kê rừng 10 năm một lần (Điều 34 Luật Lâm nghiệp).",
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "37/vbhn-bnnmt kiểm kê đất đai thống kê bản đồ hiện trạng sử dụng đất",
-      "is_consolidated": true,
-      "is_new_2026": false,
-      "is_new_added_to_site": false,
-      "quan_he": [],
-      "files": [],
-      "docid": null,
-      "so": "37/VBHN-BNNMT (11/08/2025)",
-      "trich_yeu": "Văn bản hợp nhất Thông tư quy định về thống kê, kiểm kê đất đai và lập bản đồ hiện trạng sử dụng đất (hợp nhất TT 08/2024/TT-BTNMT và sửa đổi)",
-      "co_quan": "Bộ Nông nghiệp và Môi trường",
-      "nguoi_ky": null,
-      "ngay_ban_hanh": "2025-08-11",
-      "ngay_hieu_luc": null,
-      "het_hieu_luc": null,
-      "nguon": "https://vbpl.vn/TW/Pages/vbpq-timkiem.aspx?Keyword=37/VBHN-BNNMT",
-      "xac_minh": "da_nguon",
-      "nguon_xac_minh": "CSDL Quốc gia VBPL (vbpl.vn)",
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
-      "so_dieu": 0,
-      "search_q": "37/vbhn-bnnmt (11/08/2025) vbhn 37/vbhn-bnnmt (2025) thong ke, kiem ke dat dai van ban hop nhat thong tu quy dinh ve thong ke, kiem ke dat dai va lap ban do hien trang su dung dat (hop nhat tt 08/2024/tt-btnmt va sua doi) hop nhat thong tu 08/2024/tt-btnmt ve thong ke, kiem ke dat dai va lap ban do hien trang su dung dat — doi chieu truc tiep voi kiem ke rung 10 nam mot lan (dieu 34 luat lam nghiep). 37/vbhn-bnnmt kiem ke dat dai thong ke ban do hien trang su dung dat bo nong nghiep va moi truong van ban hop nhat"
-    },
-    {
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "08/2017/qh14 luat thuy loi 2017 luat thuy loi quy dinh ve dieu tra co ban, chien luoc, quy hoach, dau tu xay dung, quan ly, khai thac va bao ve cong trinh thuy loi; dich vu thuy loi; quyen va trach nhiem cua to chuc, ca nhan. van ban luat khung cao nhat cua nganh thuy loi: quy dinh phan loai cong trinh thuy loi (dieu 16), gia san pham dich vu thuy loi (dieu 32–36), pham vi/hanh lang bao ve cong trinh thuy loi (dieu 40), cap phep hoat dong trong pham vi bao ve (dieu 44), thuy loi nho – thuy loi noi dong (dieu 49–51).",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": false,
-      "quan_he": [],
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [
-        {
-          "key": "vb-219871",
-          "so": "155/2026/VBHN-LQ-VPQH"
-        }
-      ],
-      "so_dieu": 6,
-      "co_toan_van": true,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=190309",
-      "search_q": "08/2017/QH14",
-      "key": "luat-08-2017-qh14",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
       "loai": "Luật",
-      "so": "08/2017/QH14",
-      "ten_ngan": "Luật Thủy lợi 2017",
-      "trich_yeu": "Luật Thủy lợi quy định về điều tra cơ bản, chiến lược, quy hoạch, đầu tư xây dựng, quản lý, khai thác và bảo vệ công trình thủy lợi; dịch vụ thủy lợi; quyền và trách nhiệm của tổ chức, cá nhân.",
-      "tom_tat": "Văn bản luật khung cao nhất của ngành Thủy lợi: quy định phân loại công trình thủy lợi (Điều 16), giá sản phẩm dịch vụ thủy lợi (Điều 32–36), phạm vi/hành lang bảo vệ công trình thủy lợi (Điều 40), cấp phép hoạt động trong phạm vi bảo vệ (Điều 44), thủy lợi nhỏ – thủy lợi nội đồng (Điều 49–51).",
-      "co_quan": "Quốc hội",
-      "nguoi_ky": "Nguyễn Thị Kim Ngân",
-      "ngay_ban_hanh": "2017-06-19",
-      "ngay_hieu_luc": "2018-07-01",
-      "het_hieu_luc": "",
-      "docid": 190309,
+      "ten_ngan": "Luật Đất đai 2024 (31/2024/QH15)",
+      "tom_tat": "Luật Đất đai đang áp dụng (có hiệu lực sớm từ 01/08/2024 theo Luật 43/2024/QH15). Điều 248 sửa đổi Luật Lâm nghiệp về giao rừng, cho thuê rừng, chuyển mục đích sử dụng rừng; Điều 184–186 quy định chế độ sử dụng đất rừng phòng hộ, đặc dụng, sản xuất.",
+      "ghi_chu": "Trên Cổng CP ghi mốc hiệu lực ban đầu 01/01/2025; thực tế đã có hiệu lực sớm từ 01/08/2024 theo Luật 43/2024/QH15.",
+      "chuyen_tiep": "",
+      "tu_khoa": "31/2024/qh15 luật đất đai 2024 điều 248 điều 184 185 186 đất rừng",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": false,
+      "quan_he": [],
       "files": [
         {
-          "label": "Toàn văn ký số Luật Thủy lợi 08/2017/QH14",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2017/07/08.signed.pdf"
+          "name": "31-2024-qh15_1.pdf",
+          "label": "Toàn văn (PDF Cổng CP)",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/31-2024-qh15_1.pdf"
+        },
+        {
+          "name": "31-2024-qh15_2.pdf",
+          "label": "Phụ lục / Tệp 1",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/31-2024-qh15_2.pdf"
+        },
+        {
+          "name": "31-2024-qh15_3.pdf",
+          "label": "Phụ lục / Tệp 2",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/9/31-2024-qh15_3.pdf"
         }
       ],
-      "xac_minh": "chinh_thuc_pdf_goc",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=190309 · PDF ký số)",
+      "docid": 211189,
+      "so": "31/2024/QH15",
+      "trich_yeu": "Luật Đất đai",
+      "co_quan": "Quốc hội",
+      "nguoi_ky": "Vương Đình Huệ",
+      "ngay_ban_hanh": "2024-01-18",
+      "ngay_hieu_luc": "2024-08-01",
+      "het_hieu_luc": "2027-06-30",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=211189",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=211189)",
+      "bi_sua_doi_boi": [
+        {
+          "key": "luat-43-2024-qh15",
+          "so": "43/2024/QH15",
+          "tu_ngay": "2024-08-01",
+          "can_cu": "Luật 43/2024/QH15"
+        }
+      ],
+      "bi_thay_the_boi": [
+        {
+          "key": "luat-47-2026-qh16",
+          "so": "47/2026/QH16 (Luật Đất đai 2026)",
+          "tu_ngay": "2027-07-01",
+          "can_cu": "Điều 109 Luật Đất đai 47/2026/QH16 (hiệu lực chung 01/07/2027)"
+        }
+      ],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [
+        {
+          "key": "vbhn-68-2026-vpqh",
+          "so": "68/VBHN-VPQH",
+          "ngay_ban_hanh": "2026-03-24",
+          "can_cu": "Điều 248 Luật Đất đai 31/2024/QH15"
+        },
+        {
+          "key": "vbhn-44-2026-vpqh",
+          "so": "44/VBHN-VPQH",
+          "ngay_ban_hanh": "2026-03-16",
+          "can_cu": "44/VBHN-VPQH ngày 16/03/2026"
+        }
+      ],
+      "co_toan_van": false,
+      "so_dieu": 0,
+      "search_q": "31/2024/qh15 luat dat dai 2024 (31/2024/qh15) luat dat dai luat dat dai dang ap dung (co hieu luc som tu 01/08/2024 theo luat 43/2024/qh15). dieu 248 sua doi luat lam nghiep ve giao rung, cho thue rung, chuyen muc dich su dung rung; dieu 184–186 quy dinh che do su dung dat rung phong ho, dac dung, san xuat. 31/2024/qh15 luat dat dai 2024 dieu 248 dieu 184 185 186 dat rung quoc hoi luat",
       "van_ban_can_cu": [
         {
           "so": "Hiến pháp 2013",
           "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam năm 2013"
         }
       ]
+    },
+    {
+      "key": "55-2023-qd-ubnd",
+      "pillar": "dat-dai",
+      "group": "dd-dangky",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc ban hành giá dịch vụ đăng ký đất đai, tài sản gắn liền với đất, cấp giấy chứng nhận …",
+      "tom_tat": "Về việc ban hành giá dịch vụ đăng ký đất đai, tài sản gắn liền với đất, cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất trên địa bàn tỉnh Bến Tre",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "55/2023/qd-ubnd ve viec ban hanh gia dich vu dang ky dat dai, tai san gan lien voi dat, cap giay chung nhan quyen su dung dat, quyen so huu nha o va tai san khac gan lien voi dat tren dia ban tinh ben tre ubnd tinh ben tre",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/01/55-2023-bt.signed.pdf"
+      ],
+      "docid": 209309,
+      "so": "55/2023/QĐ-UBND",
+      "trich_yeu": "Về việc ban hành giá dịch vụ đăng ký đất đai, tài sản gắn liền với đất, cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất trên địa bàn tỉnh Bến Tre",
+      "co_quan": "UBND Tỉnh Bến Tre",
+      "nguoi_ky": "Trần Ngọc Tam",
+      "ngay_ban_hanh": "2023-12-20",
+      "ngay_hieu_luc": "2023-12-30",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=209309",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=209309)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "55/2023/QĐ-UBND"
     },
     {
       "ghi_chu": "",
@@ -6261,59 +5491,40 @@ window.HANDBOOK_MASTER = {
       ]
     },
     {
+      "key": "315-tb-vpcp",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Kết luận của Phó Thủ tướng Chính phủ Trần Hồng Hà tại Hội nghị về xử lý ô nhiễm môi trường h…",
+      "tom_tat": "Kết luận của Phó Thủ tướng Chính phủ Trần Hồng Hà tại Hội nghị về xử lý ô nhiễm môi trường hệ thống công trình thủy lợi Bắc Hưng Hải",
       "ghi_chu": "",
       "chuyen_tiep": "",
-      "tu_khoa": "67/2018/nd-cp nd 67/2018/nd-cp huong dan luat thuy loi quy dinh chi tiet mot so dieu cua luat thuy loi (phan loai, phan cap cong trinh thuy loi; nang luc to chuc khai thac; cap phep hoat dong trong pham vi bao ve cong trinh thuy loi). quy dinh chi tiet tieu chi phan loai cong trinh thuy loi (dap, ho chua, tram bom, cong, kenh), dieu kien nang luc cua to chuc khai thac cong trinh thuy loi va trinh tu, ho so cap phep hoat dong trong pham vi bao ve cong trinh thuy loi (duoc sua doi, bo sung boi nd 40/2023/nd-cp).",
+      "tu_khoa": "315/tb-vpcp ket luan cua pho thu tuong chinh phu tran hong ha tai hoi nghi ve xu ly o nhiem moi truong he thong cong trinh thuy loi bac hung hai van phong chinh phu",
       "is_consolidated": false,
       "is_new_2026": false,
-      "is_new_added_to_site": false,
+      "is_new_added_to_site": true,
       "quan_he": [],
-      "bi_sua_doi_boi": [
-        {
-          "key": "nd-40-2023-nd-cp",
-          "so": "40/2023/NĐ-CP"
-        }
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2023/8/315tb.signed.pdf"
       ],
+      "docid": 208444,
+      "so": "315/TB-VPCP",
+      "trich_yeu": "Kết luận của Phó Thủ tướng Chính phủ Trần Hồng Hà tại Hội nghị về xử lý ô nhiễm môi trường hệ thống công trình thủy lợi Bắc Hưng Hải",
+      "co_quan": "Văn phòng Chính phủ",
+      "nguoi_ky": "Mai Thị Thu Vân",
+      "ngay_ban_hanh": "2023-08-09",
+      "ngay_hieu_luc": "2023-08-09",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=208444",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=208444)",
+      "bi_sua_doi_boi": [],
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=193712",
-      "search_q": "67/2018/NĐ-CP",
-      "key": "nd-67-2018-nd-cp",
-      "pillar": "thuy-loi",
-      "group": "tl-dautu",
-      "loai": "Nghị định",
-      "so": "67/2018/NĐ-CP",
-      "ten_ngan": "NĐ 67/2018/NĐ-CP hướng dẫn Luật Thủy lợi",
-      "trich_yeu": "Quy định chi tiết một số điều của Luật Thủy lợi (phân loại, phân cấp công trình thủy lợi; năng lực tổ chức khai thác; cấp phép hoạt động trong phạm vi bảo vệ công trình thủy lợi).",
-      "tom_tat": "Quy định chi tiết tiêu chí phân loại công trình thủy lợi (đập, hồ chứa, trạm bơm, cống, kênh), điều kiện năng lực của tổ chức khai thác công trình thủy lợi và trình tự, hồ sơ cấp phép hoạt động trong phạm vi bảo vệ công trình thủy lợi (được sửa đổi, bổ sung bởi NĐ 40/2023/NĐ-CP).",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Nguyễn Xuân Phúc",
-      "ngay_ban_hanh": "2018-05-14",
-      "ngay_hieu_luc": "2018-07-01",
-      "het_hieu_luc": "",
-      "docid": 193712,
-      "files": [
-        {
-          "label": "Toàn văn ký số NĐ 67/2018/NĐ-CP",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2018/05/67.signed.pdf"
-        }
-      ],
-      "xac_minh": "chinh_thuc_pdf_goc",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=193712 · PDF ký số)",
-      "van_ban_can_cu": [
-        {
-          "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015"
-        },
-        {
-          "so": "08/2017/QH14",
-          "ten": "Luật Thủy lợi số 08/2017/QH14 ngày 19/06/2017",
-          "key": "luat-08-2017-qh14"
-        }
-      ]
+      "search_q": "315/TB-VPCP"
     },
     {
       "ghi_chu": "",
@@ -6375,6 +5586,648 @@ window.HANDBOOK_MASTER = {
           "key": "nd-67-2018-nd-cp"
         }
       ]
+    },
+    {
+      "key": "29-2022-tt-bnnptnt",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Thông tư",
+      "ten_ngan": "Ban hành Quy chuẩn kỹ thuật quốc gia về Công trình thủy lợi, Phòng chống thiên tai - Phần I.…",
+      "tom_tat": "Ban hành Quy chuẩn kỹ thuật quốc gia về Công trình thủy lợi, Phòng chống thiên tai - Phần I. Công trình thủy lợi - Các quy định chủ yếu về thiết kế",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "29/2022/tt-bnnptnt ban hanh quy chuan ky thuat quoc gia ve cong trinh thuy loi, phong chong thien tai - phan i. cong trinh thuy loi - cac quy dinh chu yeu ve thiet ke bo nong nghiep va phat trien nong thon",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2023/01/29-bnnptnt.signed.pdf"
+      ],
+      "docid": 207276,
+      "so": "29/2022/TT-BNNPTNT",
+      "trich_yeu": "Ban hành Quy chuẩn kỹ thuật quốc gia về Công trình thủy lợi, Phòng chống thiên tai - Phần I. Công trình thủy lợi - Các quy định chủ yếu về thiết kế",
+      "co_quan": "Bộ Nông nghiệp và Phát triển nông thôn",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2022-12-30",
+      "ngay_hieu_luc": "2023-07-01",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=207276",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=207276)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "29/2022/TT-BNNPTNT"
+    },
+    {
+      "key": "1595-qd-ttg",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Ban hành Kế hoạch hành động thực hiện Kết luận số 36-KL/TW ngày 23 tháng 6 năm 2022 của Bộ C…",
+      "tom_tat": "Ban hành Kế hoạch hành động thực hiện Kết luận số 36-KL/TW ngày 23 tháng 6 năm 2022 của Bộ Chính trị về bảo đảm an ninh nguồn nước và an toàn đập, hồ chứa nước đến năm 2030, tầm nhìn đến năm 2045",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "1595/qd-ttg ban hanh ke hoach hanh dong thuc hien ket luan so 36-kl/tw ngay 23 thang 6 nam 2022 cua bo chinh tri ve bao dam an ninh nguon nuoc va an toan dap, ho chua nuoc den nam 2030, tam nhin den nam 2045 thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/12/1595-ttg.signed.pdf"
+      ],
+      "docid": 207050,
+      "so": "1595/QĐ-TTg",
+      "trich_yeu": "Ban hành Kế hoạch hành động thực hiện Kết luận số 36-KL/TW ngày 23 tháng 6 năm 2022 của Bộ Chính trị về bảo đảm an ninh nguồn nước và an toàn đập, hồ chứa nước đến năm 2030, tầm nhìn đến năm 2045",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Vũ Đức Đam",
+      "ngay_ban_hanh": "2022-12-23",
+      "ngay_hieu_luc": "2022-12-23",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=207050",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=207050)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "1595/QĐ-TTg"
+    },
+    {
+      "key": "14-2022-tt-bnnptnt",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Thông tư",
+      "ten_ngan": "Bãi bỏ một số Thông tư ban hành quy chuẩn kỹ thuật quốc gia lĩnh vực xây dựng công trình thủ…",
+      "tom_tat": "Bãi bỏ một số Thông tư ban hành quy chuẩn kỹ thuật quốc gia lĩnh vực xây dựng công trình thủy lợi",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "14/2022/tt-bnnptnt bai bo mot so thong tu ban hanh quy chuan ky thuat quoc gia linh vuc xay dung cong trinh thuy loi bo nong nghiep va phat trien nong thon",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/10/14-bnnptnt.signed.pdf"
+      ],
+      "docid": 206768,
+      "so": "14/2022/TT-BNNPTNT",
+      "trich_yeu": "Bãi bỏ một số Thông tư ban hành quy chuẩn kỹ thuật quốc gia lĩnh vực xây dựng công trình thủy lợi",
+      "co_quan": "Bộ Nông nghiệp và Phát triển nông thôn",
+      "nguoi_ky": "Nguyễn Hoàng Hiệp",
+      "ngay_ban_hanh": "2022-10-19",
+      "ngay_hieu_luc": "2022-10-19",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=206768",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=206768)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "14/2022/TT-BNNPTNT"
+    },
+    {
+      "key": "36-kl-tw",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về bảo đảm an ninh nguồn nước và an toàn đập, hồ chứa nước đến năm 2030, tầm nhìn đến năm 20…",
+      "tom_tat": "Về bảo đảm an ninh nguồn nước và an toàn đập, hồ chứa nước đến năm 2030, tầm nhìn đến năm 2045",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "36/kl/tw ve bao dam an ninh nguon nuoc va an toan dap, ho chua nuoc den nam 2030, tam nhin den nam 2045 ban chap hanh trung uong",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/06/36-kl-tu.signed.pdf"
+      ],
+      "docid": 206065,
+      "so": "36/KL/TW",
+      "trich_yeu": "Về bảo đảm an ninh nguồn nước và an toàn đập, hồ chứa nước đến năm 2030, tầm nhìn đến năm 2045",
+      "co_quan": "Ban Chấp hành Trung ương",
+      "nguoi_ky": "Võ Văn Thưởng",
+      "ngay_ban_hanh": "2022-06-23",
+      "ngay_hieu_luc": "2022-06-23",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=206065",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=206065)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "36/KL/TW"
+    },
+    {
+      "key": "06-nq-hdnd",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Nghị quyết",
+      "ten_ngan": "Về chủ trương điều chỉnh, bổ sung nguồn vốn thực hiện dự án Hồ chứa nước Ka Pét, huyện Hàm T…",
+      "tom_tat": "Về chủ trương điều chỉnh, bổ sung nguồn vốn thực hiện dự án Hồ chứa nước Ka Pét, huyện Hàm Thuận Nam",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "06/nq-hdnd ve chu truong dieu chinh, bo sung nguon von thuc hien du an ho chua nuoc ka pet, huyen ham thuan nam hdnd tinh binh thuan",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/06/06bt.signed.pdf"
+      ],
+      "docid": 205976,
+      "so": "06/NQ-HĐND",
+      "trich_yeu": "Về chủ trương điều chỉnh, bổ sung nguồn vốn thực hiện dự án Hồ chứa nước Ka Pét, huyện Hàm Thuận Nam",
+      "co_quan": "HĐND tỉnh Bình Thuận",
+      "nguoi_ky": "Nguyễn Hoài Anh",
+      "ngay_ban_hanh": "2022-05-25",
+      "ngay_hieu_luc": "2022-05-25",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=205976",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=205976)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "06/NQ-HĐND"
+    },
+    {
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "03/2022/nd-cp nd 03/2022/nd-cp xu phat vphc phong, chong thien tai; thuy loi; de dieu quy dinh xu phat vi pham hanh chinh trong linh vuc phong, chong thien tai; thuy loi; de dieu. quy dinh hanh vi vi pham, khung phat tien va bien phap khac phuc hau qua doi voi hanh vi lan chiem hanh lang bao ve cong trinh thuy loi, xa thai trai phep vao he thong thuy loi, van hanh dap trai quy trinh, vi pham de dieu.",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": false,
+      "quan_he": [],
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [
+        {
+          "key": "vb-218495",
+          "so": "68/VBHN-BNNMT"
+        }
+      ],
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=205032",
+      "search_q": "03/2022/NĐ-CP",
+      "key": "nd-03-2022-nd-cp",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Nghị định",
+      "so": "03/2022/NĐ-CP",
+      "ten_ngan": "NĐ 03/2022/NĐ-CP xử phạt VPHC phòng, chống thiên tai; thủy lợi; đê điều",
+      "trich_yeu": "Quy định xử phạt vi phạm hành chính trong lĩnh vực phòng, chống thiên tai; thủy lợi; đê điều.",
+      "tom_tat": "Quy định hành vi vi phạm, khung phạt tiền và biện pháp khắc phục hậu quả đối với hành vi lấn chiếm hành lang bảo vệ công trình thủy lợi, xả thải trái phép vào hệ thống thủy lợi, vận hành đập trái quy trình, vi phạm đê điều.",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Lê Văn Thành",
+      "ngay_ban_hanh": "2022-01-06",
+      "ngay_hieu_luc": "2022-01-06",
+      "het_hieu_luc": "",
+      "docid": 205032,
+      "files": [
+        {
+          "label": "Toàn văn ký số NĐ 03/2022/NĐ-CP",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/01/03-nd.signed.pdf"
+        }
+      ],
+      "xac_minh": "chinh_thuc_pdf_goc",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=205032 · PDF ký số)",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+        },
+        {
+          "so": "15/2012/QH13",
+          "ten": "Luật Xử lý vi phạm hành chính năm 2012 (sửa đổi năm 2020)"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "33/2013/QH13",
+          "ten": "Luật Phòng, chống thiên tai (sửa đổi năm 2020)"
+        },
+        {
+          "so": "79/2006/QH11",
+          "ten": "Luật Đê điều (sửa đổi năm 2020)",
+          "key": "luat-79-2006-qh11"
+        }
+      ]
+    },
+    {
+      "key": "23-nq-hdnd",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Nghị quyết",
+      "ten_ngan": "Về phê duyệt chủ trương đầu tư Dự án Hoàn chỉnh hệ thống kênh hồ chứa nước Sông Móng, huyện …",
+      "tom_tat": "Về phê duyệt chủ trương đầu tư Dự án Hoàn chỉnh hệ thống kênh hồ chứa nước Sông Móng, huyện Hàm Thuận Nam",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "23/nq-hdnd ve phe duyet chu truong dau tu du an hoan chinh he thong kenh ho chua nuoc song mong, huyen ham thuan nam hdnd tinh binh thuan",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2021/09/23bt.signed.pdf"
+      ],
+      "docid": 204091,
+      "so": "23/NQ-HĐND",
+      "trich_yeu": "Về phê duyệt chủ trương đầu tư Dự án Hoàn chỉnh hệ thống kênh hồ chứa nước Sông Móng, huyện Hàm Thuận Nam",
+      "co_quan": "HĐND tỉnh Bình Thuận",
+      "nguoi_ky": "Nguyễn Hoài Anh",
+      "ngay_ban_hanh": "2021-08-17",
+      "ngay_hieu_luc": "2021-08-17",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=204091",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=204091)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "23/NQ-HĐND"
+    },
+    {
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "1477/qd-btc qd 1477/qd-btc khung gia toi da san pham, dich vu cong ich thuy loi quyet dinh cua bo truong bo tai chinh ve gia toi da san pham, dich vu cong ich thuy loi. quy dinh muc gia toi da (dong/ha/vu) theo tung bien phap cong trinh (bom, trong luc, ket hop) va vung (dong bang, trung du, mien nui) lam can cu ubnd cap tinh ban hanh gia cu the va cap bu ho tro thuy loi phi.",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": false,
+      "quan_he": [],
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "nguon": "https://vbpl.vn/TW/Pages/vbpq-timkiem.aspx?Keyword=1477%2FQ%C4%90-BTC",
+      "search_q": "1477/QĐ-BTC",
+      "key": "qd-1477-qd-btc",
+      "pillar": "thuy-loi",
+      "group": "tl-dichvu",
+      "loai": "Quyết định / Công điện",
+      "so": "1477/QĐ-BTC",
+      "ten_ngan": "QĐ 1477/QĐ-BTC khung giá tối đa sản phẩm, dịch vụ công ích thủy lợi",
+      "trich_yeu": "Quyết định của Bộ trưởng Bộ Tài chính về giá tối đa sản phẩm, dịch vụ công ích thủy lợi.",
+      "tom_tat": "Quy định mức giá tối đa (đồng/ha/vụ) theo từng biện pháp công trình (bơm, trọng lực, kết hợp) và vùng (đồng bằng, trung du, miền núi) làm căn cứ UBND cấp tỉnh ban hành giá cụ thể và cấp bù hỗ trợ thủy lợi phí.",
+      "co_quan": "Bộ Tài chính",
+      "nguoi_ky": "Bộ Tài chính",
+      "ngay_ban_hanh": "2021-08-05",
+      "ngay_hieu_luc": "2021-08-05",
+      "het_hieu_luc": "",
+      "docid": null,
+      "files": [],
+      "xac_minh": "da_nguon",
+      "nguon_xac_minh": "Bộ Tài chính / CSDL Quốc gia VBPL"
+    },
+    {
+      "key": "vb-202130",
+      "pillar": "dat-dai",
+      "group": "dd-taichinh",
+      "loai": "Nghị quyết",
+      "ten_ngan": "Sửa đổi, bổ sung một số điều Bảng giá đất 05 năm (2020-2024) trên địa bàn tỉnh Trà Vinh ban …",
+      "tom_tat": "Sửa đổi, bổ sung một số điều Bảng giá đất 05 năm (2020-2024) trên địa bàn tỉnh Trà Vinh ban hành kèm theo Nghị quyết số 97/2019/NQ-HĐND ngày 10 tháng 12 năm 2019 của Hội đồng nhân dân tỉnh Trà Vinh",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " sua doi, bo sung mot so dieu bang gia dat 05 nam (2020-2024) tren dia ban tinh tra vinh ban hanh kem theo nghi quyet so 97/2019/nq-hdnd ngay 10 thang 12 nam 2019 cua hoi dong nhan dan tinh tra vinh hdnd tra vinh",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/12/17tv.signed.pdf"
+      ],
+      "docid": 202130,
+      "so": "17/2020/NQ-HĐND",
+      "trich_yeu": "Sửa đổi, bổ sung một số điều Bảng giá đất 05 năm (2020-2024) trên địa bàn tỉnh Trà Vinh ban hành kèm theo Nghị quyết số 97/2019/NQ-HĐND ngày 10 tháng 12 năm 2019 của Hội đồng nhân dân tỉnh Trà Vinh",
+      "co_quan": "HĐND Trà Vinh",
+      "nguoi_ky": "Kim Ngọc Thái",
+      "ngay_ban_hanh": "2020-12-09",
+      "ngay_hieu_luc": "2020-12-09",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=202130",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=202130)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "17/2020/NQ-HĐND"
+    },
+    {
+      "key": "1509-ttg-nn",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "V/v chuyển mục đích sử dụng rừng sang mục đích khác để thực hiện dự án hệ thống hồ chứa nước…",
+      "tom_tat": "V/v chuyển mục đích sử dụng rừng sang mục đích khác để thực hiện dự án hệ thống hồ chứa nước Kiền Kiền, tỉnh Ninh Thuận",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "1509/ttg-nn v/v chuyen muc dich su dung rung sang muc dich khac de thuc hien du an he thong ho chua nuoc kien kien, tinh ninh thuan thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/11/1509.signed.pdf"
+      ],
+      "docid": 201473,
+      "so": "1509/TTg-NN",
+      "trich_yeu": "V/v chuyển mục đích sử dụng rừng sang mục đích khác để thực hiện dự án hệ thống hồ chứa nước Kiền Kiền, tỉnh Ninh Thuận",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Trịnh Đình Dũng",
+      "ngay_ban_hanh": "2020-10-31",
+      "ngay_hieu_luc": "2020-10-31",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=201473",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=201473)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "1509/TTg-NN"
+    },
+    {
+      "key": "12-2020-qd-ubnd",
+      "pillar": "dat-dai",
+      "group": "dd-taichinh",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "V/v ban hành Quy định Bảng giá đất giai đoạn năm 2020-2024 trên địa bàn tỉnh Hà Nam",
+      "tom_tat": "V/v ban hành Quy định Bảng giá đất giai đoạn năm 2020-2024 trên địa bàn tỉnh Hà Nam",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "12/2020/qd-ubnd v/v ban hanh quy dinh bang gia dat giai doan nam 2020-2024 tren dia ban tinh ha nam ubnd tinh ha nam",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/07/12hnam.signed.pdf"
+      ],
+      "docid": 200424,
+      "so": "12/2020/QĐ-UBND",
+      "trich_yeu": "V/v ban hành Quy định Bảng giá đất giai đoạn năm 2020-2024 trên địa bàn tỉnh Hà Nam",
+      "co_quan": "UBND Tỉnh Hà Nam",
+      "nguoi_ky": "Nguyễn Xuân Đông",
+      "ngay_ban_hanh": "2020-05-20",
+      "ngay_hieu_luc": "2020-05-20",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=200424",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=200424)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "12/2020/QĐ-UBND"
+    },
+    {
+      "key": "vb-199534",
+      "pillar": "thuy-loi",
+      "group": "tl-dichvu",
+      "loai": "Thông tư",
+      "ten_ngan": "Quy định khung giá sản phẩm, dịch vụ thủy lợi khác",
+      "tom_tat": "Quy định khung giá sản phẩm, dịch vụ thủy lợi khác",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " quy dinh khung gia san pham, dich vu thuy loi khac bo tai chinh",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/03/09-btc.pdf"
+      ],
+      "docid": 199534,
+      "so": "09/2020/TT-BTC",
+      "trich_yeu": "Quy định khung giá sản phẩm, dịch vụ thủy lợi khác",
+      "co_quan": "Bộ Tài chính",
+      "nguoi_ky": "Trần Văn Hiếu",
+      "ngay_ban_hanh": "2020-02-18",
+      "ngay_hieu_luc": "2020-04-03",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=199534",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=199534)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "09/2020/TT-BTC"
+    },
+    {
+      "key": "03-2020-qd-ubnd",
+      "pillar": "dat-dai",
+      "group": "dd-taichinh",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Ban hành Quy định Bảng giá đất giai đoạn 2020 - 2024 trên địa bàn tỉnh Kiên Giang",
+      "tom_tat": "Ban hành Quy định Bảng giá đất giai đoạn 2020 - 2024 trên địa bàn tỉnh Kiên Giang",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "03/2020/qd-ubnd ban hanh quy dinh bang gia dat giai doan 2020 - 2024 tren dia ban tinh kien giang ubnd tinh kien giang",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/02/03kg.signed.pdf"
+      ],
+      "docid": 199168,
+      "so": "03/2020/QĐ-UBND",
+      "trich_yeu": "Ban hành Quy định Bảng giá đất giai đoạn 2020 - 2024 trên địa bàn tỉnh Kiên Giang",
+      "co_quan": "UBND Tỉnh Kiên Giang",
+      "nguoi_ky": "Phạm Vũ Hồng",
+      "ngay_ban_hanh": "2020-01-13",
+      "ngay_hieu_luc": "2020-01-13",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=199168",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=199168)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "03/2020/QĐ-UBND"
+    },
+    {
+      "key": "1025-qd-ubnd",
+      "pillar": "dat-dai",
+      "group": "dd-taichinh",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Ban hành Bảng giá đất giai đoạn 2020 - 2024 tỉnh Bắc Giang",
+      "tom_tat": "Ban hành Bảng giá đất giai đoạn 2020 - 2024 tỉnh Bắc Giang",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "1025/qd-ubnd ban hanh bang gia dat giai doan 2020 - 2024 tinh bac giang ubnd tinh bac giang",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/03/1025.signed.pdf"
+      ],
+      "docid": 199501,
+      "so": "1025/QĐ-UBND",
+      "trich_yeu": "Ban hành Bảng giá đất giai đoạn 2020 - 2024 tỉnh Bắc Giang",
+      "co_quan": "UBND Tỉnh Bắc Giang",
+      "nguoi_ky": "Lại Thanh Sơn",
+      "ngay_ban_hanh": "2019-12-30",
+      "ngay_hieu_luc": "2019-12-30",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=199501",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=199501)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "1025/QĐ-UBND"
+    },
+    {
+      "key": "48-2019-qd-ubnd",
+      "pillar": "dat-dai",
+      "group": "dd-taichinh",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "V/v ban hành Quy định tạm thời Bảng giá đất giai đoạn năm 2020-2024 trên địa bàn tỉnh Hà Nam",
+      "tom_tat": "V/v ban hành Quy định tạm thời Bảng giá đất giai đoạn năm 2020-2024 trên địa bàn tỉnh Hà Nam",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "48/2019/qd-ubnd v/v ban hanh quy dinh tam thoi bang gia dat giai doan nam 2020-2024 tren dia ban tinh ha nam ubnd tinh ha nam",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/02/48hnam.signed.pdf"
+      ],
+      "docid": 199262,
+      "so": "48/2019/QĐ-UBND",
+      "trich_yeu": "V/v ban hành Quy định tạm thời Bảng giá đất giai đoạn năm 2020-2024 trên địa bàn tỉnh Hà Nam",
+      "co_quan": "UBND Tỉnh Hà Nam",
+      "nguoi_ky": "Nguyễn Xuân Đông",
+      "ngay_ban_hanh": "2019-12-20",
+      "ngay_hieu_luc": "2019-12-20",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=199262",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=199262)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "48/2019/QĐ-UBND"
+    },
+    {
+      "key": "97-2019-nq-hdnd",
+      "pillar": "dat-dai",
+      "group": "dd-taichinh",
+      "loai": "Nghị quyết",
+      "ten_ngan": "Về việc thông qua Bảng giá đất 05 năm (2020 - 2024) trên địa bàn tỉnh Trà Vinh",
+      "tom_tat": "Về việc thông qua Bảng giá đất 05 năm (2020 - 2024) trên địa bàn tỉnh Trà Vinh",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "97/2019/nq-hdnd ve viec thong qua bang gia dat 05 nam (2020 - 2024) tren dia ban tinh tra vinh hdnd tra vinh",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2020/02/97tv.signed.pdf"
+      ],
+      "docid": 199261,
+      "so": "97/2019/NQ-HĐND",
+      "trich_yeu": "Về việc thông qua Bảng giá đất 05 năm (2020 - 2024) trên địa bàn tỉnh Trà Vinh",
+      "co_quan": "HĐND Trà Vinh",
+      "nguoi_ky": "Trần Trí Dũng",
+      "ngay_ban_hanh": "2019-12-10",
+      "ngay_hieu_luc": "2019-12-10",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=199261",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=199261)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "97/2019/NQ-HĐND"
+    },
+    {
+      "key": "09-2019-tt-bct",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Thông tư",
+      "ten_ngan": "Quy định về quản lý an toàn đập, hồ chứa thủy điện",
+      "tom_tat": "Quy định về quản lý an toàn đập, hồ chứa thủy điện",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "09/2019/tt-bct quy dinh ve quan ly an toan dap, ho chua thuy dien bo cong thuong",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2019/08/09-bct.signed.pdf"
+      ],
+      "docid": 197643,
+      "so": "09/2019/TT-BCT",
+      "trich_yeu": "Quy định về quản lý an toàn đập, hồ chứa thủy điện",
+      "co_quan": "Bộ Công thương",
+      "nguoi_ky": "Trần Tuấn Anh",
+      "ngay_ban_hanh": "2019-07-08",
+      "ngay_hieu_luc": "2019-08-21",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=197643",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=197643)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "09/2019/TT-BCT"
     },
     {
       "ghi_chu": "",
@@ -6459,6 +6312,42 @@ window.HANDBOOK_MASTER = {
           "ten": "Luật Tài nguyên nước ngày 21/06/2012"
         }
       ]
+    },
+    {
+      "key": "22-ct-ttg",
+      "pillar": "thuy-loi",
+      "group": "tl-tuoitieu",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc tăng cường quản lý, đảm bảo an toàn đập, hồ chứa nước",
+      "tom_tat": "Về việc tăng cường quản lý, đảm bảo an toàn đập, hồ chứa nước",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "22/ct-ttg ve viec tang cuong quan ly, dam bao an toan dap, ho chua nuoc thu tuong chinh phu",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2018/08/22.signed.pdf"
+      ],
+      "docid": 194366,
+      "so": "22/CT-TTg",
+      "trich_yeu": "Về việc tăng cường quản lý, đảm bảo an toàn đập, hồ chứa nước",
+      "co_quan": "Thủ tướng Chính phủ",
+      "nguoi_ky": "Nguyễn Xuân Phúc",
+      "ngay_ban_hanh": "2018-08-07",
+      "ngay_hieu_luc": "2018-08-07",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=194366",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=194366)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "22/CT-TTg"
     },
     {
       "ghi_chu": "Hết hiệu lực từ ngày 02/04/2026 theo khoản 2 Điều 31 NĐ 115/2026/NĐ-CP (chỉ chuyển tiếp lệnh chi tiền năm 2026 đến hết năm tài chính 2026 theo khoản 2 Điều 30).",
@@ -6581,74 +6470,6 @@ window.HANDBOOK_MASTER = {
     {
       "ghi_chu": "",
       "chuyen_tiep": "",
-      "tu_khoa": "03/2022/nd-cp nd 03/2022/nd-cp xu phat vphc phong, chong thien tai; thuy loi; de dieu quy dinh xu phat vi pham hanh chinh trong linh vuc phong, chong thien tai; thuy loi; de dieu. quy dinh hanh vi vi pham, khung phat tien va bien phap khac phuc hau qua doi voi hanh vi lan chiem hanh lang bao ve cong trinh thuy loi, xa thai trai phep vao he thong thuy loi, van hanh dap trai quy trinh, vi pham de dieu.",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": false,
-      "quan_he": [],
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": [
-        {
-          "key": "vb-218495",
-          "so": "68/VBHN-BNNMT"
-        }
-      ],
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=205032",
-      "search_q": "03/2022/NĐ-CP",
-      "key": "nd-03-2022-nd-cp",
-      "pillar": "thuy-loi",
-      "group": "tl-quanly",
-      "loai": "Nghị định",
-      "so": "03/2022/NĐ-CP",
-      "ten_ngan": "NĐ 03/2022/NĐ-CP xử phạt VPHC phòng, chống thiên tai; thủy lợi; đê điều",
-      "trich_yeu": "Quy định xử phạt vi phạm hành chính trong lĩnh vực phòng, chống thiên tai; thủy lợi; đê điều.",
-      "tom_tat": "Quy định hành vi vi phạm, khung phạt tiền và biện pháp khắc phục hậu quả đối với hành vi lấn chiếm hành lang bảo vệ công trình thủy lợi, xả thải trái phép vào hệ thống thủy lợi, vận hành đập trái quy trình, vi phạm đê điều.",
-      "co_quan": "Chính phủ",
-      "nguoi_ky": "Lê Văn Thành",
-      "ngay_ban_hanh": "2022-01-06",
-      "ngay_hieu_luc": "2022-01-06",
-      "het_hieu_luc": "",
-      "docid": 205032,
-      "files": [
-        {
-          "label": "Toàn văn ký số NĐ 03/2022/NĐ-CP",
-          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/01/03-nd.signed.pdf"
-        }
-      ],
-      "xac_minh": "chinh_thuc_pdf_goc",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=205032 · PDF ký số)",
-      "van_ban_can_cu": [
-        {
-          "so": "76/2015/QH13",
-          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
-        },
-        {
-          "so": "15/2012/QH13",
-          "ten": "Luật Xử lý vi phạm hành chính năm 2012 (sửa đổi năm 2020)"
-        },
-        {
-          "so": "08/2017/QH14",
-          "ten": "Luật Thủy lợi số 08/2017/QH14",
-          "key": "luat-08-2017-qh14"
-        },
-        {
-          "so": "33/2013/QH13",
-          "ten": "Luật Phòng, chống thiên tai (sửa đổi năm 2020)"
-        },
-        {
-          "so": "79/2006/QH11",
-          "ten": "Luật Đê điều (sửa đổi năm 2020)",
-          "key": "luat-79-2006-qh11"
-        }
-      ]
-    },
-    {
-      "ghi_chu": "",
-      "chuyen_tiep": "",
       "tu_khoa": "05/2018/tt-bnnptnt tt 05/2018/tt-bnnptnt huong dan luat thuy loi (cam moc, thuy loi noi dong) quy dinh chi tiet mot so dieu cua luat thuy loi (cam moc chi gioi pham vi bao ve cong trinh thuy loi, to chuc thuy loi co so, thuy loi noi dong, quy trinh van hanh). huong dan ky thuat cam moc chi gioi hanh lang bao ve cong trinh thuy loi, phan giao diem giao nhan san pham dich vu thuy loi giua cong trinh dau moi va thuy loi noi dong, quy che to chuc thuy loi co so.",
       "is_consolidated": false,
       "is_new_2026": false,
@@ -6704,6 +6525,61 @@ window.HANDBOOK_MASTER = {
     {
       "ghi_chu": "",
       "chuyen_tiep": "",
+      "tu_khoa": "67/2018/nd-cp nd 67/2018/nd-cp huong dan luat thuy loi quy dinh chi tiet mot so dieu cua luat thuy loi (phan loai, phan cap cong trinh thuy loi; nang luc to chuc khai thac; cap phep hoat dong trong pham vi bao ve cong trinh thuy loi). quy dinh chi tiet tieu chi phan loai cong trinh thuy loi (dap, ho chua, tram bom, cong, kenh), dieu kien nang luc cua to chuc khai thac cong trinh thuy loi va trinh tu, ho so cap phep hoat dong trong pham vi bao ve cong trinh thuy loi (duoc sua doi, bo sung boi nd 40/2023/nd-cp).",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": false,
+      "quan_he": [],
+      "bi_sua_doi_boi": [
+        {
+          "key": "nd-40-2023-nd-cp",
+          "so": "40/2023/NĐ-CP"
+        }
+      ],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=193712",
+      "search_q": "67/2018/NĐ-CP",
+      "key": "nd-67-2018-nd-cp",
+      "pillar": "thuy-loi",
+      "group": "tl-dautu",
+      "loai": "Nghị định",
+      "so": "67/2018/NĐ-CP",
+      "ten_ngan": "NĐ 67/2018/NĐ-CP hướng dẫn Luật Thủy lợi",
+      "trich_yeu": "Quy định chi tiết một số điều của Luật Thủy lợi (phân loại, phân cấp công trình thủy lợi; năng lực tổ chức khai thác; cấp phép hoạt động trong phạm vi bảo vệ công trình thủy lợi).",
+      "tom_tat": "Quy định chi tiết tiêu chí phân loại công trình thủy lợi (đập, hồ chứa, trạm bơm, cống, kênh), điều kiện năng lực của tổ chức khai thác công trình thủy lợi và trình tự, hồ sơ cấp phép hoạt động trong phạm vi bảo vệ công trình thủy lợi (được sửa đổi, bổ sung bởi NĐ 40/2023/NĐ-CP).",
+      "co_quan": "Chính phủ",
+      "nguoi_ky": "Nguyễn Xuân Phúc",
+      "ngay_ban_hanh": "2018-05-14",
+      "ngay_hieu_luc": "2018-07-01",
+      "het_hieu_luc": "",
+      "docid": 193712,
+      "files": [
+        {
+          "label": "Toàn văn ký số NĐ 67/2018/NĐ-CP",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2018/05/67.signed.pdf"
+        }
+      ],
+      "xac_minh": "chinh_thuc_pdf_goc",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=193712 · PDF ký số)",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14 ngày 19/06/2017",
+          "key": "luat-08-2017-qh14"
+        }
+      ]
+    },
+    {
+      "ghi_chu": "",
+      "chuyen_tiep": "",
       "tu_khoa": "129/2017/nd-cp nd 129/2017/nd-cp quan ly, su dung tai san ket cau ha tang thuy loi quy dinh viec quan ly, su dung va khai thac tai san ket cau ha tang thuy loi. quy dinh giao, hach toan, bao tri, khai thac va xu ly tai san ket cau ha tang thuy loi do nha nuoc dau tu, quan ly.",
       "is_consolidated": false,
       "is_new_2026": false,
@@ -6743,6 +6619,164 @@ window.HANDBOOK_MASTER = {
     {
       "ghi_chu": "",
       "chuyen_tiep": "",
+      "tu_khoa": "08/2017/qh14 luat thuy loi 2017 luat thuy loi quy dinh ve dieu tra co ban, chien luoc, quy hoach, dau tu xay dung, quan ly, khai thac va bao ve cong trinh thuy loi; dich vu thuy loi; quyen va trach nhiem cua to chuc, ca nhan. van ban luat khung cao nhat cua nganh thuy loi: quy dinh phan loai cong trinh thuy loi (dieu 16), gia san pham dich vu thuy loi (dieu 32–36), pham vi/hanh lang bao ve cong trinh thuy loi (dieu 40), cap phep hoat dong trong pham vi bao ve (dieu 44), thuy loi nho – thuy loi noi dong (dieu 49–51).",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": false,
+      "quan_he": [],
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": [
+        {
+          "key": "vb-219871",
+          "so": "155/2026/VBHN-LQ-VPQH"
+        }
+      ],
+      "so_dieu": 6,
+      "co_toan_van": true,
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=190309",
+      "search_q": "08/2017/QH14",
+      "key": "luat-08-2017-qh14",
+      "pillar": "thuy-loi",
+      "group": "tl-quanly",
+      "loai": "Luật",
+      "so": "08/2017/QH14",
+      "ten_ngan": "Luật Thủy lợi 2017",
+      "trich_yeu": "Luật Thủy lợi quy định về điều tra cơ bản, chiến lược, quy hoạch, đầu tư xây dựng, quản lý, khai thác và bảo vệ công trình thủy lợi; dịch vụ thủy lợi; quyền và trách nhiệm của tổ chức, cá nhân.",
+      "tom_tat": "Văn bản luật khung cao nhất của ngành Thủy lợi: quy định phân loại công trình thủy lợi (Điều 16), giá sản phẩm dịch vụ thủy lợi (Điều 32–36), phạm vi/hành lang bảo vệ công trình thủy lợi (Điều 40), cấp phép hoạt động trong phạm vi bảo vệ (Điều 44), thủy lợi nhỏ – thủy lợi nội đồng (Điều 49–51).",
+      "co_quan": "Quốc hội",
+      "nguoi_ky": "Nguyễn Thị Kim Ngân",
+      "ngay_ban_hanh": "2017-06-19",
+      "ngay_hieu_luc": "2018-07-01",
+      "het_hieu_luc": "",
+      "docid": 190309,
+      "files": [
+        {
+          "label": "Toàn văn ký số Luật Thủy lợi 08/2017/QH14",
+          "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2017/07/08.signed.pdf"
+        }
+      ],
+      "xac_minh": "chinh_thuc_pdf_goc",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=190309 · PDF ký số)",
+      "van_ban_can_cu": [
+        {
+          "so": "Hiến pháp 2013",
+          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam năm 2013"
+        }
+      ]
+    },
+    {
+      "key": "vb-174936",
+      "pillar": "thuy-loi",
+      "group": "tl-noidong",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc quy định mức thu thủy lợi phí, tiền nước, phí dịch vụ thủy lợi nội đồng trên địa bàn…",
+      "tom_tat": "Về việc quy định mức thu thủy lợi phí, tiền nước, phí dịch vụ thủy lợi nội đồng trên địa bàn tỉnh Thừa Thiên Huế",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " ve viec quy dinh muc thu thuy loi phi, tien nuoc, phi dich vu thuy loi noi dong tren dia ban tinh thua thien hue ubnd tinh thua thien - hue",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2014/07/30tth.signed.pdf"
+      ],
+      "docid": 174936,
+      "so": "30/2014/QĐ-UBND",
+      "trich_yeu": "Về việc quy định mức thu thủy lợi phí, tiền nước, phí dịch vụ thủy lợi nội đồng trên địa bàn tỉnh Thừa Thiên Huế",
+      "co_quan": "UBND Tỉnh Thừa Thiên - Huế",
+      "nguoi_ky": "Lê Trường Lưu",
+      "ngay_ban_hanh": "2014-06-25",
+      "ngay_hieu_luc": "2014-06-25",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=174936",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=174936)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "30/2014/QĐ-UBND"
+    },
+    {
+      "key": "vb-169804",
+      "pillar": "thuy-loi",
+      "group": "tl-noidong",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc ban hành Quy định mức thu thủy lợi phí, tiền nước và mức trần dịch vụ thủy lợi nội đ…",
+      "tom_tat": "Về việc ban hành Quy định mức thu thủy lợi phí, tiền nước và mức trần dịch vụ thủy lợi nội đồng trên địa bàn thành phố Hà Nội",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": " ve viec ban hanh quy dinh muc thu thuy loi phi, tien nuoc va muc tran dich vu thuy loi noi dong tren dia ban thanh pho ha noi ubnd tp ha noi",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2013/09/36-13.pdf"
+      ],
+      "docid": 169804,
+      "so": "36/2013/QĐ-UBND",
+      "trich_yeu": "Về việc ban hành Quy định mức thu thủy lợi phí, tiền nước và mức trần dịch vụ thủy lợi nội đồng trên địa bàn thành phố Hà Nội",
+      "co_quan": "UBND TP Hà Nội",
+      "nguoi_ky": "Nguyễn Huy Tưởng",
+      "ngay_ban_hanh": "2013-09-10",
+      "ngay_hieu_luc": "2013-09-10",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=169804",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=169804)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "36/2013/QĐ-UBND"
+    },
+    {
+      "key": "01-2010-qd-ubnd",
+      "pillar": "thuy-loi",
+      "group": "tl-noidong",
+      "loai": "Quyết định / Công điện",
+      "ten_ngan": "Về việc quy định mức thu thủy lợi phí, tiền nước và mức trần dịch vụ thủy lợi nội đồng trên …",
+      "tom_tat": "Về việc quy định mức thu thủy lợi phí, tiền nước và mức trần dịch vụ thủy lợi nội đồng trên địa bàn thành phố Hà Nội",
+      "ghi_chu": "",
+      "chuyen_tiep": "",
+      "tu_khoa": "01/2010/qd-ubnd ve viec quy dinh muc thu thuy loi phi, tien nuoc va muc tran dich vu thuy loi noi dong tren dia ban thanh pho ha noi ubnd tp ha noi",
+      "is_consolidated": false,
+      "is_new_2026": false,
+      "is_new_added_to_site": true,
+      "quan_he": [],
+      "files": [
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2010/01/96896_qd1ub.doc"
+      ],
+      "docid": 92845,
+      "so": "01/2010/QĐ-UBND",
+      "trich_yeu": "Về việc quy định mức thu thủy lợi phí, tiền nước và mức trần dịch vụ thủy lợi nội đồng trên địa bàn thành phố Hà Nội",
+      "co_quan": "UBND TP Hà Nội",
+      "nguoi_ky": "Trịnh Duy Hùng",
+      "ngay_ban_hanh": "2010-01-11",
+      "ngay_hieu_luc": "2010-01-11",
+      "het_hieu_luc": "",
+      "nguon": "https://vanban.chinhphu.vn/?pageid=27160&docid=92845",
+      "xac_minh": "chinh_thuc_cp",
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=92845)",
+      "bi_sua_doi_boi": [],
+      "bi_thay_the_boi": [],
+      "bi_bai_bo_mot_phan": [],
+      "duoc_hop_nhat_tai": "",
+      "so_dieu": 0,
+      "co_toan_van": false,
+      "search_q": "01/2010/QĐ-UBND"
+    },
+    {
+      "ghi_chu": "",
+      "chuyen_tiep": "",
       "tu_khoa": "79/2006/qh11 luat de dieu (va cac luat sua doi, bo sung) luat de dieu quy dinh ve quy hoach phong chong lu, quy hoach de dieu, dau tu xay dung, tu bo, nang cap, quan ly, bao ve va su dung de dieu, ho de. quy dinh hanh lang bao ve de, cap phep hoat dong lien quan den de dieu, phoi hop van hanh cong trinh thuy loi – cong duoi de va phong, chong lu lut.",
       "is_consolidated": false,
       "is_new_2026": false,
@@ -6778,40 +6812,6 @@ window.HANDBOOK_MASTER = {
       "files": [],
       "xac_minh": "chinh_thuc_cp",
       "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=29595)"
-    },
-    {
-      "ghi_chu": "",
-      "chuyen_tiep": "",
-      "tu_khoa": "1477/qd-btc qd 1477/qd-btc khung gia toi da san pham, dich vu cong ich thuy loi quyet dinh cua bo truong bo tai chinh ve gia toi da san pham, dich vu cong ich thuy loi. quy dinh muc gia toi da (dong/ha/vu) theo tung bien phap cong trinh (bom, trong luc, ket hop) va vung (dong bang, trung du, mien nui) lam can cu ubnd cap tinh ban hanh gia cu the va cap bu ho tro thuy loi phi.",
-      "is_consolidated": false,
-      "is_new_2026": false,
-      "is_new_added_to_site": false,
-      "quan_he": [],
-      "bi_sua_doi_boi": [],
-      "bi_thay_the_boi": [],
-      "bi_bai_bo_mot_phan": [],
-      "duoc_hop_nhat_tai": "",
-      "so_dieu": 0,
-      "co_toan_van": false,
-      "nguon": "https://vbpl.vn/TW/Pages/vbpq-timkiem.aspx?Keyword=1477%2FQ%C4%90-BTC",
-      "search_q": "1477/QĐ-BTC",
-      "key": "qd-1477-qd-btc",
-      "pillar": "thuy-loi",
-      "group": "tl-dichvu",
-      "loai": "Quyết định / Công điện",
-      "so": "1477/QĐ-BTC",
-      "ten_ngan": "QĐ 1477/QĐ-BTC khung giá tối đa sản phẩm, dịch vụ công ích thủy lợi",
-      "trich_yeu": "Quyết định của Bộ trưởng Bộ Tài chính về giá tối đa sản phẩm, dịch vụ công ích thủy lợi.",
-      "tom_tat": "Quy định mức giá tối đa (đồng/ha/vụ) theo từng biện pháp công trình (bơm, trọng lực, kết hợp) và vùng (đồng bằng, trung du, miền núi) làm căn cứ UBND cấp tỉnh ban hành giá cụ thể và cấp bù hỗ trợ thủy lợi phí.",
-      "co_quan": "Bộ Tài chính",
-      "nguoi_ky": "Bộ Tài chính",
-      "ngay_ban_hanh": "2021-08-05",
-      "ngay_hieu_luc": "2021-08-05",
-      "het_hieu_luc": "",
-      "docid": null,
-      "files": [],
-      "xac_minh": "da_nguon",
-      "nguon_xac_minh": "Bộ Tài chính / CSDL Quốc gia VBPL"
     }
   ],
   "lineage_chains": [

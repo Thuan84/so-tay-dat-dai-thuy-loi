@@ -1476,6 +1476,16 @@ def write_bundles(master: dict[str, Any], articles: dict[str, Any] | None = None
     now_str = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     master["meta"]["built_at"] = now_str
     master["meta"]["ref_date"] = dt.date.today().isoformat()
+    # Luôn sắp xếp văn bản mới ban hành lên đầu (giảm dần theo ngày ban hành -> hiệu lực -> docid)
+    master["docs"] = sorted(
+        master.get("docs") or [],
+        key=lambda d: (
+            str(d.get("ngay_ban_hanh") or d.get("ngay_hieu_luc") or ""),
+            str(d.get("ngay_hieu_luc") or ""),
+            int(d.get("docid") or 0),
+        ),
+        reverse=True,
+    )
     recompute_stats(master, articles, forms)
 
     HANDBOOK_JS.write_text(
