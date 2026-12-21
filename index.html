@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=26">
+  <link rel="stylesheet" href="assets/styles.css?v=27">
 </head>
 <body>
   <!-- Header in A4 -->
@@ -1056,6 +1056,27 @@
       <button type="button" class="chat-mode-btn active" data-chat-mode="local">📴 Tra cứu nhanh (Offline)</button>
       <button type="button" class="chat-mode-btn" data-chat-mode="hybrid">✨ Hybrid AI (RAG)</button>
     </div>
+    <div class="chat-key-bar" id="chatKeyBar" hidden>
+      <div id="chatKeySetupBox">
+        <div class="chat-key-head">
+          <strong>🔑 Yêu cầu Gemini API Key để dùng Hybrid AI</strong>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="chat-key-link">Lấy key miễn phí ↗</a>
+        </div>
+        <div class="chat-key-row">
+          <input type="password" id="chatApiKeyInput" class="chat-input" autocomplete="off" spellcheck="false" placeholder="Dán Gemini API Key (AIza...) vào đây">
+          <button type="button" class="btn btn-outline btn-sm" id="chatToggleKeyVis" title="Ẩn/hiện key">👁️</button>
+          <button type="button" class="btn btn-primary btn-sm" id="chatSaveKeyBtn">Lưu key</button>
+        </div>
+        <div class="chat-key-note">Key lưu riêng trong trình duyệt máy bạn (không gửi vào link đồng bộ). Chưa thêm key sẽ không dùng được chế độ Hybrid AI.</div>
+      </div>
+      <div id="chatKeySavedBox" class="chat-key-saved" hidden>
+        <span id="chatKeyMaskText">🔑 Đã lưu API Key</span>
+        <div style="display:flex;gap:5px;">
+          <button type="button" class="btn btn-outline btn-sm" id="chatEditKeyBtn" style="padding:3px 8px;font-size:0.74rem;">Đổi key</button>
+          <button type="button" class="btn btn-outline btn-sm" id="chatClearKeyBtn" style="padding:3px 8px;font-size:0.74rem;color:#b91c1c;">Xóa</button>
+        </div>
+      </div>
+    </div>
     <div class="chat-messages" id="chatMessages"></div>
     <form class="chat-form" id="chatForm" autocomplete="off">
       <input type="text" id="chatInput" class="chat-input" maxlength="500" placeholder="Hỏi điều luật, đập hồ chứa, NĐ 115, VBHN 118..." aria-label="Nhập câu hỏi pháp luật">
@@ -1074,7 +1095,7 @@
   <script src="assets/docx_export.js?v=4"></script>
   <script src="assets/pdf_viewer.js?v=4"></script>
   <script src="assets/app.js?v=28"></script>
-  <script src="assets/legal_chatbot.js?v=2"></script>
+  <script src="assets/legal_chatbot.js?v=3"></script>
 </body>
 </html>
 

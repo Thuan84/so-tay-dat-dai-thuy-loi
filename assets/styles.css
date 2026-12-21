@@ -2227,6 +2227,60 @@ sup.vbhn-fn-sup {
   border-color: var(--accent-brand);
 }
 
+.chat-key-bar {
+  padding: 9px 11px;
+  background: #fffbeb;
+  border-bottom: 1px solid #fcd34d;
+  font-size: 0.8rem;
+}
+[data-theme="dark"] .chat-key-bar {
+  background: rgba(245, 158, 11, 0.14);
+  border-bottom-color: rgba(251, 191, 36, 0.35);
+}
+.chat-key-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+  color: #92400e;
+}
+[data-theme="dark"] .chat-key-head { color: #fde68a; }
+.chat-key-link {
+  color: var(--accent-brand);
+  font-weight: 700;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.chat-key-row {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.chat-key-row .chat-input {
+  padding: 6px 8px;
+  font-size: 0.82rem;
+}
+.chat-key-note {
+  margin-top: 5px;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+.chat-key-saved {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: #166534;
+}
+[data-theme="dark"] .chat-key-saved { color: #86efac; }
+.chat-key-bar[hidden], #chatKeySetupBox[hidden], #chatKeySavedBox[hidden] { display: none !important; }
+.chat-input:disabled { opacity: 0.6; cursor: not-allowed; }
+.chat-starter-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
 .chat-messages {
   flex: 1;
   overflow-y: auto;

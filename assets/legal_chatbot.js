@@ -904,29 +904,116 @@
     return answerLocal(query);
   }
 
-  /* -------------------- 6. TIER 2 HYBRID AI RAG (/api/chat) -------------------- */
+  /* -------------------- 6. TIER 2 HYBRID AI RAG (/api/chat — BYOK BẮT BUỘC API KEY) -------------------- */
+  const API_KEY_STORAGE = "stpl_nt_gemini_api_key";
+
+  function getStoredApiKey() {
+    try {
+      return String(global.localStorage?.getItem(API_KEY_STORAGE) || "").trim();
+    } catch {
+      return "";
+    }
+  }
+
+  function isValidGeminiKeyFormat(k) {
+    return /^AIza[0-9A-Za-z_\-]{20,100}$/.test(String(k || "").trim());
+  }
+
+  function saveStoredApiKey(k) {
+    const clean = String(k || "").trim();
+    if (!isValidGeminiKeyFormat(clean)) return false;
+    try {
+      global.localStorage?.setItem(API_KEY_STORAGE, clean);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function clearStoredApiKey() {
+    try {
+      global.localStorage?.removeItem(API_KEY_STORAGE);
+    } catch {}
+  }
+
+  function maskApiKey(k) {
+    const s = String(k || "");
+    if (s.length < 12) return "AIza••••";
+    return `${s.slice(0, 6)}••••${s.slice(-4)}`;
+  }
+
   async function answerHybridAI(query, history) {
-    // Ưu tiên xử lý trực tiếp thời tiết / ngày giờ / chào hỏi tức thì (nhanh & chính xác tuyệt đối)
+    const apiKey = getStoredApiKey();
+    if (!apiKey || !isValidGeminiKeyFormat(apiKey)) {
+      return {
+        tier: 2,
+        blocked: true,
+        modeLabel: "🔒 Chưa gắn Gemini API Key",
+        answerText:
+          "Chế độ **Hybrid AI (RAG)** yêu cầu nhập **Gemini API Key** hợp lệ (`AIza...`) vào ô phía trên rồi bấm **Lưu key** mới sử dụng được.\n" +
+          "Hoặc bạn có thể chuyển sang tab **📴 Tra cứu nhanh (Offline)** để tra cứu miễn phí ngay không cần key.",
+        citations: [],
+        actions: [],
+        passages: [],
+      };
+    }
+
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      return {
+        tier: 2,
+        modeLabel: "🔒 Hybrid AI cần kết nối mạng",
+        answerText: "Thiết bị đang ở chế độ **Offline** nên không thể gọi Gemini AI. Hãy chuyển sang **📴 Tra cứu nhanh (Offline)** để tra cứu không cần mạng.",
+        citations: [],
+        actions: [],
+        passages: [],
+      };
+    }
+    if (typeof location !== "undefined" && location.protocol === "file:") {
+      return {
+        tier: 2,
+        modeLabel: "🔒 Cần mở qua HTTPS",
+        answerText: "Chế độ **Hybrid AI (RAG)** chỉ hoạt động khi mở trên trang web HTTPS (`so-tay-dat-dai-thuy-loi.vercel.app`) hoặc trong ứng dụng APK.",
+        citations: [],
+        actions: [],
+        passages: [],
+      };
+    }
+
+    // Nếu người dùng hỏi thời tiết ở chế độ Hybrid AI -> lấy số liệu thời tiết thật luôn
     const small = matchSmallTalkOrUtility(query);
-    if (small) {
+    if (small && small.kind === "weather") {
       return answerLocalAsync(query);
     }
 
-    const localRes = answerLocal(query);
-    if (typeof navigator !== "undefined" && navigator.onLine === false) {
-      return { ...localRes, fallbackNote: "Đang Offline — tự động dùng kết quả tra cứu nội bộ." };
-    }
-    if (typeof location !== "undefined" && location.protocol === "file:") {
-      return { ...localRes, fallbackNote: "Đang mở file cục bộ — dùng Trợ lý nội bộ." };
+    // Truy xuất Top 6 trích đoạn pháp lý từ kho nội bộ (nếu là câu hỏi pháp lý)
+    const { passages } = retrievePassages(query, 6);
+    const idx = buildIndex();
+    const mentionedDocs = extractMentionedDocs(query, idx);
+    const { actions } = runDeterministicIntents(query, idx, mentionedDocs);
+    const isGeneral = passages.length === 0;
+
+    const seenCite = new Set();
+    const citations = [];
+    for (const p of passages) {
+      const ck = `${p.docKey}|${p.dieu}`;
+      if (!p.docKey || seenCite.has(ck)) continue;
+      seenCite.add(ck);
+      citations.push({
+        docKey: p.docKey,
+        so: p.so,
+        dieu: p.dieu,
+        label: p.dieu ? `${p.so} · Điều ${p.dieu}` : p.so,
+        statusCode: p.statusCode,
+      });
+      if (citations.length >= 5) break;
     }
 
     try {
-      const isGeneral = Boolean(localRes.isUnmatched && !localRes.passages.length);
       const payload = {
         question: String(query || "").slice(0, 500),
         refDate: getTodayIso(),
         isGeneral,
-        passages: localRes.passages.slice(0, 6).map((p) => ({
+        passages: passages.slice(0, 6).map((p) => ({
           docKey: p.docKey,
           so: p.so,
           title: p.title,
@@ -945,7 +1032,10 @@
       const timer = setTimeout(() => ctrl.abort(), 16000);
       const res = await fetch("/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "X-User-Gemini-Key": apiKey,
+        },
         body: JSON.stringify(payload),
         signal: ctrl.signal,
       });
@@ -953,13 +1043,16 @@
 
       const data = await res.json().catch(() => null);
       if (!res.ok || !data || !data.ok || !data.answer) {
-        const note =
-          data && data.code === "AI_NOT_CONFIGURED"
-            ? "Tầng 2 AI chưa gắn GEMINI_API_KEY trên Vercel — đang dùng Trợ lý nội bộ."
-            : data && data.error
-            ? `${data.error} — tự động chuyển sang Trợ lý nội bộ.`
-            : "Tầng 2 AI tạm không phản hồi — tự động dùng Trợ lý nội bộ.";
-        return { ...localRes, fallbackNote: note };
+        const errMsg = data?.error || "Không kết nối được dịch vụ Gemini AI. Vui lòng kiểm tra lại API Key.";
+        return {
+          tier: 2,
+          blocked: true,
+          modeLabel: "⚠️ Lỗi Hybrid AI",
+          answerText: `**Không thể gọi Gemini AI:** ${errMsg}\nBạn có thể bấm **Đổi key** ở thanh phía trên hoặc chuyển sang **📴 Tra cứu nhanh (Offline)**.`,
+          citations: [],
+          actions: [],
+          passages: [],
+        };
       }
 
       return {
@@ -968,14 +1061,19 @@
           ? `✨ Hybrid AI (${data.model || "Gemini"})`
           : `✨ Hybrid AI RAG (${data.model || "Gemini"} · bám ${payload.passages.length} trích đoạn gốc)`,
         answerText: data.answer,
-        citations: localRes.citations,
-        actions: localRes.actions,
-        passages: localRes.passages,
+        citations,
+        actions,
+        passages,
       };
     } catch {
       return {
-        ...localRes,
-        fallbackNote: "Không kết nối được /api/chat — tự động dùng Trợ lý nội bộ.",
+        tier: 2,
+        blocked: true,
+        modeLabel: "⚠️ Mất kết nối Hybrid AI",
+        answerText: "Không kết nối được tới máy chủ `/api/chat`. Hãy kiểm tra mạng hoặc chuyển sang **📴 Tra cứu nhanh (Offline)**.",
+        citations: [],
+        actions: [],
+        passages: [],
       };
     }
   }
@@ -1120,11 +1218,17 @@
     body.querySelectorAll("[data-starter]").forEach((btn) => {
       btn.addEventListener("click", () => handleUserAsk(btn.dataset.starter));
     });
+    syncHybridLockState();
   }
 
   async function handleUserAsk(rawQ) {
     const q = String(rawQ || "").trim();
     if (!q || CHAT_STATE.busy) return;
+    if (CHAT_STATE.mode === "hybrid" && !isValidGeminiKeyFormat(getStoredApiKey())) {
+      syncHybridLockState(true);
+      document.getElementById("chatApiKeyInput")?.focus();
+      return;
+    }
     const inp = document.getElementById("chatInput");
     if (inp) inp.value = "";
 
@@ -1153,22 +1257,58 @@
           : await answerLocalAsync(q);
       if (typingEl) typingEl.remove();
       appendMessage("bot", res);
-      CHAT_STATE.history.push({ role: "assistant", text: res.answerText });
+      if (!res.blocked) CHAT_STATE.history.push({ role: "assistant", text: res.answerText });
     } catch {
       if (typingEl) typingEl.remove();
-      const fallback = answerLocal(q);
-      appendMessage("bot", fallback);
+      const errRes =
+        CHAT_STATE.mode === "hybrid"
+          ? { tier: 2, blocked: true, modeLabel: "⚠️ Lỗi kết nối", answerText: "Không thể kết nối dịch vụ AI. Vui lòng thử lại hoặc chuyển sang **📴 Tra cứu nhanh (Offline)**.", citations: [], actions: [], passages: [] }
+          : answerLocal(q);
+      appendMessage("bot", errRes);
     } finally {
       CHAT_STATE.busy = false;
-      if (sendBtn) sendBtn.disabled = false;
-      inp?.focus();
+      syncHybridLockState();
+      if (!(CHAT_STATE.mode === "hybrid" && !isValidGeminiKeyFormat(getStoredApiKey()))) {
+        inp?.focus();
+      }
     }
+  }
+
+  function syncHybridLockState(forceShowSetup = false) {
+    const keyBar = document.getElementById("chatKeyBar");
+    const setupBox = document.getElementById("chatKeySetupBox");
+    const savedBox = document.getElementById("chatKeySavedBox");
+    const maskEl = document.getElementById("chatKeyMaskText");
+    const inp = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("chatSendBtn");
+
+    const isHybrid = CHAT_STATE.mode === "hybrid";
+    const storedKey = getStoredApiKey();
+    const hasKey = isValidGeminiKeyFormat(storedKey);
+    const locked = isHybrid && !hasKey;
+
+    if (keyBar) keyBar.hidden = !isHybrid;
+    if (setupBox) setupBox.hidden = !isHybrid || (hasKey && !forceShowSetup);
+    if (savedBox) savedBox.hidden = !isHybrid || !hasKey || forceShowSetup;
+    if (maskEl && hasKey) maskEl.textContent = `🔑 Đã lưu API Key (${maskApiKey(storedKey)})`;
+
+    if (inp) {
+      inp.disabled = locked;
+      inp.placeholder = locked
+        ? "🔒 Nhập & lưu Gemini API Key phía trên để mở khóa Hybrid AI..."
+        : "Hỏi điều luật, đập hồ chứa, NĐ 115, VBHN 118...";
+    }
+    if (sendBtn && !CHAT_STATE.busy) sendBtn.disabled = locked;
+    document.querySelectorAll(".chat-starter-btn").forEach((b) => {
+      b.disabled = locked;
+    });
   }
 
   function updateModeButtons() {
     document.querySelectorAll("[data-chat-mode]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.chatMode === CHAT_STATE.mode);
     });
+    syncHybridLockState();
   }
 
   function toggleChat(forceState) {
@@ -1182,7 +1322,11 @@
     fab.classList.toggle("active", next);
     if (next) {
       buildIndex();
-      setTimeout(() => document.getElementById("chatInput")?.focus(), 80);
+      syncHybridLockState();
+      setTimeout(() => {
+        const locked = CHAT_STATE.mode === "hybrid" && !isValidGeminiKeyFormat(getStoredApiKey());
+        document.getElementById(locked ? "chatApiKeyInput" : "chatInput")?.focus();
+      }, 80);
     }
   }
 
@@ -1205,6 +1349,72 @@
       btn.addEventListener("click", () => {
         CHAT_STATE.mode = btn.dataset.chatMode === "hybrid" ? "hybrid" : "local";
         updateModeButtons();
+        if (CHAT_STATE.mode === "hybrid" && !isValidGeminiKeyFormat(getStoredApiKey())) {
+          setTimeout(() => document.getElementById("chatApiKeyInput")?.focus(), 40);
+        }
+      });
+    });
+
+    const keyInp = document.getElementById("chatApiKeyInput");
+    document.getElementById("chatToggleKeyVis")?.addEventListener("click", () => {
+      if (!keyInp) return;
+      keyInp.type = keyInp.type === "password" ? "text" : "password";
+    });
+    document.getElementById("chatSaveKeyBtn")?.addEventListener("click", () => {
+      const val = String(keyInp?.value || "").trim();
+      if (!isValidGeminiKeyFormat(val)) {
+        appendMessage("bot", {
+          tier: 2,
+          blocked: true,
+          modeLabel: "⚠️ API Key chưa hợp lệ",
+          answerText: "Gemini API Key hợp lệ phải bắt đầu bằng **AIza** (dài ít nhất 24 ký tự). Hãy lấy key miễn phí tại `aistudio.google.com/apikey` rồi dán vào ô phía trên.",
+          citations: [],
+          actions: [],
+          passages: [],
+        });
+        keyInp?.focus();
+        return;
+      }
+      saveStoredApiKey(val);
+      if (keyInp) {
+        keyInp.value = "";
+        keyInp.type = "password";
+      }
+      syncHybridLockState(false);
+      appendMessage("bot", {
+        tier: 2,
+        modeLabel: "✅ Đã mở khóa Hybrid AI (RAG)",
+        answerText: `Đã lưu **Gemini API Key** (${maskApiKey(val)}) cục bộ trên thiết bị. Bạn đã có thể đặt câu hỏi ngay bây giờ!`,
+        citations: [],
+        actions: [],
+        passages: [],
+      });
+      document.getElementById("chatInput")?.focus();
+    });
+    keyInp?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("chatSaveKeyBtn")?.click();
+      }
+    });
+    document.getElementById("chatEditKeyBtn")?.addEventListener("click", () => {
+      syncHybridLockState(true);
+      if (keyInp) {
+        keyInp.value = "";
+        keyInp.focus();
+      }
+    });
+    document.getElementById("chatClearKeyBtn")?.addEventListener("click", () => {
+      clearStoredApiKey();
+      syncHybridLockState(true);
+      appendMessage("bot", {
+        tier: 2,
+        blocked: true,
+        modeLabel: "🔒 Đã xóa API Key",
+        answerText: "Đã xóa Gemini API Key khỏi máy này. Chế độ **Hybrid AI (RAG)** đã tạm khóa cho đến khi bạn nhập key mới.",
+        citations: [],
+        actions: [],
+        passages: [],
       });
     });
 
@@ -1230,5 +1440,9 @@
     answerHybridAI,
     toggleChat,
     formatAnswerHtml,
+    saveStoredApiKey,
+    clearStoredApiKey,
+    getStoredApiKey,
+    isValidGeminiKeyFormat,
   };
 })(typeof window !== "undefined" ? window : globalThis);

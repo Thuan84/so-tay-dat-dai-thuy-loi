@@ -136,13 +136,21 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  const apiKey = String(process.env.GEMINI_API_KEY || "").trim();
+  const userKey = String(req.headers["x-user-gemini-key"] || "").trim();
+  const envKey = String(process.env.GEMINI_API_KEY || "").trim();
+  const apiKey = userKey || envKey;
   if (!apiKey) {
-    return sendJson(res, 503, {
+    return sendJson(res, 401, {
       ok: false,
-      code: "AI_NOT_CONFIGURED",
-      fallback: true,
-      error: "Chưa cấu hình GEMINI_API_KEY trên Vercel.",
+      code: "API_KEY_REQUIRED",
+      error: "Vui lòng nhập Gemini API Key để sử dụng chế độ Hybrid AI.",
+    });
+  }
+  if (userKey && (!/^AIza[0-9A-Za-z_\-]{20,100}$/.test(userKey))) {
+    return sendJson(res, 400, {
+      ok: false,
+      code: "INVALID_API_KEY",
+      error: "Định dạng Gemini API Key không hợp lệ (cần bắt đầu bằng AIza...).",
     });
   }
 
@@ -189,10 +197,25 @@ module.exports = async function handler(req, res) {
 
     const data = await resp.json().catch(() => null);
     if (!resp.ok || !data) {
+      const upstreamMsg = String(data?.error?.message || "");
+      if (resp.status === 400 || resp.status === 401 || resp.status === 403 || /api key/i.test(upstreamMsg)) {
+        return sendJson(res, 401, {
+          ok: false,
+          code: "INVALID_API_KEY",
+          error: "Gemini API Key không đúng, bị vô hiệu hóa hoặc chưa bật Generative Language API.",
+        });
+      }
+      if (resp.status === 429) {
+        return sendJson(res, 429, {
+          ok: false,
+          code: "QUOTA_EXCEEDED",
+          error: "Gemini API Key đã chạm hạn mức gọi miễn phí. Hãy thử lại sau ít phút hoặc đổi key khác.",
+        });
+      }
       return sendJson(res, 502, {
         ok: false,
         code: "UPSTREAM_ERROR",
-        error: "Dịch vụ AI tạm quá tải",
+        error: "Dịch vụ AI tạm quá tải, vui lòng thử lại.",
       });
     }
 
