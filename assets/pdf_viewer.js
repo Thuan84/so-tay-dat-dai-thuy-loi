@@ -8,7 +8,16 @@
   "use strict";
 
   const PDFJS_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+  const PDFJS_SRI = "sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e";
   const PDFJS_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+  function isSafePdfUrl(u) {
+    const s = String(u || "").trim();
+    if (!s) return false;
+    if (/^https:\/\//i.test(s)) return true;
+    if (/^\/(?!\/)/.test(s) && !s.includes("..")) return true;
+    return false;
+  }
 
   let _loadPromise = null;
   let _pdfDoc = null;
@@ -48,6 +57,9 @@
     _loadPromise = new Promise((resolve, reject) => {
       const sc = document.createElement("script");
       sc.src = PDFJS_CDN;
+      sc.integrity = PDFJS_SRI;
+      sc.crossOrigin = "anonymous";
+      sc.referrerPolicy = "no-referrer";
       sc.async = true;
       sc.onload = () => {
         if (global.pdfjsLib) {
@@ -194,7 +206,7 @@
     const extEl = document.getElementById("viewerExtLink");
     const bodyEl = document.getElementById("viewerBody");
     const backdrop = document.getElementById("viewerBackdrop");
-    if (!bodyEl || !backdrop || !pdfUrl) return;
+    if (!bodyEl || !backdrop || !isSafePdfUrl(pdfUrl)) return;
 
     _activeUrl = pdfUrl;
     _activeTitle = title || "Tài liệu PDF";

@@ -36,11 +36,14 @@ import java.io.OutputStream;
 public class MainActivity extends Activity {
     private static final String APP_URL = "https://so-tay-dat-dai-thuy-loi.vercel.app/?source=apk";
     private static final String APP_HOST = "so-tay-dat-dai-thuy-loi.vercel.app";
+    private static final String APP_ORIGIN = "https://so-tay-dat-dai-thuy-loi.vercel.app/";
     private static final int FILE_CHOOSER_REQ = 1001;
+    private static final int MAX_BRIDGE_B64_CHARS = 20_000_000; // ~15 MB decoded cap
 
     private WebView webView;
     private ProgressBar progressBar;
     private ValueCallback<Uri[]> filePathCallback;
+    private volatile String currentUrl = APP_URL;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,6 +71,9 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setSupportZoom(true);
@@ -101,20 +107,29 @@ public class MainActivity extends Activity {
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
+            public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                currentUrl = (url != null) ? url : "";
+                super.onPageStarted(view, url, favicon);
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
-                String scheme = uri.getScheme() != null ? uri.getScheme() : "";
+                String scheme = uri.getScheme() != null ? uri.getScheme().toLowerCase() : "";
                 String host = uri.getHost() != null ? uri.getHost() : "";
                 String path = uri.getPath() != null ? uri.getPath().toLowerCase() : "";
 
-                if ("tel".equals(scheme) || "mailto".equals(scheme) || path.endsWith(".pdf") || path.endsWith(".apk")) {
+                if ("tel".equals(scheme) || "mailto".equals(scheme) || (("https".equals(scheme) || "http".equals(scheme)) && (path.endsWith(".pdf") || path.endsWith(".apk")))) {
                     openExternal(uri);
                     return true;
                 }
-                if (host.equalsIgnoreCase(APP_HOST)) {
+                if ("https".equals(scheme) && host.equalsIgnoreCase(APP_HOST)) {
+                    currentUrl = uri.toString();
                     return false;
                 }
-                openExternal(uri);
+                if ("https".equals(scheme) || "http".equals(scheme)) {
+                    openExternal(uri);
+                }
                 return true;
             }
         });
@@ -139,15 +154,39 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean saveBase64File(final String filename, final String mimeType, final String base64Data) {
             try {
-                byte[] bytes = Base64.decode(base64Data, Base64.DEFAULT);
-                String safeName = (filename == null || filename.trim().isEmpty()) ? "SoTayPhapLuat.bin" : filename.replaceAll("[^a-zA-Z0-9._\\-]", "_");
-                String mime = (mimeType == null || mimeType.trim().isEmpty()) ? "application/octet-stream" : mimeType;
+                // 1. Chỉ cho phép ghi tệp khi WebView đang tải đúng origin chính thức của ứng dụng
+                String urlNow = currentUrl;
+                if (urlNow == null || !urlNow.startsWith(APP_ORIGIN)) {
+                    return false;
+                }
+                // 2. Giới hạn dung lượng payload chống OOM / DoS
+                if (base64Data == null || base64Data.isEmpty() || base64Data.length() > MAX_BRIDGE_B64_CHARS) {
+                    return false;
+                }
+                // 3. Làm sạch tên tệp & chỉ cho phép xuất .docx / .json (chống ghi tệp thực thi/HTML tùy ý)
+                String rawName = (filename == null || filename.trim().isEmpty()) ? "SoTayPhapLuat.json" : filename.trim();
+                String safeName = rawName.replaceAll("[^a-zA-Z0-9._\\-]", "_").replace("..", "_");
+                String lower = safeName.toLowerCase();
+                final String strictMime;
+                if (lower.endsWith(".docx")) {
+                    strictMime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+                } else if (lower.endsWith(".json")) {
+                    strictMime = "application/json";
+                } else {
+                    return false;
+                }
+                if (safeName.length() > 140) {
+                    String ext = lower.endsWith(".docx") ? ".docx" : ".json";
+                    safeName = safeName.substring(0, 130) + ext;
+                }
+                final String finalName = safeName;
 
+                byte[] bytes = Base64.decode(base64Data, Base64.DEFAULT);
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     ContentResolver cr = getContentResolver();
                     ContentValues cv = new ContentValues();
-                    cv.put(MediaStore.Downloads.DISPLAY_NAME, safeName);
-                    cv.put(MediaStore.Downloads.MIME_TYPE, mime);
+                    cv.put(MediaStore.Downloads.DISPLAY_NAME, finalName);
+                    cv.put(MediaStore.Downloads.MIME_TYPE, strictMime);
                     cv.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
                     Uri uri = cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
                     if (uri != null) {
@@ -158,12 +197,12 @@ public class MainActivity extends Activity {
                 } else {
                     File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
                     if (!dir.exists()) dir.mkdirs();
-                    File out = new File(dir, safeName);
+                    File out = new File(dir, finalName);
                     try (FileOutputStream fos = new FileOutputStream(out)) {
                         fos.write(bytes);
                     }
                 }
-                runOnUiThread(() -> Toast.makeText(MainActivity.this, "Đã lưu vào Tải xuống (Downloads): " + safeName, Toast.LENGTH_LONG).show());
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "Đã lưu vào Tải xuống (Downloads): " + finalName, Toast.LENGTH_LONG).show());
                 return true;
             } catch (Exception e) {
                 runOnUiThread(() -> Toast.makeText(MainActivity.this, "Lỗi lưu tệp: " + e.getMessage(), Toast.LENGTH_LONG).show());

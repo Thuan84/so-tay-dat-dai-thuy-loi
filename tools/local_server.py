@@ -28,8 +28,37 @@ RADAR_LOCK = threading.Lock()
 
 
 class HandbookHandler(SimpleHTTPRequestHandler):
+    BLOCKED_PREFIXES = ("/.", "/tools/", "/android/", "/build_apk/")
+    BLOCKED_EXTS = (".py", ".ps1", ".log", ".jks", ".keystore", ".env", ".bat", ".sh")
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT_DIR), **kwargs)
+
+    def end_headers(self) -> None:
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
+        super().end_headers()
+
+    def _is_blocked_path(self, raw_path: str) -> bool:
+        p = raw_path.split("?", 1)[0].replace("\\", "/").lower()
+        if ".." in p or "/." in p:
+            return True
+        if any(p.startswith(pref) for pref in self.BLOCKED_PREFIXES):
+            return True
+        if any(p.endswith(ext) for ext in self.BLOCKED_EXTS):
+            return True
+        return False
+
+    def _is_local_origin(self) -> bool:
+        allowed_hosts = {f"127.0.0.1:{PORT}", f"localhost:{PORT}", "127.0.0.1", "localhost"}
+        host = (self.headers.get("Host") or "").strip().lower()
+        if host not in allowed_hosts:
+            return False
+        origin = (self.headers.get("Origin") or "").strip().lower()
+        if origin and origin not in {f"http://127.0.0.1:{PORT}", f"http://localhost:{PORT}"}:
+            return False
+        return True
 
     def _send_json(self, code: int, payload: dict) -> None:
         raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -41,7 +70,8 @@ class HandbookHandler(SimpleHTTPRequestHandler):
         self.wfile.write(raw)
 
     def do_GET(self) -> None:
-        if self.path.split("?")[0] == "/api/status":
+        clean_path = self.path.split("?")[0]
+        if clean_path == "/api/status":
             self._send_json(200, {
                 "ok": True,
                 "mode": "local-radar",
@@ -49,9 +79,15 @@ class HandbookHandler(SimpleHTTPRequestHandler):
                 "port": PORT,
             })
             return
+        if self._is_blocked_path(clean_path):
+            self.send_error(403, "Forbidden")
+            return
         super().do_GET()
 
     def do_POST(self) -> None:
+        if not self._is_local_origin():
+            self._send_json(403, {"ok": False, "error": "Chỉ cho phép gọi API từ giao diện cục bộ."})
+            return
         path = self.path.split("?")[0]
         if path in ("/api/radar-check", "/api/radar-sync"):
             sync = path == "/api/radar-sync"

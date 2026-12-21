@@ -27,6 +27,11 @@ jobs:
           java-version: "17"
 
       - name: Build & Sign Android APK with Android SDK CLI
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           set -euo pipefail
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
@@ -39,7 +44,7 @@ jobs:
           rm -rf build_apk
           mkdir -p build_apk/res/mipmap-mdpi build_apk/res/mipmap-hdpi build_apk/res/mipmap-xhdpi build_apk/res/mipmap-xxhdpi build_apk/res/mipmap-xxxhdpi build_apk/res/mipmap-anydpi-v26 build_apk/res/values build_apk/gen build_apk/classes build_apk/dex
 
-          python3 -m pip install --quiet pillow || true
+          python3 -m pip install --quiet pillow==11.1.0 || true
           python3 -c 'from PIL import Image; im = Image.open("assets/app_icon_512.png").convert("RGB"); fg = Image.open("assets/apk_icon_fg_512.png").convert("RGB"); [im.resize((sz, sz), Image.Resampling.LANCZOS).save(f"build_apk/res/{f}/ic_launcher.png", "PNG", optimize=True) for f, sz in [("mipmap-mdpi",48),("mipmap-hdpi",72),("mipmap-xhdpi",96),("mipmap-xxhdpi",144),("mipmap-xxxhdpi",192)]]; [fg.resize((sz, sz), Image.Resampling.LANCZOS).save(f"build_apk/res/{f}/ic_launcher_foreground.png", "PNG", optimize=True) for f, sz in [("mipmap-mdpi",108),("mipmap-hdpi",162),("mipmap-xhdpi",216),("mipmap-xxhdpi",324),("mipmap-xxxhdpi",432)]]'
           cp android/res/values/styles.xml build_apk/res/values/styles.xml
           cp android/res/values/colors.xml build_apk/res/values/colors.xml
@@ -70,25 +75,28 @@ jobs:
           # 5. Zipalign
           "$BUILD_TOOLS/zipalign" -f -p 4 build_apk/unsigned-unaligned.apk build_apk/unsigned-aligned.apk
 
-          # 6. Generate release signing keystore & sign with apksigner (v1 + v2 + v3)
-          keytool -genkeypair -v \
-            -keystore build_apk/release.jks \
-            -storepass "NT2026HydroLand" \
-            -keypass "NT2026HydroLand" \
-            -alias "nt_sotay" \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=Ngoc Thuan, OU=So Tay Phap Luat, O=NT, L=Ha Noi, C=VN"
+          # 6. Sign with permanent release keystore stored in GitHub Actions Secrets
+          if [ -n "${ANDROID_KEYSTORE_B64:-}" ] && [ -n "${ANDROID_KEYSTORE_PASS:-}" ] && [ -n "${ANDROID_KEY_ALIAS:-}" ]; then
+            printf '%s' "$ANDROID_KEYSTORE_B64" | base64 -d > build_apk/release.jks
+            export KS_PASS="$ANDROID_KEYSTORE_PASS"
+            export KEY_PASS="${ANDROID_KEY_PASS:-$ANDROID_KEYSTORE_PASS}"
+            KEY_ALIAS="$ANDROID_KEY_ALIAS"
+          else
+            echo "::error::Missing ANDROID_KEYSTORE_* GitHub Actions Secrets"
+            exit 1
+          fi
 
           "$BUILD_TOOLS/apksigner" sign \
             --ks build_apk/release.jks \
-            --ks-pass pass:NT2026HydroLand \
-            --key-pass pass:NT2026HydroLand \
-            --ks-key-alias nt_sotay \
+            --ks-pass "env:KS_PASS" \
+            --key-pass "env:KEY_PASS" \
+            --ks-key-alias "$KEY_ALIAS" \
             --out build_apk/SoTayPhapLuat-NT.apk \
             build_apk/unsigned-aligned.apk
+          rm -f build_apk/release.jks
 
           "$BUILD_TOOLS/apksigner" verify --verbose build_apk/SoTayPhapLuat-NT.apk
-          cp build_apk/SoTayPhapLuat-NT.apk build_apk/SoTayPhapLuat-NT-v104.apk
+          cp build_apk/SoTayPhapLuat-NT.apk build_apk/SoTayPhapLuat-NT-v105.apk
           ls -lh build_apk/SoTayPhapLuat-NT*.apk
 
       - name: Publish APK to GitHub Release (latest)
@@ -97,9 +105,9 @@ jobs:
         run: |
           TAG="apk-latest"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" build_apk/SoTayPhapLuat-NT.apk build_apk/SoTayPhapLuat-NT-v104.apk --clobber
+            gh release upload "$TAG" build_apk/SoTayPhapLuat-NT.apk build_apk/SoTayPhapLuat-NT-v105.apk --clobber
           else
-            gh release create "$TAG" build_apk/SoTayPhapLuat-NT.apk build_apk/SoTayPhapLuat-NT-v104.apk \
+            gh release create "$TAG" build_apk/SoTayPhapLuat-NT.apk build_apk/SoTayPhapLuat-NT-v105.apk \
               --title "Sổ tay Pháp luật Đất đai & Thủy lợi — Android APK (NT · Ngọc Thuận)" \
               --notes "Bản cài đặt Android APK chính thức (truy cập trực tuyến, lưu Word/JSON & tự động cập nhật dữ liệu mới nhất)." \
               --latest

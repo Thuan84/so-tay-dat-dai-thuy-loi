@@ -2505,7 +2505,19 @@
     if (bodyEl) bodyEl.innerHTML = "";
   }
 
+  function isSafeHttpUrl(u) {
+    const s = String(u || "").trim();
+    if (!s) return false;
+    if (/^https:\/\//i.test(s)) return true;
+    if (/^\/(?!\/)/.test(s) && !s.includes("..")) return true;
+    return false;
+  }
+
   function openPdfViewer(title, relUrl) {
+    if (!isSafeHttpUrl(relUrl)) {
+      toast("Liên kết tài liệu không hợp lệ (chỉ cho phép nguồn HTTPS an toàn).");
+      return;
+    }
     if (window.PDF_VIEWER) {
       window.PDF_VIEWER.open(title, relUrl, toast);
       return;
@@ -2966,8 +2978,9 @@
       out.innerHTML = `<div style="padding:12px 14px;border-radius:10px;background:var(--st-active-bg);color:var(--st-active-fg);">
         <strong>✓ Hoàn tất quét lúc ${esc(rep.checked_at)}:</strong> Phát hiện <strong>${rep.new_count}</strong> văn bản mới (Tổng kho: ${rep.total_docs}).
         ${itemsHtml ? `<ul style="margin:8px 0 0;padding-left:18px;">${itemsHtml}</ul>` : ""}
-        ${sync && rep.new_count > 0 ? `<div style="margin-top:10px;"><button type="button" class="btn btn-primary btn-sm" onclick="location.reload()">↻ Tải lại trang để xem văn bản mới</button></div>` : ""}
+        ${sync && rep.new_count > 0 ? `<div style="margin-top:10px;"><button type="button" class="btn btn-primary btn-sm" id="radarReloadBtn">↻ Tải lại trang để xem văn bản mới</button></div>` : ""}
       </div>`;
+      document.getElementById("radarReloadBtn")?.addEventListener("click", () => location.reload());
       toast(`Radar hoàn tất: +${rep.new_count} văn bản mới.`);
     } catch (err) {
       out.innerHTML = `<div style="padding:12px;border-radius:10px;background:var(--st-expired-bg);color:var(--st-expired-fg);">Lỗi Radar: ${esc(err.message)}</div>`;
@@ -3728,13 +3741,27 @@
     return "STPLNT1:" + b64;
   }
 
+  const MAX_SYNC_CHARS = 512 * 1024;
+  const FORBIDDEN_OBJ_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+  const TRACKER_FIELDS = ["code", "topic", "date", "status", "clause", "form", "owner", "due"];
+
+  function sanitizeTrackerRow(raw) {
+    const clean = {};
+    for (const f of TRACKER_FIELDS) {
+      clean[f] = typeof raw[f] === "string" ? raw[f].slice(0, 400) : "";
+    }
+    return clean;
+  }
+
   function decodeSyncCode(rawStr) {
     const clean = String(rawStr || "").trim();
     if (!clean) throw new Error("Mã đồng bộ trống.");
+    if (clean.length > MAX_SYNC_CHARS) throw new Error("Gói đồng bộ vượt quá giới hạn an toàn (512 KB).");
     // Hỗ trợ dán cả nguyên link chứa #sync=STPLNT1:... hoặc dán nguyên mã STPLNT1:... hoặc dán JSON thuần
     let body = clean;
     const hashIdx = body.indexOf("#sync=");
     if (hashIdx !== -1) body = decodeURIComponent(body.slice(hashIdx + 6));
+    if (body.length > MAX_SYNC_CHARS) throw new Error("Gói đồng bộ vượt quá giới hạn an toàn (512 KB).");
     if (body.startsWith("{")) return JSON.parse(body);
     if (!body.startsWith("STPLNT1:")) throw new Error("Định dạng mã đồng bộ không hợp lệ (cần bắt đầu bằng STPLNT1:).");
     const b64 = body.slice(8).replace(/-/g, "+").replace(/_/g, "/");
@@ -3746,25 +3773,41 @@
   }
 
   function applyPersonalBackup(payload, mode = "merge") {
-    if (!payload || typeof payload !== "object") throw new Error("Gói dữ liệu không hợp lệ.");
-    const inBm = Array.isArray(payload.bookmarks) ? payload.bookmarks.filter((k) => typeof k === "string") : [];
-    const inNotes = payload.notes && typeof payload.notes === "object" ? payload.notes : {};
-    const inTracker = Array.isArray(payload.tracker) ? payload.tracker.filter((r) => r && typeof r === "object") : [];
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) throw new Error("Gói dữ liệu không hợp lệ.");
+    const inBm = Array.isArray(payload.bookmarks)
+      ? payload.bookmarks.filter((k) => typeof k === "string" && k.length > 0 && k.length <= 120 && !FORBIDDEN_OBJ_KEYS.has(k)).slice(0, 500)
+      : [];
+    const rawNotes = payload.notes && typeof payload.notes === "object" && !Array.isArray(payload.notes) ? payload.notes : {};
+    const safeInNotes = Object.create(null);
+    let nCount = 0;
+    for (const [k, v] of Object.entries(rawNotes)) {
+      if (nCount >= 500) break;
+      if (!k || k.length > 120 || FORBIDDEN_OBJ_KEYS.has(k)) continue;
+      const val = String(v ?? "").slice(0, 8000);
+      if (val.trim()) {
+        safeInNotes[k] = val;
+        nCount++;
+      }
+    }
+    const inTracker = Array.isArray(payload.tracker)
+      ? payload.tracker.filter((r) => r && typeof r === "object" && !Array.isArray(r)).slice(0, 300).map(sanitizeTrackerRow)
+      : [];
 
     if (mode === "replace") {
       STATE.bookmarks = [...new Set(inBm)];
-      STATE.notes = { ...inNotes };
+      STATE.notes = Object.assign({}, safeInNotes);
       STATE.tracker = inTracker;
     } else {
-      STATE.bookmarks = [...new Set([...(STATE.bookmarks || []), ...inBm])];
-      const mergedNotes = { ...(STATE.notes || {}) };
-      for (const [k, v] of Object.entries(inNotes)) {
-        if (String(v || "").trim()) mergedNotes[k] = String(v);
+      STATE.bookmarks = [...new Set([...(STATE.bookmarks || []), ...inBm])].slice(0, 500);
+      const mergedNotes = Object.assign({}, STATE.notes || {});
+      for (const [k, v] of Object.entries(safeInNotes)) {
+        if (!FORBIDDEN_OBJ_KEYS.has(k)) mergedNotes[k] = v;
       }
       STATE.notes = mergedNotes;
       const existingTracker = [...(STATE.tracker || [])];
       const seenT = new Set(existingTracker.map((r) => `${r.code || ""}|${r.topic || ""}`.toLowerCase()));
       for (const r of inTracker) {
+        if (existingTracker.length >= 300) break;
         const sig = `${r.code || ""}|${r.topic || ""}`.toLowerCase();
         if (!seenT.has(sig)) {
           existingTracker.push(r);
