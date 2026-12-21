@@ -50,9 +50,19 @@
     { id: "dark", icon: "🌙", label: "Tối" },
   ];
 
+  function getTodayIso() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  const TODAY_ISO = getTodayIso();
+
   const STATE = {
     view: "overview",
-    refDate: MASTER.meta?.ref_date || "2026-12-21",
+    refDate: TODAY_ISO,
     themeIdx: 0,
     fontScale: 1,
     pillar: "all",
@@ -2561,7 +2571,7 @@
     const zaloEl = document.getElementById("footerBrandZalo");
     if (zaloEl && b.zalo) zaloEl.href = b.zalo;
     const refEl = document.getElementById("footerRefDate");
-    if (refEl) refEl.textContent = fmtDate(MASTER.meta?.ref_date || STATE.refDate);
+    if (refEl) refEl.textContent = fmtDate(STATE.refDate);
     const buildEl = document.getElementById("footerBuildTime");
     if (buildEl) buildEl.textContent = MASTER.meta?.built_at || "—";
   }
@@ -2589,9 +2599,16 @@
       setView("overview");
     });
 
-    // Time Machine
+    // Time Machine (luôn tự động đồng bộ ngày hôm nay theo đồng hồ thực tế)
     const tp = document.getElementById("timePreset");
     const cd = document.getElementById("customRefDate");
+    if (tp && tp.options.length > 0) {
+      tp.options[0].value = TODAY_ISO;
+      tp.options[0].textContent = `${fmtDate(TODAY_ISO)} (Hôm nay)`;
+      tp.value = TODAY_ISO;
+    }
+    const advDateEl = document.getElementById("advDate");
+    if (advDateEl) advDateEl.value = TODAY_ISO;
     tp?.addEventListener("change", () => {
       if (tp.value === "custom") {
         if (cd) {
@@ -2845,6 +2862,8 @@
   }
 
   function onRefDateChanged() {
+    const refEl = document.getElementById("footerRefDate");
+    if (refEl) refEl.textContent = fmtDate(STATE.refDate);
     renderOverview();
     if (STATE.view === "library") renderLibrary();
     if (STATE.view === "compare") renderCompareView();

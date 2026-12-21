@@ -54,7 +54,8 @@
   --shadow-md: 0 10px 28px rgba(8, 59, 116, 0.12);
   --shadow-lg: 0 22px 48px rgba(8, 59, 116, 0.18);
   --transition: all 0.24s cubic-bezier(0.25, 0.8, 0.25, 1);
-  --max-w: 1360px;
+  --max-w: 100%;
+  --page-pad: clamp(14px, 1.8vw, 28px);
 }
 
 [data-theme="light"] {
@@ -161,9 +162,10 @@ img { max-width: 100%; display: block; }
   box-shadow: 0 6px 22px rgba(0, 0, 0, 0.18);
 }
 .topbar-inner {
+  width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 10px 14px;
+  padding: 10px var(--page-pad);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -213,8 +215,8 @@ img { max-width: 100%; display: block; }
 /* Search Trigger */
 .search-trigger {
   flex: 1 1 200px;
-  max-width: 420px;
-  min-width: 140px;
+  max-width: min(560px, 36vw);
+  min-width: 130px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -321,11 +323,13 @@ img { max-width: 100%; display: block; }
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 .nav-inner {
+  width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 14px;
+  padding: 0 var(--page-pad);
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
@@ -373,9 +377,10 @@ img { max-width: 100%; display: block; }
 
 /* ==================== MAIN CONTAINER & SECTIONS ==================== */
 .app-main {
+  width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 20px 18px 56px;
+  padding: 20px var(--page-pad) 56px;
 }
 .view-panel { display: none; animation: fadeSlideIn 0.25s ease-out; }
 .view-panel.active { display: block; }
@@ -391,10 +396,10 @@ img { max-width: 100%; display: block; }
   overflow: hidden;
   min-height: 320px;
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+  gap: clamp(18px, 2vw, 32px);
   align-items: center;
-  padding: 32px 34px;
+  padding: clamp(22px, 2.4vw, 36px) clamp(22px, 2.6vw, 40px);
   color: #fbf9f2;
   box-shadow: var(--shadow-lg);
   margin-bottom: 22px;
@@ -434,9 +439,9 @@ img { max-width: 100%; display: block; }
 }
 .hero-desc {
   margin: 0 0 18px;
-  font-size: 0.94rem;
-  color: rgba(244, 248, 245, 0.9);
-  max-width: 620px;
+  font-size: 0.96rem;
+  color: rgba(244, 248, 245, 0.92);
+  max-width: none;
 }
 .hero-cta-row {
   display: flex; flex-wrap: wrap; gap: 10px;
@@ -489,7 +494,7 @@ img { max-width: 100%; display: block; }
 /* ==================== KPI STATS & PILLAR CARDS ==================== */
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 22px;
 }
@@ -1255,10 +1260,11 @@ del.legal-del:hover, del.legal-del:focus {
 .site-footer {
   background: var(--bg-surface);
   border-top: 2px solid var(--border-strong);
-  padding: 28px 18px 24px;
+  padding: 28px var(--page-pad) 24px;
   margin-top: 24px;
 }
 .footer-inner {
+  width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
   display: grid;
@@ -1290,19 +1296,20 @@ del.legal-del:hover, del.legal-del:focus {
   box-shadow: var(--shadow-md); font-size: 0.84rem; font-weight: 500;
 }
 
-/* ==================== RESPONSIVE BREAKPOINTS (NO BROKEN WRAP!) ==================== */
-@media (max-width: 1200px) {
+/* ==================== RESPONSIVE BREAKPOINTS (FULL-WIDTH FLUID ACROSS ZOOM) ==================== */
+@media (max-width: 1024px) {
   .brand-sub { display: none; }
   .timemachine-label { display: none; }
 }
-@media (max-width: 1120px) {
-  .hero-card { grid-template-columns: 1fr; padding: 24px; }
+@media (max-width: 860px) {
+  .hero-card { grid-template-columns: 1fr; padding: 22px; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pillar-grid { grid-template-columns: 1fr; }
   .two-col-grid { grid-template-columns: 1fr; }
   .articles-layout { grid-template-columns: 1fr; }
   .articles-sidebar { position: static; max-height: 280px; }
 }
-@media (max-width: 959px) {
+@media (max-width: 820px) {
   .book-spread { grid-template-columns: 1fr; }
   .book-spread::after { display: none; }
   .book-page { padding: 20px; }
@@ -1324,6 +1331,7 @@ del.legal-del:hover, del.legal-del:focus {
   .icon-btn { padding: 0 8px; height: 32px; font-size: 0.78rem; }
   .nav-tab { padding: 8px 11px; font-size: 0.8rem; }
   .app-main { padding: 14px 12px 44px; }
+  .kpi-grid { grid-template-columns: 1fr; }
   .doc-grid { grid-template-columns: 1fr; }
   .advisor-grid { grid-template-columns: 1fr; }
   .calc-output { grid-template-columns: 1fr; }
