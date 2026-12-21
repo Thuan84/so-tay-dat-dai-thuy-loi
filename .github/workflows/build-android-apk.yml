@@ -58,8 +58,8 @@ jobs:
           javac -source 11 -target 11 \
             -classpath "$PLATFORM/android.jar" \
             -d build_apk/classes \
-            android/src/vn/ngocthuan/sotayphapluat/MainActivity.java \
-            build_apk/gen/vn/ngocthuan/sotayphapluat/R.java
+            android/src/vn/ngocthuan/sotaypl/MainActivity.java \
+            build_apk/gen/vn/ngocthuan/sotaypl/R.java
 
           # 3. Convert .class to classes.dex with d8
           "$BUILD_TOOLS/d8" --min-api 24 --lib "$PLATFORM/android.jar" --output build_apk/dex $(find build_apk/classes -name '*.class')
@@ -88,7 +88,7 @@ jobs:
             build_apk/unsigned-aligned.apk
 
           "$BUILD_TOOLS/apksigner" verify --verbose build_apk/SoTayPhapLuat-NT.apk
-          cp build_apk/SoTayPhapLuat-NT.apk build_apk/SoTayPhapLuat-NT-v103.apk
+          cp build_apk/SoTayPhapLuat-NT.apk build_apk/SoTayPhapLuat-NT-v104.apk
           ls -lh build_apk/SoTayPhapLuat-NT*.apk
 
       - name: Publish APK to GitHub Release (latest)
@@ -97,9 +97,9 @@ jobs:
         run: |
           TAG="apk-latest"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" build_apk/SoTayPhapLuat-NT.apk build_apk/SoTayPhapLuat-NT-v103.apk --clobber
+            gh release upload "$TAG" build_apk/SoTayPhapLuat-NT.apk build_apk/SoTayPhapLuat-NT-v104.apk --clobber
           else
-            gh release create "$TAG" build_apk/SoTayPhapLuat-NT.apk build_apk/SoTayPhapLuat-NT-v103.apk \
+            gh release create "$TAG" build_apk/SoTayPhapLuat-NT.apk build_apk/SoTayPhapLuat-NT-v104.apk \
               --title "Sổ tay Pháp luật Đất đai & Thủy lợi — Android APK (NT · Ngọc Thuận)" \
               --notes "Bản cài đặt Android APK chính thức (truy cập trực tuyến, lưu Word/JSON & tự động cập nhật dữ liệu mới nhất)." \
               --latest

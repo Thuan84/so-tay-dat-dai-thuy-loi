@@ -1,6 +1,6 @@
 /* Service Worker — Sổ tay Pháp luật Đất đai & Thủy lợi (NT · Ngọc Thuận)
    Hỗ trợ chế độ Offline đi hiện trường đầy đủ (135 VB, 806 điều luật, 5 công cụ tính, so sánh LCS) */
-const CACHE_NAME = "stpl-nt-v24";
+const CACHE_NAME = "stpl-nt-v25";
 const OFFLINE_CORE_URLS = [
   "/",
   "/index.html",
