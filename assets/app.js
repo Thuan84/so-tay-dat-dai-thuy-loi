@@ -93,6 +93,7 @@
     artSearch: "",
     formSearch: "",
     formPillar: "",
+    formDoc: "",
     bookSpreadIdx: 0,
     bookPages: [],
     liveServer: false,
@@ -2832,10 +2833,29 @@
 
   /* ==================== 7. KHO BIỂU MẪU ==================== */
   function renderForms() {
+    const docSel = document.getElementById("formDocFilter");
+    if (docSel) {
+      const counts = new Map();
+      const labels = new Map();
+      for (const f of FORMS) {
+        if (STATE.formPillar && f.pillar !== STATE.formPillar) continue;
+        counts.set(f.k, (counts.get(f.k) || 0) + 1);
+        labels.set(f.k, `${f.pillar === "thuy-loi" ? "💧" : "🗺️"} ${f.so_vb}`);
+      }
+      if (STATE.formDoc && !counts.has(STATE.formDoc)) STATE.formDoc = "";
+      docSel.innerHTML =
+        `<option value="">Tất cả văn bản (${counts.size} VB)</option>` +
+        [...counts.entries()]
+          .map(([k, cnt]) => `<option value="${esc(k)}">${esc(labels.get(k))} (${cnt} mẫu)</option>`)
+          .join("");
+      docSel.value = STATE.formDoc;
+    }
+
     const pq = parseSearchQuery(STATE.formSearch);
     const scored = [];
     for (const f of FORMS) {
       if (STATE.formPillar && f.pillar !== STATE.formPillar) continue;
+      if (STATE.formDoc && f.k !== STATE.formDoc) continue;
       if (pq.groups.length) {
         const sf = formSearchFields(f);
         const sc = matchScore(sf.full, pq, sf.primary);
@@ -4354,6 +4374,11 @@
     });
     document.getElementById("formPillarFilter")?.addEventListener("change", (e) => {
       STATE.formPillar = e.target.value;
+      STATE.formDoc = "";
+      renderForms();
+    });
+    document.getElementById("formDocFilter")?.addEventListener("change", (e) => {
+      STATE.formDoc = e.target.value;
       renderForms();
     });
 

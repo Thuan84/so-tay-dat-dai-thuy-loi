@@ -704,6 +704,9 @@
             <option value="thuy-loi">💧 Thủy lợi</option>
             <option value="dat-dai">🗺️ Đất đai</option>
           </select>
+          <select class="filter-select" id="formDocFilter" aria-label="Lọc biểu mẫu theo văn bản ban hành">
+            <option value="">Tất cả văn bản ban hành</option>
+          </select>
         </div>
       </div>
       <div id="formsCountBar" style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:10px;font-weight:600;"></div>
@@ -1042,7 +1045,7 @@
     <div class="chat-head">
       <div>
         <div class="chat-head-title">⚖️ Trợ lý Tra cứu Pháp luật</div>
-        <div class="chat-head-sub">135 VB · 896 Điều · 1.049 Chú thích VBHN</div>
+        <div class="chat-head-sub">135 VB · 896 Điều · 65 Biểu mẫu</div>
       </div>
       <div class="chat-head-btns">
         <button type="button" class="chat-ico-btn" id="chatClearBtn" title="Làm mới cuộc hội thoại">↻</button>
@@ -1063,14 +1066,14 @@
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
   <!-- Nạp dữ liệu chuẩn hóa (chạy mượt cả file://, local server và Vercel) -->
-  <script src="data/handbook_bundle.js?v=21"></script>
+  <script src="data/handbook_bundle.js?v=22"></script>
   <script src="data/articles_bundle.js?v=21"></script>
-  <script src="data/forms_bundle.js?v=8"></script>
+  <script src="data/forms_bundle.js?v=9"></script>
   <script src="data/feeds_bundle.js?v=2"></script>
   <script src="assets/legal_diff.js?v=2"></script>
   <script src="assets/docx_export.js?v=4"></script>
   <script src="assets/pdf_viewer.js?v=4"></script>
-  <script src="assets/app.js?v=27"></script>
+  <script src="assets/app.js?v=28"></script>
   <script src="assets/legal_chatbot.js?v=2"></script>
 </body>
 </html>
