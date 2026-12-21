@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=15">
+  <link rel="stylesheet" href="assets/styles.css?v=17">
 </head>
 <body>
   <!-- Header in A4 -->
@@ -126,14 +126,50 @@
       </div>
       <div class="pillar-grid" id="pillarCards" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));"></div>
 
-      <div class="section-head">
+      <div class="section-head" style="margin-bottom:10px;">
         <div>
-          <h2 class="section-title">Văn bản mới cập nhật &amp; đồng bộ từ Cổng Chính phủ</h2>
-          <p class="section-sub">Các văn bản Đất đai và Thủy lợi mới nhất vừa đối chiếu trực tiếp từ vanban.chinhphu.vn</p>
+          <h2 class="section-title">Bảng tin Pháp luật, Công văn, Tiêu chuẩn (TCVN) &amp; Dự thảo mới</h2>
+          <p class="section-sub">Hiển thị dạng bảng chi tiết (mới nhất lên đầu) · Lọc nhanh theo 2 trụ cột Đất đai / Thủy lợi và 12 nhóm chuyên ngành</p>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" id="btnFilterNewlyAdded">Xem tất cả văn bản mới →</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnFilterNewlyAdded">Mở toàn bộ trong Kho Văn bản →</button>
       </div>
-      <div class="doc-grid" id="newAdditionsGrid"></div>
+
+      <div class="home-feed-panel" id="homeFeedPanel">
+        <div class="feed-tab-bar" id="homeFeedTabs" role="tablist">
+          <button type="button" class="feed-tab active" data-ftab="vbpl" role="tab">Văn bản Pháp luật mới <span class="feed-tab-cnt" id="cntFeedVbpl">0</span></button>
+          <button type="button" class="feed-tab" data-ftab="congvan" role="tab">Công văn mới <span class="feed-tab-cnt" id="cntFeedCv">0</span></button>
+          <button type="button" class="feed-tab" data-ftab="tcvn" role="tab">Tiêu chuẩn (TCVN) mới <span class="feed-tab-cnt" id="cntFeedTcvn">0</span></button>
+          <button type="button" class="feed-tab" data-ftab="duthao" role="tab">Dự thảo mới <span class="feed-tab-cnt" id="cntFeedDuthao">0</span></button>
+        </div>
+
+        <div class="feed-filter-strip">
+          <div class="filter-row" id="homeFeedPillarChips">
+            <button type="button" class="chip active" data-fpillar="all">Tất cả lĩnh vực</button>
+            <button type="button" class="chip" data-fpillar="dat-dai">🗺️ Đất đai</button>
+            <button type="button" class="chip" data-fpillar="thuy-loi">💧 Thủy lợi</button>
+          </div>
+          <div class="feed-filter-right">
+            <select class="filter-select" id="homeFeedGroupFilter" aria-label="Lọc theo 12 nhóm chuyên ngành">
+              <option value="">Tất cả 12 nhóm chuyên ngành</option>
+            </select>
+            <input type="search" class="filter-input" id="homeFeedSearch" placeholder="Lọc nhanh số hiệu, tên văn bản, TCVN..." style="min-width:210px;">
+          </div>
+        </div>
+
+        <div class="feed-table-wrap">
+          <table class="feed-table" aria-label="Danh sách văn bản mới cập nhật">
+            <tbody id="homeFeedBody"></tbody>
+          </table>
+        </div>
+
+        <div class="feed-footer-bar">
+          <span id="homeFeedCountInfo" style="font-size:0.84rem;color:var(--ink-muted);font-weight:600;"></span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="homeFeedMoreBtn" style="display:none;">Xem thêm văn bản ↓</button>
+            <button type="button" class="btn btn-primary btn-sm" data-jump="library">Vào Kho Văn bản đầy đủ →</button>
+          </div>
+        </div>
+      </div>
 
       <div class="section-head">
         <div>
@@ -664,8 +700,9 @@
   <script src="data/handbook_bundle.js?v=16"></script>
   <script src="data/articles_bundle.js?v=12"></script>
   <script src="data/forms_bundle.js?v=7"></script>
+  <script src="data/feeds_bundle.js?v=1"></script>
   <script src="assets/legal_diff.js?v=1"></script>
-  <script src="assets/app.js?v=16"></script>
+  <script src="assets/app.js?v=17"></script>
 </body>
 </html>
 

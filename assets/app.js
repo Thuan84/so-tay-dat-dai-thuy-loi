@@ -21,6 +21,14 @@
   };
   const ARTICLES = window.HANDBOOK_ARTICLES || { by_doc: {}, index: [] };
   const FORMS = window.HANDBOOK_FORMS || [];
+  const FEEDS = window.HANDBOOK_FEEDS || { cong_van_extra: [], tcvn: [], du_thao: [] };
+
+  const HOT_VBPL_KEYS = new Set([
+    "luat-47-2026-qh16",
+    "nd-115-2026-nd-cp",
+    "118-2026-vbhn-nd-bnnmt",
+    "402-2026-nd-cp",
+  ]);
 
   const DOC_MAP = new Map((MASTER.docs || []).map((d) => [d.key, d]));
   const LEGAL_DIFF = window.LEGAL_DIFF || null;
@@ -75,6 +83,11 @@
     cmpOld: "nd-96-2018-nd-cp",
     cmpNew: "nd-115-2026-nd-cp",
     cmpMode: "split",
+    homeFeedTab: "vbpl",
+    homeFeedPillar: "all",
+    homeFeedGroup: "",
+    homeFeedSearch: "",
+    homeFeedLimit: 12,
     artDoc: Object.keys(ARTICLES.by_doc || {})[0] || "",
     artSearch: "",
     formSearch: "",
@@ -550,14 +563,8 @@
       });
     }
 
-    // New additions grid — luôn sắp xếp văn bản mới ban hành lên đầu (giảm dần)
-    const newGrid = document.getElementById("newAdditionsGrid");
-    if (newGrid) {
-      const pool = docs.filter((d) => d.is_new_added_to_site || d.is_new_2026);
-      const newly = [...(pool.length ? pool : docs)].sort(compareDocsNewest).slice(0, 10);
-      newGrid.innerHTML = newly.map(renderDocCard).join("");
-      bindDocCards(newGrid);
-    }
+    // Bảng tin 4 tab Trang chủ (Văn bản Pháp luật mới | Công văn mới | Tiêu chuẩn TCVN mới | Dự thảo mới)
+    renderHomeFeed();
 
     // 10 Core facts (khớp CSS .fact-label / .fact-value / .fact-source)
     const factsGrid = document.getElementById("coreFactsGrid");
@@ -572,6 +579,288 @@
         </div>`
         )
         .join("");
+    }
+  }
+
+  /* ==================== 1B. BẢNG TIN 4 TAB TRANG CHỦ (CHUẨN TVPL) ==================== */
+  function isCongVanDoc(d) {
+    if (!d) return false;
+    const so = String(d.so || "");
+    const ty = String(d.trich_yeu || "");
+    return (/VPCP|TTg-|CĐ-|CT-|TB-VPCP|BNNMT-|BTNMT-/i.test(so) && !/QĐ-|TT-|NĐ-|NQ-|VBHN|QH/i.test(so)) || /^v\/v\b/i.test(ty);
+  }
+
+  function getHomeFeedDataset(tab) {
+    const docs = MASTER.docs || [];
+    if (tab === "vbpl") {
+      return [...docs]
+        .sort((a, b) => {
+          const ha = HOT_VBPL_KEYS.has(a.key) ? 1 : 0;
+          const hb = HOT_VBPL_KEYS.has(b.key) ? 1 : 0;
+          if (hb !== ha) return hb - ha;
+          return compareDocsNewest(a, b);
+        })
+        .map((d) => ({ kind: "doc", hot: HOT_VBPL_KEYS.has(d.key), doc: d, pillar: d.pillar, group: d.group, date: d.ngay_ban_hanh || d.ngay_hieu_luc || "" }));
+    }
+    if (tab === "congvan") {
+      const fromMaster = docs
+        .filter(isCongVanDoc)
+        .map((d) => ({ kind: "doc", hot: false, doc: d, pillar: d.pillar, group: d.group, date: d.ngay_ban_hanh || d.ngay_hieu_luc || "" }));
+      const extras = (FEEDS.cong_van_extra || []).map((item) => ({
+        kind: "feed",
+        feedType: "Công văn hướng dẫn",
+        hot: Boolean(item.hot),
+        item,
+        pillar: item.pillar,
+        group: item.group,
+        date: item.ngay_ban_hanh || "",
+      }));
+      return [...extras, ...fromMaster].sort((a, b) => {
+        const ha = a.hot ? 1 : 0;
+        const hb = b.hot ? 1 : 0;
+        if (hb !== ha) return hb - ha;
+        return (b.date || "").localeCompare(a.date || "");
+      });
+    }
+    if (tab === "tcvn") {
+      return [...(FEEDS.tcvn || [])]
+        .sort((a, b) => {
+          const ha = a.hot ? 1 : 0;
+          const hb = b.hot ? 1 : 0;
+          if (hb !== ha) return hb - ha;
+          return (b.ngay_ban_hanh || "").localeCompare(a.ngay_ban_hanh || "");
+        })
+        .map((item) => ({ kind: "feed", feedType: "Tiêu chuẩn / Quy chuẩn (TCVN)", hot: Boolean(item.hot), item, pillar: item.pillar, group: item.group, date: item.ngay_ban_hanh || "" }));
+    }
+    return [...(FEEDS.du_thao || [])]
+      .sort((a, b) => {
+        const ha = a.hot ? 1 : 0;
+        const hb = b.hot ? 1 : 0;
+        if (hb !== ha) return hb - ha;
+        return (b.ngay_ban_hanh || "").localeCompare(a.ngay_ban_hanh || "");
+      })
+      .map((item) => ({ kind: "feed", feedType: "Dự thảo văn bản QPPL", hot: Boolean(item.hot), item, pillar: item.pillar, group: item.group, date: item.ngay_ban_hanh || "" }));
+  }
+
+  function filterFeedList(rows) {
+    const pq = parseSearchQuery(STATE.homeFeedSearch);
+    return rows.filter((r) => {
+      if (STATE.homeFeedPillar !== "all" && r.pillar !== STATE.homeFeedPillar) return false;
+      if (STATE.homeFeedGroup && r.group !== STATE.homeFeedGroup) return false;
+      if (pq.groups.length) {
+        if (r.kind === "doc") {
+          const f = docSearchFields(r.doc);
+          return matchScore(f.full, pq, f.primary, f.code) > 0;
+        }
+        const it = r.item;
+        const full = unaccent(`${it.so} ${it.ten} ${it.tom_tat} ${it.co_quan} ${groupName(it.group)}`);
+        const primary = unaccent(`${it.so} ${it.ten}`);
+        return matchScore(full, pq, primary, unaccent(it.so)) > 0;
+      }
+      return true;
+    });
+  }
+
+  function openFeedItemDrawer(item, feedType) {
+    DRAWER_HISTORY.length = 0;
+    _currentDrawerKey = null;
+    const relDoc = item.related_key ? DOC_MAP.get(item.related_key) : null;
+    const stCls = item.status_code === "upcoming" ? "badge-upcoming" : "badge-active";
+
+    document.getElementById("drawerBadges").innerHTML =
+      `${pillarBadge(item.pillar)} <span class="badge ${stCls}">${esc(item.tinh_trang || "Đang áp dụng")}</span> <span class="badge badge-verify">${esc(feedType)}</span>`;
+    document.getElementById("drawerTitle").textContent = item.ten || item.so;
+
+    const grp = groupName(item.group);
+    const bodyEl = document.getElementById("drawerBody");
+    bodyEl.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        ${item.url_cp ? `<a href="${esc(item.url_cp)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">🌐 Mở nguồn chính thức ↗</a>` : ""}
+        ${item.url_tvpl ? `<a href="${esc(item.url_tvpl)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📚 Xem trên Thư Viện Pháp Luật ↗</a>` : ""}
+        ${relDoc ? `<button type="button" class="btn btn-outline btn-sm" id="feedJumpRelBtn">📄 Xem VB pháp lý liên quan (${esc(docCode(relDoc))})</button>` : ""}
+      </div>
+
+      <div style="padding:13px 15px;border-radius:11px;background:var(--bg-surface);border:1px solid var(--border);margin-bottom:14px;font-size:0.88rem;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--ink);line-height:1.45;">${esc(item.ten)}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;color:var(--ink-2);font-size:0.84rem;">
+          <div><strong>Số hiệu:</strong> ${esc(item.so || "—")}</div>
+          <div><strong>Cơ quan:</strong> ${esc(item.co_quan || "—")}</div>
+          <div><strong>Ban hành / Công bố:</strong> ${fmtDate(item.ngay_ban_hanh)}</div>
+          <div><strong>Hiệu lực / Dự kiến:</strong> ${/^\d{4}-\d{2}-\d{2}$/.test(item.ngay_hieu_luc || "") ? fmtDate(item.ngay_hieu_luc) : esc(item.ngay_hieu_luc || "—")}</div>
+          ${grp ? `<div style="grid-column:1/-1;"><strong>Nhóm chuyên ngành:</strong> ${esc(grp)}</div>` : ""}
+        </div>
+      </div>
+
+      ${item.tom_tat ? `<div style="margin-bottom:14px;"><strong style="display:block;margin-bottom:4px;">📌 Nội dung trọng tâm &amp; phạm vi áp dụng</strong><div style="font-size:0.9rem;color:var(--ink-2);line-height:1.6;">${annotateHtml(item.tom_tat, relDoc)}</div></div>` : ""}
+
+      ${
+        relDoc
+          ? `<div class="basis-box">
+              <div class="basis-head"><strong style="font-size:0.9rem;">🔗 Văn bản pháp lý gốc liên quan trong Sổ tay</strong></div>
+              <div class="basis-list">
+                <button type="button" class="basis-item in-kho" data-doc-key="${esc(relDoc.key)}">
+                  <div class="basis-item-main">
+                    <div class="basis-item-top">
+                      <span class="basis-item-code">${esc(docCode(relDoc))}</span>
+                      <span class="badge ${computeStatus(relDoc).cls}">${esc(computeStatus(relDoc).label)}</span>
+                    </div>
+                    <div class="basis-item-name">${esc(relDoc.ten_ngan || relDoc.trich_yeu)}</div>
+                  </div>
+                  <span class="basis-item-arrow">→</span>
+                </button>
+              </div>
+            </div>`
+          : ""
+      }
+    `;
+    bodyEl.scrollTop = 0;
+    bindDocCards(bodyEl);
+    document.getElementById("feedJumpRelBtn")?.addEventListener("click", () => {
+      if (relDoc) openDocDrawer(relDoc.key);
+    });
+    document.getElementById("drawerBackdrop")?.classList.add("open");
+  }
+
+  function renderHomeFeed() {
+    const tbody = document.getElementById("homeFeedBody");
+    if (!tbody) return;
+
+    // Cập nhật số đếm trên 4 tab (theo đúng bộ lọc lĩnh vực/nhóm đang chọn)
+    const setTabCnt = (id, tab) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(filterFeedList(getHomeFeedDataset(tab)).length);
+    };
+    setTabCnt("cntFeedVbpl", "vbpl");
+    setTabCnt("cntFeedCv", "congvan");
+    setTabCnt("cntFeedTcvn", "tcvn");
+    setTabCnt("cntFeedDuthao", "duthao");
+
+    document.querySelectorAll("#homeFeedTabs .feed-tab").forEach((b) => {
+      b.classList.toggle("active", b.dataset.ftab === STATE.homeFeedTab);
+    });
+    document.querySelectorAll("#homeFeedPillarChips .chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.fpillar === STATE.homeFeedPillar);
+    });
+
+    const filtered = filterFeedList(getHomeFeedDataset(STATE.homeFeedTab));
+    const shown = filtered.slice(0, STATE.homeFeedLimit);
+
+    let seqNum = 0;
+    tbody.innerHTML = shown.length
+      ? shown
+          .map((row, idx) => {
+            const rankHtml = row.hot
+              ? `<span class="feed-badge-hot">HOT</span>`
+              : `<span class="feed-rank-num">${++seqNum}</span>`;
+
+            if (row.kind === "doc") {
+              const d = row.doc;
+              const st = computeStatus(d);
+              const stClass =
+                st.code === "active"
+                  ? "feed-st-active"
+                  : st.code === "upcoming"
+                  ? "feed-st-upcoming"
+                  : st.code === "vbhn"
+                  ? "feed-st-vbhn"
+                  : "feed-st-expired";
+              const grp = groupName(d.group);
+              const firstPdf = (d.files || []).length
+                ? typeof d.files[0] === "string"
+                  ? d.files[0]
+                  : d.files[0].url || ""
+                : "";
+              const dateLabel2 = d.is_consolidated ? "Hợp nhất:" : "Hiệu lực:";
+              const dateVal2 = d.is_consolidated ? fmtDate(d.ngay_ban_hanh) : fmtDate(d.ngay_hieu_luc);
+
+              return `<tr class="feed-row">
+                <td class="feed-rank-cell">${rankHtml}</td>
+                <td class="feed-main-cell">
+                  <button type="button" class="feed-title-btn" data-doc-key="${esc(d.key)}">${esc(docHeading(d))}</button>
+                  <div class="feed-meta-tags">
+                    ${pillarBadge(d.pillar)}
+                    ${grp ? `<span class="badge badge-verify">${esc(grp)}</span>` : ""}
+                    ${d.loai ? `<span class="badge" style="background:var(--bg-surface-2);color:var(--ink-2);">${esc(d.loai)}</span>` : ""}
+                  </div>
+                  <div class="feed-links-row">
+                    <button type="button" class="feed-action-link" data-doc-key="${esc(d.key)}">Văn bản gốc</button>
+                    <span class="feed-sep">|</span>
+                    <button type="button" class="feed-action-link" data-doc-key="${esc(d.key)}">Lược đồ &amp; Căn cứ</button>
+                    <span class="feed-sep">|</span>
+                    <button type="button" class="feed-action-link" data-feed-cmp="${esc(d.key)}">So sánh / Liên quan</button>
+                    ${firstPdf ? `<span class="feed-sep">|</span><a class="feed-action-link" href="${esc(firstPdf)}" target="_blank" rel="noopener">Tải về PDF</a>` : ""}
+                    <span class="feed-sep">|</span>
+                    <a class="feed-action-link" href="${esc(tvplUrl(d))}" target="_blank" rel="noopener">TVPL ↗</a>
+                  </div>
+                </td>
+                <td class="feed-date-cell">
+                  <div class="feed-date-line"><span class="feed-date-lbl">Ban hành:</span> <strong>${fmtDate(d.ngay_ban_hanh)}</strong></div>
+                  <div class="feed-date-line"><span class="feed-date-lbl">${dateLabel2}</span> <strong>${dateVal2}</strong></div>
+                  <div class="feed-date-line"><span class="feed-date-lbl">Tình trạng:</span> <span class="${stClass}">${esc(st.label)}</span></div>
+                  <div class="feed-date-line"><span class="feed-date-lbl">Cơ quan:</span> <span title="${esc(d.co_quan || "")}">${esc(String(d.co_quan || "—").slice(0, 24))}</span></div>
+                </td>
+              </tr>`;
+            }
+
+            // Feed item (Công văn bổ sung / TCVN / Dự thảo)
+            const it = row.item;
+            const grp = groupName(it.group);
+            const stClass = it.status_code === "upcoming" ? "feed-st-upcoming" : "feed-st-active";
+            const effText = /^\d{4}-\d{2}-\d{2}$/.test(it.ngay_hieu_luc || "") ? fmtDate(it.ngay_hieu_luc) : it.ngay_hieu_luc || "—";
+            const relDoc = it.related_key ? DOC_MAP.get(it.related_key) : null;
+
+            return `<tr class="feed-row">
+              <td class="feed-rank-cell">${rankHtml}</td>
+              <td class="feed-main-cell">
+                <button type="button" class="feed-title-btn" data-feed-idx="${idx}">${esc(it.ten)}</button>
+                <div class="feed-meta-tags">
+                  ${pillarBadge(it.pillar)}
+                  ${grp ? `<span class="badge badge-verify">${esc(grp)}</span>` : ""}
+                  <span class="badge" style="background:var(--bg-surface-2);color:var(--ink-2);">${esc(it.so)}</span>
+                </div>
+                <div class="feed-links-row">
+                  <button type="button" class="feed-action-link" data-feed-idx="${idx}">Xem tóm tắt</button>
+                  ${relDoc ? `<span class="feed-sep">|</span><button type="button" class="feed-action-link" data-doc-key="${esc(relDoc.key)}">VB liên quan (${esc(docCode(relDoc))})</button>` : ""}
+                  ${it.url_cp ? `<span class="feed-sep">|</span><a class="feed-action-link" href="${esc(it.url_cp)}" target="_blank" rel="noopener">Nguồn chính thức ↗</a>` : ""}
+                  ${it.url_tvpl ? `<span class="feed-sep">|</span><a class="feed-action-link" href="${esc(it.url_tvpl)}" target="_blank" rel="noopener">TVPL ↗</a>` : ""}
+                </div>
+              </td>
+              <td class="feed-date-cell">
+                <div class="feed-date-line"><span class="feed-date-lbl">${STATE.homeFeedTab === "duthao" ? "Công bố:" : "Ban hành:"}</span> <strong>${fmtDate(it.ngay_ban_hanh)}</strong></div>
+                <div class="feed-date-line"><span class="feed-date-lbl">${STATE.homeFeedTab === "duthao" ? "Dự kiến:" : "Hiệu lực:"}</span> <strong>${esc(effText)}</strong></div>
+                <div class="feed-date-line"><span class="feed-date-lbl">Tình trạng:</span> <span class="${stClass}">${esc(it.tinh_trang || "Đang áp dụng")}</span></div>
+                <div class="feed-date-line"><span class="feed-date-lbl">Cơ quan:</span> <span title="${esc(it.co_quan || "")}">${esc(String(it.co_quan || "—").slice(0, 24))}</span></div>
+              </td>
+            </tr>`;
+          })
+          .join("")
+      : `<tr><td colspan="3" style="padding:26px;text-align:center;color:var(--ink-muted);">Không có văn bản nào khớp bộ lọc hiện tại trong mục này.</td></tr>`;
+
+    bindDocCards(tbody);
+    tbody.querySelectorAll("[data-feed-cmp]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openCompare(btn.dataset.feedCmp);
+      });
+    });
+    tbody.querySelectorAll("[data-feed-idx]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const r = shown[Number(btn.dataset.feedIdx)];
+        if (r && r.kind === "feed") openFeedItemDrawer(r.item, r.feedType);
+      });
+    });
+
+    const infoEl = document.getElementById("homeFeedCountInfo");
+    if (infoEl) infoEl.textContent = `Hiển thị ${shown.length} / ${filtered.length} mục (mới nhất lên đầu)`;
+    const moreBtn = document.getElementById("homeFeedMoreBtn");
+    if (moreBtn) {
+      if (filtered.length > shown.length) {
+        moreBtn.style.display = "inline-flex";
+        moreBtn.textContent = `Xem thêm ${Math.min(15, filtered.length - shown.length)} mục ↓`;
+      } else {
+        moreBtn.style.display = "none";
+      }
     }
   }
 
@@ -2793,13 +3082,15 @@
   }
 
   function populateGroupSelect() {
-    const sel = document.getElementById("libGroupFilter");
-    if (!sel) return;
-    sel.innerHTML =
+    const optsHtml =
       `<option value="">Tất cả 12 nhóm chuyên ngành</option>` +
       (MASTER.groups || [])
         .map((g) => `<option value="${esc(g.id)}">${g.pillar === "thuy-loi" ? "💧" : "🗺️"} ${esc(g.name)}</option>`)
         .join("");
+    const sel = document.getElementById("libGroupFilter");
+    if (sel) sel.innerHTML = optsHtml;
+    const homeSel = document.getElementById("homeFeedGroupFilter");
+    if (homeSel) homeSel.innerHTML = optsHtml;
   }
 
   function applyBrandMeta() {
@@ -2899,6 +3190,39 @@
       if (e.target.id === "cmdBackdrop") closeCmdModal();
     });
     document.getElementById("cmdInput")?.addEventListener("input", (e) => renderCmdResults(e.target.value));
+
+    // Homepage 4-tab Feed Table events
+    document.querySelectorAll("#homeFeedTabs .feed-tab").forEach((b) => {
+      b.addEventListener("click", () => {
+        STATE.homeFeedTab = b.dataset.ftab;
+        STATE.homeFeedLimit = 12;
+        renderHomeFeed();
+      });
+    });
+    document.querySelectorAll("#homeFeedPillarChips .chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        STATE.homeFeedPillar = c.dataset.fpillar;
+        STATE.homeFeedGroup = "";
+        const gSel = document.getElementById("homeFeedGroupFilter");
+        if (gSel) gSel.value = "";
+        STATE.homeFeedLimit = 12;
+        renderHomeFeed();
+      });
+    });
+    document.getElementById("homeFeedGroupFilter")?.addEventListener("change", (e) => {
+      STATE.homeFeedGroup = e.target.value;
+      STATE.homeFeedLimit = 12;
+      renderHomeFeed();
+    });
+    document.getElementById("homeFeedSearch")?.addEventListener("input", (e) => {
+      STATE.homeFeedSearch = e.target.value;
+      STATE.homeFeedLimit = 12;
+      renderHomeFeed();
+    });
+    document.getElementById("homeFeedMoreBtn")?.addEventListener("click", () => {
+      STATE.homeFeedLimit += 15;
+      renderHomeFeed();
+    });
 
     // Library filters
     document.getElementById("libSearch")?.addEventListener("input", (e) => {
