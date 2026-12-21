@@ -1,4 +1,4 @@
-﻿package vn.ngocthuan.sotaypl;
+package vn.ngocthuan.sotaypl;
 
 import android.app.Activity;
 import android.content.ContentResolver;
