@@ -1286,8 +1286,15 @@ del.legal-del:hover, del.legal-del:focus {
   min-width: 0;
 }
 .cmp-col-old {
-  border-right: 1px solid var(--border);
+  border-right: 1px solid var(--border-strong);
   background: rgba(220, 38, 38, 0.025);
+}
+.cmp-clause-card .data-table th:not(:last-child),
+.cmp-clause-card .data-table td:not(:last-child) {
+  border-right: 1px solid var(--border-strong);
+}
+.cmp-clause-card .data-table tbody tr:last-child td {
+  border-bottom: none;
 }
 .cmp-col-new {
   background: rgba(250, 204, 21, 0.04);
