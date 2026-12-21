@@ -1012,6 +1012,17 @@ def build_articles_bundle() -> dict[str, Any]:
                 ],
             },
             {
+                "so": "20",
+                "ten": "Thanh toán kinh phí hỗ trợ tiền sử dụng sản phẩm, dịch vụ công ích thủy lợi",
+                "chuong": "III",
+                "chuong_ten": "HỖ TRỢ TIỀN SỬ DỤNG SẢN PHẨM, DỊCH VỤ CÔNG ÍCH THỦY LỢI",
+                "trang": 12,
+                "noi_dung": [
+                    "1. Trường hợp tổ chức khai thác công trình thủy lợi và tổ chức thủy lợi cơ sở cùng quản lý một công trình thủy lợi thì tổ chức khai thác công trình thủy lợi ký hợp đồng với các tổ chức thủy lợi cơ sở làm căn cứ thanh toán kinh phí hỗ trợ.",
+                    "2. Việc thanh toán theo hình thức rút dự toán qua Kho bạc Nhà nước: lần đầu đơn vị được tạm ứng 60% kinh phí được giao dự toán trong năm; việc tạm ứng đợt tiếp theo tối đa 30% kinh phí được giao dự toán trong năm khi đã thanh toán tối thiểu bằng 50% mức kinh phí đã tạm ứng đợt trước đó; thanh toán lần cuối khi có biên bản nghiệm thu khối lượng, chất lượng công việc đã hoàn thành.",
+                ],
+            },
+            {
                 "so": "30",
                 "ten": "Điều khoản chuyển tiếp",
                 "chuong": "V",
@@ -1031,6 +1042,125 @@ def build_articles_bundle() -> dict[str, Any]:
                 "noi_dung": [
                     "1. Nghị định này có hiệu lực thi hành kể từ ngày ký ban hành (ngày 02/04/2026).",
                     "2. Nghị định số 96/2018/NĐ-CP ngày 30 tháng 6 năm 2018 của Chính phủ quy định chi tiết về giá sản phẩm, dịch vụ thủy lợi và hỗ trợ tiền sử dụng sản phẩm, dịch vụ công ích thủy lợi hết hiệu lực kể từ ngày Nghị định này có hiệu lực thi hành, trừ các trường hợp quy định tại khoản 2 Điều 30 Nghị định này.",
+                ],
+            },
+        ],
+        "nd-96-2018-nd-cp": [
+            {
+                "so": "11",
+                "ten": "Đối tượng và phạm vi hỗ trợ tiền sử dụng sản phẩm, dịch vụ công ích thủy lợi",
+                "chuong": "III",
+                "chuong_ten": "HỖ TRỢ TIỀN SỬ DỤNG SẢN PHẨM, DỊCH VỤ CÔNG ÍCH THỦY LỢI",
+                "trang": 6,
+                "noi_dung": [
+                    "1. Cá nhân, hộ gia đình sử dụng đất nông nghiệp trong hạn mức giao đất nông nghiệp để sản xuất cây lương thực, rau màu, mạ, cây công nghiệp, làm muối, nuôi trồng thủy sản được Nhà nước hỗ trợ tiền sử dụng sản phẩm, dịch vụ công ích thủy lợi.",
+                    "2. Phạm vi hỗ trợ tính từ công trình thủy lợi đầu mối đến điểm giao nhận sản phẩm, dịch vụ thủy lợi; chi phí từ điểm giao nhận đến khu đất canh tác do người dùng nước chi trả.",
+                ],
+            },
+            {
+                "so": "12",
+                "ten": "Mức hỗ trợ tiền sử dụng sản phẩm, dịch vụ công ích thủy lợi",
+                "chuong": "III",
+                "chuong_ten": "HỖ TRỢ TIỀN SỬ DỤNG SẢN PHẨM, DỊCH VỤ CÔNG ÍCH THỦY LỢI",
+                "trang": 7,
+                "noi_dung": [
+                    "1. Mức hỗ trợ được tính căn cứ diện tích và mức giá cụ thể sản phẩm, dịch vụ công ích thủy lợi do Bộ trưởng Bộ Nông nghiệp và Phát triển nông thôn hoặc UBND cấp tỉnh quyết định, không vượt quá giá tối đa do Bộ trưởng Bộ Tài chính ban hành.",
+                    "2. Các đối tượng không thuộc diện được hỗ trợ phải nộp tiền sử dụng sản phẩm, dịch vụ công ích thủy lợi theo mức giá cụ thể quy định.",
+                ],
+            },
+            {
+                "so": "18",
+                "ten": "Cấp phát, thanh toán kinh phí hỗ trợ tiền sử dụng sản phẩm, dịch vụ công ích thủy lợi",
+                "chuong": "III",
+                "chuong_ten": "HỖ TRỢ TIỀN SỬ DỤNG SẢN PHẨM, DỊCH VỤ CÔNG ÍCH THỦY LỢI",
+                "trang": 11,
+                "noi_dung": [
+                    "1. Việc cấp phát, thanh toán kinh phí hỗ trợ sử dụng sản phẩm, dịch vụ công ích thủy lợi thực hiện bằng lệnh chi tiền của cơ quan tài chính cùng cấp (tạm ứng theo tiến độ và thanh quyết toán theo biên bản nghiệm thu diện tích từng vụ).",
+                    "2. Quy định cũ theo NĐ 96/2018/NĐ-CP đã hết hiệu lực kể từ ngày 02/04/2026 do bị thay thế bởi Nghị định 115/2026/NĐ-CP (chỉ chuyển tiếp lệnh chi tiền năm 2026 đến hết năm tài chính 2026).",
+                ],
+            },
+        ],
+        "nd-114-2018-nd-cp": [
+            {
+                "so": "3",
+                "ten": "Phân loại đập, hồ chứa nước",
+                "chuong": "I",
+                "chuong_ten": "QUY ĐỊNH CHUNG",
+                "trang": 2,
+                "noi_dung": [
+                    "1. Đập, hồ chứa nước quan trọng đặc biệt có chiều cao đập từ 100 m trở lên hoặc hồ chứa dung tích toàn bộ từ 1.000.000.000 m³ trở lên.",
+                    "2. Đập, hồ chứa nước lớn có chiều cao đập từ 15 m đến dưới 100 m hoặc hồ chứa dung tích từ 3.000.000 m³ đến dưới 1.000.000.000 m³.",
+                    "3. Đập, hồ chứa nước vừa có chiều cao từ 10 m đến dưới 15 m hoặc dung tích từ 500.000 m³ đến dưới 3.000.000 m³; đập nhỏ có chiều cao dưới 10 m và dung tích dưới 500.000 m³.",
+                ],
+            },
+            {
+                "so": "18",
+                "ten": "Kiểm định an toàn đập, hồ chứa nước và thẩm quyền quản lý",
+                "chuong": "III",
+                "chuong_ten": "QUẢN LÝ AN TOÀN ĐẬP, HỒ CHỨA NƯỚC TRONG GIAI ĐOẠN KHAI THÁC",
+                "trang": 11,
+                "noi_dung": [
+                    "1. Đập, hồ chứa nước lớn phải kiểm định an toàn đập định kỳ không quá 05 năm một lần; đập, hồ chứa nước vừa không quá 07 năm một lần.",
+                    "2. Bộ Nông nghiệp và Phát triển nông thôn, Bộ Công Thương và Ủy ban nhân dân cấp tỉnh, cấp huyện tổ chức quản lý nhà nước về an toàn đập, hồ chứa nước theo phân cấp (đã được sửa đổi, bổ sung tại NĐ 200/2025/NĐ-CP, NĐ 40/2026/NĐ-CP và NĐ 402/2026/NĐ-CP).",
+                ],
+            },
+        ],
+        "118-2026-vbhn-nd-bnnmt": [
+            {
+                "so": "3",
+                "ten": "Phân loại đập, hồ chứa nước (Hợp nhất 2026)",
+                "chuong": "I",
+                "chuong_ten": "QUY ĐỊNH CHUNG",
+                "trang": 2,
+                "noi_dung": [
+                    "1. Đập, hồ chứa nước quan trọng đặc biệt có chiều cao đập từ 100 m trở lên hoặc hồ chứa dung tích toàn bộ từ 1.000.000.000 m³ trở lên.",
+                    "2. Đập, hồ chứa nước lớn có chiều cao đập từ 15 m đến dưới 100 m hoặc hồ chứa dung tích từ 3.000.000 m³ đến dưới 1.000.000.000 m³.",
+                    "3. Đập, hồ chứa nước vừa có chiều cao từ 10 m đến dưới 15 m hoặc dung tích từ 500.000 m³ đến dưới 3.000.000 m³; đập nhỏ có chiều cao dưới 10 m và dung tích dưới 500.000 m³. Danh mục đập, hồ chứa nước được cập nhật đồng bộ theo NĐ 40/2026/NĐ-CP và NĐ 402/2026/NĐ-CP.",
+                ],
+            },
+            {
+                "so": "18",
+                "ten": "Kiểm định an toàn đập, hồ chứa nước và phân cấp thẩm quyền (Hợp nhất NĐ 402/2026)",
+                "chuong": "III",
+                "chuong_ten": "QUẢN LÝ AN TOÀN ĐẬP, HỒ CHỨA NƯỚC TRONG GIAI ĐOẠN KHAI THÁC",
+                "trang": 11,
+                "noi_dung": [
+                    "1. Đập, hồ chứa nước lớn phải kiểm định an toàn đập định kỳ không quá 05 năm một lần; đập, hồ chứa nước vừa không quá 07 năm một lần; đồng bộ yêu cầu bản đồ ngập lụt vùng hạ du và phương án ứng phó tình huống khẩn cấp theo NĐ 200/2025/NĐ-CP về Phòng thủ dân sự và NĐ 402/2026/NĐ-CP (hiệu lực 20/12/2026).",
+                    "2. Bộ Nông nghiệp và Môi trường, Bộ Công Thương và Ủy ban nhân dân cấp tỉnh, cấp xã (mô hình chính quyền địa phương 02 cấp) tổ chức quản lý nhà nước, kiểm tra, phê duyệt phương án bảo vệ đập và ứng phó thiên tai theo phân cấp mới tại 118/2026/VBHN-NĐ-BNNMT.",
+                ],
+            },
+        ],
+        "luat-47-2026-qh16": [
+            {
+                "so": "12",
+                "ten": "Sở hữu đất đai (Luật Đất đai 2026)",
+                "chuong": "I",
+                "chuong_ten": "QUY ĐỊNH CHUNG",
+                "trang": 4,
+                "noi_dung": [
+                    "Đất đai thuộc sở hữu toàn dân do Nhà nước đại diện chủ sở hữu và thống nhất quản lý. Nhà nước trao quyền sử dụng đất cho người sử dụng đất theo quy định của Luật Đất đai 47/2026/QH16 (tinh gọn 13 Chương, 112 Điều).",
+                ],
+            },
+            {
+                "so": "108",
+                "ten": "Hiệu lực thi hành và sửa đổi quy định liên quan",
+                "chuong": "XIII",
+                "chuong_ten": "ĐIỀU KHOẢN THI HÀNH",
+                "trang": 52,
+                "noi_dung": [
+                    "1. Luật Đất đai số 47/2026/QH16 có hiệu lực thi hành từ ngày 01/07/2027, thay thế Luật Đất đai số 31/2024/QH15 (44/VBHN-VPQH).",
+                    "2. Riêng Điều 108 (sửa đổi quy định liên quan công chứng, giao dịch) có hiệu lực sớm từ ngày 01/01/2027; quy định về Bảng giá đất và hệ số điều chỉnh giá đất chu kỳ mới áp dụng từ ngày 01/01/2028.",
+                ],
+            },
+            {
+                "so": "109",
+                "ten": "Quy định chuyển tiếp về thu hồi đất, bồi thường, cấp Giấy chứng nhận và giá đất",
+                "chuong": "XIII",
+                "chuong_ten": "ĐIỀU KHOẢN THI HÀNH",
+                "trang": 53,
+                "noi_dung": [
+                    "1. Hồ sơ thu hồi đất, bồi thường, hỗ trợ, tái định cư, giao đất, cho thuê đất, đăng ký cấp Giấy chứng nhận đã được tiếp nhận hợp lệ trước ngày 01/07/2027 tiếp tục giải quyết theo Luật Đất đai 31/2024/QH15 (44/VBHN-VPQH) trừ trường hợp áp dụng Luật 47/2026/QH16 có lợi hơn cho người sử dụng đất.",
+                    "2. Bảng giá đất năm 2026–2027 tiếp tục được áp dụng đến hết ngày 31/12/2027 trước khi chuyển sang Bảng giá đất chu kỳ mới từ ngày 01/01/2028.",
                 ],
             },
         ],

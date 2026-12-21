@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=9">
+  <link rel="stylesheet" href="assets/styles.css?v=12">
 </head>
 <body>
   <!-- Header in A4 -->
@@ -74,6 +74,7 @@
         <button type="button" class="nav-tab active" data-view="overview">🏠 Tổng quan</button>
         <button type="button" class="nav-tab" data-view="library">📚 Kho Văn bản <span class="nav-pill-cnt" id="cntDocs">0</span></button>
         <button type="button" class="nav-tab" data-view="lineage">🌳 Phả hệ &amp; Hợp nhất</button>
+        <button type="button" class="nav-tab" data-view="compare">🔍 So sánh Văn bản</button>
         <button type="button" class="nav-tab" data-view="advisor">🧭 Trợ lý &amp; Công cụ tính</button>
         <button type="button" class="nav-tab" data-view="book">📖 Đọc Sách 2 Trang</button>
         <button type="button" class="nav-tab" data-view="articles">⚖️ Toàn văn Điều luật <span class="nav-pill-cnt" id="cntArts">0</span></button>
@@ -228,6 +229,78 @@
           <tbody id="replacementTableBody"></tbody>
         </table>
       </div>
+    </section>
+
+    <!-- ==================== 3B. SO SÁNH & ĐỐI CHIẾU VĂN BẢN (CHUẨN TVPL) ==================== -->
+    <section class="view-panel" id="view-compare">
+      <div class="section-head" style="margin-top:0;">
+        <div>
+          <h2 class="section-title">🔍 So sánh &amp; Đối chiếu Văn bản (Cũ ↔ Mới &amp; Văn bản liên quan)</h2>
+          <p class="section-sub">Thuật toán đối chiếu từng từ (LCS) &amp; căn hàng điều khoản tự động. Nội dung thay đổi, sửa đổi, bổ sung được <mark class="legal-hl" style="cursor:default;">bôi màu vàng</mark> — rê chuột để xem văn bản thay thế, bấm trực tiếp để nhảy tới văn bản đó.</p>
+        </div>
+      </div>
+
+      <div class="panel-box" style="margin-bottom:16px;">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;margin-bottom:8px;">Cặp đối chiếu trọng điểm (1 bấm)</div>
+        <div class="filter-row" id="comparePresets" style="margin-bottom:14px;"></div>
+
+        <div class="cmp-controls">
+          <div>
+            <label class="field-lbl" for="cmpDocOld">1. Văn bản gốc / Cũ (đối chiếu)</label>
+            <select class="field-ctrl" id="cmpDocOld"></select>
+          </div>
+          <div style="display:flex;align-items:flex-end;justify-content:center;">
+            <button type="button" class="btn btn-outline btn-sm" id="cmpSwapBtn" title="Đảo chiều 2 văn bản" style="height:40px;">⇄ Đảo</button>
+          </div>
+          <div>
+            <label class="field-lbl" for="cmpDocNew">2. Văn bản mới / Thay thế / Liên quan</label>
+            <select class="field-ctrl" id="cmpDocNew"></select>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);">
+          <div class="filter-row" id="cmpModeChips">
+            <button type="button" class="chip active" data-cmode="split">📑 Song song 2 cột</button>
+            <button type="button" class="chip" data-cmode="unified">📄 Gộp 1 cột (Inline)</button>
+            <button type="button" class="chip" data-cmode="changes">⚡ Chỉ hiện phần thay đổi</button>
+          </div>
+          <div class="cmp-legend">
+            <span><mark class="legal-hl hl-change" style="cursor:default;">Sửa đổi / Bổ sung</mark></span>
+            <span><del class="legal-del" style="cursor:default;">Bãi bỏ / Cũ</del></span>
+            <span><mark class="legal-hl hl-cite" style="cursor:default;">Dẫn chiếu VB liên quan</mark></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="compareSummaryBar"></div>
+      <div id="compareDiffContainer"></div>
+
+      <div class="section-head">
+        <div>
+          <h3 class="section-title" style="font-size:1.15rem;">🔗 Đối chiếu tự động với các văn bản liên quan còn hiệu lực</h3>
+          <p class="section-sub">Hệ thống tự động xếp hạng bằng đồ thị quan hệ pháp lý + độ tương đồng TF-IDF trên toàn kho văn bản</p>
+        </div>
+      </div>
+      <div class="doc-grid" id="compareRelatedBox"></div>
+
+      <details class="panel-box" style="margin-top:18px;">
+        <summary style="cursor:pointer;font-weight:700;font-size:0.95rem;color:var(--accent-water);">✍️ So sánh tự do 2 đoạn điều khoản bất kỳ (dán từ Word / PDF)</summary>
+        <div class="cmp-controls" style="margin-top:12px;grid-template-columns:1fr 1fr;">
+          <div>
+            <label class="field-lbl" for="cmpCustomOld">Đoạn văn bản cũ</label>
+            <textarea id="cmpCustomOld" class="field-ctrl" rows="5" placeholder="Dán nội dung điều khoản cũ vào đây..."></textarea>
+          </div>
+          <div>
+            <label class="field-lbl" for="cmpCustomNew">Đoạn văn bản mới</label>
+            <textarea id="cmpCustomNew" class="field-ctrl" rows="5" placeholder="Dán nội dung điều khoản mới vào đây..."></textarea>
+          </div>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="cmpCustomRunBtn">🔍 So sánh &amp; Bôi vàng điểm khác biệt</button>
+          <button type="button" class="btn btn-outline btn-sm" id="cmpCustomClearBtn">↺ Xóa trắng</button>
+        </div>
+        <div id="cmpCustomOutput" style="margin-top:12px;"></div>
+      </details>
     </section>
 
     <!-- ==================== 4. TRỢ LÝ HỒ SƠ & CÔNG CỤ TÍNH ==================== -->
@@ -571,13 +644,17 @@
     </div>
   </div>
 
+  <!-- Popover TVPL-style khi chọn/rê chuột vào nội dung bôi vàng -->
+  <div class="legal-popover" id="legalPopover" role="tooltip" aria-hidden="true"></div>
+
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
   <!-- Nạp dữ liệu chuẩn hóa (chạy mượt cả file://, local server và Vercel) -->
-  <script src="data/handbook_bundle.js?v=11"></script>
-  <script src="data/articles_bundle.js?v=7"></script>
+  <script src="data/handbook_bundle.js?v=12"></script>
+  <script src="data/articles_bundle.js?v=12"></script>
   <script src="data/forms_bundle.js?v=7"></script>
-  <script src="assets/app.js?v=10"></script>
+  <script src="assets/legal_diff.js?v=1"></script>
+  <script src="assets/app.js?v=12"></script>
 </body>
 </html>
 

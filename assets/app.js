@@ -23,6 +23,18 @@
   const FORMS = window.HANDBOOK_FORMS || [];
 
   const DOC_MAP = new Map((MASTER.docs || []).map((d) => [d.key, d]));
+  const LEGAL_DIFF = window.LEGAL_DIFF || null;
+  const DOC_LOOKUP = LEGAL_DIFF ? LEGAL_DIFF.buildDocLookup(MASTER.docs || []) : null;
+
+  const COMPARE_PRESETS = [
+    { label: "NĐ 96/2018 ↔ NĐ 115/2026 (Giá thủy lợi)", oldKey: "nd-96-2018-nd-cp", newKey: "nd-115-2026-nd-cp" },
+    { label: "NĐ 114/2018 ↔ VBHN 118/2026 (An toàn đập)", oldKey: "nd-114-2018-nd-cp", newKey: "118-2026-vbhn-nd-bnnmt" },
+    { label: "NĐ 114/2018 ↔ NĐ 402/2026 (Sửa đổi an toàn đập)", oldKey: "nd-114-2018-nd-cp", newKey: "402-2026-nd-cp" },
+    { label: "NĐ 67/2018 ↔ NĐ 40/2026 (Chi tiết Luật Thủy lợi)", oldKey: "nd-67-2018-nd-cp", newKey: "40-2026-nd-cp" },
+    { label: "VBHN 44/2026 ↔ Luật Đất đai 47/2026", oldKey: "vbhn-44-2026-vpqh", newKey: "luat-47-2026-qh16" },
+    { label: "NĐ 03/2022 ↔ NĐ 183/2026 (Xử phạt Thủy lợi)", oldKey: "nd-03-2022-nd-cp", newKey: "vb-218249" },
+    { label: "NĐ 123/2024 ↔ VBHN 73/2026 (Xử phạt Đất đai)", oldKey: "nd-123-2024", newKey: "vbhn-73-2026-bnnmt" },
+  ];
 
   const STORAGE_KEYS = {
     theme: "stpl_ddtl_theme_v2",
@@ -50,6 +62,9 @@
     search: "",
     matrixPillar: "all",
     tlPillar: "all",
+    cmpOld: "nd-96-2018-nd-cp",
+    cmpNew: "nd-115-2026-nd-cp",
+    cmpMode: "split",
     artDoc: Object.keys(ARTICLES.by_doc || {})[0] || "",
     artSearch: "",
     formSearch: "",
@@ -325,6 +340,7 @@
 
   function setView(viewName) {
     STATE.view = viewName;
+    hideLegalPopover();
     document.querySelectorAll(".view-panel").forEach((p) => {
       p.classList.toggle("active", p.id === `view-${viewName}`);
     });
@@ -333,6 +349,7 @@
     });
     if (viewName === "library") renderLibrary();
     if (viewName === "lineage") renderLineage();
+    if (viewName === "compare") renderCompareView();
     if (viewName === "advisor") renderAdvisorView();
     if (viewName === "book") renderBookSpread();
     if (viewName === "articles") renderArticlesView();
@@ -711,15 +728,20 @@
               const oldUntil = fmtDate(r.old_until || r.het_cu || "");
               const canCu = r.can_cu || "";
               const note = r.ghi_chu || r.note || "";
+              const oldKey = r.old_key || resolveDocKeyFromText(oldText) || "";
+              const canCompare = Boolean(newKey && DOC_MAP.has(newKey));
               return `<tr>
                 <td>${pillarBadge(r.pillar)}<div style="font-size:0.8rem;margin-top:4px;font-weight:700;">${esc(impactType)}</div></td>
-                <td>${newKey && DOC_MAP.has(newKey) ? `<button type="button" class="btn btn-outline btn-sm" data-doc-key="${esc(newKey)}">${esc(newTitle)}</button>` : `<strong>${esc(newTitle)}</strong>`}</td>
+                <td>
+                  ${newKey && DOC_MAP.has(newKey) ? `<button type="button" class="btn btn-outline btn-sm" data-doc-key="${esc(newKey)}">${esc(newTitle)}</button>` : `<strong>${esc(newTitle)}</strong>`}
+                  ${canCompare ? `<div style="margin-top:5px;"><button type="button" class="btn btn-outline btn-sm" style="font-size:0.75rem;padding:2px 8px;" data-cmp-old="${esc(oldKey)}" data-cmp-new="${esc(newKey)}">⚖️ So sánh</button></div>` : ""}
+                </td>
                 <td><span class="badge badge-upcoming">${esc(eff)}</span></td>
-                <td>${esc(oldText)}</td>
+                <td>${oldKey && DOC_MAP.has(oldKey) ? `<button type="button" class="btn btn-outline btn-sm" data-doc-key="${esc(oldKey)}">${esc(oldText)}</button>` : annotateHtml(oldText, DOC_MAP.get(newKey))}</td>
                 <td>${esc(oldUntil)}</td>
                 <td style="font-size:0.84rem;">
                   ${canCu ? `<strong>${esc(canCu)}</strong>` : ""}
-                  ${note ? `<div style="color:var(--ink-2);margin-top:${canCu ? "3px" : "0"};">${esc(note)}</div>` : ""}
+                  ${note ? `<div style="color:var(--ink-2);margin-top:${canCu ? "3px" : "0"};">${annotateHtml(note, DOC_MAP.get(newKey))}</div>` : ""}
                 </td>
               </tr>`;
             })
@@ -727,7 +749,693 @@
         : `<tr><td colspan="6" style="text-align:center;">Chưa có dữ liệu đối chiếu cho bộ lọc này.</td></tr>`;
 
       bindDocCards(tbody);
+      tbody.querySelectorAll("[data-cmp-new]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const ok = btn.dataset.cmpOld;
+          const nk = btn.dataset.cmpNew;
+          if (ok && DOC_MAP.has(ok)) openCompare(ok, nk);
+          else openCompare(nk);
+        });
+      });
     }
+  }
+
+  /* ==================== 3B. SO SÁNH & ĐỐI CHIẾU VĂN BẢN (CHUẨN TVPL) ==================== */
+  function resolveDocKeyFromText(text) {
+    if (!text || !DOC_LOOKUP) return "";
+    const s = String(text);
+    const mFull = s.match(/(\d+(?:\.\d+)?\/\d{4}\/[A-Za-zÀ-ỹĐđ0-9\-]+|\d+\/VBHN-[A-Za-zÀ-ỹĐđ\-]+)/i);
+    if (mFull) {
+      const k = mFull[1].toLowerCase();
+      const d = DOC_LOOKUP.exact.get(k) || DOC_LOOKUP.shortNum.get(k.split("/").slice(0, 2).join("/"));
+      if (d) return d.key;
+    }
+    const mShort = s.match(/(\d+(?:\.\d+)?\/\d{4})/);
+    if (mShort) {
+      const d = DOC_LOOKUP.shortNum.get(mShort[1].toLowerCase());
+      if (d) return d.key;
+    }
+    return "";
+  }
+
+  function annotateHtml(text, sourceDoc) {
+    const raw = String(text ?? "");
+    if (!raw) return "";
+    if (!LEGAL_DIFF) return esc(raw);
+    return LEGAL_DIFF.annotateLegalText(raw, sourceDoc || null, MASTER.docs || [], DOC_LOOKUP);
+  }
+
+  function findSupersedingDoc(doc) {
+    if (!doc) return null;
+    if (Array.isArray(doc.bi_thay_the_boi) && doc.bi_thay_the_boi.length) {
+      for (const r of doc.bi_thay_the_boi) {
+        if (r?.key && DOC_MAP.has(r.key)) {
+          return { doc: DOC_MAP.get(r.key), type: "Bị thay thế bởi", note: r.tu_ngay ? `Thay thế từ ${fmtDate(r.tu_ngay)}` : "Thay thế toàn bộ" };
+        }
+      }
+    }
+    if (Array.isArray(doc.duoc_hop_nhat_tai) && doc.duoc_hop_nhat_tai.length) {
+      for (const r of doc.duoc_hop_nhat_tai) {
+        if (r?.key && DOC_MAP.has(r.key)) {
+          return { doc: DOC_MAP.get(r.key), type: "Được hợp nhất tại", note: "Bản hợp nhất cập nhật mới nhất" };
+        }
+      }
+    }
+    if (Array.isArray(doc.bi_sua_doi_boi) && doc.bi_sua_doi_boi.length) {
+      for (let i = doc.bi_sua_doi_boi.length - 1; i >= 0; i--) {
+        const r = doc.bi_sua_doi_boi[i];
+        if (r?.key && DOC_MAP.has(r.key)) {
+          return { doc: DOC_MAP.get(r.key), type: "Bị sửa đổi, bổ sung bởi", note: "Sửa đổi, bổ sung trực tiếp" };
+        }
+      }
+    }
+    for (const other of MASTER.docs || []) {
+      if (other.key === doc.key) continue;
+      for (const r of other.quan_he || []) {
+        if (r.doi_tuong === doc.key && (r.loai === "thay_the" || r.loai === "hop_nhat_tu" || r.loai === "sua_doi")) {
+          const lbl = { thay_the: "Bị thay thế bởi", hop_nhat_tu: "Được hợp nhất tại", sua_doi: "Bị sửa đổi, bổ sung bởi" };
+          return { doc: other, type: lbl[r.loai] || "Văn bản tác động", note: r.can_cu || "" };
+        }
+      }
+    }
+    return null;
+  }
+
+  function findBaseOldDoc(doc) {
+    if (!doc) return null;
+    for (const r of doc.quan_he || []) {
+      if (r.doi_tuong && DOC_MAP.has(r.doi_tuong)) {
+        const lbl = { thay_the: "Thay thế văn bản", hop_nhat_tu: "Hợp nhất từ", sua_doi: "Sửa đổi, bổ sung", bai_bo_mot_phan: "Bãi bỏ một phần" };
+        return { doc: DOC_MAP.get(r.doi_tuong), type: lbl[r.loai] || "Liên quan tới", note: r.can_cu || "" };
+      }
+    }
+    return null;
+  }
+
+  function openCompare(oldKey, newKey) {
+    let kOld = oldKey && DOC_MAP.has(oldKey) ? oldKey : STATE.cmpOld;
+    let kNew = newKey && DOC_MAP.has(newKey) ? newKey : "";
+
+    if (!kNew) {
+      const d = DOC_MAP.get(kOld);
+      const sup = findSupersedingDoc(d);
+      const base = findBaseOldDoc(d);
+      if (sup && sup.doc) {
+        kNew = sup.doc.key;
+      } else if (base && base.doc) {
+        kNew = kOld;
+        kOld = base.doc.key;
+      } else if (LEGAL_DIFF && d) {
+        const rels = LEGAL_DIFF.findRelatedDocs(d, MASTER.docs || [], computeStatus, 3);
+        if (rels.length) kNew = rels[0].doc.key;
+      }
+    }
+    if (!kNew || kNew === kOld) {
+      kNew = (MASTER.docs || []).find((x) => x.key !== kOld)?.key || kOld;
+    }
+
+    STATE.cmpOld = kOld;
+    STATE.cmpNew = kNew;
+    closeDrawer();
+    hideLegalPopover();
+    setView("compare");
+  }
+
+  function renderCompareView() {
+    const presetBox = document.getElementById("comparePresets");
+    const selOld = document.getElementById("cmpDocOld");
+    const selNew = document.getElementById("cmpDocNew");
+    const sumBar = document.getElementById("compareSummaryBar");
+    const diffBox = document.getElementById("compareDiffContainer");
+    const relBox = document.getElementById("compareRelatedBox");
+    if (!selOld || !selNew || !diffBox) return;
+
+    // 1. Presets
+    if (presetBox) {
+      presetBox.innerHTML = COMPARE_PRESETS.filter((p) => DOC_MAP.has(p.oldKey) && DOC_MAP.has(p.newKey))
+        .map((p) => {
+          const active = STATE.cmpOld === p.oldKey && STATE.cmpNew === p.newKey;
+          return `<button type="button" class="chip ${active ? "active" : ""}" data-preset-old="${esc(p.oldKey)}" data-preset-new="${esc(p.newKey)}">${esc(p.label)}</button>`;
+        })
+        .join("");
+      presetBox.querySelectorAll("[data-preset-old]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          STATE.cmpOld = btn.dataset.presetOld;
+          STATE.cmpNew = btn.dataset.presetNew;
+          renderCompareView();
+        });
+      });
+    }
+
+    // 2. Populate dropdowns once (grouped cleanly: docs with full articles first)
+    if (!selOld.options.length || selOld.options.length !== (MASTER.docs || []).length) {
+      const sortedDocs = [...(MASTER.docs || [])].sort((a, b) => {
+        const aArt = getDocArticleCount(a.key) > 0 ? 1 : 0;
+        const bArt = getDocArticleCount(b.key) > 0 ? 1 : 0;
+        if (aArt !== bArt) return bArt - aArt;
+        return (b.ngay_ban_hanh || "").localeCompare(a.ngay_ban_hanh || "");
+      });
+      const optsHtml = sortedDocs
+        .map((d) => {
+          const cnt = getDocArticleCount(d.key);
+          const tag = cnt > 0 ? ` [${cnt} điều]` : "";
+          const icon = d.pillar === "thuy-loi" ? "💧" : "🗺️";
+          const title = String(d.ten_ngan || d.trich_yeu || "").slice(0, 72);
+          return `<option value="${esc(d.key)}">${icon} ${esc(docCode(d))}${tag} — ${esc(title)}</option>`;
+        })
+        .join("");
+      selOld.innerHTML = optsHtml;
+      selNew.innerHTML = optsHtml;
+    }
+    if (!DOC_MAP.has(STATE.cmpOld)) STATE.cmpOld = (MASTER.docs || [])[0]?.key || "";
+    if (!DOC_MAP.has(STATE.cmpNew)) STATE.cmpNew = (MASTER.docs || [])[1]?.key || STATE.cmpOld;
+    selOld.value = STATE.cmpOld;
+    selNew.value = STATE.cmpNew;
+
+    document.querySelectorAll("#cmpModeChips .chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.cmode === STATE.cmpMode);
+    });
+
+    const oldDoc = DOC_MAP.get(STATE.cmpOld);
+    const newDoc = DOC_MAP.get(STATE.cmpNew);
+    if (!oldDoc || !newDoc || !LEGAL_DIFF) {
+      diffBox.innerHTML = `<div class="panel-box">Chưa tải được dữ liệu so sánh văn bản.</div>`;
+      return;
+    }
+
+    const oldSt = computeStatus(oldDoc);
+    const newSt = computeStatus(newDoc);
+    const oldArts = (ARTICLES.by_doc || {})[oldDoc.key] || [];
+    const newArts = (ARTICLES.by_doc || {})[newDoc.key] || [];
+    const aligned = oldArts.length || newArts.length ? LEGAL_DIFF.alignArticles(oldArts, newArts) : [];
+
+    // Also compute diff on core metadata/summary so EVERY doc pair has real yellow highlights
+    const oldSummaryText = [oldDoc.trich_yeu, oldDoc.tom_tat, oldDoc.chuyen_tiep ? `Quy định chuyển tiếp: ${oldDoc.chuyen_tiep}` : ""].filter(Boolean).join("\n");
+    const newSummaryText = [newDoc.trich_yeu, newDoc.tom_tat, newDoc.chuyen_tiep ? `Quy định chuyển tiếp: ${newDoc.chuyen_tiep}` : ""].filter(Boolean).join("\n");
+    const summaryDiff = LEGAL_DIFF.diffTokens(oldSummaryText, newSummaryText);
+
+    // Aggregate statistics
+    let totalReplaced = summaryDiff.stats.replaced;
+    let totalAdded = summaryDiff.stats.added;
+    let totalRemoved = summaryDiff.stats.removed;
+    let avgChangePct = summaryDiff.stats.changePct;
+    let modClauses = 0, addClauses = 0, remClauses = 0, eqClauses = 0;
+
+    if (aligned.length) {
+      totalReplaced = 0; totalAdded = 0; totalRemoved = 0;
+      let pctSum = 0;
+      for (const p of aligned) {
+        if (p.status === "modified") modClauses++;
+        else if (p.status === "added") addClauses++;
+        else if (p.status === "removed") remClauses++;
+        else eqClauses++;
+        totalReplaced += p.diff.stats.replaced;
+        totalAdded += p.diff.stats.added;
+        totalRemoved += p.diff.stats.removed;
+        pctSum += p.status === "added" || p.status === "removed" ? 100 : p.diff.stats.changePct;
+      }
+      avgChangePct = Math.round(pctSum / aligned.length);
+    }
+
+    // Determine relationship between oldDoc and newDoc
+    let relDesc = "So sánh chuyên đề / đối chiếu chéo";
+    const directRel = (newDoc.quan_he || []).find((r) => r.doi_tuong === oldDoc.key);
+    if (directRel) {
+      const m = { thay_the: "Thay thế trực tiếp", sua_doi: "Sửa đổi, bổ sung", hop_nhat_tu: "Hợp nhất từ văn bản gốc", bai_bo_mot_phan: "Bãi bỏ một phần" };
+      relDesc = `${m[directRel.loai] || "Tác động trực tiếp"}${directRel.can_cu ? ` (${directRel.can_cu})` : ""}`;
+    } else if ((oldDoc.bi_thay_the_boi || []).some((x) => x?.key === newDoc.key)) {
+      relDesc = "Văn bản mới thay thế toàn bộ văn bản cũ";
+    } else if ((oldDoc.duoc_hop_nhat_tai || []).some((x) => x?.key === newDoc.key)) {
+      relDesc = "Văn bản hợp nhất cập nhật đầy đủ các sửa đổi";
+    } else if ((oldDoc.bi_sua_doi_boi || []).some((x) => x?.key === newDoc.key)) {
+      relDesc = "Văn bản mới sửa đổi, bổ sung văn bản cũ";
+    }
+
+    // 3. Summary KPI Bar
+    if (sumBar) {
+      sumBar.innerHTML = `<div class="kpi-grid" style="margin-bottom:16px;">
+        <div class="kpi-card">
+          <div class="kpi-val" style="color:#b45309;">${avgChangePct}%</div>
+          <div class="kpi-label">Mức độ biến đổi nội dung</div>
+          <div class="kpi-sub">${aligned.length ? `${aligned.length} điều khoản đã căn hàng tự động` : "So sánh trích yếu, phạm vi & chuyển tiếp"}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">${totalReplaced} / +${totalAdded} / -${totalRemoved}</div>
+          <div class="kpi-label">Cụm Sửa / Bổ sung / Lược bỏ</div>
+          <div class="kpi-sub">${aligned.length ? `${modClauses} điều sửa · ${addClauses} điều mới · ${remClauses} điều bãi bỏ` : "Bấm vào vùng bôi vàng để nhảy văn bản"}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" style="font-size:1.05rem;line-height:1.35;">${esc(docCode(oldDoc))} → ${esc(docCode(newDoc))}</div>
+          <div class="kpi-label">Quan hệ pháp lý</div>
+          <div class="kpi-sub">${esc(relDesc)}</div>
+        </div>
+        <div class="kpi-card">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div><span style="font-size:0.75rem;color:var(--ink-muted);">Cũ:</span> <span class="badge ${oldSt.cls}">${esc(oldSt.label)}</span></div>
+            <div><span style="font-size:0.75rem;color:var(--ink-muted);">Mới:</span> <span class="badge ${newSt.cls}">${esc(newSt.label)}</span></div>
+          </div>
+          <div class="kpi-sub" style="margin-top:6px;">Hiệu lực mới: <strong>${fmtDate(newDoc.ngay_hieu_luc)}</strong></div>
+        </div>
+      </div>`;
+    }
+
+    // 4. Metadata Diff Table + Clause-by-Clause LCS Diff + Summary Diff
+    const metaFields = [
+      { label: "Số hiệu", oldVal: docCode(oldDoc), newVal: docCode(newDoc) },
+      { label: "Cơ quan ban hành", oldVal: oldDoc.co_quan || "—", newVal: newDoc.co_quan || "—" },
+      { label: "Ngày ban hành", oldVal: fmtDate(oldDoc.ngay_ban_hanh), newVal: fmtDate(newDoc.ngay_ban_hanh) },
+      { label: "Ngày hiệu lực", oldVal: fmtDate(oldDoc.ngay_hieu_luc), newVal: fmtDate(newDoc.ngay_hieu_luc) },
+      { label: "Hết hiệu lực", oldVal: fmtDate(oldDoc.het_hieu_luc), newVal: fmtDate(newDoc.het_hieu_luc) },
+      { label: "Trạng thái (tại " + fmtDate(STATE.refDate) + ")", oldVal: oldSt.label, newVal: newSt.label },
+    ];
+
+    const metaRowsHtml = metaFields
+      .map((f) => {
+        const changed = f.oldVal !== f.newVal;
+        if (STATE.cmpMode === "changes" && !changed) return "";
+        const newCell = changed
+          ? `<mark class="legal-hl hl-change" tabindex="0" data-target-key="${esc(newDoc.key)}" data-source-key="${esc(oldDoc.key)}" data-change-type="Thay đổi thuộc tính văn bản" data-old-snippet="${esc(f.oldVal)}" data-new-snippet="${esc(f.newVal)}" data-note="${esc(f.label + " thay đổi tại " + docCode(newDoc))}">${esc(f.newVal)}</mark>`
+          : esc(f.newVal);
+        return `<tr>
+          <td style="font-weight:700;width:22%;">${esc(f.label)}</td>
+          <td style="width:39%;">${changed ? `<del class="legal-del" tabindex="0" data-target-key="${esc(newDoc.key)}" data-source-key="${esc(oldDoc.key)}" data-change-type="Thông tin cũ đã thay đổi" data-old-snippet="${esc(f.oldVal)}" data-new-snippet="${esc(f.newVal)}" data-note="${esc("Đã thay đổi tại " + docCode(newDoc))}">${esc(f.oldVal)}</del>` : esc(f.oldVal)}</td>
+          <td style="width:39%;">${newCell}</td>
+        </tr>`;
+      })
+      .join("");
+
+    let html = `<div class="cmp-clause-card">
+      <div class="cmp-clause-head">
+        <div>
+          <strong>📊 Bảng đối chiếu Thuộc tính &amp; Hiệu lực</strong>
+          <span style="font-size:0.8rem;color:var(--ink-muted);margin-left:8px;">(Rê chuột lên vùng bôi vàng để xem văn bản thay thế · Bấm để nhảy thẳng đến văn bản)</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" data-doc-key="${esc(oldDoc.key)}">📄 Mở ${esc(docCode(oldDoc))}</button>
+          <button type="button" class="btn btn-primary btn-sm" data-doc-key="${esc(newDoc.key)}">📄 Mở ${esc(docCode(newDoc))}</button>
+        </div>
+      </div>
+      <div class="table-wrap" style="border:none;border-radius:0;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>Văn bản cũ (${esc(docCode(oldDoc))})</th>
+              <th>Văn bản mới (${esc(docCode(newDoc))})</th>
+            </tr>
+          </thead>
+          <tbody>${metaRowsHtml || `<tr><td colspan="3" style="text-align:center;color:var(--ink-muted);">Không có thay đổi thuộc tính.</td></tr>`}</tbody>
+        </table>
+      </div>
+    </div>`;
+
+    // Render Clause-by-Clause Diff if articles exist
+    if (aligned.length) {
+      const visiblePairs = STATE.cmpMode === "changes" ? aligned.filter((p) => p.status !== "unchanged") : aligned;
+      html += `<div style="margin:16px 0 10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;font-family:var(--ff-serif);font-size:1.12rem;">⚖️ Đối chiếu chi tiết từng Điều khoản (Thuật toán LCS + Khớp đổi số Điều)</h3>
+        <span class="badge badge-verify">Hiển thị ${visiblePairs.length} / ${aligned.length} điều khoản</span>
+      </div>`;
+
+      if (!visiblePairs.length) {
+        html += `<div class="panel-box">Không có sự khác biệt ở các điều khoản cốt lõi giữa 2 văn bản này.</div>`;
+      } else {
+        html += visiblePairs
+          .map((p) => {
+            const stBadge =
+              p.status === "modified"
+                ? `<span class="badge badge-upcoming">✏️ Sửa đổi (${p.diff.stats.changePct}%)</span>`
+                : p.status === "added"
+                ? `<span class="badge badge-active">✨ Điều khoản bổ sung mới</span>`
+                : p.status === "removed"
+                ? `<span class="badge badge-expired">🗑️ Bãi bỏ / Không còn trong VB mới</span>`
+                : `<span class="badge badge-verify">✓ Giữ nguyên</span>`;
+
+            const renumberedNote =
+              p.oldArt && p.newArt && String(p.oldArt.so) !== String(p.newArt.so)
+                ? `<span class="badge badge-vbhn">🔀 Đổi số điều: Điều ${esc(p.oldArt.so)} → Điều ${esc(p.newArt.so)}</span>`
+                : "";
+
+            const headTitle =
+              p.oldArt && p.newArt
+                ? `Điều ${esc(p.oldArt.so)} (cũ) ↔ Điều ${esc(p.newArt.so)} (mới): ${esc(p.newArt.ten || p.oldArt.ten)}`
+                : p.newArt
+                ? `Điều ${esc(p.newArt.so)} (Bổ sung mới): ${esc(p.newArt.ten)}`
+                : `Điều ${esc(p.oldArt.so)} (Bị bãi bỏ): ${esc(p.oldArt.ten)}`;
+
+            const diffOpts = {
+              oldDoc,
+              newDoc,
+              allDocs: MASTER.docs || [],
+              lookup: DOC_LOOKUP,
+              changeNote:
+                p.oldArt && p.newArt
+                  ? `${docCode(newDoc)} (Điều ${p.newArt.so}) sửa đổi, thay thế Điều ${p.oldArt.so} của ${docCode(oldDoc)}`
+                  : p.newArt
+                  ? `Quy định mới bổ sung tại Điều ${p.newArt.so} của ${docCode(newDoc)}`
+                  : `Điều ${p.oldArt.so} của ${docCode(oldDoc)} không còn hiệu lực theo ${docCode(newDoc)}`,
+            };
+
+            let bodyHtml = "";
+            if (STATE.cmpMode === "unified") {
+              const uniHtml = LEGAL_DIFF.renderDiffOpsHtml(p.diff.ops, { ...diffOpts, side: "unified" }).replace(/\n/g, "<br>");
+              bodyHtml = `<div class="cmp-unified">${uniHtml}</div>`;
+            } else {
+              const oldHtml = p.oldArt
+                ? LEGAL_DIFF.renderDiffOpsHtml(p.diff.ops, { ...diffOpts, side: "old" }).replace(/\n/g, "<br>")
+                : `<em style="color:var(--ink-muted);">— Không có quy định tương ứng trong ${esc(docCode(oldDoc))} —</em>`;
+              const newHtml = p.newArt
+                ? LEGAL_DIFF.renderDiffOpsHtml(p.diff.ops, { ...diffOpts, side: "new" }).replace(/\n/g, "<br>")
+                : `<em style="color:var(--ink-muted);">— Đã bị bãi bỏ / không tiếp tục quy định tại ${esc(docCode(newDoc))} —</em>`;
+
+              bodyHtml = `<div class="cmp-split">
+                <div class="cmp-col cmp-col-old">
+                  <div class="cmp-col-label">
+                    <span>📜 ${esc(docCode(oldDoc))}${p.oldArt ? ` · Điều ${esc(p.oldArt.so)}` : ""}</span>
+                    ${p.oldArt ? `<button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.72rem;" data-doc-key="${esc(oldDoc.key)}">Mở VB cũ</button>` : ""}
+                  </div>
+                  ${p.oldArt ? `<div style="font-weight:700;margin-bottom:5px;">${esc(p.oldArt.ten)}</div>` : ""}
+                  <div>${oldHtml}</div>
+                </div>
+                <div class="cmp-col cmp-col-new">
+                  <div class="cmp-col-label">
+                    <span>✨ ${esc(docCode(newDoc))}${p.newArt ? ` · Điều ${esc(p.newArt.so)}` : ""}</span>
+                    ${p.newArt ? `<button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.72rem;" data-doc-key="${esc(newDoc.key)}">Mở VB mới</button>` : ""}
+                  </div>
+                  ${p.newArt ? `<div style="font-weight:700;margin-bottom:5px;">${esc(p.newArt.ten)}</div>` : ""}
+                  <div>${newHtml}</div>
+                </div>
+              </div>`;
+            }
+
+            return `<div class="cmp-clause-card">
+              <div class="cmp-clause-head">
+                <div style="font-weight:700;font-family:var(--ff-serif);font-size:0.98rem;">${headTitle}</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">${stBadge} ${renumberedNote}</div>
+              </div>
+              ${bodyHtml}
+            </div>`;
+          })
+          .join("");
+      }
+    }
+
+    // Always render Summary / Scope / Transition LCS Diff (works for all 114 x 114 pairs)
+    const sumOpts = {
+      oldDoc,
+      newDoc,
+      allDocs: MASTER.docs || [],
+      lookup: DOC_LOOKUP,
+      changeNote: `Đối chiếu phạm vi điều chỉnh & quy định chuyển tiếp giữa ${docCode(oldDoc)} và ${docCode(newDoc)}`,
+    };
+    const sumBodyHtml =
+      STATE.cmpMode === "unified"
+        ? `<div class="cmp-unified">${LEGAL_DIFF.renderDiffOpsHtml(summaryDiff.ops, { ...sumOpts, side: "unified" }).replace(/\n/g, "<br>")}</div>`
+        : `<div class="cmp-split">
+            <div class="cmp-col cmp-col-old">
+              <div class="cmp-col-label"><span>📜 Trích yếu &amp; Phạm vi (${esc(docCode(oldDoc))})</span></div>
+              <div>${LEGAL_DIFF.renderDiffOpsHtml(summaryDiff.ops, { ...sumOpts, side: "old" }).replace(/\n/g, "<br>")}</div>
+            </div>
+            <div class="cmp-col cmp-col-new">
+              <div class="cmp-col-label"><span>✨ Trích yếu &amp; Phạm vi (${esc(docCode(newDoc))})</span></div>
+              <div>${LEGAL_DIFF.renderDiffOpsHtml(summaryDiff.ops, { ...sumOpts, side: "new" }).replace(/\n/g, "<br>")}</div>
+            </div>
+          </div>`;
+
+    html += `<div class="cmp-clause-card">
+      <div class="cmp-clause-head">
+        <div><strong>📌 Đối chiếu Trích yếu, Phạm vi điều chỉnh &amp; Quy định chuyển tiếp</strong></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span class="badge badge-upcoming">Thay đổi ${summaryDiff.stats.changePct}%</span>
+          ${!aligned.length ? `<a href="${esc(tvplUrl(newDoc))}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📚 Xem toàn văn trên TVPL ↗</a>` : ""}
+        </div>
+      </div>
+      ${sumBodyHtml}
+    </div>`;
+
+    diffBox.innerHTML = html;
+    bindDocCards(diffBox);
+
+    // 5. Related Currently-Active Documents Panel (Graph + TF-IDF)
+    if (relBox) {
+      const related = LEGAL_DIFF.findRelatedDocs(newDoc, MASTER.docs || [], computeStatus, 8);
+      relBox.innerHTML = related.length
+        ? related
+            .map((item) => {
+              const rd = item.doc;
+              const rst = item.status;
+              return `<article class="doc-card">
+                <div class="doc-card-head">
+                  <div class="doc-code">${esc(docCode(rd))}</div>
+                  <span class="badge ${item.isDirect ? "badge-upcoming" : "badge-verify"}">${esc(item.relationLabel)} · ${item.similarity}%</span>
+                </div>
+                <div class="doc-title">${esc(rd.ten_ngan || rd.trich_yeu)}</div>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  ${pillarBadge(rd.pillar)}
+                  <span class="badge ${rst.cls}">${esc(rst.label)}</span>
+                </div>
+                ${item.relationReason ? `<div style="font-size:0.8rem;color:var(--ink-2);"><em>${esc(item.relationReason)}</em></div>` : ""}
+                <div class="doc-meta">
+                  <span>Ban hành: ${fmtDate(rd.ngay_ban_hanh)}</span>
+                  <span>Hiệu lực: ${fmtDate(rd.ngay_hieu_luc)}</span>
+                </div>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:6px;">
+                  <button type="button" class="btn btn-primary btn-sm" data-rel-cmp="${esc(rd.key)}">⚖️ So sánh với ${esc(docCode(newDoc))}</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-doc-key="${esc(rd.key)}">Xem chi tiết</button>
+                </div>
+              </article>`;
+            })
+            .join("")
+        : `<div class="panel-box" style="grid-column:1/-1;">Chưa tìm thấy văn bản liên quan.</div>`;
+
+      bindDocCards(relBox);
+      relBox.querySelectorAll("[data-rel-cmp]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          STATE.cmpOld = btn.dataset.relCmp;
+          STATE.cmpNew = newDoc.key;
+          renderCompareView();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+  }
+
+  function runCustomTextCompare() {
+    const oldTxt = document.getElementById("cmpCustomOld")?.value || "";
+    const newTxt = document.getElementById("cmpCustomNew")?.value || "";
+    const out = document.getElementById("cmpCustomOutput");
+    if (!out || !LEGAL_DIFF) return;
+    if (!oldTxt.trim() && !newTxt.trim()) {
+      out.innerHTML = `<div style="color:var(--ink-muted);font-size:0.85rem;">Hãy dán 2 đoạn điều khoản cũ và mới để hệ thống phân tích khác biệt.</div>`;
+      return;
+    }
+    const diff = LEGAL_DIFF.diffTokens(oldTxt, newTxt);
+    const opts = { oldDoc: null, newDoc: null, allDocs: MASTER.docs || [], lookup: DOC_LOOKUP, changeNote: "So sánh trực tiếp 2 đoạn điều khoản" };
+    const oldHtml = LEGAL_DIFF.renderDiffOpsHtml(diff.ops, { ...opts, side: "old" }).replace(/\n/g, "<br>");
+    const newHtml = LEGAL_DIFF.renderDiffOpsHtml(diff.ops, { ...opts, side: "new" }).replace(/\n/g, "<br>");
+    out.innerHTML = `<div class="cmp-clause-card" style="margin-bottom:0;">
+      <div class="cmp-clause-head">
+        <strong>Kết quả đối chiếu tự do</strong>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="badge badge-upcoming">Thay đổi ${diff.stats.changePct}%</span>
+          <span class="badge badge-verify">Sửa: ${diff.stats.replaced} · Thêm: ${diff.stats.added} · Bỏ: ${diff.stats.removed}</span>
+        </div>
+      </div>
+      <div class="cmp-split">
+        <div class="cmp-col cmp-col-old"><div class="cmp-col-label"><span>Đoạn cũ</span></div><div>${oldHtml}</div></div>
+        <div class="cmp-col cmp-col-new"><div class="cmp-col-label"><span>Đoạn mới (bôi vàng điểm sửa/thêm)</span></div><div>${newHtml}</div></div>
+      </div>
+    </div>`;
+  }
+
+  /* -------------------- TVPL FLOATING HOVER POPOVER & CLICK-TO-JUMP -------------------- */
+  let _popHideTimer = null;
+  let _popActiveEl = null;
+  let _lastTouchEl = null;
+
+  function hideLegalPopover() {
+    clearTimeout(_popHideTimer);
+    const pop = document.getElementById("legalPopover");
+    if (pop) {
+      pop.classList.remove("open");
+      pop.setAttribute("aria-hidden", "true");
+    }
+    _popActiveEl = null;
+  }
+
+  function positionLegalPopover(anchorEl, popEl) {
+    const rect = anchorEl.getBoundingClientRect();
+    const popW = Math.min(390, window.innerWidth - 24);
+    popEl.style.width = `${popW}px`;
+    // Render temporarily offscreen to measure real height
+    popEl.style.left = "-9999px";
+    popEl.style.top = "-9999px";
+    popEl.classList.add("open");
+    const popH = popEl.offsetHeight || 220;
+
+    let left = rect.left + rect.width / 2 - popW / 2;
+    left = Math.max(12, Math.min(left, window.innerWidth - popW - 12));
+
+    let top = rect.bottom + 8;
+    if (top + popH > window.innerHeight - 12) {
+      top = Math.max(12, rect.top - popH - 8);
+    }
+
+    popEl.style.left = `${Math.round(left)}px`;
+    popEl.style.top = `${Math.round(top)}px`;
+  }
+
+  function showLegalPopover(el) {
+    const pop = document.getElementById("legalPopover");
+    if (!pop || !el) return;
+    const targetKey = el.dataset.targetKey || "";
+    const sourceKey = el.dataset.sourceKey || "";
+    const changeType = el.dataset.changeType || "Nội dung liên quan / thay đổi";
+    const oldSnip = el.dataset.oldSnippet || "";
+    const newSnip = el.dataset.newSnippet || "";
+    const note = el.dataset.note || "";
+    const targetDoc = targetKey ? DOC_MAP.get(targetKey) : null;
+
+    if (!targetDoc && !oldSnip && !newSnip && !note) return;
+
+    clearTimeout(_popHideTimer);
+    _popActiveEl = el;
+
+    const st = targetDoc ? computeStatus(targetDoc) : null;
+    const snippetHtml =
+      oldSnip || newSnip
+        ? `<div class="legal-pop-snippet">
+            ${oldSnip ? `<div style="color:#991b1b;text-decoration:line-through;margin-bottom:3px;">− ${esc(oldSnip)}</div>` : ""}
+            ${newSnip ? `<div style="color:#713f12;font-weight:700;">+ ${esc(newSnip)}</div>` : ""}
+          </div>`
+        : "";
+
+    pop.innerHTML = `
+      <div class="legal-pop-head">
+        <span class="badge badge-upcoming">${esc(changeType)}</span>
+        ${st ? `<span class="badge ${st.cls}">${esc(st.label)}</span>` : ""}
+      </div>
+      ${
+        targetDoc
+          ? `<div class="legal-pop-title" data-pop-jump="${esc(targetDoc.key)}">${esc(docCode(targetDoc))} — ${esc(targetDoc.ten_ngan || targetDoc.trich_yeu)}</div>
+             <div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:5px;">
+               Ban hành: ${fmtDate(targetDoc.ngay_ban_hanh)} · Hiệu lực: <strong>${fmtDate(targetDoc.ngay_hieu_luc)}</strong>${targetDoc.co_quan ? ` · ${esc(targetDoc.co_quan)}` : ""}
+             </div>`
+          : ""
+      }
+      ${snippetHtml}
+      ${note ? `<div style="font-size:0.8rem;color:var(--ink-2);">${esc(note)}</div>` : ""}
+      ${
+        targetDoc
+          ? `<div class="legal-pop-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-pop-jump="${esc(targetDoc.key)}">→ Nhảy tới văn bản này</button>
+              ${sourceKey && sourceKey !== targetDoc.key && DOC_MAP.has(sourceKey) ? `<button type="button" class="btn btn-outline btn-sm" data-pop-cmp-old="${esc(sourceKey)}" data-pop-cmp-new="${esc(targetDoc.key)}">⚖️ So sánh 2 văn bản</button>` : ""}
+            </div>`
+          : ""
+      }
+    `;
+
+    pop.setAttribute("aria-hidden", "false");
+    positionLegalPopover(el, pop);
+
+    pop.querySelectorAll("[data-pop-jump]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const k = btn.dataset.popJump;
+        hideLegalPopover();
+        if (k && DOC_MAP.has(k)) openDocDrawer(k);
+      });
+    });
+    pop.querySelectorAll("[data-pop-cmp-new]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const ok = btn.dataset.popCmpOld;
+        const nk = btn.dataset.popCmpNew;
+        hideLegalPopover();
+        openCompare(ok, nk);
+      });
+    });
+  }
+
+  function initLegalPopover() {
+    const pop = document.getElementById("legalPopover");
+    if (!pop) return;
+
+    const matchEl = (target) => target && target.closest ? target.closest("mark.legal-hl[data-target-key], del.legal-del[data-target-key]") : null;
+
+    document.addEventListener("mouseover", (e) => {
+      const el = matchEl(e.target);
+      if (el) {
+        if (_popActiveEl !== el) showLegalPopover(el);
+        else clearTimeout(_popHideTimer);
+      }
+    });
+
+    document.addEventListener("focusin", (e) => {
+      const el = matchEl(e.target);
+      if (el) showLegalPopover(el);
+    });
+
+    document.addEventListener("mouseout", (e) => {
+      const el = matchEl(e.target);
+      if (el) {
+        const to = e.relatedTarget;
+        if (to && (pop.contains(to) || el.contains(to))) return;
+        clearTimeout(_popHideTimer);
+        _popHideTimer = setTimeout(hideLegalPopover, 200);
+      }
+    });
+
+    pop.addEventListener("mouseenter", () => clearTimeout(_popHideTimer));
+    pop.addEventListener("mouseleave", () => {
+      clearTimeout(_popHideTimer);
+      _popHideTimer = setTimeout(hideLegalPopover, 180);
+    });
+
+    // Click trực tiếp vào vùng bôi vàng -> nhảy đến văn bản thay thế / liên quan
+    document.addEventListener("click", (e) => {
+      const el = matchEl(e.target);
+      if (el) {
+        e.preventDefault();
+        e.stopPropagation();
+        const targetKey = el.dataset.targetKey || "";
+        const isTouch = window.matchMedia && window.matchMedia("(hover: none)").matches;
+        if (isTouch && _lastTouchEl !== el) {
+          _lastTouchEl = el;
+          showLegalPopover(el);
+          return;
+        }
+        _lastTouchEl = null;
+        hideLegalPopover();
+        if (targetKey && DOC_MAP.has(targetKey)) {
+          openDocDrawer(targetKey);
+        }
+        return;
+      }
+      if (!pop.contains(e.target)) {
+        _lastTouchEl = null;
+        hideLegalPopover();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const el = matchEl(document.activeElement);
+        if (el && el.dataset.targetKey && DOC_MAP.has(el.dataset.targetKey)) {
+          e.preventDefault();
+          hideLegalPopover();
+          openDocDrawer(el.dataset.targetKey);
+        }
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      if (_popActiveEl && pop.classList.contains("open")) {
+        positionLegalPopover(_popActiveEl, pop);
+      }
+    }, { passive: true });
   }
 
   /* ==================== 4. TRỢ LÝ HỒ SƠ & 2 CÔNG CỤ TÍNH ==================== */
@@ -1208,23 +1916,78 @@
       items = arr.map((a) => ({ docKey: STATE.artDoc, a }));
       const d = DOC_MAP.get(STATE.artDoc);
       const st = d ? computeStatus(d) : null;
+      const supInfo = d ? findSupersedingDoc(d) : null;
+      const baseInfo = !supInfo && d ? findBaseOldDoc(d) : null;
       if (hdr) {
-        hdr.innerHTML = d
-          ? `<div class="panel-box" style="margin-bottom:0;padding:14px 18px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+        const bannerHtml = supInfo
+          ? `<div class="cmp-amend-banner" style="margin-top:10px;margin-bottom:0;">
               <div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
-                  ${pillarBadge(d.pillar)} <span class="badge ${st.cls}">${esc(st.label)}</span> ${verifyBadge(d)}
+                <strong>⚠️ Lưu ý hiệu lực (${esc(supInfo.type)}):</strong>
+                Văn bản này có nội dung đã thay đổi bởi
+                <mark class="legal-hl hl-change" tabindex="0" data-target-key="${esc(supInfo.doc.key)}" data-source-key="${esc(d.key)}" data-change-type="${esc(supInfo.type)}" data-note="${esc(supInfo.note)}">${esc(docCode(supInfo.doc))}</mark>.
+                Các đoạn thay đổi bên dưới đã được tự động bôi màu vàng — rê chuột xem chi tiết, bấm để nhảy tới văn bản thay thế.
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="artCompareNowBtn">⚖️ So sánh trực tiếp</button>
+            </div>`
+          : baseInfo
+          ? `<div class="cmp-amend-banner" style="margin-top:10px;margin-bottom:0;">
+              <div>
+                <strong>✨ Văn bản cập nhật (${esc(baseInfo.type)}):</strong>
+                <mark class="legal-hl hl-cite" tabindex="0" data-target-key="${esc(baseInfo.doc.key)}" data-source-key="${esc(d.key)}" data-change-type="${esc(baseInfo.type)}" data-note="${esc(baseInfo.note)}">${esc(docCode(baseInfo.doc))}</mark>.
+                Bấm để đối chiếu từng từ những điểm đã sửa đổi, bổ sung.
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="artCompareNowBtn">⚖️ So sánh với văn bản cũ</button>
+            </div>`
+          : "";
+
+        hdr.innerHTML = d
+          ? `<div class="panel-box" style="margin-bottom:0;padding:14px 18px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+                <div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                    ${pillarBadge(d.pillar)} <span class="badge ${st.cls}">${esc(st.label)}</span> ${verifyBadge(d)}
+                  </div>
+                  <h3 style="margin:0;font-family:var(--ff-serif);font-size:1.15rem;">${esc(docHeading(d))}</h3>
+                  <p style="margin:4px 0 0;font-size:0.84rem;color:var(--ink-muted);">${items.length} điều luật cốt lõi · ${esc(d.trich_yeu || "")}</p>
                 </div>
-                <h3 style="margin:0;font-family:var(--ff-serif);font-size:1.15rem;">${esc(docHeading(d))}</h3>
-                <p style="margin:4px 0 0;font-size:0.84rem;color:var(--ink-muted);">${items.length} điều luật cốt lõi · ${esc(d.trich_yeu || "")}</p>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary btn-sm" id="artCompareHeaderBtn">⚖️ So sánh văn bản</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="artOpenDocBtn">Xem hồ sơ &amp; PDF gốc</button>
+                  <a href="${esc(tvplUrl(d))}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📚 Xem trên TVPL ↗</a>
+                </div>
               </div>
-              <div style="display:flex;gap:7px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-outline btn-sm" id="artOpenDocBtn">Xem hồ sơ &amp; PDF gốc</button>
-                <a href="${esc(tvplUrl(d))}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📚 Xem trên TVPL ↗</a>
-              </div>
+              ${bannerHtml}
             </div>`
           : "";
         document.getElementById("artOpenDocBtn")?.addEventListener("click", () => openDocDrawer(STATE.artDoc));
+        document.getElementById("artCompareHeaderBtn")?.addEventListener("click", () => openCompare(STATE.artDoc));
+        document.getElementById("artCompareNowBtn")?.addEventListener("click", () => {
+          if (supInfo) openCompare(STATE.artDoc, supInfo.doc.key);
+          else if (baseInfo) openCompare(baseInfo.doc.key, STATE.artDoc);
+        });
+      }
+    }
+
+    // Tự động tính diff điều khoản nếu văn bản đang xem có văn bản thay thế/hợp nhất trong kho điều luật
+    const artDiffMap = new Map();
+    if (!pq.groups.length && LEGAL_DIFF) {
+      const curDoc = DOC_MAP.get(STATE.artDoc);
+      const supInfo = findSupersedingDoc(curDoc);
+      const baseInfo = !supInfo ? findBaseOldDoc(curDoc) : null;
+      if (supInfo && ((ARTICLES.by_doc || {})[supInfo.doc.key] || []).length) {
+        const pairs = LEGAL_DIFF.alignArticles((ARTICLES.by_doc || {})[STATE.artDoc] || [], ARTICLES.by_doc[supInfo.doc.key]);
+        for (const p of pairs) {
+          if (p.oldArt && p.status !== "unchanged") {
+            artDiffMap.set(String(p.oldArt.so), { pair: p, targetDoc: supInfo.doc, mode: "superseded" });
+          }
+        }
+      } else if (baseInfo && ((ARTICLES.by_doc || {})[baseInfo.doc.key] || []).length) {
+        const pairs = LEGAL_DIFF.alignArticles(ARTICLES.by_doc[baseInfo.doc.key], (ARTICLES.by_doc || {})[STATE.artDoc] || []);
+        for (const p of pairs) {
+          if (p.newArt && p.status !== "unchanged") {
+            artDiffMap.set(String(p.newArt.so), { pair: p, targetDoc: baseInfo.doc, mode: "updated" });
+          }
+        }
       }
     }
 
@@ -1234,16 +1997,62 @@
             const d = DOC_MAP.get(docKey);
             const soVb = d ? docCode(d) : docKey;
             const citation = `[${soVb}, Điều ${a.so}. ${a.ten}]\n${(a.noi_dung || []).join("\n")}`;
+            const diffEntry = !pq.groups.length && docKey === STATE.artDoc ? artDiffMap.get(String(a.so)) : null;
+
+            let bodyHtml = "";
+            let diffTagHtml = "";
+            if (diffEntry && LEGAL_DIFF) {
+              const { pair, targetDoc, mode } = diffEntry;
+              if (mode === "superseded") {
+                diffTagHtml = `<span class="badge badge-upcoming" style="margin-left:6px;">⚠️ Đã sửa đổi / thay thế bởi ${esc(docCode(targetDoc))}</span>`;
+                // Highlight các đoạn cũ bị sửa/bãi bỏ bằng màu vàng (trỏ tới văn bản thay thế giống TVPL)
+                const rendered = pair.diff.ops
+                  .map((op) => {
+                    if (op.type === "eq") return annotateHtml(op.text, d);
+                    if (op.type === "del") {
+                      return `<mark class="legal-hl hl-change" tabindex="0" data-target-key="${esc(targetDoc.key)}" data-source-key="${esc(d.key)}" data-change-type="Bị bãi bỏ / thay thế" data-old-snippet="${esc(op.text.trim().slice(0, 180))}" data-note="${esc("Đã bị thay thế bởi " + docCode(targetDoc))}">${esc(op.text)}</mark>`;
+                    }
+                    if (op.type === "replace") {
+                      return `<mark class="legal-hl hl-change" tabindex="0" data-target-key="${esc(targetDoc.key)}" data-source-key="${esc(d.key)}" data-change-type="Bị sửa đổi, thay thế" data-old-snippet="${esc(op.oldText.trim().slice(0, 180))}" data-new-snippet="${esc(op.newText.trim().slice(0, 180))}" data-note="${esc("Sửa đổi tại " + docCode(targetDoc) + (pair.newArt ? " (Điều " + pair.newArt.so + ")" : ""))}">${esc(op.oldText)}</mark>`;
+                    }
+                    return "";
+                  })
+                  .join("");
+                bodyHtml = rendered
+                  .split("\n")
+                  .filter((line) => line.trim())
+                  .map((line) => `<p>${line}</p>`)
+                  .join("");
+              } else {
+                diffTagHtml = `<span class="badge badge-active" style="margin-left:6px;">✨ Sửa đổi / bổ sung mới so với ${esc(docCode(targetDoc))}</span>`;
+                const rendered = LEGAL_DIFF.renderDiffOpsHtml(pair.diff.ops, {
+                  side: "new",
+                  oldDoc: targetDoc,
+                  newDoc: d,
+                  allDocs: MASTER.docs || [],
+                  lookup: DOC_LOOKUP,
+                  changeNote: `Nội dung mới tại ${docCode(d)} (đối chiếu với ${docCode(targetDoc)})`,
+                });
+                bodyHtml = rendered
+                  .split("\n")
+                  .filter((line) => line.trim())
+                  .map((line) => `<p>${line}</p>`)
+                  .join("");
+              }
+            } else {
+              bodyHtml = (a.noi_dung || []).map((p) => `<p>${annotateHtml(p, d)}</p>`).join("");
+            }
+
             return `<article class="article-card">
               <div class="article-card-head">
                 <div>
-                  <div style="font-size:0.78rem;color:var(--ink-muted);font-weight:700;">${esc(soVb)}${a.chuong ? ` · Chương ${esc(a.chuong)}${a.chuong_ten ? ": " + esc(a.chuong_ten) : ""}` : ""}</div>
+                  <div style="font-size:0.78rem;color:var(--ink-muted);font-weight:700;">${esc(soVb)}${a.chuong ? ` · Chương ${esc(a.chuong)}${a.chuong_ten ? ": " + esc(a.chuong_ten) : ""}` : ""}${diffTagHtml}</div>
                   <h4 class="article-card-title">Điều ${esc(a.so)}. ${esc(a.ten)}</h4>
                 </div>
                 <button type="button" class="btn btn-outline btn-sm" style="flex-shrink:0;" data-copy-art="${esc(citation)}">📋 Chép trích dẫn</button>
               </div>
               <div class="article-body">
-                ${(a.noi_dung || []).map((p) => `<p>${esc(p)}</p>`).join("")}
+                ${bodyHtml}
               </div>
             </article>`;
           })
@@ -1486,14 +2295,29 @@
       : "";
 
     const grpName = groupName(d.group);
+    const supInfo = findSupersedingDoc(d);
+    const drawerBannerHtml = supInfo
+      ? `<div class="cmp-amend-banner">
+          <div>
+            <strong>⚠️ ${esc(supInfo.type)}:</strong>
+            <mark class="legal-hl hl-change" tabindex="0" data-target-key="${esc(supInfo.doc.key)}" data-source-key="${esc(d.key)}" data-change-type="${esc(supInfo.type)}" data-note="${esc(supInfo.note)}">${esc(docCode(supInfo.doc))}</mark>
+            ${supInfo.note ? ` — <span>${esc(supInfo.note)}</span>` : ""}
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="drawerQuickCmpBtn">⚖️ So sánh ngay</button>
+        </div>`
+      : "";
+
     const bodyEl = document.getElementById("drawerBody");
     bodyEl.innerHTML = `
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
         <button type="button" class="btn ${isSaved ? "btn-gold" : "btn-outline"} btn-sm" id="drawerBmBtn">${isSaved ? "★ Đã lưu vào mục đánh dấu" : "☆ Lưu văn bản"}</button>
-        ${artCount > 0 ? `<button type="button" class="btn btn-primary btn-sm" id="drawerReadArtsBtn">⚖️ Đọc toàn văn ${artCount} điều luật</button>` : ""}
+        <button type="button" class="btn btn-primary btn-sm" id="drawerCompareBtn">⚖️ So sánh văn bản</button>
+        ${artCount > 0 ? `<button type="button" class="btn btn-outline btn-sm" id="drawerReadArtsBtn">📖 Đọc toàn văn ${artCount} điều luật</button>` : ""}
         ${d.nguon ? `<a href="${esc(d.nguon)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">${d.nguon.includes("vbpl.vn") ? "🌐 CSDL Quốc gia VBPL ↗" : "🌐 Cổng nguồn gốc ↗"}</a>` : ""}
         <a href="${esc(tvplUrl(d))}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📚 Tra cứu TVPL ↗</a>
       </div>
+
+      ${drawerBannerHtml}
 
       <div style="padding:13px 15px;border-radius:11px;background:var(--bg-surface);border:1px solid var(--border);margin-bottom:14px;font-size:0.88rem;">
         <div style="font-weight:700;margin-bottom:8px;color:var(--ink);line-height:1.45;">${esc(d.trich_yeu || d.ten_ngan || "")}</div>
@@ -1508,9 +2332,9 @@
         </div>
       </div>
 
-      ${d.tom_tat ? `<div style="margin-bottom:14px;"><strong style="display:block;margin-bottom:4px;">📌 Tóm tắt nghiệp vụ &amp; phạm vi áp dụng</strong><div style="font-size:0.9rem;color:var(--ink-2);line-height:1.6;">${esc(d.tom_tat)}</div></div>` : ""}
-      ${d.chuyen_tiep ? `<div style="padding:11px 13px;border-radius:10px;background:var(--st-upcoming-bg);color:var(--st-upcoming-fg);font-size:0.86rem;margin-bottom:14px;"><strong>⏱️ Quy định chuyển tiếp:</strong> ${esc(d.chuyen_tiep)}</div>` : ""}
-      ${d.ghi_chu ? `<div style="padding:10px 12px;border-radius:9px;background:var(--bg-surface-2);font-size:0.84rem;color:var(--ink-2);margin-bottom:14px;"><strong>Lưu ý:</strong> ${esc(d.ghi_chu)}</div>` : ""}
+      ${d.tom_tat ? `<div style="margin-bottom:14px;"><strong style="display:block;margin-bottom:4px;">📌 Tóm tắt nghiệp vụ &amp; phạm vi áp dụng</strong><div style="font-size:0.9rem;color:var(--ink-2);line-height:1.6;">${annotateHtml(d.tom_tat, d)}</div></div>` : ""}
+      ${d.chuyen_tiep ? `<div style="padding:11px 13px;border-radius:10px;background:var(--st-upcoming-bg);color:var(--st-upcoming-fg);font-size:0.86rem;margin-bottom:14px;"><strong>⏱️ Quy định chuyển tiếp:</strong> ${annotateHtml(d.chuyen_tiep, d)}</div>` : ""}
+      ${d.ghi_chu ? `<div style="padding:10px 12px;border-radius:9px;background:var(--bg-surface-2);font-size:0.84rem;color:var(--ink-2);margin-bottom:14px;"><strong>Lưu ý:</strong> ${annotateHtml(d.ghi_chu, d)}</div>` : ""}
 
       ${relHtml.length ? `<div style="display:grid;gap:9px;padding:13px 15px;border-radius:11px;border:1px solid var(--border);margin-bottom:14px;font-size:0.85rem;">${relHtml.join("")}</div>` : ""}
 
@@ -1529,6 +2353,10 @@
     document.getElementById("drawerBmBtn")?.addEventListener("click", () => {
       toggleBookmark(key);
       openDocDrawer(key);
+    });
+    document.getElementById("drawerCompareBtn")?.addEventListener("click", () => openCompare(key));
+    document.getElementById("drawerQuickCmpBtn")?.addEventListener("click", () => {
+      if (supInfo) openCompare(key, supInfo.doc.key);
     });
     document.getElementById("drawerReadArtsBtn")?.addEventListener("click", () => {
       closeDrawer();
@@ -1876,6 +2704,38 @@
       });
     });
 
+    // Compare view & TVPL yellow highlight popover
+    initLegalPopover();
+    document.getElementById("cmpDocOld")?.addEventListener("change", (e) => {
+      STATE.cmpOld = e.target.value;
+      renderCompareView();
+    });
+    document.getElementById("cmpDocNew")?.addEventListener("change", (e) => {
+      STATE.cmpNew = e.target.value;
+      renderCompareView();
+    });
+    document.getElementById("cmpSwapBtn")?.addEventListener("click", () => {
+      const tmp = STATE.cmpOld;
+      STATE.cmpOld = STATE.cmpNew;
+      STATE.cmpNew = tmp;
+      renderCompareView();
+    });
+    document.querySelectorAll("#cmpModeChips .chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        STATE.cmpMode = c.dataset.cmode;
+        renderCompareView();
+      });
+    });
+    document.getElementById("cmpCustomRunBtn")?.addEventListener("click", runCustomTextCompare);
+    document.getElementById("cmpCustomClearBtn")?.addEventListener("click", () => {
+      const o = document.getElementById("cmpCustomOld");
+      const n = document.getElementById("cmpCustomNew");
+      const out = document.getElementById("cmpCustomOutput");
+      if (o) o.value = "";
+      if (n) n.value = "";
+      if (out) out.innerHTML = "";
+    });
+
     // Advisor & 2 Calculators
     ["advTopic", "advStage", "advDate"].forEach((id) => {
       document.getElementById(id)?.addEventListener("change", updateAdvisorOutput);
@@ -1976,6 +2836,7 @@
         closeCmdModal();
         closeDrawer();
         closeViewerModal();
+        hideLegalPopover();
       } else if (STATE.view === "book" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
         if (e.key === "ArrowLeft") document.getElementById("bookPrevBtn")?.click();
         if (e.key === "ArrowRight") document.getElementById("bookNextBtn")?.click();
@@ -1986,6 +2847,7 @@
   function onRefDateChanged() {
     renderOverview();
     if (STATE.view === "library") renderLibrary();
+    if (STATE.view === "compare") renderCompareView();
     if (STATE.view === "forms") renderForms();
     if (STATE.view === "articles") renderArticlesContent();
     if (STATE.view === "book") {

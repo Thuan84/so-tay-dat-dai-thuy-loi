@@ -955,6 +955,198 @@ mark.hl {
   background: #ffe58f; color: #1b1b1b; padding: 0 2px; border-radius: 3px;
 }
 
+/* ==================== SO SÁNH VĂN BẢN & HIGHLIGHT BÔI VÀNG (CHUẨN TVPL) ==================== */
+mark.legal-hl {
+  background: #fff1a6;
+  color: #1c1900;
+  padding: 1px 4px;
+  border-radius: 4px;
+  border-bottom: 2px solid #d97706;
+  cursor: pointer;
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+mark.legal-hl.hl-add {
+  background: #fef08a;
+  border-bottom-color: #ca8a04;
+}
+mark.legal-hl.hl-cite {
+  background: #fef3c7;
+  border-bottom: 1.5px dashed #b45309;
+}
+mark.legal-hl:hover, mark.legal-hl:focus {
+  background: #fde047;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.28);
+  outline: none;
+}
+del.legal-del {
+  background: rgba(220, 38, 38, 0.11);
+  color: #991b1b;
+  text-decoration: line-through;
+  padding: 0 3px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+del.legal-del:hover, del.legal-del:focus {
+  background: rgba(220, 38, 38, 0.22);
+  outline: none;
+}
+[data-theme="dark"] mark.legal-hl {
+  background: rgba(250, 204, 21, 0.25);
+  color: #fef08a;
+  border-bottom-color: #facc15;
+}
+[data-theme="dark"] mark.legal-hl:hover, [data-theme="dark"] mark.legal-hl:focus {
+  background: rgba(250, 204, 21, 0.4);
+}
+[data-theme="dark"] del.legal-del {
+  background: rgba(248, 113, 113, 0.2);
+  color: #fca5a5;
+}
+
+.cmp-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+.cmp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.8rem;
+  align-items: center;
+}
+.cmp-clause-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.cmp-clause-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+}
+.cmp-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.cmp-col {
+  padding: 14px 18px;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  min-width: 0;
+}
+.cmp-col-old {
+  border-right: 1px solid var(--border);
+  background: rgba(220, 38, 38, 0.025);
+}
+.cmp-col-new {
+  background: rgba(250, 204, 21, 0.04);
+}
+.cmp-col-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.cmp-unified {
+  padding: 14px 18px;
+  font-size: 0.93rem;
+  line-height: 1.72;
+}
+.cmp-amend-banner {
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #fef9c3;
+  border: 1px solid #f59e0b;
+  border-left: 4px solid #d97706;
+  color: #422006;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+[data-theme="dark"] .cmp-amend-banner {
+  background: rgba(250, 204, 21, 0.14);
+  border-color: rgba(250, 204, 21, 0.45);
+  color: #fef08a;
+}
+
+/* Floating TVPL Legal Reference Popover */
+.legal-popover {
+  position: fixed;
+  z-index: 350;
+  width: min(390px, calc(100vw - 24px));
+  background: var(--bg-card);
+  color: var(--ink);
+  border: 1.5px solid #d97706;
+  border-radius: 12px;
+  box-shadow: 0 18px 42px rgba(8, 35, 72, 0.26);
+  padding: 13px 15px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  display: none;
+  pointer-events: auto;
+}
+.legal-popover.open {
+  display: block;
+  animation: fadeSlideIn 0.14s ease-out;
+}
+.legal-pop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.legal-pop-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--accent-brand);
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+.legal-pop-title:hover { text-decoration: underline; }
+.legal-pop-snippet {
+  margin: 7px 0;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: var(--bg-surface-2);
+  font-size: 0.8rem;
+  border-left: 3px solid #d97706;
+}
+.legal-pop-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+@media (max-width: 900px) {
+  .cmp-controls { grid-template-columns: 1fr; }
+  .cmp-split { grid-template-columns: 1fr; }
+  .cmp-col-old { border-right: none; border-bottom: 1px solid var(--border); }
+}
+
 /* ==================== TIMELINE & RADAR ==================== */
 .timeline-list { position: relative; padding-left: 26px; }
 .timeline-list::before {
