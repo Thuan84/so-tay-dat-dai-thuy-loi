@@ -248,11 +248,17 @@
     };
   }
 
+  function cleanFn(s) {
+    return String(s ?? "").replace(/⟦fn:\d+⟧/g, "");
+  }
+
   function articleSearchFields(docKey, a) {
     const d = DOC_MAP.get(docKey);
+    const cleanTen = cleanFn(a.ten || "");
+    const cleanBody = cleanFn((a.noi_dung || []).join(" "));
     return {
-      primary: `${d ? `${d.loai || ""} ${d.so || ""} ${d.ten_ngan || ""}` : docKey} dieu ${a.so} ${a.ten || ""}`,
-      full: `${d ? `${d.loai || ""} ${d.so || ""} ${d.ten_ngan || ""} ${d.trich_yeu || ""}` : docKey} dieu ${a.so} ${a.ten || ""} chuong ${a.chuong || ""} ${a.chuong_ten || ""} ${(a.noi_dung || []).join(" ")}`,
+      primary: `${d ? `${d.loai || ""} ${d.so || ""} ${d.ten_ngan || ""}` : docKey} dieu ${a.so} ${cleanTen}`,
+      full: `${d ? `${d.loai || ""} ${d.so || ""} ${d.ten_ngan || ""} ${d.trich_yeu || ""}` : docKey} dieu ${a.so} ${cleanTen} chuong ${a.chuong || ""} ${a.chuong_ten || ""} ${cleanBody}`,
     };
   }
 
@@ -1354,11 +1360,11 @@
         const changed = f.oldVal !== f.newVal;
         if (STATE.cmpMode === "changes" && !changed) return "";
         const newCell = changed
-          ? `<mark class="legal-hl hl-change" tabindex="0" data-target-key="${esc(newDoc.key)}" data-source-key="${esc(oldDoc.key)}" data-change-type="Thay đổi thuộc tính văn bản" data-old-snippet="${esc(f.oldVal)}" data-new-snippet="${esc(f.newVal)}" data-note="${esc(f.label + " thay đổi tại " + docCode(newDoc))}">${esc(f.newVal)}</mark>`
+          ? `<mark class="legal-hl hl-change" tabindex="0" data-target-key="${esc(oldDoc.key)}" data-source-key="${esc(newDoc.key)}" data-target-role="old" data-cmp-old="${esc(oldDoc.key)}" data-cmp-new="${esc(newDoc.key)}" data-change-type="Thay đổi thuộc tính so với VB cũ" data-old-snippet="${esc(f.oldVal)}" data-new-snippet="${esc(f.newVal)}" data-note="${esc(f.label + " thay đổi so với " + docCode(oldDoc))}">${esc(f.newVal)}</mark>`
           : esc(f.newVal);
         return `<tr>
           <td style="font-weight:700;width:22%;">${esc(f.label)}</td>
-          <td style="width:39%;">${changed ? `<del class="legal-del" tabindex="0" data-target-key="${esc(newDoc.key)}" data-source-key="${esc(oldDoc.key)}" data-change-type="Thông tin cũ đã thay đổi" data-old-snippet="${esc(f.oldVal)}" data-new-snippet="${esc(f.newVal)}" data-note="${esc("Đã thay đổi tại " + docCode(newDoc))}">${esc(f.oldVal)}</del>` : esc(f.oldVal)}</td>
+          <td style="width:39%;">${changed ? `<del class="legal-del" tabindex="0" data-target-key="${esc(newDoc.key)}" data-source-key="${esc(oldDoc.key)}" data-target-role="new" data-cmp-old="${esc(oldDoc.key)}" data-cmp-new="${esc(newDoc.key)}" data-change-type="Thông tin cũ đã thay đổi" data-old-snippet="${esc(f.oldVal)}" data-new-snippet="${esc(f.newVal)}" data-note="${esc("Đã thay đổi tại " + docCode(newDoc))}">${esc(f.oldVal)}</del>` : esc(f.oldVal)}</td>
           <td style="width:39%;">${newCell}</td>
         </tr>`;
       })
@@ -1417,16 +1423,20 @@
                 ? `<span class="badge badge-vbhn">🔀 Đổi số điều: Điều ${esc(p.oldArt.so)} → Điều ${esc(p.newArt.so)}</span>`
                 : "";
 
+            const oldTenClean = p.oldArt ? cleanFn(p.oldArt.ten || "") : "";
+            const newTenClean = p.newArt ? cleanFn(p.newArt.ten || "") : "";
             const headTitle =
               p.oldArt && p.newArt
-                ? `Điều ${esc(p.oldArt.so)} (cũ) ↔ Điều ${esc(p.newArt.so)} (mới): ${esc(p.newArt.ten || p.oldArt.ten)}`
+                ? `Điều ${esc(p.oldArt.so)} (cũ) ↔ Điều ${esc(p.newArt.so)} (mới): ${esc(newTenClean || oldTenClean)}`
                 : p.newArt
-                ? `Điều ${esc(p.newArt.so)} (Bổ sung mới): ${esc(p.newArt.ten)}`
-                : `Điều ${esc(p.oldArt.so)} (Bị bãi bỏ): ${esc(p.oldArt.ten)}`;
+                ? `Điều ${esc(p.newArt.so)} (Bổ sung mới): ${esc(newTenClean)}`
+                : `Điều ${esc(p.oldArt.so)} (Bị bãi bỏ): ${esc(oldTenClean)}`;
 
             const diffOpts = {
               oldDoc,
               newDoc,
+              oldArtSo: p.oldArt?.so || "",
+              newArtSo: p.newArt?.so || "",
               allDocs: MASTER.docs || [],
               lookup: DOC_LOOKUP,
               changeNote:
@@ -1455,7 +1465,7 @@
                     <span>📜 ${esc(docCode(oldDoc))}${p.oldArt ? ` · Điều ${esc(p.oldArt.so)}` : ""}</span>
                     ${p.oldArt ? `<button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.72rem;" data-doc-key="${esc(oldDoc.key)}">Mở VB cũ</button>` : ""}
                   </div>
-                  ${p.oldArt ? `<div style="font-weight:700;margin-bottom:5px;">${esc(p.oldArt.ten)}</div>` : ""}
+                  ${p.oldArt ? `<div style="font-weight:700;margin-bottom:5px;">${esc(oldTenClean)}</div>` : ""}
                   <div>${oldHtml}</div>
                 </div>
                 <div class="cmp-col cmp-col-new">
@@ -1463,7 +1473,7 @@
                     <span>✨ ${esc(docCode(newDoc))}${p.newArt ? ` · Điều ${esc(p.newArt.so)}` : ""}</span>
                     ${p.newArt ? `<button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.72rem;" data-doc-key="${esc(newDoc.key)}">Mở VB mới</button>` : ""}
                   </div>
-                  ${p.newArt ? `<div style="font-weight:700;margin-bottom:5px;">${esc(p.newArt.ten)}</div>` : ""}
+                  ${p.newArt ? `<div style="font-weight:700;margin-bottom:5px;">${esc(newTenClean)}</div>` : ""}
                   <div>${newHtml}</div>
                 </div>
               </div>`;
@@ -1649,11 +1659,16 @@
     if (!pop || !el) return;
     const targetKey = el.dataset.targetKey || "";
     const sourceKey = el.dataset.sourceKey || "";
+    const targetRole = el.dataset.targetRole || "";
+    const amendKey = el.dataset.amendKey || "";
+    const cmpOld = el.dataset.cmpOld || (targetRole === "old" ? targetKey : sourceKey);
+    const cmpNew = el.dataset.cmpNew || (targetRole === "old" ? sourceKey : targetKey);
     const changeType = el.dataset.changeType || "Nội dung liên quan / thay đổi";
     const oldSnip = el.dataset.oldSnippet || "";
     const newSnip = el.dataset.newSnippet || "";
     const note = el.dataset.note || "";
     const targetDoc = targetKey ? DOC_MAP.get(targetKey) : null;
+    const amendDoc = amendKey && amendKey !== targetKey && amendKey !== sourceKey ? DOC_MAP.get(amendKey) : null;
 
     if (!targetDoc && !oldSnip && !newSnip && !note) return;
 
@@ -1661,19 +1676,40 @@
     _popActiveEl = el;
 
     const st = targetDoc ? computeStatus(targetDoc) : null;
+    const isOldTarget = targetRole === "old";
+    const roleBanner =
+      targetDoc && isOldTarget
+        ? `<div class="legal-pop-role">📜 Văn bản gốc được sửa đổi / thay thế:</div>`
+        : targetDoc && targetRole === "new"
+        ? `<div class="legal-pop-role">✨ Văn bản thay thế / sửa đổi mới:</div>`
+        : "";
+
+    const oldLabel = isOldTarget && targetDoc ? `Nội dung cũ (${docCode(targetDoc)})` : "Nội dung cũ";
+    const newLabel = isOldTarget ? "Nội dung mới sau sửa đổi" : "Nội dung mới thay thế";
+
     const snippetHtml =
       oldSnip || newSnip
         ? `<div class="legal-pop-snippet">
-            ${oldSnip ? `<div style="color:#991b1b;text-decoration:line-through;margin-bottom:3px;">− ${esc(oldSnip)}</div>` : ""}
-            ${newSnip ? `<div style="color:#713f12;font-weight:700;">+ ${esc(newSnip)}</div>` : ""}
+            ${oldSnip ? `<div class="legal-pop-old"><span class="legal-pop-tag">− ${esc(oldLabel)}:</span> <span style="text-decoration:line-through;">${esc(oldSnip)}</span></div>` : ""}
+            ${newSnip ? `<div class="legal-pop-new"><span class="legal-pop-tag">+ ${esc(newLabel)}:</span> ${esc(newSnip)}</div>` : ""}
           </div>`
         : "";
+
+    const jumpBtnText =
+      targetDoc && isOldTarget
+        ? `→ Xem ${docCode(targetDoc)}`
+        : targetDoc && targetRole === "new"
+        ? `→ Nhảy tới ${docCode(targetDoc)}`
+        : "→ Nhảy tới văn bản này";
+
+    const canCmp = Boolean(cmpOld && cmpNew && cmpOld !== cmpNew && DOC_MAP.has(cmpOld) && DOC_MAP.has(cmpNew));
 
     pop.innerHTML = `
       <div class="legal-pop-head">
         <span class="badge badge-upcoming">${esc(changeType)}</span>
         ${st ? `<span class="badge ${st.cls}">${esc(st.label)}</span>` : ""}
       </div>
+      ${roleBanner}
       ${
         targetDoc
           ? `<div class="legal-pop-title" data-pop-jump="${esc(targetDoc.key)}">${esc(docCode(targetDoc))} — ${esc(targetDoc.ten_ngan || targetDoc.trich_yeu)}</div>
@@ -1683,12 +1719,13 @@
           : ""
       }
       ${snippetHtml}
-      ${note ? `<div style="font-size:0.8rem;color:var(--ink-2);">${esc(note)}</div>` : ""}
+      ${note ? `<div class="legal-pop-note"><strong>Căn cứ:</strong> ${esc(note)}</div>` : ""}
       ${
-        targetDoc
+        targetDoc || amendDoc
           ? `<div class="legal-pop-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-pop-jump="${esc(targetDoc.key)}">→ Nhảy tới văn bản này</button>
-              ${sourceKey && sourceKey !== targetDoc.key && DOC_MAP.has(sourceKey) ? `<button type="button" class="btn btn-outline btn-sm" data-pop-cmp-old="${esc(sourceKey)}" data-pop-cmp-new="${esc(targetDoc.key)}">⚖️ So sánh 2 văn bản</button>` : ""}
+              ${targetDoc ? `<button type="button" class="btn btn-primary btn-sm" data-pop-jump="${esc(targetDoc.key)}">${esc(jumpBtnText)}</button>` : ""}
+              ${amendDoc ? `<button type="button" class="btn btn-gold btn-sm" data-pop-jump="${esc(amendDoc.key)}">→ Xem ${esc(docCode(amendDoc))}</button>` : ""}
+              ${canCmp ? `<button type="button" class="btn btn-outline btn-sm" data-pop-cmp-old="${esc(cmpOld)}" data-pop-cmp-new="${esc(cmpNew)}">⚖️ So sánh 2 văn bản</button>` : ""}
             </div>`
           : ""
       }
@@ -2622,24 +2659,42 @@
       }
     }
 
-    // Tự động tính diff điều khoản nếu văn bản đang xem có văn bản thay thế/hợp nhất trong kho điều luật
+    // Tự động tính diff điều khoản & chú thích hợp nhất VBHN
     const artDiffMap = new Map();
-    if (!pq.groups.length && LEGAL_DIFF) {
-      const curDoc = DOC_MAP.get(STATE.artDoc);
-      const supInfo = findSupersedingDoc(curDoc);
-      const baseInfo = !supInfo ? findBaseOldDoc(curDoc) : null;
-      if (supInfo && ((ARTICLES.by_doc || {})[supInfo.doc.key] || []).length) {
-        const pairs = LEGAL_DIFF.alignArticles((ARTICLES.by_doc || {})[STATE.artDoc] || [], ARTICLES.by_doc[supInfo.doc.key]);
+    const curDocForArt = !pq.groups.length ? DOC_MAP.get(STATE.artDoc) : null;
+    const curSupInfo = curDocForArt ? findSupersedingDoc(curDocForArt) : null;
+    const curBaseInfo = !curSupInfo && curDocForArt ? findBaseOldDoc(curDocForArt) : null;
+    const curFootnotes = !pq.groups.length && STATE.artDoc ? (ARTICLES.footnotes_by_doc || {})[STATE.artDoc] || null : null;
+    const hasVbhnFootnotes = Boolean(curFootnotes && Object.keys(curFootnotes).length > 0);
+    const oldArtByNum = new Map();
+    if (curBaseInfo && ((ARTICLES.by_doc || {})[curBaseInfo.doc.key] || []).length) {
+      for (const oa of ARTICLES.by_doc[curBaseInfo.doc.key]) {
+        oldArtByNum.set(String(oa.so).toLowerCase(), oa);
+      }
+    }
+
+    if (!pq.groups.length && LEGAL_DIFF && curDocForArt) {
+      if (curSupInfo && ((ARTICLES.by_doc || {})[curSupInfo.doc.key] || []).length) {
+        const curArr = (ARTICLES.by_doc || {})[STATE.artDoc] || [];
+        const supArr = ARTICLES.by_doc[curSupInfo.doc.key];
+        const supIsPartial = supArr.length < curArr.length * 0.45 && supArr.length < 10;
+        const pairs = LEGAL_DIFF.alignArticles(curArr, supArr);
         for (const p of pairs) {
           if (p.oldArt && p.status !== "unchanged") {
-            artDiffMap.set(String(p.oldArt.so), { pair: p, targetDoc: supInfo.doc, mode: "superseded" });
+            if (supIsPartial && p.status === "removed") continue;
+            artDiffMap.set(String(p.oldArt.so), { pair: p, targetDoc: curSupInfo.doc, mode: "superseded" });
           }
         }
-      } else if (baseInfo && ((ARTICLES.by_doc || {})[baseInfo.doc.key] || []).length) {
-        const pairs = LEGAL_DIFF.alignArticles(ARTICLES.by_doc[baseInfo.doc.key], (ARTICLES.by_doc || {})[STATE.artDoc] || []);
+      } else if (!hasVbhnFootnotes && curBaseInfo && ((ARTICLES.by_doc || {})[curBaseInfo.doc.key] || []).length) {
+        const oldArr = ARTICLES.by_doc[curBaseInfo.doc.key];
+        const newArr = (ARTICLES.by_doc || {})[STATE.artDoc] || [];
+        const oldIsPartial = oldArr.length < newArr.length * 0.45 && oldArr.length < 10;
+        const pairs = LEGAL_DIFF.alignArticles(oldArr, newArr);
         for (const p of pairs) {
           if (p.newArt && p.status !== "unchanged") {
-            artDiffMap.set(String(p.newArt.so), { pair: p, targetDoc: baseInfo.doc, mode: "updated" });
+            // Không bôi vàng oan toàn bộ điều là "Bổ sung mới" nếu văn bản cũ chỉ có bản trích rút vài điều cốt lõi
+            if (oldIsPartial && p.status === "added") continue;
+            artDiffMap.set(String(p.newArt.so), { pair: p, targetDoc: curBaseInfo.doc, mode: "updated" });
           }
         }
       }
@@ -2650,12 +2705,48 @@
           .map(({ docKey, a }) => {
             const d = DOC_MAP.get(docKey);
             const soVb = d ? docCode(d) : docKey;
-            const citation = `[${soVb}, Điều ${a.so}. ${a.ten}]\n${(a.noi_dung || []).join("\n")}`;
+            const cleanTen = cleanFn(a.ten || "");
+            const cleanNoiDung = (a.noi_dung || []).map((p) => cleanFn(p));
+            const citation = `[${soVb}, Điều ${a.so}. ${cleanTen}]\n${cleanNoiDung.join("\n")}`;
             const diffEntry = !pq.groups.length && docKey === STATE.artDoc ? artDiffMap.get(String(a.so)) : null;
 
+            let titleHtml = `Điều ${esc(a.so)}. ${esc(cleanTen)}`;
             let bodyHtml = "";
             let diffTagHtml = "";
-            if (diffEntry && LEGAL_DIFF) {
+
+            if (!pq.groups.length && docKey === STATE.artDoc && hasVbhnFootnotes && LEGAL_DIFF?.annotateVbhnParagraph) {
+              const baseDoc = curBaseInfo ? curBaseInfo.doc : null;
+              const oldArt = oldArtByNum.get(String(a.so).toLowerCase()) || null;
+              const titleRes = LEGAL_DIFF.annotateVbhnParagraph(
+                a.ten || "",
+                curFootnotes,
+                d,
+                baseDoc,
+                MASTER.docs || [],
+                DOC_LOOKUP,
+                oldArt
+              );
+              let anyChanged = titleRes.hasChanges;
+              if (titleRes.hasChanges) titleHtml = `Điều ${esc(a.so)}. ${titleRes.html}`;
+              bodyHtml = (a.noi_dung || [])
+                .map((p) => {
+                  const res = LEGAL_DIFF.annotateVbhnParagraph(
+                    p,
+                    curFootnotes,
+                    d,
+                    baseDoc,
+                    MASTER.docs || [],
+                    DOC_LOOKUP,
+                    oldArt
+                  );
+                  if (res.hasChanges) anyChanged = true;
+                  return `<p>${res.html}</p>`;
+                })
+                .join("");
+              if (anyChanged) {
+                diffTagHtml = `<span class="badge badge-upcoming" style="margin-left:6px;">✨ Có sửa đổi / bổ sung${baseDoc ? ` so với ${esc(docCode(baseDoc))}` : ""}</span>`;
+              }
+            } else if (diffEntry && LEGAL_DIFF) {
               const { pair, targetDoc, mode } = diffEntry;
               if (mode === "superseded") {
                 diffTagHtml = `<span class="badge badge-upcoming" style="margin-left:6px;">⚠️ Đã sửa đổi / thay thế bởi ${esc(docCode(targetDoc))}</span>`;
@@ -2664,10 +2755,10 @@
                   .map((op) => {
                     if (op.type === "eq") return annotateHtml(op.text, d);
                     if (op.type === "del") {
-                      return `<mark class="legal-hl hl-change" tabindex="0" data-target-key="${esc(targetDoc.key)}" data-source-key="${esc(d.key)}" data-change-type="Bị bãi bỏ / thay thế" data-old-snippet="${esc(op.text.trim().slice(0, 180))}" data-note="${esc("Đã bị thay thế bởi " + docCode(targetDoc))}">${esc(op.text)}</mark>`;
+                      return `<mark class="legal-hl hl-change" tabindex="0" data-target-key="${esc(targetDoc.key)}" data-source-key="${esc(d.key)}" data-target-role="new" data-cmp-old="${esc(d.key)}" data-cmp-new="${esc(targetDoc.key)}" data-change-type="Bị bãi bỏ / thay thế" data-old-snippet="${esc(op.text.trim().slice(0, 220))}" data-note="${esc("Đã bị thay thế bởi " + docCode(targetDoc))}">${esc(op.text)}</mark>`;
                     }
                     if (op.type === "replace") {
-                      return `<mark class="legal-hl hl-change" tabindex="0" data-target-key="${esc(targetDoc.key)}" data-source-key="${esc(d.key)}" data-change-type="Bị sửa đổi, thay thế" data-old-snippet="${esc(op.oldText.trim().slice(0, 180))}" data-new-snippet="${esc(op.newText.trim().slice(0, 180))}" data-note="${esc("Sửa đổi tại " + docCode(targetDoc) + (pair.newArt ? " (Điều " + pair.newArt.so + ")" : ""))}">${esc(op.oldText)}</mark>`;
+                      return `<mark class="legal-hl hl-change" tabindex="0" data-target-key="${esc(targetDoc.key)}" data-source-key="${esc(d.key)}" data-target-role="new" data-cmp-old="${esc(d.key)}" data-cmp-new="${esc(targetDoc.key)}" data-change-type="Bị sửa đổi, thay thế" data-old-snippet="${esc(op.oldText.trim().slice(0, 220))}" data-new-snippet="${esc(op.newText.trim().slice(0, 220))}" data-note="${esc("Sửa đổi tại " + docCode(targetDoc) + (pair.newArt ? " (Điều " + pair.newArt.so + ")" : ""))}">${esc(op.oldText)}</mark>`;
                     }
                     return "";
                   })
@@ -2678,14 +2769,18 @@
                   .map((line) => `<p>${line}</p>`)
                   .join("");
               } else {
-                diffTagHtml = `<span class="badge badge-active" style="margin-left:6px;">✨ Sửa đổi / bổ sung mới so với ${esc(docCode(targetDoc))}</span>`;
+                diffTagHtml = `<span class="badge badge-upcoming" style="margin-left:6px;">✨ Sửa đổi / bổ sung so với ${esc(docCode(targetDoc))}</span>`;
                 const rendered = LEGAL_DIFF.renderDiffOpsHtml(pair.diff.ops, {
                   side: "new",
                   oldDoc: targetDoc,
                   newDoc: d,
+                  oldArtSo: pair.oldArt?.so || "",
+                  newArtSo: pair.newArt?.so || a.so,
                   allDocs: MASTER.docs || [],
                   lookup: DOC_LOOKUP,
-                  changeNote: `Nội dung mới tại ${docCode(d)} (đối chiếu với ${docCode(targetDoc)})`,
+                  changeNote: pair.oldArt
+                    ? `Sửa đổi, thay thế Điều ${pair.oldArt.so} của ${docCode(targetDoc)}`
+                    : `Bổ sung mới so với ${docCode(targetDoc)}`,
                 });
                 bodyHtml = rendered
                   .split("\n")
@@ -2694,14 +2789,14 @@
                   .join("");
               }
             } else {
-              bodyHtml = (a.noi_dung || []).map((p) => `<p>${annotateHtml(p, d)}</p>`).join("");
+              bodyHtml = cleanNoiDung.map((p) => `<p>${annotateHtml(p, d)}</p>`).join("");
             }
 
             return `<article class="article-card">
               <div class="article-card-head">
                 <div>
                   <div style="font-size:0.78rem;color:var(--ink-muted);font-weight:700;">${esc(soVb)}${a.chuong ? ` · Chương ${esc(a.chuong)}${a.chuong_ten ? ": " + esc(a.chuong_ten) : ""}` : ""}${diffTagHtml}</div>
-                  <h4 class="article-card-title">Điều ${esc(a.so)}. ${esc(a.ten)}</h4>
+                  <h4 class="article-card-title">${titleHtml}</h4>
                 </div>
                 <button type="button" class="btn btn-outline btn-sm" style="flex-shrink:0;" data-copy-art="${esc(citation)}">📋 Chép trích dẫn</button>
               </div>
@@ -3392,8 +3487,8 @@
       html += artMatches
         .map(
           ({ docKey, soVb, a }) => `<button type="button" class="cmd-item" data-cmd-art="${esc(docKey)}" data-cmd-q="${esc(raw)}">
-          <strong>${esc(soVb)} · Điều ${esc(a.so)}. ${esc(a.ten)}</strong>
-          <span style="font-size:0.8rem;color:var(--ink-muted);">${esc(((a.noi_dung || [])[0] || "").slice(0, 120))}…</span>
+          <strong>${esc(soVb)} · Điều ${esc(a.so)}. ${esc(cleanFn(a.ten))}</strong>
+          <span style="font-size:0.8rem;color:var(--ink-muted);">${esc(cleanFn((a.noi_dung || [])[0] || "").slice(0, 120))}…</span>
         </button>`
         )
         .join("");

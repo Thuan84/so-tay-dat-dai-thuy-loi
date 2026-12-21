@@ -21,7 +21,7 @@ window.HANDBOOK_MASTER = {
     "consolidated_docs": 23,
     "new_2026_docs": 60,
     "newly_added_vs_old_site": 101,
-    "total_articles": 806,
+    "total_articles": 896,
     "total_forms": 10,
     "by_pillar": {
       "dat-dai": 62,
@@ -5612,7 +5612,7 @@ window.HANDBOOK_MASTER = {
       "bi_thay_the_boi": [],
       "bi_bai_bo_mot_phan": [],
       "duoc_hop_nhat_tai": [],
-      "co_toan_van": false,
+      "co_toan_van": true,
       "so_dieu": 0,
       "search_q": "09/2024/tt-btnmt tt 09/2024 noi dung, cau truc csdl quoc gia ve dat dai quy dinh ve noi dung, cau truc, kieu thong tin co so du lieu quoc gia ve dat dai va yeu cau ky thuat doi voi phan mem ung dung cua he thong thong tin quoc gia ve dat dai quy dinh noi dung, cau truc, kieu thong tin co so du lieu quoc gia ve dat dai va yeu cau ky thuat phan mem ung dung. 09/2024/tt-btnmt co so du lieu quoc gia ve dat dai bo tai nguyen va moi truong thong tu"
     },

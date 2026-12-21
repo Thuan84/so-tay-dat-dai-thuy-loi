@@ -33,12 +33,17 @@
       .replace(/'/g, "&#39;");
   }
 
+  const FN_TAG_RE = /⟦fn:(\d+)⟧/g;
+  function stripFootnoteTags(s) {
+    return String(s ?? "").replace(FN_TAG_RE, "");
+  }
+
   /* -------------------- 1. TOKENIZER & WORD-LEVEL LCS DIFF -------------------- */
   // Giữ nguyên số hiệu văn bản (115/2026/NĐ-CP), ngày (02/04/2026), tỷ lệ (100%), chữ tiếng Việt & dấu câu
   const TOKEN_RE = /\d+(?:\.\d+)*(?:\/\d{2,4})*(?:\/[A-Za-zÀ-ỹĐđ0-9\-]+)?|\d+(?:[.,]\d+)?%?|[\p{L}\p{N}_]+|\s+|[^\s\p{L}\p{N}_]/gu;
 
   function tokenizeWords(text) {
-    const raw = String(text ?? "").match(TOKEN_RE) || [];
+    const raw = stripFootnoteTags(text).match(TOKEN_RE) || [];
     // Tách token có nghĩa (bỏ khoảng trắng thuần khi tính LCS, giữ lại khi tái dựng)
     const words = [];
     for (let i = 0; i < raw.length; i++) {
@@ -246,11 +251,11 @@
     const candidates = [];
     for (let i = 0; i < oldArts.length; i++) {
       const a = oldArts[i];
-      const aBody = `${a.ten || ""} ${(a.noi_dung || []).join(" ")}`;
+      const aBody = stripFootnoteTags(`${a.ten || ""} ${(a.noi_dung || []).join(" ")}`);
       for (let j = 0; j < newArts.length; j++) {
         const b = newArts[j];
-        const bBody = `${b.ten || ""} ${(b.noi_dung || []).join(" ")}`;
-        const titleSim = jaccardTerms(a.ten || "", b.ten || "");
+        const bBody = stripFootnoteTags(`${b.ten || ""} ${(b.noi_dung || []).join(" ")}`);
+        const titleSim = jaccardTerms(stripFootnoteTags(a.ten || ""), stripFootnoteTags(b.ten || ""));
         const bodySim = jaccardTerms(aBody, bBody);
         const numMatch = String(a.so).trim().toLowerCase() === String(b.so).trim().toLowerCase() ? 0.35 : 0;
         const score = titleSim * 0.52 + bodySim * 0.48 + numMatch;
@@ -274,10 +279,10 @@
       if (matchedOld.has(i)) {
         const { j, score } = matchedOld.get(i);
         const b = newArts[j];
-        const oldFull = (a.noi_dung || []).join("\n");
-        const newFull = (b.noi_dung || []).join("\n");
+        const oldFull = stripFootnoteTags((a.noi_dung || []).join("\n"));
+        const newFull = stripFootnoteTags((b.noi_dung || []).join("\n"));
         const diff = diffTokens(oldFull, newFull);
-        const titleDiff = diffTokens(a.ten || "", b.ten || "");
+        const titleDiff = diffTokens(stripFootnoteTags(a.ten || ""), stripFootnoteTags(b.ten || ""));
         const status =
           diff.stats.changedWords === 0 && titleDiff.stats.changedWords === 0 && String(a.so) === String(b.so)
             ? "unchanged"
@@ -577,6 +582,8 @@
   /**
    * Render diff ops thành HTML bôi vàng chuẩn TVPL (có data-target-key để hover hiện popup & click nhảy văn bản).
    * side: "old" | "new" | "unified"
+   * - Khi đang xem văn bản MỚI (side === "new"): target là oldDoc (hiện nội dung gốc của VB cũ bị sửa đổi/thay thế!)
+   * - Khi đang xem văn bản CŨ (side === "old") hoặc unified: target là newDoc (hiện VB mới thay thế!)
    */
   function renderDiffOpsHtml(ops, opts = {}) {
     const {
@@ -586,10 +593,20 @@
       allDocs = [],
       lookup = null,
       changeNote = "",
+      oldArtSo = "",
+      newArtSo = "",
     } = opts;
 
-    const targetForChange = newDoc || oldDoc;
-    const sourceForCompare = oldDoc || newDoc;
+    const isNewView = side === "new";
+    const targetDoc = isNewView ? (oldDoc || newDoc) : (newDoc || oldDoc);
+    const sourceDoc = isNewView ? (newDoc || oldDoc) : (oldDoc || newDoc);
+    const targetRole = isNewView && oldDoc ? "old" : "new";
+    const cmpOldKey = oldDoc?.key || "";
+    const cmpNewKey = newDoc?.key || "";
+    const oldRefLabel = oldDoc ? `${oldDoc.so || oldDoc.key}${oldArtSo ? ` (Điều ${oldArtSo})` : ""}` : "văn bản cũ";
+    const newRefLabel = newDoc ? `${newDoc.so || newDoc.key}${newArtSo ? ` (Điều ${newArtSo})` : ""}` : "văn bản mới";
+
+    const commonAttrs = `data-target-key="${esc(targetDoc?.key || "")}" data-source-key="${esc(sourceDoc?.key || "")}" data-target-role="${targetRole}" data-cmp-old="${esc(cmpOldKey)}" data-cmp-new="${esc(cmpNewKey)}"`;
 
     return ops
       .map((op) => {
@@ -599,30 +616,286 @@
         }
         if (op.type === "add") {
           if (side === "old") return "";
-          const note = changeNote || (newDoc ? `Nội dung bổ sung mới tại ${newDoc.so || newDoc.key}` : "Nội dung bổ sung mới");
-          return `<mark class="legal-hl hl-add" tabindex="0" data-target-key="${esc(targetForChange?.key || "")}" data-source-key="${esc(sourceForCompare?.key || "")}" data-change-type="Bổ sung mới" data-note="${esc(note)}">${esc(op.text)}</mark>`;
+          const newTrim = op.text.trim();
+          const note =
+            changeNote ||
+            (oldDoc
+              ? `Nội dung bổ sung mới tại ${newRefLabel} (không có trong ${oldRefLabel})`
+              : newDoc
+              ? `Nội dung bổ sung mới tại ${newRefLabel}`
+              : "Nội dung bổ sung mới");
+          return `<mark class="legal-hl hl-add" tabindex="0" ${commonAttrs} data-change-type="Bổ sung mới so với VB cũ" data-new-snippet="${esc(newTrim.slice(0, 220))}" data-note="${esc(note)}">${esc(op.text)}</mark>`;
         }
         if (op.type === "del") {
           if (side === "new") return "";
-          const note = changeNote || (newDoc ? `Đã bị bãi bỏ / lược bỏ bởi ${newDoc.so || newDoc.key}` : "Nội dung bị lược bỏ");
-          return `<del class="legal-del" tabindex="0" data-target-key="${esc(targetForChange?.key || "")}" data-source-key="${esc(sourceForCompare?.key || "")}" data-change-type="Bị bãi bỏ / lược bỏ" data-note="${esc(note)}">${esc(op.text)}</del>`;
+          const oldTrim = op.text.trim();
+          const note =
+            changeNote ||
+            (newDoc ? `Nội dung tại ${oldRefLabel} đã bị bãi bỏ / lược bỏ bởi ${newRefLabel}` : "Nội dung bị lược bỏ");
+          return `<del class="legal-del" tabindex="0" ${commonAttrs} data-change-type="Bị bãi bỏ / lược bỏ" data-old-snippet="${esc(oldTrim.slice(0, 220))}" data-note="${esc(note)}">${esc(op.text)}</del>`;
         }
         if (op.type === "replace") {
           const oldTrim = op.oldText.trim();
           const newTrim = op.newText.trim();
-          const note = changeNote || (newDoc ? `Sửa đổi, thay thế bởi ${newDoc.so || newDoc.key}` : "Nội dung đã sửa đổi");
+          const noteOldView = changeNote || (newDoc ? `Nội dung tại ${oldRefLabel} bị sửa đổi, thay thế bởi ${newRefLabel}` : "Nội dung đã sửa đổi");
+          const noteNewView = changeNote || (oldDoc ? `Sửa đổi, thay thế nội dung cũ tại ${oldRefLabel}` : "Nội dung đã sửa đổi");
           if (side === "old") {
-            return `<del class="legal-del" tabindex="0" data-target-key="${esc(targetForChange?.key || "")}" data-source-key="${esc(sourceForCompare?.key || "")}" data-change-type="Bị sửa đổi, thay thế" data-old-snippet="${esc(oldTrim.slice(0, 180))}" data-new-snippet="${esc(newTrim.slice(0, 180))}" data-note="${esc(note)}">${esc(op.oldText)}</del>`;
+            return `<del class="legal-del" tabindex="0" ${commonAttrs} data-change-type="Bị sửa đổi, thay thế" data-old-snippet="${esc(oldTrim.slice(0, 220))}" data-new-snippet="${esc(newTrim.slice(0, 220))}" data-note="${esc(noteOldView)}">${esc(op.oldText)}</del>`;
           }
           if (side === "new") {
-            return `<mark class="legal-hl hl-change" tabindex="0" data-target-key="${esc(targetForChange?.key || "")}" data-source-key="${esc(sourceForCompare?.key || "")}" data-change-type="Sửa đổi, thay thế" data-old-snippet="${esc(oldTrim.slice(0, 180))}" data-new-snippet="${esc(newTrim.slice(0, 180))}" data-note="${esc(note)}">${esc(op.newText)}</mark>`;
+            return `<mark class="legal-hl hl-change" tabindex="0" ${commonAttrs} data-change-type="Sửa đổi, thay thế VB cũ" data-old-snippet="${esc(oldTrim.slice(0, 220))}" data-new-snippet="${esc(newTrim.slice(0, 220))}" data-note="${esc(noteNewView)}">${esc(op.newText)}</mark>`;
           }
           // unified
-          return `<del class="legal-del" tabindex="0" data-target-key="${esc(targetForChange?.key || "")}" data-source-key="${esc(sourceForCompare?.key || "")}" data-change-type="Bị sửa đổi, thay thế" data-old-snippet="${esc(oldTrim.slice(0, 180))}" data-new-snippet="${esc(newTrim.slice(0, 180))}" data-note="${esc(note)}">${esc(op.oldText)}</del><mark class="legal-hl hl-change" tabindex="0" data-target-key="${esc(targetForChange?.key || "")}" data-source-key="${esc(sourceForCompare?.key || "")}" data-change-type="Sửa đổi, thay thế" data-old-snippet="${esc(oldTrim.slice(0, 180))}" data-new-snippet="${esc(newTrim.slice(0, 180))}" data-note="${esc(note)}">${esc(op.newText)}</mark>`;
+          return `<del class="legal-del" tabindex="0" ${commonAttrs} data-change-type="Bị sửa đổi, thay thế" data-old-snippet="${esc(oldTrim.slice(0, 220))}" data-new-snippet="${esc(newTrim.slice(0, 220))}" data-note="${esc(noteOldView)}">${esc(op.oldText)}</del><mark class="legal-hl hl-change" tabindex="0" ${commonAttrs} data-change-type="Sửa đổi, thay thế" data-old-snippet="${esc(oldTrim.slice(0, 220))}" data-new-snippet="${esc(newTrim.slice(0, 220))}" data-note="${esc(noteNewView)}">${esc(op.newText)}</mark>`;
         }
         return "";
       })
       .join("");
+  }
+
+  /* -------------------- 5. VBHN OFFICIAL FOOTNOTE PARSER & HIGHLIGHTER -------------------- */
+  function findDocInFootnote(fnText, allDocs, lookup, excludeKey) {
+    const lk = lookup || buildDocLookup(allDocs);
+    CITATION_RE.lastIndex = 0;
+    let m;
+    while ((m = CITATION_RE.exec(String(fnText || ""))) !== null) {
+      const c1 = (m[1] || "").toLowerCase();
+      const c2 = (m[2] || "").toLowerCase();
+      const t =
+        (c1 && lk.exact.get(c1)) ||
+        (c1 && lk.shortNum.get(c1.split("/").slice(0, 2).join("/"))) ||
+        (c2 && lk.shortNum.get(c2)) ||
+        null;
+      if (t && t.key !== excludeKey) return t;
+    }
+    return null;
+  }
+
+  function parseVbhnFootnote(fnText, allDocs, lookup, currentDocKey) {
+    const raw = String(fnText || "").trim();
+    const amendDoc = findDocInFootnote(raw, allDocs, lookup, currentDocKey);
+
+    // 1. Cụm từ “OLD” ... được thay thế bởi cụm từ “NEW” ...
+    const mRep = raw.match(
+      /(?:Cụm từ|Từ)\s+[“"']([^”"']+)[”"'][^“"']{0,60}?được\s+thay\s+thế\s+(?:bởi|bằng)\s+(?:cụm\s+từ|từ)\s+[“"']([^”"']+)[”"']/i
+    );
+    if (mRep) {
+      return {
+        kind: "phrase_replace",
+        changeType: "Thay thế cụm từ (sửa VB gốc)",
+        oldPhrase: mRep[1].trim(),
+        newPhrase: mRep[2].trim(),
+        amendDoc,
+        raw,
+      };
+    }
+
+    // 2. Cụm từ “OLD” ... được bãi bỏ ...
+    const mDelPhrase = raw.match(/(?:Cụm từ|Từ)\s+[“"']([^”"']+)[”"'][^.;]{0,60}?được\s+(?:bãi\s+bỏ|bỏ)/i);
+    if (mDelPhrase) {
+      return {
+        kind: "phrase_delete",
+        changeType: "Bãi bỏ cụm từ từ VB gốc",
+        oldPhrase: mDelPhrase[1].trim(),
+        newPhrase: "",
+        amendDoc,
+        raw,
+      };
+    }
+
+    // 3. Khoản / Điểm / Điều / Tên điều được bãi bỏ
+    if (/được\s+bãi\s+bỏ/i.test(raw)) {
+      return {
+        kind: "clause_delete",
+        changeType: "Bãi bỏ quy định của VB gốc",
+        oldPhrase: "",
+        newPhrase: "",
+        amendDoc,
+        raw,
+      };
+    }
+
+    // 4. Khoản / Điểm / Điều được bổ sung (thuần túy, không có "sửa đổi")
+    if (/được\s+bổ\s+sung/i.test(raw) && !/sửa\s+đổi/i.test(raw)) {
+      return {
+        kind: "clause_add",
+        changeType: "Bổ sung mới so với VB gốc",
+        oldPhrase: "",
+        newPhrase: "",
+        amendDoc,
+        raw,
+      };
+    }
+
+    // 5. Mặc định: Sửa đổi, bổ sung khoản/điểm/điều
+    return {
+      kind: "clause_amend",
+      changeType: "Sửa đổi, bổ sung so với VB gốc",
+      oldPhrase: "",
+      newPhrase: "",
+      amendDoc,
+      raw,
+    };
+  }
+
+  function findMatchingOldClause(newParaClean, oldArticle) {
+    if (!oldArticle || !Array.isArray(oldArticle.noi_dung) || !oldArticle.noi_dung.length) return "";
+    const mClause = newParaClean.match(/^(\d+[a-z]?\.|[a-zđ]\))\s+/i);
+    if (mClause) {
+      const prefix = mClause[1].toLowerCase();
+      const exact = oldArticle.noi_dung.find((p) => p.trim().toLowerCase().startsWith(prefix));
+      if (exact) return stripFootnoteTags(exact).trim();
+    }
+    // Fallback: chỉ khớp khi tương đồng ngữ nghĩa đủ cao (>= 0.28), tránh ghép nhầm khoản 1 vào khoản 5
+    let best = "";
+    let bestSc = 0.28;
+    for (const p of oldArticle.noi_dung) {
+      const cleanP = stripFootnoteTags(p).trim();
+      const sc = jaccardTerms(newParaClean, cleanP);
+      if (sc > bestSc) {
+        bestSc = sc;
+        best = cleanP;
+      }
+    }
+    return best;
+  }
+
+  /**
+   * Bôi vàng chính xác theo chú thích hợp nhất chính thức của VBHN (⟦fn:N⟧).
+   * Trả về { html, hasChanges } — khi hover vùng bôi vàng, luôn trỏ về VĂN BẢN GỐC bị sửa đổi (VD: NĐ 114/2018/NĐ-CP)
+   * kèm nội dung cũ và dẫn chiếu tới văn bản sửa đổi (VD: NĐ 402/2026/NĐ-CP).
+   */
+  function annotateVbhnParagraph(rawText, footnotes, currentDoc, baseOldDoc, allDocs, lookup, oldArticle) {
+    const raw = String(rawText || "");
+    if (!raw) return { html: "", hasChanges: false };
+    const fnMap = footnotes || {};
+
+    // Tìm tất cả thẻ ⟦fn:N⟧ trong đoạn
+    const matches = [];
+    FN_TAG_RE.lastIndex = 0;
+    let m;
+    while ((m = FN_TAG_RE.exec(raw)) !== null) {
+      const id = m[1];
+      if (fnMap[id]) {
+        matches.push({ id, index: m.index, end: m.index + m[0].length, info: parseVbhnFootnote(fnMap[id], allDocs, lookup, currentDoc?.key) });
+      }
+    }
+
+    if (!matches.length) {
+      return { html: annotateLegalText(stripFootnoteTags(raw), currentDoc, allDocs, lookup), hasChanges: false };
+    }
+
+    const cleanFull = stripFootnoteTags(raw).trim();
+    const targetDoc = baseOldDoc || matches[0].info.amendDoc || currentDoc;
+    const cmpOldKey = baseOldDoc?.key || "";
+    const cmpNewKey = currentDoc?.key || "";
+
+    // Kiểm tra xem đoạn có chú thích sửa đổi/bổ sung/bãi bỏ CẢ KHOẢN hay không (thường đặt ngay đầu khoản: "5.⟦fn:24⟧ ...")
+    const clauseLevel = matches.find(
+      (x) => (x.info.kind === "clause_amend" || x.info.kind === "clause_add" || x.info.kind === "clause_delete") && x.index <= 28
+    );
+
+    if (clauseLevel) {
+      const info = clauseLevel.info;
+      const oldClauseText = info.kind === "clause_add" ? "" : findMatchingOldClause(cleanFull, oldArticle);
+      const cls = info.kind === "clause_add" ? "hl-add" : "hl-change";
+      const amendKey = info.amendDoc?.key || "";
+      const amendLabel = info.amendDoc ? (info.amendDoc.so || info.amendDoc.key) : "";
+      const attrs = [
+        `data-target-key="${esc(targetDoc?.key || "")}"`,
+        `data-source-key="${esc(currentDoc?.key || "")}"`,
+        `data-target-role="${baseOldDoc ? "old" : "new"}"`,
+        `data-cmp-old="${esc(cmpOldKey)}"`,
+        `data-cmp-new="${esc(cmpNewKey)}"`,
+        amendKey ? `data-amend-key="${esc(amendKey)}"` : "",
+        amendLabel ? `data-amend-label="${esc(amendLabel)}"` : "",
+        `data-change-type="${esc(info.changeType)}"`,
+        oldClauseText ? `data-old-snippet="${esc(oldClauseText.slice(0, 260))}"` : "",
+        `data-new-snippet="${esc(cleanFull.slice(0, 260))}"`,
+        `data-note="${esc(info.raw)}"`,
+      ]
+        .filter(Boolean)
+        .join(" ");
+
+      const fnNums = matches.map((x) => x.id).join(",");
+      return {
+        html: `<mark class="legal-hl ${cls}" tabindex="0" ${attrs}>${esc(cleanFull)}<sup class="vbhn-fn-sup">[${esc(fnNums)}]</sup></mark>`,
+        hasChanges: true,
+      };
+    }
+
+    // Trường hợp thay thế cụm từ / bãi bỏ cụm từ / sửa điểm cục bộ trong đoạn: bôi vàng ĐÚNG từng cụm từ!
+    let out = "";
+    let cursor = 0;
+
+    for (const item of matches) {
+      const beforeRaw = raw.slice(cursor, item.index);
+      const info = item.info;
+      const amendKey = info.amendDoc?.key || "";
+      const amendLabel = info.amendDoc ? (info.amendDoc.so || info.amendDoc.key) : "";
+
+      const buildAttrs = (oldSnip, newSnip) =>
+        [
+          `data-target-key="${esc(targetDoc?.key || "")}"`,
+          `data-source-key="${esc(currentDoc?.key || "")}"`,
+          `data-target-role="${baseOldDoc ? "old" : "new"}"`,
+          `data-cmp-old="${esc(cmpOldKey)}"`,
+          `data-cmp-new="${esc(cmpNewKey)}"`,
+          amendKey ? `data-amend-key="${esc(amendKey)}"` : "",
+          amendLabel ? `data-amend-label="${esc(amendLabel)}"` : "",
+          `data-change-type="${esc(info.changeType)}"`,
+          oldSnip ? `data-old-snippet="${esc(oldSnip.slice(0, 240))}"` : "",
+          newSnip ? `data-new-snippet="${esc(newSnip.slice(0, 240))}"` : "",
+          `data-note="${esc(info.raw)}"`,
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+      let highlighted = false;
+      if (info.kind === "phrase_replace" && info.newPhrase) {
+        const beforeNfc = beforeRaw.normalize("NFC");
+        const normBefore = unaccent(beforeNfc);
+        const normNew = unaccent(info.newPhrase.normalize("NFC"));
+        const idxNorm = normBefore.lastIndexOf(normNew);
+        if (idxNorm !== -1 && normBefore.length - (idxNorm + normNew.length) <= 12) {
+          const prefixTxt = beforeNfc.slice(0, idxNorm);
+          const matchTxt = beforeNfc.slice(idxNorm);
+          out += annotateLegalText(prefixTxt, currentDoc, allDocs, lookup);
+          const attrs = buildAttrs(info.oldPhrase, info.newPhrase);
+          out += `<mark class="legal-hl hl-change" tabindex="0" ${attrs}>${esc(matchTxt)}<sup class="vbhn-fn-sup">[${esc(item.id)}]</sup></mark>`;
+          highlighted = true;
+        }
+      }
+
+      if (!highlighted) {
+        // Nếu không tìm thấy cụm từ sát trước (hoặc là bãi bỏ cụm từ / chú thích cục bộ):
+        // Bôi vàng cụm 3-5 từ sát trước dấu chú thích (hoặc hiển thị thẻ bãi bỏ gọn)
+        const mTail = beforeRaw.match(/([\s\S]*?)([^\s,.;:()]{1,}(?:\s+[^\s,.;:()]{1,}){0,4}[\s,.;:()]*)$/);
+        if (info.kind === "phrase_delete" && info.oldPhrase) {
+          out += annotateLegalText(beforeRaw, currentDoc, allDocs, lookup);
+          const attrs = buildAttrs(info.oldPhrase, "(đã bãi bỏ cụm từ này)");
+          out += `<mark class="legal-hl hl-change" tabindex="0" ${attrs}>[bỏ: ${esc(info.oldPhrase)}]<sup class="vbhn-fn-sup">[${esc(item.id)}]</sup></mark>`;
+        } else if (mTail && mTail[2].trim()) {
+          out += annotateLegalText(mTail[1], currentDoc, allDocs, lookup);
+          const oldSnip = info.oldPhrase || findMatchingOldClause(cleanFull, oldArticle);
+          const newSnip = info.newPhrase || mTail[2].trim();
+          const attrs = buildAttrs(oldSnip, newSnip);
+          out += `<mark class="legal-hl ${info.kind === "clause_add" ? "hl-add" : "hl-change"}" tabindex="0" ${attrs}>${esc(mTail[2])}<sup class="vbhn-fn-sup">[${esc(item.id)}]</sup></mark>`;
+        } else {
+          out += annotateLegalText(beforeRaw, currentDoc, allDocs, lookup);
+          const attrs = buildAttrs(info.oldPhrase || "", info.newPhrase || cleanFull.slice(0, 180));
+          out += `<mark class="legal-hl hl-change" tabindex="0" ${attrs}><sup class="vbhn-fn-sup">[${esc(item.id)}]</sup></mark>`;
+        }
+      }
+
+      cursor = item.end;
+    }
+
+    if (cursor < raw.length) {
+      out += annotateLegalText(raw.slice(cursor), currentDoc, allDocs, lookup);
+    }
+
+    return { html: out, hasChanges: true };
   }
 
   global.LEGAL_DIFF = {
@@ -633,5 +906,8 @@
     buildDocLookup,
     annotateLegalText,
     renderDiffOpsHtml,
+    stripFootnoteTags,
+    parseVbhnFootnote,
+    annotateVbhnParagraph,
   };
 })(window);

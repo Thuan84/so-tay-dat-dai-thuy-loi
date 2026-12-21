@@ -332,8 +332,9 @@
       const headerRow = `<w:tr>${wCell(wPara(wRun(`Văn bản cũ (${oldCode})`, { bold: true, size: 23 }), { align: "center", before: 20, after: 20 }), { widthDxa: 4677, fill: "FEE2E2" })}${wCell(wPara(wRun(`Văn bản mới (${newCode})`, { bold: true, size: 23 }), { align: "center", before: 20, after: 20 }), { widthDxa: 4677, fill: "FEF9C3" })}</w:tr>`;
       const clauseRows = aligned
         .map((p) => {
-          const oldHead = p.oldArt ? wPara(wRun(`Điều ${p.oldArt.so}. ${p.oldArt.ten}`, { bold: true, size: 24 }), { align: "left", before: 20, after: 40 }) : wPara(wRun("— Không có quy định tương ứng —", { italic: true, size: 23, color: "64748B" }), { align: "left" });
-          const newHead = p.newArt ? wPara(wRun(`Điều ${p.newArt.so}. ${p.newArt.ten}`, { bold: true, size: 24 }), { align: "left", before: 20, after: 40 }) : wPara(wRun("— Đã bãi bỏ / không tiếp tục quy định —", { italic: true, size: 23, color: "991B1B" }), { align: "left" });
+          const cleanT = (s) => String(s || "").replace(/⟦fn:\d+⟧/g, "");
+          const oldHead = p.oldArt ? wPara(wRun(`Điều ${p.oldArt.so}. ${cleanT(p.oldArt.ten)}`, { bold: true, size: 24 }), { align: "left", before: 20, after: 40 }) : wPara(wRun("— Không có quy định tương ứng —", { italic: true, size: 23, color: "64748B" }), { align: "left" });
+          const newHead = p.newArt ? wPara(wRun(`Điều ${p.newArt.so}. ${cleanT(p.newArt.ten)}`, { bold: true, size: 24 }), { align: "left", before: 20, after: 40 }) : wPara(wRun("— Đã bãi bỏ / không tiếp tục quy định —", { italic: true, size: 23, color: "991B1B" }), { align: "left" });
           const oldBody = p.oldArt ? wPara(diffOpsToRuns(p.diff.ops, "old"), { align: "both", before: 20, after: 20 }) : "";
           const newBody = p.newArt ? wPara(diffOpsToRuns(p.diff.ops, "new"), { align: "both", before: 20, after: 20 }) : "";
           return `<w:tr>${wCell(oldHead + oldBody, { widthDxa: 4677 })}${wCell(newHead + newBody, { widthDxa: 4677 })}</w:tr>`;
