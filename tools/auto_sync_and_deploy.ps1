@@ -1,4 +1,4 @@
-﻿param(
+param(
   [switch]$ForceDeploy,
   [int]$Limit = 8
 )
@@ -33,7 +33,7 @@ $AfterHash = if (Test-Path $BundlePath) { (Get-FileHash $BundlePath -Algorithm S
 $Changed = ($BeforeHash -ne $AfterHash)
 
 if (-not $Changed -and -not $ForceDeploy) {
-  Write-Log "Khong co van ban moi — bo qua deploy."
+  Write-Log "Khong co van ban moi - bo qua deploy."
   exit 0
 }
 
@@ -73,3 +73,4 @@ if (Test-Path $LogFile) {
   }
 }
 Write-Log "=== Hoan tat Radar Auto-Sync ==="
+
