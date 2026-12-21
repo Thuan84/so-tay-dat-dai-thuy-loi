@@ -2513,13 +2513,13 @@
     return false;
   }
 
-  function openPdfViewer(title, relUrl) {
+  function openPdfViewer(title, relUrl, opts = {}) {
     if (!isSafeHttpUrl(relUrl)) {
       toast("Liên kết tài liệu không hợp lệ (chỉ cho phép nguồn HTTPS an toàn).");
       return;
     }
     if (window.PDF_VIEWER) {
-      window.PDF_VIEWER.open(title, relUrl, toast);
+      window.PDF_VIEWER.open(title, relUrl, toast, opts);
       return;
     }
     const titleEl = document.getElementById("viewerTitle");
@@ -2527,12 +2527,14 @@
     const bodyEl = document.getElementById("viewerBody");
     const backdrop = document.getElementById("viewerBackdrop");
     if (!bodyEl || !backdrop) return;
+    const startP = parseInt(opts.startPage, 10) || 1;
+    const pageUrl = startP > 1 && !relUrl.includes("#") ? `${relUrl}#page=${startP}` : relUrl;
     if (titleEl) titleEl.textContent = title;
     if (extEl) {
-      extEl.href = relUrl;
+      extEl.href = pageUrl;
       extEl.style.display = "inline-flex";
     }
-    bodyEl.innerHTML = `<iframe src="${esc(relUrl)}" title="${esc(title)}" style="width:100%;height:100%;border:none;flex:1;min-height:65vh;"></iframe>`;
+    bodyEl.innerHTML = `<iframe src="${esc(pageUrl)}" title="${esc(title)}" style="width:100%;height:100%;border:none;flex:1;min-height:65vh;"></iframe>`;
     backdrop.classList.add("open");
   }
 
@@ -2872,8 +2874,8 @@
                 <div style="font-size:0.8rem;color:var(--ink-muted);">${esc(f.phu_luc_ten)}</div>
                 <p class="doc-summary" style="margin:0;">${esc(f.trich)}</p>
                 <div style="display:flex;flex-wrap:wrap;gap:7px;padding-top:8px;border-top:1px dashed var(--border);">
-                  ${f.pdf ? `<button type="button" class="btn btn-primary btn-sm" data-open-pdf="${esc(f.pdf)}" data-pdf-title="${esc(f.so_vb + " · " + f.loai + " " + f.so + ": " + f.ten)}">📄 Xem PDF</button>` : ""}
-                  ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Mở nguồn biểu mẫu ↗</a>` : ""}
+                  ${f.pdf ? `<button type="button" class="btn btn-primary btn-sm" data-open-pdf="${esc(f.pdf)}" data-pdf-title="${esc(f.so_vb + " · " + f.loai + " " + f.so + ": " + f.ten)}" data-pdf-start="${esc(f.trang_tu || 1)}" data-pdf-end="${esc(f.trang_den || f.trang_tu || 1)}">📄 Xem biểu mẫu (Tr. ${esc(f.trang_tu || 1)})</button>` : ""}
+                  ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Nguồn Cổng CP ↗</a>` : ""}
                   ${parentDoc ? `<button type="button" class="btn btn-outline btn-sm" data-doc-key="${esc(parentDoc.key)}">Xem văn bản gốc</button>` : ""}
                   <a href="${esc(tvplUrl(parentDoc || { so: f.so_vb, ten_ngan: f.ten }))}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📚 TVPL ↗</a>
                 </div>
@@ -2883,7 +2885,12 @@
         : `<div class="panel-box" style="grid-column:1/-1;text-align:center;">Không tìm thấy biểu mẫu phù hợp.</div>`;
 
       grid.querySelectorAll("[data-open-pdf]").forEach((btn) => {
-        btn.addEventListener("click", () => openPdfViewer(btn.dataset.pdfTitle, btn.dataset.openPdf));
+        btn.addEventListener("click", () =>
+          openPdfViewer(btn.dataset.pdfTitle, btn.dataset.openPdf, {
+            startPage: Number(btn.dataset.pdfStart) || 1,
+            endPage: Number(btn.dataset.pdfEnd) || 1,
+          })
+        );
       });
       bindDocCards(grid);
     }

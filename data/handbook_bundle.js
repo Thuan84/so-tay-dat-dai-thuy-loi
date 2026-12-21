@@ -22,7 +22,7 @@ window.HANDBOOK_MASTER = {
     "new_2026_docs": 60,
     "newly_added_vs_old_site": 101,
     "total_articles": 896,
-    "total_forms": 10,
+    "total_forms": 13,
     "by_pillar": {
       "dat-dai": 62,
       "thuy-loi": 73

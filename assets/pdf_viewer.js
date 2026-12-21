@@ -201,17 +201,21 @@
     renderPage(hits[0].page);
   }
 
-  async function open(title, pdfUrl, onToast) {
+  async function open(title, pdfUrl, onToast, opts = {}) {
     const titleEl = document.getElementById("viewerTitle");
     const extEl = document.getElementById("viewerExtLink");
     const bodyEl = document.getElementById("viewerBody");
     const backdrop = document.getElementById("viewerBackdrop");
     if (!bodyEl || !backdrop || !isSafePdfUrl(pdfUrl)) return;
 
+    const reqStartPage = Math.max(1, parseInt(opts.startPage, 10) || 1);
+    const reqEndPage = Math.max(reqStartPage, parseInt(opts.endPage, 10) || reqStartPage);
+    const hasTargetRange = Boolean(opts.startPage && reqStartPage >= 1);
+
     _activeUrl = pdfUrl;
     _activeTitle = title || "Tài liệu PDF";
     _pdfDoc = null;
-    _curPage = 1;
+    _curPage = reqStartPage;
     _fitMode = true;
     _pageTexts.clear();
     _searchHits = [];
@@ -219,16 +223,27 @@
 
     if (titleEl) titleEl.textContent = _activeTitle;
     if (extEl) {
-      extEl.href = pdfUrl;
+      extEl.href = reqStartPage > 1 && !pdfUrl.includes("#") ? `${pdfUrl}#page=${reqStartPage}` : pdfUrl;
       extEl.textContent = "⬇️ Tải / Mở tab mới ↗";
       extEl.style.display = "inline-flex";
     }
+
+    const rangeLabel = reqEndPage > reqStartPage ? `Trang ${reqStartPage}–${reqEndPage}` : `Trang ${reqStartPage}`;
+    const rangeBarHtml = hasTargetRange
+      ? `<div class="pdf-range-bar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:7px 12px;background:var(--accent-brand-soft);border-bottom:1px solid var(--border);font-size:0.82rem;color:var(--accent-brand);">
+          <span>📌 Đang mở đúng vị trí biểu mẫu: <strong>${esc(rangeLabel)}</strong></span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="pdfJumpFormPageBtn" style="padding:3px 9px;font-size:0.76rem;">↺ Về đúng biểu mẫu (Tr. ${reqStartPage})</button>
+            ${reqStartPage > 1 ? `<button type="button" class="btn btn-outline btn-sm" id="pdfJumpFirstPageBtn" style="padding:3px 9px;font-size:0.76rem;">📄 Đầu văn bản (Tr. 1)</button>` : ""}
+          </div>
+        </div>`
+      : "";
 
     bodyEl.innerHTML = `
       <div class="pdf-toolbar">
         <div class="pdf-tb-group">
           <button type="button" class="btn btn-outline btn-sm" id="pdfPrevBtn" title="Trang trước">←</button>
-          <input type="number" id="pdfPageNum" value="1" min="1" class="field-ctrl" style="width:58px;padding:4px 6px;text-align:center;font-size:0.84rem;" aria-label="Số trang">
+          <input type="number" id="pdfPageNum" value="${reqStartPage}" min="1" class="field-ctrl" style="width:58px;padding:4px 6px;text-align:center;font-size:0.84rem;" aria-label="Số trang">
           <span id="pdfPageTotal" style="font-size:0.82rem;font-weight:700;color:var(--ink-muted);">/ —</span>
           <button type="button" class="btn btn-outline btn-sm" id="pdfNextBtn" title="Trang sau">→</button>
         </div>
@@ -243,9 +258,10 @@
           <button type="button" class="btn btn-outline btn-sm" id="pdfCopyCiteBtn" title="Chép trích dẫn trang đang xem">📋 Trích dẫn</button>
         </div>
       </div>
+      ${rangeBarHtml}
       <div class="pdf-search-bar" id="pdfSearchResultBar" style="display:none;"></div>
       <div class="pdf-canvas-stage" id="pdfCanvasStage">
-        <div id="pdfLoadingMsg" style="padding:36px 16px;text-align:center;color:var(--ink-muted);font-weight:600;">⏳ Đang tải PDF gốc từ Cổng Thông tin điện tử Chính phủ...</div>
+        <div id="pdfLoadingMsg" style="padding:36px 16px;text-align:center;color:var(--ink-muted);font-weight:600;">⏳ Đang tải PDF gốc từ Cổng Thông tin điện tử Chính phủ${reqStartPage > 1 ? ` (nhảy thẳng tới trang ${reqStartPage})` : ""}...</div>
         <canvas id="pdfCanvas" style="display:none;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,0.18);background:#fff;"></canvas>
       </div>
     `;
@@ -254,6 +270,8 @@
 
     document.getElementById("pdfPrevBtn")?.addEventListener("click", () => renderPage(_curPage - 1));
     document.getElementById("pdfNextBtn")?.addEventListener("click", () => renderPage(_curPage + 1));
+    document.getElementById("pdfJumpFormPageBtn")?.addEventListener("click", () => renderPage(reqStartPage));
+    document.getElementById("pdfJumpFirstPageBtn")?.addEventListener("click", () => renderPage(1));
     document.getElementById("pdfPageNum")?.addEventListener("change", (e) => renderPage(parseInt(e.target.value, 10) || 1));
     document.getElementById("pdfZoomOut")?.addEventListener("click", () => { _fitMode = false; _scale = Math.max(0.5, _scale - 0.2); renderPage(_curPage); });
     document.getElementById("pdfZoomIn")?.addEventListener("click", () => { _fitMode = false; _scale = Math.min(3.0, _scale + 0.2); renderPage(_curPage); });
@@ -277,7 +295,8 @@
       const canvas = document.getElementById("pdfCanvas");
       if (loadMsg) loadMsg.style.display = "none";
       if (canvas) canvas.style.display = "block";
-      await renderPage(1);
+      const initPage = Math.min(reqStartPage, _pdfDoc.numPages);
+      await renderPage(initPage);
     } catch (err) {
       const stage = document.getElementById("pdfCanvasStage");
       if (stage) {
