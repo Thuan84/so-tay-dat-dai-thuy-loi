@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
 
       - name: Run Radar Crawler & Rebuild Bundles
-        run: python -X utf8 tools/auto_update_handbook.py --sync --limit 8
+        run: python -X utf8 tools/auto_update_handbook.py --sync --limit 10
 
       - name: Commit & Push updated legal bundles
         run: |

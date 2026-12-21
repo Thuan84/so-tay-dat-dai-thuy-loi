@@ -1,6 +1,6 @@
 param(
   [switch]$ForceDeploy,
-  [int]$Limit = 8
+  [int]$Limit = 10
 )
 
 $ErrorActionPreference = "Continue"

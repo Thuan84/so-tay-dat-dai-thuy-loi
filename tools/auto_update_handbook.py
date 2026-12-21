@@ -25,6 +25,7 @@ import json
 import re
 import ssl
 import sys
+import time
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -94,10 +95,14 @@ GROUPS = [
 ]
 
 SEARCH_KEYWORDS = [
-    ("thủy lợi", "thuy-loi"),
-    ("an toàn đập", "thuy-loi"),
+    ("an toàn đập, hồ chứa", "thuy-loi"),
+    ("vận hành liên hồ chứa", "thuy-loi"),
+    ("hồ chứa nước", "thuy-loi"),
+    ("công trình thủy lợi", "thuy-loi"),
     ("dịch vụ thủy lợi", "thuy-loi"),
     ("đê điều", "thuy-loi"),
+    ("tài nguyên nước", "thuy-loi"),
+    ("thủy lợi", "thuy-loi"),
     ("đất đai", "dat-dai"),
     ("bảng giá đất", "dat-dai"),
     ("thu hồi đất", "dat-dai"),
@@ -132,10 +137,19 @@ def dmy_to_iso(dmy: str) -> str:
     return ""
 
 
-def http_get(url: str, data: bytes | None = None, timeout: int = 18) -> str:
-    req = urllib.request.Request(url, data=data, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
-        return resp.read().decode("utf-8", "ignore")
+def http_get(url: str, data: bytes | None = None, timeout: int = 20, retries: int = 2) -> str:
+    last_err: Exception | None = None
+    for attempt in range(1, retries + 1):
+        try:
+            req = urllib.request.Request(url, data=data, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+                return resp.read().decode("utf-8", "ignore")
+        except Exception as exc:
+            last_err = exc
+            if attempt < retries:
+                time.sleep(1.5 * attempt)
+    assert last_err is not None
+    raise last_err
 
 
 def classify_doc(text: str, hint_pillar: str = "") -> tuple[str, str]:
@@ -177,7 +191,7 @@ def classify_doc(text: str, hint_pillar: str = "") -> tuple[str, str]:
             return "thuy-loi", "tl-noidong"
         if any(k in t for k in ["gia san pham", "dich vu thuy loi", "cong ich thuy loi", "ho tro tien su dung", "thuy loi phi"]):
             return "thuy-loi", "tl-dichvu"
-        if any(k in t for k in ["tuoi tieu", "thien tai", "han han", "xam nhap man", "de dieu", "phong chong lut", "xa lu", "quy trinh van hanh lien ho"]):
+        if any(k in t for k in ["an toan dap", "ho chua", "lien ho chua", "van hanh ho", "tuoi tieu", "thien tai", "han han", "xam nhap man", "de dieu", "phong chong lut", "xa lu", "phong thu dan su"]):
             return "thuy-loi", "tl-tuoitieu"
         if any(k in t for k in ["dieu tra co ban", "chien luoc", "quy hoach thuy loi", "quy hoach luu vuc"]):
             return "thuy-loi", "tl-dieutra"
@@ -216,23 +230,43 @@ def normalize_doc_type(loai: str, so: str = "") -> str:
 # =============================================================================
 # CRAWLER TRỰC TIẾP VANBAN.CHINHPHU.VN
 # =============================================================================
-def search_chinhphu_docids(keyword: str, max_ids: int = 12) -> list[int]:
-    """Gửi POST tìm kiếm theo từ khóa trên vanban.chinhphu.vn/he-thong-van-ban."""
+_LISTING_TOKENS_CACHE: dict[str, str] | None = None
+
+
+def _get_listing_tokens(force_refresh: bool = False) -> dict[str, str]:
+    global _LISTING_TOKENS_CACHE
+    if _LISTING_TOKENS_CACHE and not force_refresh:
+        return _LISTING_TOKENS_CACHE
     listing_url = "https://vanban.chinhphu.vn/he-thong-van-ban"
-    html = http_get(listing_url)
+    html = http_get(listing_url, timeout=30, retries=3)
 
     def hidden(name: str) -> str:
         m = re.search(rf'name="{re.escape(name)}"[^>]*value="([^"]*)"', html)
         return m.group(1) if m else ""
 
-    form = {
+    _LISTING_TOKENS_CACHE = {
         "__VIEWSTATE": hidden("__VIEWSTATE"),
         "__VIEWSTATEGENERATOR": hidden("__VIEWSTATEGENERATOR"),
         "__EVENTVALIDATION": hidden("__EVENTVALIDATION"),
+    }
+    return _LISTING_TOKENS_CACHE
+
+
+def search_chinhphu_docids(keyword: str, max_ids: int = 12) -> list[int]:
+    """Gửi POST tìm kiếm theo từ khóa trên vanban.chinhphu.vn/he-thong-van-ban (có cache ViewState & retry)."""
+    listing_url = "https://vanban.chinhphu.vn/he-thong-van-ban"
+    tokens = _get_listing_tokens()
+    form = {
+        **tokens,
         "ctrl_191017_163$txtSearchKeyword": keyword,
         "ctrl_191017_163$btnSearch": "Tìm kiếm",
     }
-    res = http_get(listing_url, data=urllib.parse.urlencode(form).encode("utf-8"))
+    try:
+        res = http_get(listing_url, data=urllib.parse.urlencode(form).encode("utf-8"), timeout=32, retries=3)
+    except Exception:
+        tokens = _get_listing_tokens(force_refresh=True)
+        form.update(tokens)
+        res = http_get(listing_url, data=urllib.parse.urlencode(form).encode("utf-8"), timeout=35, retries=2)
     ids = [int(x) for x in dict.fromkeys(re.findall(r"docid=(\d+)", res))]
     return ids[:max_ids]
 
@@ -694,10 +728,10 @@ def build_case_topics() -> list[dict[str, Any]]:
         {
             "id": "tl-tuoitieu",
             "pillar": "thuy-loi",
-            "title": "5. Tưới tiêu và phòng, chống thiên tai (An toàn đập, hồ chứa, đê điều)",
-            "before": "Nghị định 114/2018/NĐ-CP về quản lý an toàn đập, hồ chứa; Luật Đê điều 79/2006/QH11; NĐ 03/2022/NĐ-CP.",
-            "after": "Rà soát định kỳ quy trình vận hành hồ chứa, kiểm định an toàn đập theo NĐ 114/2018/NĐ-CP, phương án ứng phó tình huống khẩn cấp trước mùa mưa lũ.",
-            "cutoff": "2027-01-01",
+            "title": "5. Tưới tiêu và phòng, chống thiên tai (An toàn đập, hồ chứa — VBHN 118/2026 & NĐ 402/2026)",
+            "before": "Nghị định 114/2018/NĐ-CP (sửa đổi bởi NĐ 200/2025 & NĐ 40/2026); Luật Đê điều 79/2006/QH11; NĐ 03/2022/NĐ-CP.",
+            "after": "Áp dụng NĐ 402/2026/NĐ-CP (hiệu lực 20/12/2026) và Văn bản hợp nhất 118/2026/VBHN-NĐ-BNNMT ngày 03/12/2026 về quản lý an toàn đập, hồ chứa nước cùng quy trình vận hành liên hồ chứa mới.",
+            "cutoff": "2026-12-20",
             "docs": ["nd-114-2018-nd-cp", "luat-79-2006-qh11", "nd-03-2022-nd-cp"],
             "checklist": [
                 "Kiểm tra hồ sơ đăng ký an toàn đập, báo cáo hiện trạng an toàn đập trước mùa lũ.",
@@ -1527,14 +1561,14 @@ def run_radar_scan(sync: bool = False, limit_per_kw: int = 8) -> dict[str, Any]:
             if so_norm and so_norm in existing_so:
                 continue
 
-            # Lọc chỉ giữ văn bản thực sự liên quan Đất đai hoặc Thủy lợi
+            # Lọc chỉ giữ văn bản thực sự liên quan Đất đai hoặc Thủy lợi / Hồ đập
             blob = unaccent(f"{det.get('so_ky_hieu','')} {det.get('trich_yeu','')}")
             if not any(
                 k in blob
                 for k in [
-                    "thuy loi", "dap", "ho chua", "de dieu", "tuoi tieu",
-                    "dat dai", "su dung dat", "gia dat", "thu hoi dat",
-                    "giay chung nhan", "dia chinh", "boi thuong", "tai nguyen nuoc",
+                    "thuy loi", "dap", "ho chua", "lien ho", "de dieu", "tuoi tieu",
+                    "thien tai", "phong thu dan su", "dat dai", "su dung dat", "gia dat",
+                    "thu hoi dat", "giay chung nhan", "dia chinh", "boi thuong", "tai nguyen nuoc",
                 ]
             ):
                 continue
