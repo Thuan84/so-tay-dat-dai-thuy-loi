@@ -130,10 +130,15 @@
     resBar.style.display = "flex";
     resBar.innerHTML = `<span style="color:var(--ink-muted);">⏳ Đang quét chữ trên ${_pdfDoc.numPages} trang PDF...</span>`;
 
+    const scanUrl = _activeUrl;
     const hits = [];
     let totalTextLen = 0;
     const maxScan = Math.min(_pdfDoc.numPages, 120);
     for (let p = 1; p <= maxScan; p++) {
+      if (!_pdfDoc || _activeUrl !== scanUrl) return;
+      if (p % 5 === 0 || p === 1) {
+        resBar.innerHTML = `<span style="color:var(--ink-muted);">⏳ Đang quét chữ trang ${p}/${maxScan}...</span>`;
+      }
       const txt = await getPageText(p);
       totalTextLen += txt.length;
       const norm = unaccent(txt);
@@ -143,6 +148,7 @@
         hits.push({ page: p, snippet });
       }
     }
+    if (!_pdfDoc || _activeUrl !== scanUrl) return;
 
     _searchHits = hits;
     _hitIdx = hits.length ? 0 : -1;
@@ -274,8 +280,26 @@
   function close() {
     if (_renderTask) { try { _renderTask.cancel(); } catch {} _renderTask = null; }
     if (_pdfDoc) { try { _pdfDoc.destroy(); } catch {} _pdfDoc = null; }
+    _activeUrl = "";
     _pageTexts.clear();
   }
 
+  // Hỗ trợ phím ← / → lật trang khi đang mở trình xem PDF & tự căn lại khi xoay màn hình
+  document.addEventListener("keydown", (e) => {
+    if (!_pdfDoc) return;
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+    const bd = document.getElementById("viewerBackdrop");
+    if (!bd || !bd.classList.contains("open")) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); renderPage(_curPage - 1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); renderPage(_curPage + 1); }
+  });
+  let _resizeT = null;
+  window.addEventListener("resize", () => {
+    if (!_pdfDoc || !_fitMode) return;
+    clearTimeout(_resizeT);
+    _resizeT = setTimeout(() => { if (_pdfDoc && _fitMode) renderPage(_curPage); }, 180);
+  });
+
   global.PDF_VIEWER = { open, close };
 })(window);
+

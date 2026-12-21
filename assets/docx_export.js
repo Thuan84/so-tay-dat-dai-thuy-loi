@@ -237,6 +237,19 @@
     ]);
   }
 
+  function safeFilename(raw) {
+    return (
+      String(raw ?? "TaiLieu")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9_\-]+/g, "_")
+        .replace(/_+/g, "_")
+        .replace(/^_|_$/g, "") + ".docx"
+    );
+  }
+
   function triggerDownload(blob, filename) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -324,7 +337,7 @@
 
     body += wPara(wRun("Xuất tự động từ Sổ tay Pháp luật Đất đai & Thủy lợi — NT · Ngọc Thuận (0839.910.108)", { italic: true, size: 22, color: "475569" }), { align: "right", before: 200, after: 0 });
 
-    const safeName = `DoiChieu_${oldCode}_${newCode}`.replace(/[^a-zA-Z0-9_\-]+/g, "_") + ".docx";
+    const safeName = safeFilename(`DoiChieu_${oldCode}_${newCode}`);
     triggerDownload(makeDocxBlob(body), safeName);
   }
 
@@ -358,7 +371,7 @@
     const sigRight = wCell(wPara(wRun("LÃNH ĐẠO PHÊ DUYỆT", { bold: true, size: 24 }), { align: "center" }) + wPara(wRun("(Ký, ghi rõ họ tên)", { italic: true, size: 22 }), { align: "center", after: 600 }), { widthDxa: 4677, borders: false });
     body += wPara("", { before: 160, after: 0 }) + wTable(`<w:tr>${sigLeft}${sigRight}</w:tr>`, [4677, 4677], false);
 
-    const safeName = `PhieuThamDinh_${(topic.id || "HoSo").replace(/[^a-zA-Z0-9_\-]+/g, "_")}.docx`;
+    const safeName = safeFilename(`PhieuThamDinh_${topic.id || "HoSo"}`);
     triggerDownload(makeDocxBlob(body), safeName);
   }
 
@@ -405,7 +418,7 @@
 
     body += wPara(wRun("Xuất từ Sổ tay Pháp luật Đất đai & Thủy lợi — NT · Ngọc Thuận (0839.910.108)", { italic: true, size: 22, color: "475569" }), { align: "right", before: 180, after: 0 });
 
-    const safeName = `HoSo_${code}`.replace(/[^a-zA-Z0-9_\-]+/g, "_") + ".docx";
+    const safeName = safeFilename(`HoSo_${code}`);
     triggerDownload(makeDocxBlob(body), safeName);
   }
 
@@ -415,3 +428,4 @@
     exportDocProfileDocx,
   };
 })(window);
+
