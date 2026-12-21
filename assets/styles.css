@@ -1249,6 +1249,91 @@ del.legal-del:hover, del.legal-del:focus {
 }
 .drawer-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
 
+/* Văn bản căn cứ ban hành trong Drawer */
+.drawer-back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: var(--accent-water-soft);
+  border: 1px solid var(--border-strong);
+  font-size: 0.83rem;
+}
+.basis-box {
+  padding: 13px 15px;
+  border-radius: 11px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  margin-bottom: 14px;
+}
+.basis-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.basis-list {
+  display: grid;
+  gap: 7px;
+}
+.basis-item {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--ink);
+  transition: var(--transition);
+}
+.basis-item:hover {
+  border-color: var(--accent-water);
+  background: var(--bg-surface-2);
+  transform: translateX(2px);
+}
+.basis-item.in-kho {
+  border-left: 3.5px solid var(--accent-water);
+}
+.basis-item.ext-law {
+  border-left: 3.5px solid var(--accent-gold);
+}
+.basis-item-main {
+  min-width: 0;
+  flex: 1;
+}
+.basis-item-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 2px;
+}
+.basis-item-code {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--accent-brand);
+}
+.basis-item-name {
+  font-size: 0.83rem;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+.basis-item-arrow {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent-water);
+  flex-shrink: 0;
+}
+
 /* Search Command Results */
 .cmd-item {
   width: 100%; text-align: left; padding: 10px 12px;

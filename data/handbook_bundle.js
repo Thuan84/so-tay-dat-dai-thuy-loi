@@ -361,7 +361,55 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "08/2026/TT-BNNMT"
+      "search_q": "08/2026/TT-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+        },
+        {
+          "so": "72/2025/QH15",
+          "ten": "Luật Tổ chức chính quyền địa phương số 72/2025/QH15"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "35/2018/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (35/2018/QH14)"
+        },
+        {
+          "so": "59/2020/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (59/2020/QH14)"
+        },
+        {
+          "so": "72/2020/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (72/2020/QH14)"
+        },
+        {
+          "so": "16/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (16/2023/QH15)"
+        },
+        {
+          "so": "28/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (28/2023/QH15)",
+          "key": "luat-28-2023-qh15"
+        },
+        {
+          "so": "54/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (54/2024/QH15)"
+        },
+        {
+          "so": "146/2025/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (146/2025/QH15)"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        }
+      ]
     },
     {
       "key": "74-2026-nd-cp",
@@ -433,7 +481,21 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "61/2025/TT-BNNMT"
+      "search_q": "61/2025/TT-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước ngày 27 tháng 11 năm 2023"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        },
+        {
+          "so": "53/2024/NĐ-CP",
+          "ten": "Nghị định số 53/2024/NĐ-CP ngày 16 tháng 5 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Tài nguyên nước"
+        }
+      ]
     },
     {
       "key": "290-2025-nd-cp",
@@ -505,7 +567,22 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "64/2025/TT-BNNMT"
+      "search_q": "64/2025/TT-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước số 28/2023/QH15",
+          "key": "luat-28-2023-qh15"
+        },
+        {
+          "so": "53/2024/NĐ-CP",
+          "ten": "Nghị định số 53/2024/NĐ-CP ngày 16 tháng 5 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Tài nguyên nước"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        }
+      ]
     },
     {
       "key": "06-2026-tt-bnnmt",
@@ -541,7 +618,34 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "06/2026/TT-BNNMT"
+      "search_q": "06/2026/TT-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+        },
+        {
+          "so": "72/2025/QH15",
+          "ten": "Luật Tổ chức chính quyền địa phương số 72/2025/QH15"
+        },
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước số 28/2023/QH15",
+          "key": "luat-28-2023-qh15"
+        },
+        {
+          "so": "146/2025/QH15",
+          "ten": "Luật sửa đổi, bổ sung một số điều của 15 luật trong lĩnh vực nông nghiệp và môi trường số 146/2025/QH15"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        },
+        {
+          "so": "217/2025/NĐ-CP",
+          "ten": "Nghị định số 217/2025/NĐ-CP ngày 05 tháng 8 năm 2025 của Chính phủ về hoạt động kiểm tra chuyên ngành"
+        }
+      ]
     },
     {
       "key": "23-2026-nd-cp",
@@ -613,7 +717,17 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "09/VBHN-BNNMT"
+      "search_q": "09/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước ngày 27 tháng 11 năm 2023"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        }
+      ]
     },
     {
       "key": "10-vbhn-bnnmt",
@@ -649,7 +763,17 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "10/VBHN-BNNMT"
+      "search_q": "10/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước ngày 27 tháng 11 năm 2023"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        }
+      ]
     },
     {
       "key": "12-vbhn-bnnmt",
@@ -685,7 +809,17 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "12/VBHN-BNNMT"
+      "search_q": "12/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước ngày 27 tháng 11 năm 2023"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        }
+      ]
     },
     {
       "key": "83-2026-vbhn-tt-bnnmt",
@@ -721,7 +855,17 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "83/2026/VBHN-TT-BNNMT"
+      "search_q": "83/2026/VBHN-TT-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "17/2012/QH13",
+          "ten": "Luật Tài nguyên nước số 17/2012/QH13 ngày 21 tháng 6 năm 2012"
+        },
+        {
+          "so": "36/2017/NĐ-CP",
+          "ten": "Nghị định số 36/2017/NĐ-CP ngày 04 tháng 4 năm 2017 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường"
+        }
+      ]
     },
     {
       "key": "150-2026-vbhn-lq-vpqh",
@@ -757,7 +901,17 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "150/2026/VBHN-LQ-VPQH"
+      "search_q": "150/2026/VBHN-LQ-VPQH",
+      "van_ban_can_cu": [
+        {
+          "so": "Hiến pháp 2013",
+          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+        },
+        {
+          "so": "203/2025/QH15",
+          "ten": "ban hành như sau: “Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+        }
+      ]
     },
     {
       "key": "38-vbhn-bnnmt",
@@ -793,7 +947,45 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "38/VBHN-BNNMT"
+      "search_q": "38/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "",
+          "ten": "Luật Đê điều ngày 29 tháng 11 năm 2006"
+        },
+        {
+          "so": "33/2013/QH13",
+          "ten": "Luật sửa đổi, bổ sung một số điều của Luật phòng, chống thiên tai và Luật Đê điều ngày 17 tháng 6 năm 2020"
+        },
+        {
+          "so": "",
+          "ten": "Luật Quy hoạch ngày 24 tháng 11 năm 2017"
+        },
+        {
+          "so": "",
+          "ten": "Luật sửa đổi, bổ sung một số điều của 37 luật có liên quan đến quy hoạch ngày 20 tháng 11 năm 2018"
+        },
+        {
+          "so": "105/2022/NĐ-CP",
+          "ten": "Nghị định số 105/2022/NĐ-CP ngày 22 tháng 12 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Phát triển nông thôn"
+        },
+        {
+          "so": "113/2007/NĐ-CP",
+          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ về việc quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
+        },
+        {
+          "so": "53/2019/NĐ-CP",
+          "ten": "Nghị định số 53/2019/NĐ-CP ngày 17 tháng 6 năm 2019 của Chính phủ quy định chi tiết việc lập, thẩm định, phê duyệt và điều chỉnh quy hoạch thủy lợi"
+        },
+        {
+          "so": "05/2022/NĐ-CP",
+          "ten": "Nghị định số 05/2022/NĐ-CP ngày 07 tháng 01 năm 2022 sửa đổi, bổ sung một số điều của Nghị định số 53/2019/NĐ-CP ngày 17 tháng 6 năm 2019 của Chính phủ"
+        },
+        {
+          "so": "32/2019/NĐ-CP",
+          "ten": "Nghị định số 32/2019/NĐ-CP ngày 10 tháng 4 năm 2019 của Chính phủ quy định về giao nhiệm vụ, đặt hàng hoặc đấu thầu cung cấp sản phẩm, dịch vụ công sử dụng ngân sách nhà nước từ ng"
+        }
+      ]
     },
     {
       "key": "42-vbhn-bnnmt",
@@ -829,7 +1021,25 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "42/VBHN-BNNMT"
+      "search_q": "42/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "15/2017/NĐ-CP",
+          "ten": "Nghị định số 15/2017/NĐ-CP ngày 17 tháng 02 năm 2017 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Phát triển nông thôn"
+        },
+        {
+          "so": "",
+          "ten": "Luật Đê điều ngày 29 tháng 11 năm 2006"
+        },
+        {
+          "so": "",
+          "ten": "Luật sửa đổi, bổ sung một số điều của 37 Luật có liên quan đến quy hoạch ngày 20 tháng 11 năm 2018"
+        },
+        {
+          "so": "113/2007/NĐ-CP",
+          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
+        }
+      ]
     },
     {
       "key": "01-2010-qd-ubnd",
@@ -1118,7 +1328,21 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "04/2025/TT-BNNMT"
+      "search_q": "04/2025/TT-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        },
+        {
+          "so": "50/2014/QH13",
+          "ten": "Luật Xây dựng ngày 18 tháng 6 năm 2014"
+        },
+        {
+          "so": "10/2021/NĐ-CP",
+          "ten": "Nghị định số 10/2021/NĐ-CP ngày 09 tháng 02 năm 2021 của Chính phủ về quản lý chi phí đầu tư xây dựng"
+        }
+      ]
     },
     {
       "key": "1509-ttg-nn",
@@ -1803,7 +2027,71 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "2388/QĐ-TTg"
+      "search_q": "2388/QĐ-TTg",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ ngày 18 tháng 02 năm 2025"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi ngày 19 tháng 6 năm 2017",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "33/2013/QH13",
+          "ten": "Luật Phòng, chống thiên tai ngày 19 tháng 6 năm 2013"
+        },
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước ngày 27 tháng 11 năm 2023"
+        },
+        {
+          "so": "",
+          "ten": "Luật Phòng thủ dân sự ngày 20 tháng 6 năm 2023"
+        },
+        {
+          "so": "",
+          "ten": "Luật Điện lực ngày 30 tháng 11 năm 2024"
+        },
+        {
+          "so": "",
+          "ten": "Luật Quy hoạch ngày 10 tháng 12 năm 2025"
+        },
+        {
+          "so": "",
+          "ten": "Luật An ninh mạng ngày 10 tháng 12 năm 2025"
+        },
+        {
+          "so": "",
+          "ten": "Luật Ngân sách nhà nước ngày 21 tháng 11 năm 2026"
+        },
+        {
+          "so": "",
+          "ten": "Pháp lệnh Bảo vệ công trình quan trọng liên quan đến an ninh quốc gia ngày 20 tháng 4 năm 2007"
+        },
+        {
+          "so": "",
+          "ten": "Chương trình hành động của Ban Chấp hành Trung ương Đảng thực hiện Nghị quyết Đại hội đại biểu toàn quốc lần thứ XIV của Đảng"
+        },
+        {
+          "so": "",
+          "ten": "Kết luận số 36-KL/TW ngày 23 tháng 6 năm 2022 của Bộ Chính trị về bảo đảm an ninh nguồn nước và an toàn đập, hồ chứa nước đến năm 2030, tầm nhìn đến năm 2045"
+        },
+        {
+          "so": "114/2018/NĐ-CP",
+          "ten": "các Nghị định của Chính phủ: số 114/2018/NĐ-CP ngày 04 tháng 9 năm 2018 về quản lý an toàn đập, hồ chứa nước",
+          "key": "nd-114-2018-nd-cp"
+        },
+        {
+          "so": "",
+          "ten": "các Nghị quyết của Chính phủ: số 120/NQ-CP ngày 17 tháng 11 năm 2017 về phát triển bền vững đồng bằng sông Cửu Long thích ứng với biến đổi khí hậu"
+        },
+        {
+          "so": "33/QĐ-TTg",
+          "ten": "các Quyết định của Thủ tướng Chính phủ: số 33/QĐ-TTg ngày 07 tháng 01 năm 2020 phê duyệt Chiến lược thủy lợi Việt Nam đến năm 2030, tầm nhìn đến năm 2045"
+        }
+      ]
     },
     {
       "key": "200-2025-nd-cp",
@@ -1886,7 +2174,32 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "40/2026/NĐ-CP"
+      "search_q": "40/2026/NĐ-CP",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "146/2025/QH15",
+          "ten": "Luật số 146/2025/QH15 sửa đổi, bổ sung các Luật nông nghiệp và môi trường"
+        },
+        {
+          "so": "67/2018/NĐ-CP",
+          "ten": "Nghị định 67/2018/NĐ-CP quy định chi tiết Luật Thủy lợi",
+          "key": "nd-67-2018-nd-cp"
+        },
+        {
+          "so": "40/2023/NĐ-CP",
+          "ten": "Nghị định 40/2023/NĐ-CP sửa đổi, bổ sung NĐ 67/2018/NĐ-CP",
+          "key": "nd-40-2023-nd-cp"
+        }
+      ]
     },
     {
       "key": "402-2026-nd-cp",
@@ -1934,7 +2247,28 @@ window.HANDBOOK_MASTER = {
       ],
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "402/2026/NĐ-CP"
+      "search_q": "402/2026/NĐ-CP",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14 (đã sửa đổi, bổ sung)",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "114/2018/NĐ-CP",
+          "ten": "Nghị định 114/2018/NĐ-CP về quản lý an toàn đập, hồ chứa nước",
+          "key": "nd-114-2018-nd-cp"
+        },
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước số 28/2023/QH15",
+          "key": "luat-28-2023-qh15"
+        }
+      ]
     },
     {
       "key": "118-2026-vbhn-nd-bnnmt",
@@ -1991,7 +2325,54 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "118/2026/VBHN-NĐ-BNNMT"
+      "search_q": "118/2026/VBHN-NĐ-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "114/2018/NĐ-CP",
+          "ten": "Nghị định 114/2018/NĐ-CP về quản lý an toàn đập, hồ chứa nước (văn bản gốc hợp nhất)",
+          "key": "nd-114-2018-nd-cp"
+        },
+        {
+          "so": "200/2025/NĐ-CP",
+          "ten": "Nghị định 200/2025/NĐ-CP quy định chi tiết Luật Phòng thủ dân sự (sửa đổi NĐ 114)",
+          "key": "200-2025-nd-cp"
+        },
+        {
+          "so": "40/2026/NĐ-CP",
+          "ten": "Nghị định 40/2026/NĐ-CP quy định chi tiết Luật Thủy lợi (sửa đổi NĐ 114)",
+          "key": "40-2026-nd-cp"
+        },
+        {
+          "so": "402/2026/NĐ-CP",
+          "ten": "Nghị định 402/2026/NĐ-CP sửa đổi, bổ sung NĐ 114/2018/NĐ-CP",
+          "key": "402-2026-nd-cp"
+        },
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi ngày 19/06/2017",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "90/2015/QH13",
+          "ten": "Luật Khí tượng thủy văn ngày 23/11/2015"
+        },
+        {
+          "so": "50/2014/QH13",
+          "ten": "Luật Xây dựng ngày 18/06/2014"
+        },
+        {
+          "so": "33/2013/QH13",
+          "ten": "Luật Phòng, chống thiên tai ngày 19/06/2013"
+        },
+        {
+          "so": "17/2012/QH13",
+          "ten": "Luật Tài nguyên nước ngày 21/06/2012"
+        }
+      ]
     },
     {
       "key": "20-2024-qd-ubnd",
@@ -2135,7 +2516,66 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "50/2025/QĐ-UBND"
+      "search_q": "50/2025/QĐ-UBND",
+      "van_ban_can_cu": [
+        {
+          "so": "",
+          "ten": "Luật tổ chức chính quyền địa phương ngày 16 tháng 6 năm 2025"
+        },
+        {
+          "so": "",
+          "ten": "Luật Ban hành văn bản quy phạm pháp luật ngày 19 tháng 02 năm 2025"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "27/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (27/2023/QH15)"
+        },
+        {
+          "so": "29/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (29/2023/QH15)"
+        },
+        {
+          "so": "32/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (32/2024/QH15)"
+        },
+        {
+          "so": "",
+          "ten": "Luật Điện lực ngày 30 tháng 11 năm 2024"
+        },
+        {
+          "so": "102/2024/NĐ-CP",
+          "ten": "Nghị định số 102/2024/NĐ-CP ngày 30 tháng 7 năm 2024 của Chính phủ về quy định chi tiết thi hành một số điều của Luật Đất đai",
+          "key": "nd-102-2024"
+        },
+        {
+          "so": "88/2024/NĐ-CP",
+          "ten": "Nghị định số 88/2024/NĐ-CP ngày 15 tháng 7 năm 2024 của Chính phủ quy định về bồi thường, hỗ trợ, tái định cư khi Nhà nước thu hồi đất",
+          "key": "nd-88-2024"
+        },
+        {
+          "so": "62/2025/NĐ-CP",
+          "ten": "Nghị định số 62/2025/NĐ-CP ngày 04 tháng 3 năm 2025 của Chính phủ quy định chi tiết thi hành Luật Điện lực về bảo vệ công trình điện lực và an toàn trong lĩnh vực điện lực"
+        },
+        {
+          "so": "151/2025/NĐ-CP",
+          "ten": "Nghị định số 151/2025/NĐ-CP ngày 12 tháng 6 năm 2025 của Chính phủ quy định về phân định thẩm quyền của chính quyền địa phương 02 cấp, phẩn quyền, phân cấp trong lĩnh vực đất đai",
+          "key": "nd-151-2025"
+        },
+        {
+          "so": "12/2024/QĐ-TTg",
+          "ten": "Quyết định số 12/2024/QĐ-TTg ngày 31 tháng 7 năm 2024 của Thủ tướng Chính phủ về cơ chế, chính sách giải quyết việc làm và đào tạo nghề cho người có đất thu hồi"
+        }
+      ]
     },
     {
       "key": "777-ttg-nn",
@@ -2387,7 +2827,21 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "43/VBHN-BNNMT"
+      "search_q": "43/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "",
+          "ten": "Luật Đê điều ngày 29 tháng 11 năm 2006"
+        },
+        {
+          "so": "",
+          "ten": "Pháp lệnh Phòng, chống lụt, bão ngày 20 tháng 3 năm 1993 và Pháp lệnh sửa đổi, bổ sung một số điều của Pháp lệnh Phòng, chống lụt, bão ngày 24 tháng 8 năm 2000"
+        },
+        {
+          "so": "113/2007/NĐ-CP",
+          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
+        }
+      ]
     },
     {
       "key": "44-vbhn-bnnmt",
@@ -2423,7 +2877,25 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "44/VBHN-BNNMT"
+      "search_q": "44/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "105/2022/NĐ-CP",
+          "ten": "Nghị định số 105/2022/NĐ-CP ngày 22 tháng 12 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Phát triển nông thôn"
+        },
+        {
+          "so": "",
+          "ten": "Luật Đê điều ngày 29 tháng 11 năm 2006"
+        },
+        {
+          "so": "113/2007/NĐ-CP",
+          "ten": "Nghị định số 113/2007/NĐ-CP ngày 28 tháng 6 năm 2007 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
+        },
+        {
+          "so": "66/2021/NĐ-CP",
+          "ten": "Nghị định số 66/2021/NĐ-CP ngày 06 tháng 7 năm 2021 của Chính phủ quy định chi tiết thi hành một số điều của Luật Phòng, chống thiên tai và Luật sửa đổi, bổ sung một số điều của Lu"
+        }
+      ]
     },
     {
       "key": "16-2026-tt-byt",
@@ -2461,7 +2933,21 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "16/2026/TT-BYT"
+      "search_q": "16/2026/TT-BYT",
+      "van_ban_can_cu": [
+        {
+          "so": "105/2016/QH13",
+          "ten": "Luật Dược số 105/2016/QH13"
+        },
+        {
+          "so": "44/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (44/2024/QH15)"
+        },
+        {
+          "so": "42/2025/NĐ-CP",
+          "ten": "Nghị định số 42/2025/NĐ-CP quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Y tế"
+        }
+      ]
     },
     {
       "key": "94-vbhn-vpqh",
@@ -2611,7 +3097,28 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "32/VBHN-BNNMT"
+      "search_q": "32/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "101/2024/NĐ-CP",
+          "ten": "Nghị định số 101/2024/NĐ-CP ngày 29 tháng 7 năm 2024 của Chính phủ quy định về điều tra cơ bản đất đai",
+          "key": "nd-101-2024"
+        },
+        {
+          "so": "102/2024/NĐ-CP",
+          "ten": "Nghị định số 102/2024/NĐ-CP ngày 30 tháng 7 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Đất đai",
+          "key": "nd-102-2024"
+        },
+        {
+          "so": "68/2022/NĐ-CP",
+          "ten": "Nghị định số 68/2022/NĐ-CP ngày 22 tháng 9 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường"
+        }
+      ]
     },
     {
       "key": "vb-216160",
@@ -2653,7 +3160,18 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "83/VBHN-BNNMT"
+      "search_q": "83/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
+          "key": "luat-31-2024-qh15"
+        }
+      ]
     },
     {
       "key": "vb-216878",
@@ -2690,7 +3208,55 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "441/QĐ-BNNMT"
+      "search_q": "441/QĐ-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai số 31/2024/QH15 (",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "43/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (43/2024/QH15)",
+          "key": "luat-43-2024-qh15"
+        },
+        {
+          "so": "254/2025/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (254/2025/QH15)",
+          "key": "nq-254-2025-qh15"
+        },
+        {
+          "so": "60/2024/QH15",
+          "ten": "Luật Dữ liệu số 60/2024/QH15"
+        },
+        {
+          "so": "101/2024/NĐ-CP",
+          "ten": "Nghị định số 101/2024/NĐ-CP ngày 29 tháng 7 năm 2024 của Chính phủ quy định về điều tra cơ bản đất đai",
+          "key": "nd-101-2024"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        },
+        {
+          "so": "278/2025/NĐ-CP",
+          "ten": "Nghị định số 278/2025/NĐ-CP ngày 22 tháng 10 năm 2025 của Chính phủ về quy định về kết nối, chia sẻ dữ liệu bắt buộc giữa các cơ quan thuộc hệ thống chính trị"
+        },
+        {
+          "so": "66.7/2025/NQ-CP",
+          "ten": "Nghị quyết 66.7/2025/NQ-CP ngày 15 tháng 11 năm 2025 của Chính phủ về cắt giảm và đơn giản hóa thủ tục hành chính dựa trên dữ liệu"
+        },
+        {
+          "so": "09/2024/TT-BTNMT",
+          "ten": "Thông tư số 09/2024/TT-BTNMT ngày 31 tháng 7 năm 2024 của Bộ Tài nguyên và Môi trường quy định về nội dung, cấu trúc, kiểu thông tin cơ sở dữ liệu quốc gia về đất đai và yêu cầu kỹ",
+          "key": "tt-09-2024-btnmt"
+        },
+        {
+          "so": "10/2024/TT-BTNMT",
+          "ten": "Thông tư 10/2024/TT-BTNMT ngày 31 tháng 7 năm 2024 của Bộ Trưởng Bộ Tài nguyên và Môi trường quy định về hồ sơ địa chính, Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắ",
+          "key": "tt-10-2024-btnmt"
+        }
+      ]
     },
     {
       "key": "vb-214519",
@@ -3017,7 +3583,44 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "28/2025/QĐ-UBND"
+      "search_q": "28/2025/QĐ-UBND",
+      "van_ban_can_cu": [
+        {
+          "so": "",
+          "ten": "Luật Tổ chức chính quyền địa phương ngày 19 tháng 02 năm 2025"
+        },
+        {
+          "so": "",
+          "ten": "Luật Ban hành văn bản quy phạm pháp luật ngày 19 tháng 02 năm 2025"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "27/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (27/2023/QH15)"
+        },
+        {
+          "so": "29/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (29/2023/QH15)"
+        },
+        {
+          "so": "32/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (32/2024/QH15)"
+        },
+        {
+          "so": "71/2024/NĐ-CP",
+          "ten": "Nghị định số 71/2024/NĐ-CP ngày 27 tháng 6 năm 2024 của Chính phủ quy định về giá đất",
+          "key": "nd-71-2024"
+        }
+      ]
     },
     {
       "key": "vb-215302",
@@ -3125,7 +3728,46 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "07/2026/VBHN-QĐ-UBND"
+      "search_q": "07/2026/VBHN-QĐ-UBND",
+      "van_ban_can_cu": [
+        {
+          "so": "",
+          "ten": "Luật Tổ chức chính quyền địa phương ngày 19 tháng 02 năm 2025"
+        },
+        {
+          "so": "",
+          "ten": "Luật Ban hành văn bản quy phạm pháp luật ngày 19 tháng 02 năm 2025"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "71/2024/NĐ-CP",
+          "ten": "Nghị định số 71/2024/NĐ-CP ngày 27 tháng 6 năm 2024 của Chính phủ quy định về giá đất",
+          "key": "nd-71-2024"
+        },
+        {
+          "so": "101/2024/NĐ-CP",
+          "ten": "Nghị định số 101/2024/NĐ-CP ngày 29 tháng 7 năm 2024 của Chính phủ quy định về điều tra cơ bản đất đai",
+          "key": "nd-101-2024"
+        },
+        {
+          "so": "102/2024/NĐ-CP",
+          "ten": "Nghị định số 102/2024/NĐ-CP ngày 30 tháng 7 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Đất đai",
+          "key": "nd-102-2024"
+        },
+        {
+          "so": "103/2024/NĐ-CP",
+          "ten": "Nghị định số 103/2024/NĐ-CP ngày 30 tháng 7 năm 2024 của Chính phủ quy định về tiền sử dụng đất, tiền thuê đất",
+          "key": "nd-103-2024"
+        },
+        {
+          "so": "78/2025/NĐ-CP",
+          "ten": "Nghị định số 78/2025/NĐ-CP ngày 01 tháng 4 năm 2025 của Chính phủ quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Ban hành văn bản quy phạm pháp luật"
+        }
+      ]
     },
     {
       "key": "vb-219926",
@@ -3202,7 +3844,27 @@ window.HANDBOOK_MASTER = {
       ],
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "183/2026/NĐ-CP"
+      "search_q": "183/2026/NĐ-CP",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+        },
+        {
+          "so": "15/2012/QH13",
+          "ten": "Luật Xử lý vi phạm hành chính (sửa đổi, bổ sung năm 2020, 2025)"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "03/2022/NĐ-CP",
+          "ten": "Nghị định 03/2022/NĐ-CP quy định xử phạt VPHC trong lĩnh vực PCTT, thủy lợi, đê điều",
+          "key": "nd-03-2022-nd-cp"
+        }
+      ]
     },
     {
       "key": "vb-219885",
@@ -3244,7 +3906,21 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "169/2026/VBHN-LQ-VPQH"
+      "search_q": "169/2026/VBHN-LQ-VPQH",
+      "van_ban_can_cu": [
+        {
+          "so": "51/2001/QH10",
+          "ten": "vào Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam năm 1992"
+        },
+        {
+          "so": "Hiến pháp 2013",
+          "ten": "ban hành như sau: “Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+        },
+        {
+          "so": "203/2025/QH15",
+          "ten": "ban hành như sau: “Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+        }
+      ]
     },
     {
       "key": "vb-220387",
@@ -3280,7 +3956,75 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "58/2026/TT-BNNMT"
+      "search_q": "58/2026/TT-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "79/2006/QH11",
+          "ten": "Luật Đê điều số 79/2006/QH11",
+          "key": "luat-79-2006-qh11"
+        },
+        {
+          "so": "15/2008/QH12",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (15/2008/QH12)"
+        },
+        {
+          "so": "35/2018/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (35/2018/QH14)"
+        },
+        {
+          "so": "60/2020/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (60/2020/QH14)"
+        },
+        {
+          "so": "18/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (18/2023/QH15)"
+        },
+        {
+          "so": "47/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (47/2024/QH15)"
+        },
+        {
+          "so": "84/2025/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (84/2025/QH15)"
+        },
+        {
+          "so": "146/2025/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (146/2025/QH15)"
+        },
+        {
+          "so": "21/2026/QH16",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (21/2026/QH16)"
+        },
+        {
+          "so": "33/2013/QH13",
+          "ten": "Luật Phòng, chống thiên tai số 33/2013/QH13"
+        },
+        {
+          "so": "55/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (55/2024/QH15)"
+        },
+        {
+          "so": "355/2026/NĐ-CP",
+          "ten": "Nghị định số 355/2026/NĐ-CP của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        },
+        {
+          "so": "66/2021/NĐ-CP",
+          "ten": "Nghị định số 66/2021/NĐ-CP của Chính phủ quy định chi tiết thi hành một số điều của Luật Phòng, chống thiên tai và Luật sửa đổi, bổ sung một số điều của Luật Phòng, chống thiên tai"
+        },
+        {
+          "so": "200/2025/NĐ-CP",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (200/2025/NĐ-CP)",
+          "key": "200-2025-nd-cp"
+        },
+        {
+          "so": "53/2026/NĐ-CP",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (53/2026/NĐ-CP)"
+        },
+        {
+          "so": "113/2007/NĐ-CP",
+          "ten": "Nghị định số 113/2007/NĐ-CP của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Đê điều"
+        }
+      ]
     },
     {
       "key": "vb-169804",
@@ -3434,7 +4178,63 @@ window.HANDBOOK_MASTER = {
         }
       ],
       "xac_minh": "chinh_thuc_pdf_goc",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217692 · PDF ký số)"
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217692 · PDF ký số)",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "35/2018/QH14",
+          "ten": "Luật số 35/2018/QH14 (sửa đổi, bổ sung một số điều Luật Thủy lợi)"
+        },
+        {
+          "so": "59/2020/QH14",
+          "ten": "Luật Doanh nghiệp số 59/2020/QH14 (sửa đổi, bổ sung Luật Thủy lợi)"
+        },
+        {
+          "so": "72/2020/QH14",
+          "ten": "Luật Bảo vệ môi trường số 72/2020/QH14 (sửa đổi, bổ sung Luật Thủy lợi)"
+        },
+        {
+          "so": "16/2023/QH15",
+          "ten": "Luật Giá số 16/2023/QH15"
+        },
+        {
+          "so": "28/2023/QH15",
+          "ten": "Luật Tài nguyên nước số 28/2023/QH15 (sửa đổi, bổ sung Luật Thủy lợi)",
+          "key": "luat-28-2023-qh15"
+        },
+        {
+          "so": "54/2024/QH15",
+          "ten": "Luật số 54/2024/QH15 (sửa đổi, bổ sung Luật Thủy lợi)"
+        },
+        {
+          "so": "146/2025/QH15",
+          "ten": "Luật số 146/2025/QH15 (sửa đổi, bổ sung các Luật nông nghiệp và môi trường)"
+        },
+        {
+          "so": "44/2024/QH15",
+          "ten": "Luật số 44/2024/QH15 (sửa đổi, bổ sung Luật Giá)"
+        },
+        {
+          "so": "61/2024/QH15",
+          "ten": "Luật số 61/2024/QH15 (sửa đổi, bổ sung Luật Giá)"
+        },
+        {
+          "so": "95/2025/QH15",
+          "ten": "Luật số 95/2025/QH15 (sửa đổi, bổ sung Luật Giá)"
+        },
+        {
+          "so": "140/2025/QH15",
+          "ten": "Luật số 140/2025/QH15 (sửa đổi, bổ sung Luật Giá)"
+        }
+      ]
     },
     {
       "key": "vb-218495",
@@ -3481,7 +4281,34 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "68/VBHN-BNNMT"
+      "search_q": "68/VBHN-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015"
+        },
+        {
+          "so": "",
+          "ten": "Luật Xử lý vi phạm hành chính ngày 20 tháng 6 năm 2012 và Luật sửa đổi, bổ sung một số điều của Luật Xử lý vi phạm hành chính ngày 13 tháng 11 năm 2020"
+        },
+        {
+          "so": "",
+          "ten": "Luật Đê điều ngày 29 tháng 11 năm 2006"
+        },
+        {
+          "so": "33/2013/QH13",
+          "ten": "Luật Phòng, chống thiên tai ngày 19 tháng 6 năm 2013"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi ngày 19 tháng 6 năm 2017",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "33/2013/QH13",
+          "ten": "Luật sửa đổi, bổ sung một số điều của Luật Phòng, chống thiên tai và Luật Đê điều ngày 17 tháng 6 năm 2020"
+        }
+      ]
     },
     {
       "key": "vb-219382",
@@ -3518,7 +4345,80 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "37/2026/TT-BNNMT"
+      "search_q": "37/2026/TT-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "135/2025/QH15",
+          "ten": "Luật Xây dựng số 135/2025/QH15"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "35/2018/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (35/2018/QH14)"
+        },
+        {
+          "so": "59/2020/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (59/2020/QH14)"
+        },
+        {
+          "so": "72/2020/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (72/2020/QH14)"
+        },
+        {
+          "so": "16/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (16/2023/QH15)"
+        },
+        {
+          "so": "28/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (28/2023/QH15)",
+          "key": "luat-28-2023-qh15"
+        },
+        {
+          "so": "54/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (54/2024/QH15)"
+        },
+        {
+          "so": "146/2025/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (146/2025/QH15)"
+        },
+        {
+          "so": "79/2006/QH11",
+          "ten": "Luật Đê điều số 79/2006/QH11",
+          "key": "luat-79-2006-qh11"
+        },
+        {
+          "so": "15/2008/QH12",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (15/2008/QH12)"
+        },
+        {
+          "so": "60/2020/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (60/2020/QH14)"
+        },
+        {
+          "so": "18/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (18/2023/QH15)"
+        },
+        {
+          "so": "47/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (47/2024/QH15)"
+        },
+        {
+          "so": "84/2025/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (84/2025/QH15)"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        },
+        {
+          "so": "206/2026/NĐ-CP",
+          "ten": "Nghị định số 206/2026/NĐ-CP ngày 15 tháng 6 năm 2026 của Chính phủ quy định chi tiết về quản lý chi phí đầu tư xây dựng"
+        }
+      ]
     },
     {
       "key": "vb-219871",
@@ -3560,7 +4460,21 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "155/2026/VBHN-LQ-VPQH"
+      "search_q": "155/2026/VBHN-LQ-VPQH",
+      "van_ban_can_cu": [
+        {
+          "so": "Hiến pháp 2013",
+          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+        },
+        {
+          "so": "Hiến pháp 2013",
+          "ten": "ban hành như sau: “Căn cứ Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+        },
+        {
+          "so": "203/2025/QH15",
+          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+        }
+      ]
     },
     {
       "key": "vb-220631",
@@ -3597,7 +4511,64 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": "",
       "so_dieu": 0,
       "co_toan_van": false,
-      "search_q": "81/2026/TT-BNNMT"
+      "search_q": "81/2026/TT-BNNMT",
+      "van_ban_can_cu": [
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "35/2018/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (35/2018/QH14)"
+        },
+        {
+          "so": "59/2020/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (59/2020/QH14)"
+        },
+        {
+          "so": "72/2020/QH14",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (72/2020/QH14)"
+        },
+        {
+          "so": "16/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (16/2023/QH15)"
+        },
+        {
+          "so": "28/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (28/2023/QH15)",
+          "key": "luat-28-2023-qh15"
+        },
+        {
+          "so": "54/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (54/2024/QH15)"
+        },
+        {
+          "so": "146/2025/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (146/2025/QH15)"
+        },
+        {
+          "so": "21/2026/QH16",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (21/2026/QH16)"
+        },
+        {
+          "so": "135/2025/QH15",
+          "ten": "Luật Xây dựng số 135/2025/QH15"
+        },
+        {
+          "so": "74/2026/NĐ-CP",
+          "ten": "Nghị định số 74/2026/NĐ-CP của Chính phủ quy định việc quản lý, sử dụng và khai thác tài sản kết cấu hạ tầng thủy lợi",
+          "key": "74-2026-nd-cp"
+        },
+        {
+          "so": "207/2026/NĐ-CP",
+          "ten": "Nghị định số 207/2026/NĐ-CP của Chính phủ quy định chi tiết một số điều của Luật Xây dựng về quản lý chất lượng, thi công xây dựng và bảo trì công trình xây dựng"
+        },
+        {
+          "so": "355/2026/NĐ-CP",
+          "ten": "Nghị định số 355/2026/NĐ-CP của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        }
+      ]
     },
     {
       "key": "vbhn-44-2026-vpqh",
@@ -3642,7 +4613,23 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": [],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "44/vbhn-vpqh vbhn 44/vbhn-vpqh luat dat dai 2024 (hop nhat 2026) van ban hop nhat luat dat dai (hop nhat luat dat dai so 31/2024/qh15 va cac luat sua doi, bo sung) ban hop nhat luat dat dai 2024 dang ap dung den khi luat dat dai 2026 (47/2026/qh16) co hieu luc chung tu 01/07/2027. luu y cac dieu 121 (chuyen muc dich), dieu 184–186 (dat rung dac dung, phong ho, san xuat), dieu 248 (sua luat lam nghiep). 44/vbhn-vpqh luat dat dai hop nhat 2024 dat rung dieu 184 185 186 121 van phong quoc hoi van ban hop nhat"
+      "search_q": "44/vbhn-vpqh vbhn 44/vbhn-vpqh luat dat dai 2024 (hop nhat 2026) van ban hop nhat luat dat dai (hop nhat luat dat dai so 31/2024/qh15 va cac luat sua doi, bo sung) ban hop nhat luat dat dai 2024 dang ap dung den khi luat dat dai 2026 (47/2026/qh16) co hieu luc chung tu 01/07/2027. luu y cac dieu 121 (chuyen muc dich), dieu 184–186 (dat rung dac dung, phong ho, san xuat), dieu 248 (sua luat lam nghiep). 44/vbhn-vpqh luat dat dai hop nhat 2024 dat rung dieu 184 185 186 121 van phong quoc hoi van ban hop nhat",
+      "van_ban_can_cu": [
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai số 31/2024/QH15 (văn bản gốc hợp nhất)",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "43/2024/QH15",
+          "ten": "Luật số 43/2024/QH15 sửa đổi hiệu lực thi hành Luật Đất đai",
+          "key": "luat-43-2024-qh15"
+        },
+        {
+          "so": "146/2025/QH15",
+          "ten": "Luật số 146/2025/QH15 sửa đổi, bổ sung các Luật nông nghiệp và môi trường"
+        }
+      ]
     },
     {
       "key": "luat-31-2024-qh15",
@@ -3719,7 +4706,13 @@ window.HANDBOOK_MASTER = {
       ],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "31/2024/qh15 luat dat dai 2024 (31/2024/qh15) luat dat dai luat dat dai dang ap dung (co hieu luc som tu 01/08/2024 theo luat 43/2024/qh15). dieu 248 sua doi luat lam nghiep ve giao rung, cho thue rung, chuyen muc dich su dung rung; dieu 184–186 quy dinh che do su dung dat rung phong ho, dac dung, san xuat. 31/2024/qh15 luat dat dai 2024 dieu 248 dieu 184 185 186 dat rung quoc hoi luat"
+      "search_q": "31/2024/qh15 luat dat dai 2024 (31/2024/qh15) luat dat dai luat dat dai dang ap dung (co hieu luc som tu 01/08/2024 theo luat 43/2024/qh15). dieu 248 sua doi luat lam nghiep ve giao rung, cho thue rung, chuyen muc dich su dung rung; dieu 184–186 quy dinh che do su dung dat rung phong ho, dac dung, san xuat. 31/2024/qh15 luat dat dai 2024 dieu 248 dieu 184 185 186 dat rung quoc hoi luat",
+      "van_ban_can_cu": [
+        {
+          "so": "Hiến pháp 2013",
+          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam năm 2013"
+        }
+      ]
     },
     {
       "key": "luat-43-2024-qh15",
@@ -3772,7 +4765,13 @@ window.HANDBOOK_MASTER = {
       ],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "43/2024/qh15 luat 43/2024/qh15 (dieu chinh hieu luc luat dat dai tu 01/08/2024) luat sua doi, bo sung mot so dieu cua luat dat dai so 31/2024/qh15, luat nha o so 27/2023/qh15, luat kinh doanh bat dong san so 29/2023/qh15 va luat cac to chuc tin dung so 32/2024/qh15 sua doi, bo sung mot so dieu cua luat dat dai 31/2024/qh15, luat nha o, luat kinh doanh bds va luat cac tctd, dua luat dat dai 2024 co hieu luc tu 01/08/2024. 43/2024/qh15 hieu luc som luat dat dai 01/08/2024 quoc hoi luat"
+      "search_q": "43/2024/qh15 luat 43/2024/qh15 (dieu chinh hieu luc luat dat dai tu 01/08/2024) luat sua doi, bo sung mot so dieu cua luat dat dai so 31/2024/qh15, luat nha o so 27/2023/qh15, luat kinh doanh bat dong san so 29/2023/qh15 va luat cac to chuc tin dung so 32/2024/qh15 sua doi, bo sung mot so dieu cua luat dat dai 31/2024/qh15, luat nha o, luat kinh doanh bds va luat cac tctd, dua luat dat dai 2024 co hieu luc tu 01/08/2024. 43/2024/qh15 hieu luc som luat dat dai 01/08/2024 quoc hoi luat",
+      "van_ban_can_cu": [
+        {
+          "so": "Hiến pháp 2013",
+          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+        }
+      ]
     },
     {
       "key": "luat-47-2026-qh16",
@@ -3817,7 +4816,18 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": [],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "47/2026/qh16 (luat dat dai 2026) luat dat dai 2026 (luat so 47/2026/qh16 — 13 chuong, 112 dieu) luat dat dai nam 2026 (13 chuong, 112 dieu — quoc hoi khoa xvi thong qua ngay 21/11/2026 tai ky hop thu 2) dao luat tinh gon 13 chuong, 112 dieu. ba moc hieu luc (dieu 109): 01/01/2027 (dieu 108 sua luat cong chung); 01/07/2027 (hieu luc chung); 01/01/2028 (bang gia dat va he so dieu chinh gia dat moi). dieu 54 khoan 4–5 (2 truong hop chuyen sang dat o khong phai xin phep/nop tsdd — khong ap dung cho dat lam nghiep/dat lua); dieu 83–84 (che do su dung dat, dat nong lam truong); dieu 110–112 (chuyen tiep ho so, tai chinh, gia dat). 47/2026/qh16 luat dat dai 2026 01/07/2027 01/01/2028 dieu 54 dieu 83 84 dieu 109 110 111 112 quoc hoi khoa xvi dieu 109–112: moi ho so phat sinh truoc 01/07/2027 tiep tuc ap dung luat dat dai 31/2024/qh15, nq 254/2025/qh15 va quy dinh chuyen tiep. luat"
+      "search_q": "47/2026/qh16 (luat dat dai 2026) luat dat dai 2026 (luat so 47/2026/qh16 — 13 chuong, 112 dieu) luat dat dai nam 2026 (13 chuong, 112 dieu — quoc hoi khoa xvi thong qua ngay 21/11/2026 tai ky hop thu 2) dao luat tinh gon 13 chuong, 112 dieu. ba moc hieu luc (dieu 109): 01/01/2027 (dieu 108 sua luat cong chung); 01/07/2027 (hieu luc chung); 01/01/2028 (bang gia dat va he so dieu chinh gia dat moi). dieu 54 khoan 4–5 (2 truong hop chuyen sang dat o khong phai xin phep/nop tsdd — khong ap dung cho dat lam nghiep/dat lua); dieu 83–84 (che do su dung dat, dat nong lam truong); dieu 110–112 (chuyen tiep ho so, tai chinh, gia dat). 47/2026/qh16 luat dat dai 2026 01/07/2027 01/01/2028 dieu 54 dieu 83 84 dieu 109 110 111 112 quoc hoi khoa xvi dieu 109–112: moi ho so phat sinh truoc 01/07/2027 tiep tuc ap dung luat dat dai 31/2024/qh15, nq 254/2025/qh15 va quy dinh chuyen tiep. luat",
+      "van_ban_can_cu": [
+        {
+          "so": "Hiến pháp 2013",
+          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam (sửa đổi năm 2025)"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Kế thừa & thay thế Luật Đất đai số 31/2024/QH15",
+          "key": "luat-31-2024-qh15"
+        }
+      ]
     },
     {
       "key": "nq-254-2025-qh15",
@@ -3982,7 +4992,22 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": [],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "46/vbhn-bnnmt vbhn 46/vbhn-bnnmt thi hanh luat dat dai (nd 102 hop nhat) quy dinh chi tiet thi hanh mot so dieu cua luat dat dai moi phat hien (03/04/2026): van ban hop nhat nghi dinh quy dinh chi tiet thi hanh mot so dieu cua luat dat dai (hop nhat nd 102/2024 va cac nghi dinh sua doi 2025–2026). 46/vbhn-bnnmt nghi dinh 102 hop nhat thi hanh luat dat dai bo nong nghiep va moi truong van ban hop nhat"
+      "search_q": "46/vbhn-bnnmt vbhn 46/vbhn-bnnmt thi hanh luat dat dai (nd 102 hop nhat) quy dinh chi tiet thi hanh mot so dieu cua luat dat dai moi phat hien (03/04/2026): van ban hop nhat nghi dinh quy dinh chi tiet thi hanh mot so dieu cua luat dat dai (hop nhat nd 102/2024 va cac nghi dinh sua doi 2025–2026). 46/vbhn-bnnmt nghi dinh 102 hop nhat thi hanh luat dat dai bo nong nghiep va moi truong van ban hop nhat",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "",
+          "ten": "Luật Quy hoạch ngày 24 tháng 11 năm 2017"
+        }
+      ]
     },
     {
       "key": "vbhn-41-2026-bnnmt",
@@ -4028,7 +5053,21 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": [],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "41/vbhn-bnnmt vbhn 41/vbhn-bnnmt phan dinh tham quyen 02 cap ve dat dai quy dinh ve phan dinh tham quyen cua chinh quyen dia phuong 02 cap, phan quyen, phan cap trong linh vuc dat dai hop nhat nghi dinh 151/2025/nd-cp va cac sua doi ve phan dinh tham quyen cua chinh quyen dia phuong 02 cap, phan quyen, phan cap trong linh vuc dat dai. 41/vbhn-bnnmt phan dinh tham quyen hai cap dat dai hop nhat bo nong nghiep va moi truong van ban hop nhat"
+      "search_q": "41/vbhn-bnnmt vbhn 41/vbhn-bnnmt phan dinh tham quyen 02 cap ve dat dai quy dinh ve phan dinh tham quyen cua chinh quyen dia phuong 02 cap, phan quyen, phan cap trong linh vuc dat dai hop nhat nghi dinh 151/2025/nd-cp va cac sua doi ve phan dinh tham quyen cua chinh quyen dia phuong 02 cap, phan quyen, phan cap trong linh vuc dat dai. 41/vbhn-bnnmt phan dinh tham quyen hai cap dat dai hop nhat bo nong nghiep va moi truong van ban hop nhat",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ năm 2025"
+        },
+        {
+          "so": "",
+          "ten": "Luật Tổ chức chính quyền địa phương năm 2025"
+        },
+        {
+          "so": "190/2025/QH15",
+          "ten": "Nghị quyết số 190/2025/QH15 ngày 19 tháng 02 năm 2025 của Quốc hội quy định về xử lý một số vấn đề liên quan đến sắp xếp tổ chức bộ máy nhà nước"
+        }
+      ]
     },
     {
       "key": "vbhn-73-2026-bnnmt",
@@ -4079,7 +5118,22 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": [],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "73/2026/vbhn-nd-bnnmt vbhn 73/2026/vbhn-nd-bnnmt xu phat vphc linh vuc dat dai quy dinh ve xu phat vi pham hanh chinh trong linh vuc dat dai moi phat hien (27/07/2026): van ban hop nhat nghi dinh quy dinh xu phat vi pham hanh chinh trong linh vuc dat dai (hop nhat nd 123/2024/nd-cp va nd 281/2026/nd-cp). 73/2026/vbhn-nd-bnnmt xu phat vi pham hanh chinh dat dai hop nhat 123 281 bo nong nghiep va moi truong van ban hop nhat"
+      "search_q": "73/2026/vbhn-nd-bnnmt vbhn 73/2026/vbhn-nd-bnnmt xu phat vphc linh vuc dat dai quy dinh ve xu phat vi pham hanh chinh trong linh vuc dat dai moi phat hien (27/07/2026): van ban hop nhat nghi dinh quy dinh xu phat vi pham hanh chinh trong linh vuc dat dai (hop nhat nd 123/2024/nd-cp va nd 281/2026/nd-cp). 73/2026/vbhn-nd-bnnmt xu phat vi pham hanh chinh dat dai hop nhat 123 281 bo nong nghiep va moi truong van ban hop nhat",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015"
+        },
+        {
+          "so": "",
+          "ten": "Luật Xử lý vi phạm hành chính ngày 20 tháng 6 năm 2012"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
+          "key": "luat-31-2024-qh15"
+        }
+      ]
     },
     {
       "key": "nd-281-2026",
@@ -4132,7 +5186,27 @@ window.HANDBOOK_MASTER = {
       ],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "281/2026/nd-cp nd 281/2026 sua nd 123/2024 xu phat vphc dat dai sua doi, bo sung mot so dieu cua nghi dinh so 123/2024/nd-cp ngay 04 thang 10 nam 2024 cua chinh phu quy dinh ve xu phat vi pham hanh chinh trong linh vuc dat dai moi phat hien (13/07/2026, hieu luc 31/08/2026): sua doi, bo sung mot so dieu cua nghi dinh 123/2024/nd-cp ve xu phat vi pham hanh chinh trong linh vuc dat dai (bao gom xu ly lan chiem, tu y chuyen muc dich dat nong/lam nghiep). 281/2026/nd-cp sua 123/2024 xu phat dat dai lan chiem chuyen muc dich chinh phu nghi dinh"
+      "search_q": "281/2026/nd-cp nd 281/2026 sua nd 123/2024 xu phat vphc dat dai sua doi, bo sung mot so dieu cua nghi dinh so 123/2024/nd-cp ngay 04 thang 10 nam 2024 cua chinh phu quy dinh ve xu phat vi pham hanh chinh trong linh vuc dat dai moi phat hien (13/07/2026, hieu luc 31/08/2026): sua doi, bo sung mot so dieu cua nghi dinh 123/2024/nd-cp ve xu phat vi pham hanh chinh trong linh vuc dat dai (bao gom xu ly lan chiem, tu y chuyen muc dich dat nong/lam nghiep). 281/2026/nd-cp sua 123/2024 xu phat dat dai lan chiem chuyen muc dich chinh phu nghi dinh",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ số 63/2025/QH15"
+        },
+        {
+          "so": "15/2012/QH13",
+          "ten": "Luật Xử lý vi phạm hành chính (sửa đổi, bổ sung năm 2020, 2025)"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai số 31/2024/QH15",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "123/2024/NĐ-CP",
+          "ten": "Nghị định 123/2024/NĐ-CP xử phạt VPHC trong lĩnh vực đất đai",
+          "key": "nd-123-2024"
+        }
+      ]
     },
     {
       "key": "nd-123-2024",
@@ -4186,7 +5260,22 @@ window.HANDBOOK_MASTER = {
       ],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "123/2024/nd-cp nd 123/2024 xu phat vphc trong linh vuc dat dai (goc) quy dinh ve xu phat vi pham hanh chinh trong linh vuc dat dai nghi dinh nen ve xu phat vphc trong linh vuc dat dai — doc kem nd 281/2026/nd-cp va 73/2026/vbhn-nd-bnnmt. 123/2024/nd-cp xu phat vi pham hanh chinh dat dai chinh phu nghi dinh"
+      "search_q": "123/2024/nd-cp nd 123/2024 xu phat vphc trong linh vuc dat dai (goc) quy dinh ve xu phat vi pham hanh chinh trong linh vuc dat dai nghi dinh nen ve xu phat vphc trong linh vuc dat dai — doc kem nd 281/2026/nd-cp va 73/2026/vbhn-nd-bnnmt. 123/2024/nd-cp xu phat vi pham hanh chinh dat dai chinh phu nghi dinh",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+        },
+        {
+          "so": "15/2012/QH13",
+          "ten": "Luật Xử lý vi phạm hành chính năm 2012 (sửa đổi năm 2020)"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai số 31/2024/QH15 ngày 18/01/2024",
+          "key": "luat-31-2024-qh15"
+        }
+      ]
     },
     {
       "key": "nd-49-2026",
@@ -4471,7 +5560,23 @@ window.HANDBOOK_MASTER = {
       ],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "102/2024/nd-cp nd 102/2024 chi tiet thi hanh luat dat dai quy dinh chi tiet thi hanh mot so dieu cua luat dat dai nghi dinh trung tam huong dan luat dat dai 2024 (giao dat, cho thue dat, chuyen muc dich, thu hoi dat). doc kem 46/vbhn-bnnmt (03/04/2026). 102/2024/nd-cp chi tiet luat dat dai giao dat chuyen muc dich chinh phu nghi dinh"
+      "search_q": "102/2024/nd-cp nd 102/2024 chi tiet thi hanh luat dat dai quy dinh chi tiet thi hanh mot so dieu cua luat dat dai nghi dinh trung tam huong dan luat dat dai 2024 (giao dat, cho thue dat, chuyen muc dich, thu hoi dat). doc kem 46/vbhn-bnnmt (03/04/2026). 102/2024/nd-cp chi tiet luat dat dai giao dat chuyen muc dich chinh phu nghi dinh",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai số 31/2024/QH15 ngày 18/01/2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "43/2024/QH15",
+          "ten": "Luật số 43/2024/QH15 sửa đổi, bổ sung một số điều của Luật Đất đai 31/2024/QH15",
+          "key": "luat-43-2024-qh15"
+        }
+      ]
     },
     {
       "key": "nd-101-2024",
@@ -4516,7 +5621,23 @@ window.HANDBOOK_MASTER = {
       ],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "101/2024/nd-cp nd 101/2024 dieu tra co ban dat dai; dang ky, cap gcn quy dinh ve dieu tra co ban dat dai; dang ky, cap giay chung nhan quyen su dung dat, quyen so huu tai san gan lien voi dat va he thong thong tin dat dai quy dinh dieu tra co ban dat dai; dang ky, cap giay chung nhan quyen su dung dat, quyen so huu tai san gan lien voi dat va he thong thong tin dat dai. 101/2024/nd-cp dang ky dat dai cap so do giay chung nhan chinh phu nghi dinh"
+      "search_q": "101/2024/nd-cp nd 101/2024 dieu tra co ban dat dai; dang ky, cap gcn quy dinh ve dieu tra co ban dat dai; dang ky, cap giay chung nhan quyen su dung dat, quyen so huu tai san gan lien voi dat va he thong thong tin dat dai quy dinh dieu tra co ban dat dai; dang ky, cap giay chung nhan quyen su dung dat, quyen so huu tai san gan lien voi dat va he thong thong tin dat dai. 101/2024/nd-cp dang ky dat dai cap so do giay chung nhan chinh phu nghi dinh",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai số 31/2024/QH15 ngày 18/01/2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "43/2024/QH15",
+          "ten": "Luật số 43/2024/QH15 sửa đổi hiệu lực thi hành Luật Đất đai",
+          "key": "luat-43-2024-qh15"
+        }
+      ]
     },
     {
       "key": "nd-88-2024",
@@ -4556,7 +5677,23 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": [],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "88/2024/nd-cp nd 88/2024 boi thuong, ho tro, tai dinh cu quy dinh ve boi thuong, ho tro, tai dinh cu khi nha nuoc thu hoi dat quy dinh ve boi thuong, ho tro, tai dinh cu khi nha nuoc thu hoi dat (luu y boi thuong cay trong/rung trong doi chieu them khung gia rung tt 31/2026). 88/2024/nd-cp boi thuong ho tro tai dinh cu thu hoi dat chinh phu nghi dinh"
+      "search_q": "88/2024/nd-cp nd 88/2024 boi thuong, ho tro, tai dinh cu quy dinh ve boi thuong, ho tro, tai dinh cu khi nha nuoc thu hoi dat quy dinh ve boi thuong, ho tro, tai dinh cu khi nha nuoc thu hoi dat (luu y boi thuong cay trong/rung trong doi chieu them khung gia rung tt 31/2026). 88/2024/nd-cp boi thuong ho tro tai dinh cu thu hoi dat chinh phu nghi dinh",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai số 31/2024/QH15 ngày 18/01/2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "43/2024/QH15",
+          "ten": "Luật số 43/2024/QH15 sửa đổi, bổ sung một số điều của Luật Đất đai 31/2024/QH15",
+          "key": "luat-43-2024-qh15"
+        }
+      ]
     },
     {
       "key": "nd-71-2024",
@@ -4596,7 +5733,22 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": [],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "71/2024/nd-cp nd 71/2024 quy dinh ve gia dat quy dinh ve gia dat quy dinh phuong phap dinh gia dat, xay dung/dieu chinh bang gia dat va dinh gia dat cu the. 71/2024/nd-cp gia dat bang gia dat dinh gia chinh phu nghi dinh"
+      "search_q": "71/2024/nd-cp nd 71/2024 quy dinh ve gia dat quy dinh ve gia dat quy dinh phuong phap dinh gia dat, xay dung/dieu chinh bang gia dat va dinh gia dat cu the. 71/2024/nd-cp gia dat bang gia dat dinh gia chinh phu nghi dinh",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai số 31/2024/QH15 ngày 18/01/2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "16/2023/QH15",
+          "ten": "Luật Giá số 16/2023/QH15"
+        }
+      ]
     },
     {
       "key": "nd-103-2024",
@@ -4643,7 +5795,26 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": [],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "103/2024/nd-cp nd 103/2024 tien su dung dat, tien thue dat quy dinh ve tien su dung dat, tien thue dat quy dinh ve tinh, thu, nop, mien, giam tien su dung dat, tien thue dat (doc kem nd 291/2025 va nd 50/2026). 103/2024/nd-cp tien su dung dat tien thue dat chinh phu nghi dinh"
+      "search_q": "103/2024/nd-cp nd 103/2024 tien su dung dat, tien thue dat quy dinh ve tien su dung dat, tien thue dat quy dinh ve tinh, thu, nop, mien, giam tien su dung dat, tien thue dat (doc kem nd 291/2025 va nd 50/2026). 103/2024/nd-cp tien su dung dat tien thue dat chinh phu nghi dinh",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai số 31/2024/QH15 ngày 18/01/2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "38/2019/QH14",
+          "ten": "Luật Quản lý thuế số 38/2019/QH14"
+        },
+        {
+          "so": "83/2015/QH13",
+          "ten": "Luật Ngân sách nhà nước số 83/2015/QH13"
+        }
+      ]
     },
     {
       "key": "tt-19-2026-dd",
@@ -4768,7 +5939,34 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": [],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "23/2025/tt-bnnmt tt 23/2025 phan cap, phan dinh tham quyen linh vuc dat dai quy dinh phan cap, phan dinh tham quyen quan ly nha nuoc trong linh vuc dat dai quy dinh phan cap, phan dinh tham quyen quan ly nha nuoc trong linh vuc dat dai theo chinh quyen 02 cap. 23/2025/tt-bnnmt phan cap tham quyen dat dai bo nong nghiep va moi truong thong tu"
+      "search_q": "23/2025/tt-bnnmt tt 23/2025 phan cap, phan dinh tham quyen linh vuc dat dai quy dinh phan cap, phan dinh tham quyen quan ly nha nuoc trong linh vuc dat dai quy dinh phan cap, phan dinh tham quyen quan ly nha nuoc trong linh vuc dat dai theo chinh quyen 02 cap. 23/2025/tt-bnnmt phan cap tham quyen dat dai bo nong nghiep va moi truong thong tu",
+      "van_ban_can_cu": [
+        {
+          "so": "63/2025/QH15",
+          "ten": "Luật Tổ chức Chính phủ năm 2025"
+        },
+        {
+          "so": "",
+          "ten": "Luật Tổ chức Chính quyền địa phương năm 2025"
+        },
+        {
+          "so": "190/2025/QH15",
+          "ten": "Nghị quyết số 190/2025/QH15 ngày 19 tháng 02 năm 2025 của Quốc hội quy định về xử lý một số vấn đề liên quan đến sắp xếp tổ chức bộ máy nhà nước"
+        },
+        {
+          "so": "202/2025/QH15",
+          "ten": "Nghị quyết số 202/2025/QH15 ngày 12 tháng 6 năm 2025 của Quốc hội về việc sắp xếp đơn vị hành chính cấp tỉnh"
+        },
+        {
+          "so": "35/2025/NĐ-CP",
+          "ten": "Nghị định số 35/2025/NĐ-CP ngày 25 tháng 02 năm 2025 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường"
+        },
+        {
+          "so": "151/2025/NĐ-CP",
+          "ten": "Nghị định số 151/2025/NĐ-CP ngày 12 tháng 6 năm 2025 của Chính phủ quy định về phân định thẩm quyền của chính quyền địa phương 02 cấp, phân quyền, phân cấp trong lĩnh vực đất đai",
+          "key": "nd-151-2025"
+        }
+      ]
     },
     {
       "key": "tt-26-2024-btnmt",
@@ -4808,7 +6006,45 @@ window.HANDBOOK_MASTER = {
       "duoc_hop_nhat_tai": [],
       "co_toan_van": false,
       "so_dieu": 0,
-      "search_q": "26/2024/tt-btnmt tt 26/2024 quy dinh ky thuat do dac lap ban do dia chinh quy dinh ky thuat ve do dac lap ban do dia chinh chuan ky thuat quoc gia ve do dac lap ban do dia chinh (he toa do vn-2000), lien ket chat che voi ban do hien trang rung va giao dat gan giao rung. 26/2024/tt-btnmt ban do dia chinh do dac vn-2000 bo tai nguyen va moi truong thong tu"
+      "search_q": "26/2024/tt-btnmt tt 26/2024 quy dinh ky thuat do dac lap ban do dia chinh quy dinh ky thuat ve do dac lap ban do dia chinh chuan ky thuat quoc gia ve do dac lap ban do dia chinh (he toa do vn-2000), lien ket chat che voi ban do hien trang rung va giao dat gan giao rung. 26/2024/tt-btnmt ban do dia chinh do dac vn-2000 bo tai nguyen va moi truong thong tu",
+      "van_ban_can_cu": [
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật Đất đai ngày 18 tháng 01 năm 2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "31/2024/QH15",
+          "ten": "Luật sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật Kinh doanh bất động sản số 29/2023/QH15 và Luật Các tổ chức tín dụng số 32/2024",
+          "key": "luat-31-2024-qh15"
+        },
+        {
+          "so": "27/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (27/2023/QH15)"
+        },
+        {
+          "so": "29/2023/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (29/2023/QH15)"
+        },
+        {
+          "so": "32/2024/QH15",
+          "ten": "Văn bản sửa đổi, bổ sung liên quan (32/2024/QH15)"
+        },
+        {
+          "so": "101/2024/NĐ-CP",
+          "ten": "Nghị định số 101/2024/NĐ-CP ngày 29 tháng 7 năm 2024 của Chính phủ quy định về điều tra cơ bản đất đai",
+          "key": "nd-101-2024"
+        },
+        {
+          "so": "102/2024/NĐ-CP",
+          "ten": "Nghị định số 102/2024/NĐ-CP ngày 30 tháng 7 năm 2024 của Chính phủ quy định chi tiết thi hành một số điều của Luật Đất đai",
+          "key": "nd-102-2024"
+        },
+        {
+          "so": "68/2022/NĐ-CP",
+          "ten": "Nghị định số 68/2022/NĐ-CP ngày 22 tháng 9 năm 2022 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Tài nguyên và Môi trường"
+        }
+      ]
     },
     {
       "key": "tt-10-2024-btnmt",
@@ -4971,7 +6207,13 @@ window.HANDBOOK_MASTER = {
         }
       ],
       "xac_minh": "chinh_thuc_pdf_goc",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=190309 · PDF ký số)"
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=190309 · PDF ký số)",
+      "van_ban_can_cu": [
+        {
+          "so": "Hiến pháp 2013",
+          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam năm 2013"
+        }
+      ]
     },
     {
       "ghi_chu": "",
@@ -5010,7 +6252,13 @@ window.HANDBOOK_MASTER = {
         }
       ],
       "xac_minh": "chinh_thuc_pdf_goc",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=209626 · PDF gốc)"
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=209626 · PDF gốc)",
+      "van_ban_can_cu": [
+        {
+          "so": "Hiến pháp 2013",
+          "ten": "Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam"
+        }
+      ]
     },
     {
       "ghi_chu": "",
@@ -5054,7 +6302,18 @@ window.HANDBOOK_MASTER = {
         }
       ],
       "xac_minh": "chinh_thuc_pdf_goc",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=193712 · PDF ký số)"
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=193712 · PDF ký số)",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14 ngày 19/06/2017",
+          "key": "luat-08-2017-qh14"
+        }
+      ]
     },
     {
       "ghi_chu": "",
@@ -5099,7 +6358,23 @@ window.HANDBOOK_MASTER = {
         }
       ],
       "xac_minh": "chinh_thuc_pdf_goc",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=208139 · PDF ký số)"
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=208139 · PDF ký số)",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14 ngày 19/06/2017",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "67/2018/NĐ-CP",
+          "ten": "Nghị định 67/2018/NĐ-CP quy định chi tiết một số điều của Luật Thủy lợi",
+          "key": "nd-67-2018-nd-cp"
+        }
+      ]
     },
     {
       "ghi_chu": "",
@@ -5156,7 +6431,34 @@ window.HANDBOOK_MASTER = {
         }
       ],
       "xac_minh": "chinh_thuc_pdf_goc",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=194684 · PDF ký số)"
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=194684 · PDF ký số)",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14 ngày 19/06/2017",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "90/2015/QH13",
+          "ten": "Luật Khí tượng thủy văn ngày 23/11/2015"
+        },
+        {
+          "so": "50/2014/QH13",
+          "ten": "Luật Xây dựng ngày 18/06/2014"
+        },
+        {
+          "so": "33/2013/QH13",
+          "ten": "Luật Phòng, chống thiên tai ngày 19/06/2013"
+        },
+        {
+          "so": "17/2012/QH13",
+          "ten": "Luật Tài nguyên nước ngày 21/06/2012"
+        }
+      ]
     },
     {
       "ghi_chu": "Hết hiệu lực từ ngày 02/04/2026 theo khoản 2 Điều 31 NĐ 115/2026/NĐ-CP (chỉ chuyển tiếp lệnh chi tiền năm 2026 đến hết năm tài chính 2026 theo khoản 2 Điều 30).",
@@ -5201,7 +6503,26 @@ window.HANDBOOK_MASTER = {
         }
       ],
       "xac_minh": "chinh_thuc_pdf_goc",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=194069 · PDF ký số)"
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=194069 · PDF ký số)",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14 ngày 19/06/2017",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "11/2012/QH13",
+          "ten": "Luật Giá ngày 20/06/2012"
+        },
+        {
+          "so": "83/2015/QH13",
+          "ten": "Luật Ngân sách nhà nước ngày 25/06/2015"
+        }
+      ]
     },
     {
       "ghi_chu": "",
@@ -5240,7 +6561,22 @@ window.HANDBOOK_MASTER = {
         }
       ],
       "xac_minh": "chinh_thuc_pdf_goc",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=193758 · PDF ký số)"
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=193758 · PDF ký số)",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ ngày 19/06/2015"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14 ngày 19/06/2017",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "83/2015/QH13",
+          "ten": "Luật Ngân sách nhà nước ngày 25/06/2015"
+        }
+      ]
     },
     {
       "ghi_chu": "",
@@ -5284,7 +6620,31 @@ window.HANDBOOK_MASTER = {
         }
       ],
       "xac_minh": "chinh_thuc_pdf_goc",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=205032 · PDF ký số)"
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=205032 · PDF ký số)",
+      "van_ban_can_cu": [
+        {
+          "so": "76/2015/QH13",
+          "ten": "Luật Tổ chức Chính phủ năm 2015 (sửa đổi năm 2019)"
+        },
+        {
+          "so": "15/2012/QH13",
+          "ten": "Luật Xử lý vi phạm hành chính năm 2012 (sửa đổi năm 2020)"
+        },
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "33/2013/QH13",
+          "ten": "Luật Phòng, chống thiên tai (sửa đổi năm 2020)"
+        },
+        {
+          "so": "79/2006/QH11",
+          "ten": "Luật Đê điều (sửa đổi năm 2020)",
+          "key": "luat-79-2006-qh11"
+        }
+      ]
     },
     {
       "ghi_chu": "",
@@ -5323,7 +6683,23 @@ window.HANDBOOK_MASTER = {
         }
       ],
       "xac_minh": "chinh_thuc_pdf_goc",
-      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=194361 · PDF ký số)"
+      "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=194361 · PDF ký số)",
+      "van_ban_can_cu": [
+        {
+          "so": "08/2017/QH14",
+          "ten": "Luật Thủy lợi số 08/2017/QH14",
+          "key": "luat-08-2017-qh14"
+        },
+        {
+          "so": "67/2018/NĐ-CP",
+          "ten": "Nghị định 67/2018/NĐ-CP quy định chi tiết Luật Thủy lợi",
+          "key": "nd-67-2018-nd-cp"
+        },
+        {
+          "so": "15/2017/NĐ-CP",
+          "ten": "Nghị định 15/2017/NĐ-CP quy định chức năng, nhiệm vụ Bộ NN&PTNT"
+        }
+      ]
     },
     {
       "ghi_chu": "",

@@ -2249,9 +2249,153 @@
   }
 
   /* ==================== DRAWER / MODAL / CMD+K / CSV ==================== */
-  function openDocDrawer(key) {
+  const DRAWER_HISTORY = [];
+  let _currentDrawerKey = null;
+
+  function cpSearchUrl(query) {
+    const q = String(query || "").trim();
+    return `https://vanban.chinhphu.vn/he-thong-van-ban?search=${encodeURIComponent(q)}`;
+  }
+
+  function vbplSearchUrl(query) {
+    const q = String(query || "").trim();
+    return `https://vbpl.vn/pages/vbpq-timkiem.aspx?dvid=13&Keyword=${encodeURIComponent(q)}`;
+  }
+
+  function getLegalBasisList(doc) {
+    if (!doc) return [];
+    const list = [];
+    const seen = new Set();
+    const pushItem = (rawItem) => {
+      if (!rawItem) return;
+      const so = String(rawItem.so || "").trim();
+      const ten = String(rawItem.ten || "").trim();
+      let resolvedKey = rawItem.key && DOC_MAP.has(rawItem.key) ? rawItem.key : "";
+      if (!resolvedKey && so) {
+        const k = resolveDocKeyFromText(so);
+        if (k && k !== doc.key && DOC_MAP.has(k)) resolvedKey = k;
+      }
+      if (!resolvedKey && ten) {
+        const k = resolveDocKeyFromText(ten);
+        if (k && k !== doc.key && DOC_MAP.has(k)) resolvedKey = k;
+      }
+      const sig = (resolvedKey || so || ten.slice(0, 50)).toLowerCase();
+      if (!sig || sig === doc.key.toLowerCase() || seen.has(sig)) return;
+      seen.add(sig);
+      const targetDoc = resolvedKey ? DOC_MAP.get(resolvedKey) : null;
+      list.push({
+        so: so || (targetDoc ? docCode(targetDoc) : ""),
+        ten: ten || (targetDoc ? targetDoc.ten_ngan || targetDoc.trich_yeu : ""),
+        key: resolvedKey,
+        targetDoc,
+        inferred: Boolean(rawItem.inferred),
+      });
+    };
+
+    // 1. Nguồn căn cứ trích xuất trực tiếp từ PDF gốc / chuẩn hóa
+    if (Array.isArray(doc.van_ban_can_cu) && doc.van_ban_can_cu.length) {
+      for (const item of doc.van_ban_can_cu) pushItem(item);
+    }
+
+    // 2. Bổ sung tự động từ quan hệ hợp nhất / sửa đổi / trích yếu nếu PDF scan chưa tách được text
+    if (!list.length) {
+      for (const r of doc.quan_he || []) {
+        if (r.doi_tuong && DOC_MAP.has(r.doi_tuong) && (r.loai === "hop_nhat_tu" || r.loai === "sua_doi")) {
+          const td = DOC_MAP.get(r.doi_tuong);
+          pushItem({ so: docCode(td), ten: td.ten_ngan || td.trich_yeu, key: td.key, inferred: true });
+        }
+      }
+      const blob = `${doc.trich_yeu || ""} ${doc.tom_tat || ""}`;
+      const re = /(\d+(?:\.\d+)?\/\d{4}\/(?:QH\d+|NĐ-CP|TT-[A-ZĐ]+|QĐ-[A-ZĐ]+|NQ-[A-ZĐ]+)|\d+\/VBHN-[A-ZĐ\-]+)/gi;
+      let m;
+      while ((m = re.exec(blob)) !== null) {
+        const code = m[1];
+        const k = resolveDocKeyFromText(code);
+        if (k && k !== doc.key && DOC_MAP.has(k)) {
+          const td = DOC_MAP.get(k);
+          pushItem({ so: docCode(td), ten: td.ten_ngan || td.trich_yeu, key: td.key, inferred: true });
+        } else if (code.toLowerCase() !== String(doc.so || "").split(/\s+/)[0].toLowerCase()) {
+          pushItem({ so: code, ten: `Văn bản liên quan dẫn chiếu (${code})`, inferred: true });
+        }
+      }
+      // Gắn Luật gốc chuyên ngành nếu là Nghị định / Thông tư / Quyết định / VBHN
+      const isSubLaw = doc.loai && doc.loai !== "Luật" && doc.loai !== "Bộ luật";
+      if (isSubLaw) {
+        if (doc.pillar === "thuy-loi" && DOC_MAP.has("luat-08-2017-qh14")) {
+          const lt = DOC_MAP.get("luat-08-2017-qh14");
+          pushItem({ so: docCode(lt), ten: `${lt.ten_ngan || lt.trich_yeu} (Luật gốc ngành Thủy lợi)`, key: lt.key, inferred: true });
+        } else if (doc.pillar === "dat-dai" && DOC_MAP.has("luat-31-2024-qh15")) {
+          const ld = DOC_MAP.get("luat-31-2024-qh15");
+          pushItem({ so: docCode(ld), ten: `${ld.ten_ngan || ld.trich_yeu} (Luật gốc ngành Đất đai)`, key: ld.key, inferred: true });
+        }
+      }
+    }
+    return list;
+  }
+
+  function openExternalBasisDrawer(item, fromKey) {
+    if (fromKey && DOC_MAP.has(fromKey)) {
+      if (DRAWER_HISTORY[DRAWER_HISTORY.length - 1] !== fromKey) DRAWER_HISTORY.push(fromKey);
+    }
+    _currentDrawerKey = null;
+    const prevKey = DRAWER_HISTORY.length ? DRAWER_HISTORY[DRAWER_HISTORY.length - 1] : "";
+    const prevDoc = prevKey ? DOC_MAP.get(prevKey) : null;
+    const query = item.so || item.ten || "";
+    const tvplLink = `https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=${encodeURIComponent(query)}`;
+    const cpLink = cpSearchUrl(query);
+    const vbplLink = vbplSearchUrl(query);
+
+    document.getElementById("drawerBadges").innerHTML =
+      `<span class="badge badge-upcoming">📜 Văn bản căn cứ liên ngành</span> <span class="badge badge-verify">Tra cứu nguồn chính thức</span>`;
+    document.getElementById("drawerTitle").textContent = item.so ? `${item.so} · ${item.ten}` : item.ten;
+
+    const bodyEl = document.getElementById("drawerBody");
+    bodyEl.innerHTML = `
+      ${
+        prevDoc
+          ? `<div class="drawer-back-bar">
+              <span>Đang xem văn bản căn cứ của <strong>${esc(docCode(prevDoc))}</strong></span>
+              <button type="button" class="btn btn-primary btn-sm" id="drawerBackBtn">← Quay lại ${esc(docCode(prevDoc))}</button>
+            </div>`
+          : ""
+      }
+      <div style="padding:14px 16px;border-radius:11px;background:var(--bg-surface);border:1px solid var(--border);margin-bottom:14px;">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;margin-bottom:4px;">Thông tin văn bản căn cứ</div>
+        <div style="font-size:1.02rem;font-weight:700;color:var(--accent-brand);margin-bottom:6px;">${esc(item.so || "Văn bản quy phạm pháp luật")}</div>
+        <div style="font-size:0.92rem;color:var(--ink);line-height:1.55;">${esc(item.ten)}</div>
+      </div>
+
+      <div style="padding:13px 15px;border-radius:11px;background:var(--bg-surface-2);border:1px solid var(--border);margin-bottom:16px;font-size:0.87rem;color:var(--ink-2);line-height:1.55;">
+        Văn bản này là <strong>luật / văn bản căn cứ liên ngành</strong> nằm ngoài nhóm chuyên sâu Đất đai &amp; Thủy lợi trong kho cục bộ. Chọn một trong 3 cổng chính thức dưới đây để đọc toàn văn &amp; tải PDF ngay:
+      </div>
+
+      <div style="display:grid;gap:9px;">
+        <a href="${esc(cpLink)}" target="_blank" rel="noopener" class="btn btn-primary">🌐 Mở &amp; xem trên Cổng Thông tin Chính phủ (vanban.chinhphu.vn) ↗</a>
+        <a href="${esc(tvplLink)}" target="_blank" rel="noopener" class="btn btn-outline">📚 Xem toàn văn &amp; lược đồ trên Thư Viện Pháp Luật (TVPL) ↗</a>
+        <a href="${esc(vbplLink)}" target="_blank" rel="noopener" class="btn btn-outline">⚖️ Tra cứu trên CSDL Quốc gia về Pháp luật (vbpl.vn) ↗</a>
+      </div>
+    `;
+    bodyEl.scrollTop = 0;
+
+    document.getElementById("drawerBackBtn")?.addEventListener("click", () => {
+      const k = DRAWER_HISTORY.pop();
+      if (k && DOC_MAP.has(k)) openDocDrawer(k, { isBack: true });
+    });
+    document.getElementById("drawerBackdrop")?.classList.add("open");
+  }
+
+  function openDocDrawer(key, opts = {}) {
     const d = DOC_MAP.get(key);
     if (!d) return;
+    if (opts.fromKey && opts.fromKey !== key && DOC_MAP.has(opts.fromKey)) {
+      if (DRAWER_HISTORY[DRAWER_HISTORY.length - 1] !== opts.fromKey) DRAWER_HISTORY.push(opts.fromKey);
+    } else if (!opts.isBack && _currentDrawerKey && _currentDrawerKey !== key && document.getElementById("drawerBackdrop")?.classList.contains("open")) {
+      if (DRAWER_HISTORY[DRAWER_HISTORY.length - 1] !== _currentDrawerKey) DRAWER_HISTORY.push(_currentDrawerKey);
+    } else if (!opts.isBack && !document.getElementById("drawerBackdrop")?.classList.contains("open")) {
+      DRAWER_HISTORY.length = 0;
+    }
+    _currentDrawerKey = key;
+
     const st = computeStatus(d);
     const note = STATE.notes[key] || "";
     const isSaved = STATE.bookmarks.includes(key);
@@ -2319,6 +2463,55 @@
 
     const grpName = groupName(d.group);
     const supInfo = findSupersedingDoc(d);
+    const prevKey = DRAWER_HISTORY.length ? DRAWER_HISTORY[DRAWER_HISTORY.length - 1] : "";
+    const prevDoc = prevKey ? DOC_MAP.get(prevKey) : null;
+    const backBarHtml = prevDoc
+      ? `<div class="drawer-back-bar">
+          <span>Đang xem từ liên kết của <strong>${esc(docCode(prevDoc))}</strong></span>
+          <button type="button" class="btn btn-primary btn-sm" id="drawerBackBtn">← Quay lại ${esc(docCode(prevDoc))}</button>
+        </div>`
+      : "";
+
+    const basisItems = getLegalBasisList(d);
+    const basisBoxHtml = basisItems.length
+      ? `<div class="basis-box">
+          <div class="basis-head">
+            <strong style="font-size:0.9rem;">📜 Văn bản căn cứ ban hành (${basisItems.length})</strong>
+            <span style="font-size:0.76rem;color:var(--ink-muted);">Bấm vào từng văn bản để xem trực tiếp</span>
+          </div>
+          <div class="basis-list">
+            ${basisItems
+              .map((b, idx) => {
+                if (b.targetDoc) {
+                  const bst = computeStatus(b.targetDoc);
+                  return `<button type="button" class="basis-item in-kho" data-basis-doc="${esc(b.targetDoc.key)}">
+                    <div class="basis-item-main">
+                      <div class="basis-item-top">
+                        <span class="basis-item-code">${esc(b.so || docCode(b.targetDoc))}</span>
+                        <span class="badge ${bst.cls}">${esc(bst.label)}</span>
+                        <span class="badge badge-verify">✓ Trong Sổ tay</span>
+                      </div>
+                      <div class="basis-item-name">${esc(b.ten)}</div>
+                    </div>
+                    <span class="basis-item-arrow">→</span>
+                  </button>`;
+                }
+                return `<button type="button" class="basis-item ext-law" data-basis-ext="${idx}">
+                  <div class="basis-item-main">
+                    <div class="basis-item-top">
+                      <span class="basis-item-code">${esc(b.so || "Văn bản căn cứ")}</span>
+                      <span class="badge badge-upcoming">🌐 Cổng CP / TVPL</span>
+                    </div>
+                    <div class="basis-item-name">${esc(b.ten)}</div>
+                  </div>
+                  <span class="basis-item-arrow">↗</span>
+                </button>`;
+              })
+              .join("")}
+          </div>
+        </div>`
+      : "";
+
     const drawerBannerHtml = supInfo
       ? `<div class="cmp-amend-banner">
           <div>
@@ -2332,6 +2525,7 @@
 
     const bodyEl = document.getElementById("drawerBody");
     bodyEl.innerHTML = `
+      ${backBarHtml}
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
         <button type="button" class="btn ${isSaved ? "btn-gold" : "btn-outline"} btn-sm" id="drawerBmBtn">${isSaved ? "★ Đã lưu vào mục đánh dấu" : "☆ Lưu văn bản"}</button>
         <button type="button" class="btn btn-primary btn-sm" id="drawerCompareBtn">⚖️ So sánh văn bản</button>
@@ -2359,6 +2553,8 @@
       ${d.chuyen_tiep ? `<div style="padding:11px 13px;border-radius:10px;background:var(--st-upcoming-bg);color:var(--st-upcoming-fg);font-size:0.86rem;margin-bottom:14px;"><strong>⏱️ Quy định chuyển tiếp:</strong> ${annotateHtml(d.chuyen_tiep, d)}</div>` : ""}
       ${d.ghi_chu ? `<div style="padding:10px 12px;border-radius:9px;background:var(--bg-surface-2);font-size:0.84rem;color:var(--ink-2);margin-bottom:14px;"><strong>Lưu ý:</strong> ${annotateHtml(d.ghi_chu, d)}</div>` : ""}
 
+      ${basisBoxHtml}
+
       ${relHtml.length ? `<div style="display:grid;gap:9px;padding:13px 15px;border-radius:11px;border:1px solid var(--border);margin-bottom:14px;font-size:0.85rem;">${relHtml.join("")}</div>` : ""}
 
       <div style="margin-bottom:16px;">
@@ -2371,11 +2567,29 @@
         <textarea id="drawerNoteInput" class="field-ctrl" rows="3" placeholder="Ghi chú số quyết định tỉnh, đơn giá địa phương hoặc điểm cần lưu ý cho hồ sơ...">${esc(note)}</textarea>
       </div>
     `;
+    bodyEl.scrollTop = 0;
 
     bindDocCards(bodyEl);
+    document.getElementById("drawerBackBtn")?.addEventListener("click", () => {
+      const k = DRAWER_HISTORY.pop();
+      if (k && DOC_MAP.has(k)) openDocDrawer(k, { isBack: true });
+    });
+    bodyEl.querySelectorAll("[data-basis-doc]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openDocDrawer(btn.dataset.basisDoc, { fromKey: key });
+      });
+    });
+    bodyEl.querySelectorAll("[data-basis-ext]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const item = basisItems[Number(btn.dataset.basisExt)];
+        if (item) openExternalBasisDrawer(item, key);
+      });
+    });
     document.getElementById("drawerBmBtn")?.addEventListener("click", () => {
       toggleBookmark(key);
-      openDocDrawer(key);
+      openDocDrawer(key, { isBack: true });
     });
     document.getElementById("drawerCompareBtn")?.addEventListener("click", () => openCompare(key));
     document.getElementById("drawerQuickCmpBtn")?.addEventListener("click", () => {
@@ -2416,6 +2630,8 @@
   }
 
   function closeDrawer() {
+    DRAWER_HISTORY.length = 0;
+    _currentDrawerKey = null;
     document.getElementById("drawerBackdrop")?.classList.remove("open");
   }
 
