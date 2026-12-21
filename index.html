@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#083b74">
+  <title>Sổ tay Pháp luật Đất đai &amp; Thủy lợi — NT · Ngọc Thuận</title>
+  <meta name="description" content="Sổ tay Pháp luật chuẩn hóa chuyên ngành Đất đai và Thủy lợi — Biên tập: NT · Ngọc Thuận (0839.910.108) — Đối chiếu trực tiếp từ Cổng Thông tin điện tử Chính phủ (vanban.chinhphu.vn).">
+  <link rel="icon" type="image/svg+xml" href="assets/brand_emblem.svg?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css?v=9">
+</head>
+<body>
+  <!-- Header in A4 -->
+  <div class="print-header">
+    <img src="assets/logo_ngocthuan_full.svg" alt="NT · Ngọc Thuận 0839910108" style="height:46px;">
+    <div style="text-align:right;font-size:12px;">
+      <strong>SỔ TAY PHÁP LUẬT ĐẤT ĐAI &amp; THỦY LỢI</strong><br>
+      <span id="printEditionLine">NT · Ngọc Thuận · ĐT/Zalo: 0839.910.108 · Đối chiếu vanban.chinhphu.vn</span>
+    </div>
+  </div>
+
+  <!-- Thanh tiêu đề cố định trên cùng -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a href="#tong-quan" class="brand-group" id="brandHomeBtn" title="NT · Ngọc Thuận (0839910108) — Về trang tổng quan">
+        <img src="assets/brand_emblem.svg?v=2" alt="NT · Ngọc Thuận" class="brand-logo-badge">
+        <span class="brand-titles">
+          <span class="brand-title">Sổ tay Pháp luật</span>
+          <span class="brand-sub">NT · Ngọc Thuận · 0839910108</span>
+        </span>
+      </a>
+
+      <button type="button" class="search-trigger" id="openCmdSearch" aria-label="Tìm kiếm toàn cục (Ctrl+K)">
+        <span class="search-trigger-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <span>Tìm văn bản, điều luật, biểu mẫu, hành lang bảo vệ...</span>
+        </span>
+        <span class="kbd-badge">Ctrl K</span>
+      </button>
+
+      <div class="topbar-actions">
+        <div class="timemachine-pill" title="Chọn ngày đối chiếu để hệ thống tự tính trạng thái hiệu lực toàn bộ kho văn bản">
+          <span class="timemachine-label">Mốc hiệu lực:</span>
+          <select id="timePreset" aria-label="Chọn mốc ngày hiệu lực">
+            <option value="2026-12-21" selected>21/12/2026 (Hiện tại)</option>
+            <option value="2027-01-01">01/01/2027 (Bảng giá đất 2027)</option>
+            <option value="2027-07-01">01/07/2027 (Luật Đất đai 2026)</option>
+            <option value="2028-01-01">01/01/2028 (Bảng giá đất mới)</option>
+            <option value="custom">Chọn ngày khác...</option>
+          </select>
+          <input type="date" id="customRefDate" style="display:none;width:118px;" aria-label="Ngày tùy chỉnh">
+        </div>
+
+        <button type="button" class="icon-btn" id="openBookmarksBtn" title="Văn bản đã đánh dấu &amp; ghi chú">
+          <span>★</span>
+          <span class="btn-txt">Đã lưu</span>
+          <span class="bookmark-count" id="bookmarkCount">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="cycleThemeBtn" title="Đổi giao diện đọc (Sáng / Giấy ngà / Tối)">
+          <span id="themeIcon">☀️</span>
+          <span class="btn-txt" id="themeLabel">Sáng</span>
+        </button>
+        <button type="button" class="icon-btn" id="fontDownBtn" title="Thu nhỏ cỡ chữ">A-</button>
+        <button type="button" class="icon-btn" id="fontUpBtn" title="Phóng to cỡ chữ">A+</button>
+      </div>
+    </div>
+
+    <!-- Thanh điều hướng 8 phân hệ khoa học -->
+    <nav class="nav-bar" aria-label="Điều hướng 8 phân hệ Sổ tay Pháp luật">
+      <div class="nav-inner" id="mainNav">
+        <button type="button" class="nav-tab active" data-view="overview">🏠 Tổng quan</button>
+        <button type="button" class="nav-tab" data-view="library">📚 Kho Văn bản <span class="nav-pill-cnt" id="cntDocs">0</span></button>
+        <button type="button" class="nav-tab" data-view="lineage">🌳 Phả hệ &amp; Hợp nhất</button>
+        <button type="button" class="nav-tab" data-view="advisor">🧭 Trợ lý &amp; Công cụ tính</button>
+        <button type="button" class="nav-tab" data-view="book">📖 Đọc Sách 2 Trang</button>
+        <button type="button" class="nav-tab" data-view="articles">⚖️ Toàn văn Điều luật <span class="nav-pill-cnt" id="cntArts">0</span></button>
+        <button type="button" class="nav-tab" data-view="forms">📄 Biểu mẫu <span class="nav-pill-cnt" id="cntForms">0</span></button>
+        <button type="button" class="nav-tab" data-view="radar">📡 Mốc &amp; Tự động Cập nhật</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="app-main" id="appMain">
+    <!-- ==================== 1. TỔNG QUAN ==================== -->
+    <section class="view-panel active" id="view-overview">
+      <div class="hero-card">
+        <div class="hero-bg">
+          <img src="assets/cover_hydro_land.svg?v=2" alt="Sổ tay Pháp luật Đất đai và Thủy lợi">
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-left">
+          <div class="hero-kicker">✦ NT · NGỌC THUẬN · ẤN BẢN CHUẨN HÓA 2026–2027 · XÁC MINH CỔNG CP</div>
+          <h1 class="hero-title">Sổ tay Pháp luật<br>Đất đai &amp; Thủy lợi</h1>
+          <p class="hero-desc">
+            Hệ thống hóa toàn diện 12 mảng nghiệp vụ trọng tâm về <strong>Đất đai</strong> (sở hữu, quy hoạch, giao/thuê/chuyển mục đích, thu hồi–bồi thường–TĐC, đăng ký cấp GCN, tài chính &amp; bảng giá đất) và <strong>Thủy lợi</strong> (điều tra–quy hoạch, đầu tư–phân loại công trình, quản lý–hành lang bảo vệ, dịch vụ &amp; giá, tưới tiêu–PCTT, thủy lợi nội đồng) — tích hợp đối chiếu hiệu lực tự động và Radar đồng bộ từ <code>vanban.chinhphu.vn</code>.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-gold" data-jump="library" id="heroBtnDocs">📚 Tra cứu Kho Văn bản</button>
+            <button type="button" class="btn btn-glass" data-jump="advisor">🧮 Giá thủy lợi &amp; Hành lang bảo vệ</button>
+            <button type="button" class="btn btn-glass" data-jump="book">📖 Chế độ Sách mở đôi</button>
+            <button type="button" class="btn btn-glass" data-jump="radar">📡 Quét cập nhật mới</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-pulse-box">
+            <div class="pulse-head">
+              <span>⏱️ CẢNH BÁO MỐC HIỆU LỰC TRỌNG ĐIỂM</span>
+              <span id="heroRefDateLabel">21/12/2026</span>
+            </div>
+            <div class="countdown-list" id="countdownList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="overviewKpis"></div>
+
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Hai trụ cột pháp luật liên thông</h2>
+          <p class="section-sub">Bấm vào từng trụ cột hoặc nhóm chuyên đề để lọc nhanh kho văn bản tương ứng</p>
+        </div>
+      </div>
+      <div class="pillar-grid" id="pillarCards" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));"></div>
+
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Văn bản mới cập nhật &amp; đồng bộ từ Cổng Chính phủ</h2>
+          <p class="section-sub">Các văn bản Đất đai và Thủy lợi mới nhất vừa đối chiếu trực tiếp từ vanban.chinhphu.vn</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btnFilterNewlyAdded">Xem tất cả văn bản mới →</button>
+      </div>
+      <div class="doc-grid" id="newAdditionsGrid"></div>
+
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">10 Thông số &amp; Mốc pháp lý cốt lõi đã kiểm chứng</h2>
+          <p class="section-sub">Hành lang bảo vệ Điều 40 Luật Thủy lợi, khung giá dịch vụ công ích thủy lợi, phân loại đập, thời hạn cấp Sổ đỏ &amp; Bảng giá đất</p>
+        </div>
+      </div>
+      <div class="facts-grid" id="coreFactsGrid"></div>
+    </section>
+
+    <!-- ==================== 2. KHO VĂN BẢN ==================== -->
+    <section class="view-panel" id="view-library">
+      <div class="section-head" style="margin-top:0;">
+        <div>
+          <h2 class="section-title">Kho Văn bản Quy phạm Pháp luật Đất đai &amp; Thủy lợi</h2>
+          <p class="section-sub" id="libSubtitle">Đang hiển thị trạng thái hiệu lực tính tại mốc ngày hiện tại</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="exportDocsCsvBtn">⬇️ Xuất danh mục Excel (CSV)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="resetLibFiltersBtn">↺ Đặt lại bộ lọc</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-row">
+          <input type="search" class="filter-input" id="libSearch" placeholder="Nhập số ký hiệu (VD: 08/2017, 115/2026, 114/2018, 40/2023, 47/2026), tên hoặc từ khóa không dấu...">
+          <select class="filter-select" id="libGroupFilter" aria-label="Lọc theo 12 nhóm chuyên ngành">
+            <option value="">Tất cả 12 nhóm chuyên ngành</option>
+          </select>
+          <select class="filter-select" id="libTypeFilter" aria-label="Lọc theo cấp văn bản">
+            <option value="">Tất cả loại văn bản</option>
+            <option value="Luật">Luật / Bộ luật</option>
+            <option value="Văn bản hợp nhất">Văn bản hợp nhất (VBHN)</option>
+            <option value="Nghị định">Nghị định</option>
+            <option value="Thông tư">Thông tư</option>
+            <option value="Nghị quyết">Nghị quyết</option>
+            <option value="Quyết định / Công điện">Quyết định / Công điện / Chỉ thị</option>
+          </select>
+          <select class="filter-select" id="libStatusFilter" aria-label="Lọc theo trạng thái hiệu lực">
+            <option value="">Tất cả trạng thái</option>
+            <option value="active">Đang hiệu lực</option>
+            <option value="upcoming">Sắp có hiệu lực</option>
+            <option value="expired">Hết hiệu lực / Chuyển tiếp</option>
+            <option value="vbhn">Chỉ Văn bản hợp nhất</option>
+            <option value="new_added">Mới đồng bộ từ Radar</option>
+            <option value="fulltext">Có toàn văn điều luật</option>
+          </select>
+        </div>
+        <div class="filter-row" id="libPillarChips">
+          <button type="button" class="chip active" data-pillar="all">Tất cả 2 lĩnh vực</button>
+          <button type="button" class="chip" data-pillar="dat-dai">🗺️ Đất đai</button>
+          <button type="button" class="chip" data-pillar="thuy-loi">💧 Thủy lợi</button>
+        </div>
+      </div>
+
+      <div id="libCountBar" style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:10px;font-weight:600;"></div>
+      <div class="doc-grid" id="libraryGrid"></div>
+    </section>
+
+    <!-- ==================== 3. CÂY PHẢ HỆ & ĐỐI CHIẾU ==================== -->
+    <section class="view-panel" id="view-lineage">
+      <div class="section-head" style="margin-top:0;">
+        <div>
+          <h2 class="section-title">Cây Phả hệ Văn bản (Luật → VBHN → Nghị định → Thông tư)</h2>
+          <p class="section-sub">Trực quan hóa mạch kết nối pháp lý hai ngành Đất đai &amp; Thủy lợi. Bấm vào từng ô để xem hồ sơ văn bản chi tiết.</p>
+        </div>
+      </div>
+      <div class="lineage-grid" id="lineageGrid"></div>
+
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Ma trận Đối chiếu Sửa đổi · Thay thế · Chuyển tiếp</h2>
+          <p class="section-sub">Tra cứu nhanh văn bản cũ bị sửa đổi, thay thế và lưu ý chuyển tiếp</p>
+        </div>
+        <div class="filter-row" id="matrixPillarChips">
+          <button type="button" class="chip active" data-mp="all">Tất cả</button>
+          <button type="button" class="chip" data-mp="dat-dai">Đất đai</button>
+          <button type="button" class="chip" data-mp="thuy-loi">Thủy lợi</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Lĩnh vực &amp; Loại tác động</th>
+              <th>Văn bản mới / Hợp nhất</th>
+              <th>Mốc hiệu lực</th>
+              <th>Văn bản cũ bị sửa / thay thế</th>
+              <th>Cũ dùng đến</th>
+              <th>Căn cứ &amp; Lưu ý chuyển tiếp</th>
+            </tr>
+          </thead>
+          <tbody id="replacementTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 4. TRỢ LÝ HỒ SƠ & CÔNG CỤ TÍNH ==================== -->
+    <section class="view-panel" id="view-advisor">
+      <div class="two-col-grid">
+        <div>
+          <div class="panel-box">
+            <h2 class="section-title" style="margin-bottom:4px;">🧭 Trợ lý Chọn Căn cứ Hồ sơ (12 Chuyên đề Đất đai &amp; Thủy lợi)</h2>
+            <p class="section-sub" style="margin-bottom:14px;">Chọn đúng nhóm nghiệp vụ, trạng thái và mốc ngày của hồ sơ để xác định căn cứ pháp lý và danh mục kiểm tra hồ sơ chuẩn xác.</p>
+            <div class="form-grid">
+              <div>
+                <label class="field-lbl" for="advTopic">1. Nhóm nghiệp vụ / Hồ sơ (12 chuyên đề)</label>
+                <select class="field-ctrl" id="advTopic"></select>
+              </div>
+              <div>
+                <label class="field-lbl" for="advStage">2. Trạng thái xử lý hồ sơ</label>
+                <select class="field-ctrl" id="advStage">
+                  <option value="new">Lập mới / Dự thảo / Chưa nộp</option>
+                  <option value="submitted">Đã tiếp nhận trước mốc, chưa duyệt</option>
+                  <option value="approved">Đã phê duyệt trước mốc</option>
+                  <option value="adjusted">Điều chỉnh hồ sơ / dự toán sau mốc</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="advDate">3. Ngày nộp / giải quyết dự kiến</label>
+                <input type="date" class="field-ctrl" id="advDate" value="2026-12-21">
+              </div>
+            </div>
+            <div class="advisor-result" id="advisorResult"></div>
+          </div>
+
+          <div class="panel-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <div>
+                <h3 class="section-title" style="font-size:1.1rem;">📋 Bảng Theo dõi Hồ sơ Chuyển tiếp (8 cột — Tự lưu cục bộ)</h3>
+                <p class="section-sub">Theo dõi hồ sơ Đất đai &amp; Thủy lợi · Hỗ trợ xuất thẳng sang Excel (.CSV)</p>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-primary btn-sm" id="addTrackerRowBtn">+ Thêm hồ sơ</button>
+                <button type="button" class="btn btn-outline btn-sm" id="exportTrackerCsvBtn">⬇️ Xuất Excel</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="trackerTable">
+                <thead>
+                  <tr>
+                    <th>Mã hồ sơ</th>
+                    <th>Nhóm việc</th>
+                    <th>Ngày TN / Duyệt</th>
+                    <th>Trạng thái</th>
+                    <th>Điều khoản áp dụng</th>
+                    <th>Biểu mẫu</th>
+                    <th>Người xử lý</th>
+                    <th>Hạn</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="trackerTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <!-- CÔNG CỤ 1: Tính Giá sản phẩm, dịch vụ công ích thủy lợi -->
+          <div class="panel-box">
+            <h3 class="section-title" style="font-size:1.1rem;margin-bottom:4px;">🧮 Tính nhanh Giá Dịch vụ Công ích Thủy lợi (NĐ 115/2026/NĐ-CP &amp; QĐ 1477/QĐ-BTC)</h3>
+            <p class="section-sub" style="margin-bottom:12px;">Ước tính mức giá tối đa và kinh phí hỗ trợ cấp bù thủy lợi phí theo biện pháp công trình và vùng</p>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+              <div>
+                <label class="field-lbl" for="calcMethod">Biện pháp tưới, tiêu</label>
+                <select class="field-ctrl" id="calcMethod">
+                  <option value="pump">Tưới, tiêu bằng động lực (Bơm)</option>
+                  <option value="gravity" selected>Tưới, tiêu bằng trọng lực</option>
+                  <option value="hybrid">Kết hợp bơm &amp; trọng lực</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="calcRegion">Khu vực / Địa bàn</label>
+                <select class="field-ctrl" id="calcRegion">
+                  <option value="mountain">Miền núi</option>
+                  <option value="delta_north" selected>Đồng bằng sông Hồng / Bắc Bộ</option>
+                  <option value="central">Bắc Trung Bộ / Duyên hải Nam Trung Bộ</option>
+                  <option value="south">Đông Nam Bộ / ĐBSCL</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="calcScope">Mức độ cung cấp dịch vụ</label>
+                <select class="field-ctrl" id="calcScope">
+                  <option value="1.0" selected>Tưới, tiêu chủ động toàn phần (100%)</option>
+                  <option value="0.7">Tạo nguồn tưới, tiêu bằng bơm (70%)</option>
+                  <option value="0.6">Tưới, tiêu bán chủ động (60%)</option>
+                  <option value="0.4">Chỉ tạo nguồn bằng trọng lực (40%)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="calcCrop">Loại cây trồng / Đối tượng</label>
+                <select class="field-ctrl" id="calcCrop">
+                  <option value="1.0" selected>Đất trồng lúa (100%)</option>
+                  <option value="0.4">Mạ, rau màu, cây công nghiệp ngắn ngày (40%)</option>
+                  <option value="0.8">Nuôi trồng thủy sản (80% mức tương ứng)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="calcArea">Diện tích tưới, tiêu (ha)</label>
+                <input type="number" class="field-ctrl" id="calcArea" value="50" min="0.1" step="0.1">
+              </div>
+              <div>
+                <label class="field-lbl" for="calcSeasons">Số vụ / năm</label>
+                <input type="number" class="field-ctrl" id="calcSeasons" value="2" min="1" max="4" step="1">
+              </div>
+            </div>
+            <div class="calc-output" id="calcServiceOutput"></div>
+            <p style="font-size:0.75rem;color:var(--ink-muted);margin:10px 0 0;">
+              * Ghi chú: Căn cứ Nghị định 115/2026/NĐ-CP ngày 02/04/2026 (thay thế NĐ 96/2018/NĐ-CP theo Điều 31) và khung giá tối đa tham chiếu Bộ Tài chính (QĐ 1477/QĐ-BTC). Khi lập dự toán quyết toán chính thức, đối chiếu Quyết định giá cụ thể của Bộ NN&amp;MT / UBND cấp tỉnh theo Luật Giá 16/2023/QH15.
+            </p>
+          </div>
+
+          <!-- CÔNG CỤ 2: Tra cứu & Tính Hành lang bảo vệ công trình thủy lợi -->
+          <div class="panel-box">
+            <h3 class="section-title" style="font-size:1.1rem;margin-bottom:4px;">📏 Tra cứu Hành lang Bảo vệ Công trình Thủy lợi (Điều 40 Luật Thủy lợi)</h3>
+            <p class="section-sub" style="margin-bottom:12px;">Xác định phạm vi vùng phụ cận bắt buộc, khoảng không vật cản và yêu cầu cấp phép Điều 44</p>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+              <div style="grid-column:1/-1;">
+                <label class="field-lbl" for="corridorType">Loại &amp; cấp công trình thủy lợi</label>
+                <select class="field-ctrl" id="corridorType">
+                  <option value="dam_special">Đập cấp Đặc biệt</option>
+                  <option value="dam_1">Đập cấp I</option>
+                  <option value="dam_2" selected>Đập cấp II</option>
+                  <option value="dam_3">Đập cấp III</option>
+                  <option value="dam_4">Đập cấp IV</option>
+                  <option value="canal_large">Kênh có lưu lượng Q &gt; 10 m³/s</option>
+                  <option value="canal_med">Kênh có lưu lượng Q từ 2 đến 10 m³/s</option>
+                  <option value="sluice">Cống trên sông</option>
+                  <option value="reservoir">Lòng hồ chứa nước</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="corridorDist">Khoảng cách dự kiến từ chân công trình (m)</label>
+                <input type="number" class="field-ctrl" id="corridorDist" value="45" min="0" step="1">
+              </div>
+              <div>
+                <label class="field-lbl" for="corridorLining">Kết cấu kênh (nếu chọn Kênh)</label>
+                <select class="field-ctrl" id="corridorLining">
+                  <option value="lined">Kênh kiên cố (bê tông / xây lát)</option>
+                  <option value="earth" selected>Kênh đất</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-output" id="calcCorridorOutput"></div>
+          </div>
+
+          <!-- Quy trình 9 bước kiểm chứng & 10 văn bản địa phương -->
+          <div class="panel-box">
+            <h3 class="section-title" style="font-size:1.1rem;margin-bottom:8px;">✅ Quy trình Kiểm chứng Pháp lý 09 Bước</h3>
+            <div id="check9List" style="display:grid;gap:7px;"></div>
+          </div>
+
+          <div class="panel-box">
+            <h3 class="section-title" style="font-size:1.1rem;margin-bottom:8px;">📍 Danh mục 10 Văn bản Địa phương Bắt buộc Đối chiếu</h3>
+            <div id="localChecklist" style="display:grid;gap:6px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CHẾ ĐỘ ĐỌC SÁCH 2 TRANG ==================== -->
+    <section class="view-panel" id="view-book">
+      <div class="book-toolbar">
+        <div class="book-toolbar-left">
+          <button type="button" class="btn btn-outline btn-sm" id="bookTocBtn">📑 Mục lục Sách</button>
+          <select class="filter-select book-jump-select" id="bookJumpSelect" aria-label="Nhảy nhanh tới trang sách"></select>
+          <button type="button" class="btn btn-outline btn-sm" id="bookSpeakBtn">🔊 Đọc trang</button>
+        </div>
+        <div class="book-toolbar-right">
+          <button type="button" class="btn btn-outline btn-sm" id="bookPrevBtn">← Trang trước</button>
+          <span id="bookPageIndicator" style="font-weight:700;font-size:0.86rem;min-width:96px;text-align:center;">Trang 1–2</span>
+          <button type="button" class="btn btn-primary btn-sm" id="bookNextBtn">Trang sau →</button>
+        </div>
+      </div>
+
+      <div class="book-spread" id="bookSpread" aria-live="polite"></div>
+    </section>
+
+    <!-- ==================== 6. TOÀN VĂN ĐIỀU LUẬT ==================== -->
+    <section class="view-panel" id="view-articles">
+      <div class="section-head" style="margin-top:0;">
+        <div>
+          <h2 class="section-title">Thư viện Toàn văn Điều luật Cốt lõi (Tìm kiếm &amp; Sao chép trích dẫn)</h2>
+          <p class="section-sub">Các điều khoản nền tảng của Luật Thủy lợi 08/2017/QH14 (Điều 16, 32, 35, 40, 44, 49), NĐ 115/2026/NĐ-CP (thay thế NĐ 96/2018) và Luật Đất đai (VBHN 44/2026)</p>
+        </div>
+      </div>
+      <div class="articles-layout">
+        <aside class="articles-sidebar">
+          <input type="search" class="filter-input" id="artGlobalSearch" style="width:100%;margin-bottom:10px;" placeholder="Tìm trong các điều luật...">
+          <div style="font-size:0.76rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;margin:6px 0 8px;">Chọn văn bản toàn văn</div>
+          <div id="artDocList"></div>
+        </aside>
+        <div>
+          <div id="artHeaderBar" style="margin-bottom:12px;"></div>
+          <div id="artListContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. KHO BIỂU MẪU ==================== -->
+    <section class="view-panel" id="view-forms">
+      <div class="section-head" style="margin-top:0;">
+        <div>
+          <h2 class="section-title">Kho Biểu mẫu Pháp lý Đất đai &amp; Thủy lợi</h2>
+          <p class="section-sub">Biểu mẫu cấp phép hoạt động hành lang thủy lợi, đăng ký an toàn đập, cấp bù thủy lợi phí, đăng ký cấp Sổ đỏ, chuyển mục đích &amp; bồi thường TĐC</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-row">
+          <input type="search" class="filter-input" id="formSearch" placeholder="Tìm tên biểu mẫu (VD: giấy phép, an toàn đập, thủy lợi phí, sổ đỏ, chuyển mục đích, bồi thường)...">
+          <select class="filter-select" id="formPillarFilter" aria-label="Lọc biểu mẫu theo lĩnh vực">
+            <option value="">Tất cả lĩnh vực</option>
+            <option value="thuy-loi">💧 Thủy lợi</option>
+            <option value="dat-dai">🗺️ Đất đai</option>
+          </select>
+        </div>
+      </div>
+      <div id="formsCountBar" style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:10px;font-weight:600;"></div>
+      <div class="doc-grid" id="formsGrid"></div>
+    </section>
+
+    <!-- ==================== 8. MỐC THỜI GIAN & RADAR TỰ ĐỘNG CẬP NHẬT ==================== -->
+    <section class="view-panel" id="view-radar">
+      <div class="two-col-grid">
+        <div>
+          <div class="radar-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+              <div>
+                <h2 class="section-title" style="margin:0;">📡 Trung tâm Radar Tự động Cập nhật Pháp luật</h2>
+                <p class="section-sub">Kết nối Cổng Thông tin điện tử Chính phủ (<code>vanban.chinhphu.vn</code>) để phát hiện văn bản mới thuộc 02 ngành Đất đai &amp; Thủy lợi</p>
+              </div>
+              <span class="badge badge-active" id="radarServerBadge">Đang kiểm tra chế độ máy chủ...</span>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;">
+              <button type="button" class="btn btn-primary" id="btnRadarCheck">🔎 Quét kiểm tra văn bản mới</button>
+              <button type="button" class="btn btn-gold" id="btnRadarSync">⚡ Quét &amp; Đồng bộ tự động</button>
+              <a href="https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=%C4%91%E1%BA%A5t%20%C4%91ai" target="_blank" rel="noopener" class="btn btn-outline">📚 Tra cứu Đất đai trên TVPL ↗</a>
+              <a href="https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=th%E1%BB%A7y%20l%E1%BB%A3i" target="_blank" rel="noopener" class="btn btn-outline">💧 Tra cứu Thủy lợi trên TVPL ↗</a>
+            </div>
+
+            <div id="radarOutputBox" style="margin-top:12px;"></div>
+            <div id="radarHistoryBox" style="margin-top:16px;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <h3 class="section-title" style="font-size:1.1rem;margin:0;">🗓️ Dòng thời gian Mốc Hiệu lực Trọng điểm</h3>
+              <select class="filter-select" id="tlPillarFilter" style="padding:5px 9px;font-size:0.8rem;" aria-label="Lọc mốc theo lĩnh vực">
+                <option value="all">Cả 2 lĩnh vực</option>
+                <option value="dat-dai">Đất đai</option>
+                <option value="thuy-loi">Thủy lợi</option>
+              </select>
+            </div>
+            <div class="timeline-list" id="radarTimelineBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <img src="assets/logo_ngocthuan_full.svg" alt="Logo NT Ngọc Thuận 0839910108" class="footer-logo">
+        <p class="footer-note">
+          <strong>Sổ tay Pháp luật Đất đai &amp; Thủy lợi</strong> — Ấn bản chuẩn hóa tích hợp đối chiếu hiệu lực tự động, tính giá dịch vụ thủy lợi và tra cứu hành lang bảo vệ công trình. Dữ liệu số hiệu và liên kết PDF được đối chiếu từ nguồn chính thức (<code>vanban.chinhphu.vn</code>, <code>vbpl.vn</code>) và liên kết tra cứu lược đồ tại <code>thuvienphapluat.vn</code>. Tài liệu phục vụ tra cứu nghiệp vụ, không thay thế quyết định hành chính chính thức.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Nguồn chính thức ưu tiên đối chiếu</h4>
+        <ul>
+          <li><a href="https://vanban.chinhphu.vn/he-thong-van-ban" target="_blank" rel="noopener">Cổng Văn bản Chính phủ (vanban.chinhphu.vn) ↗</a></li>
+          <li><a href="https://vbpl.vn" target="_blank" rel="noopener">CSDL Quốc gia về VBPL (vbpl.vn) ↗</a></li>
+          <li><a href="https://congbao.chinhphu.vn" target="_blank" rel="noopener">Công báo nước CHXHCN Việt Nam ↗</a></li>
+          <li><a href="https://mae.gov.vn/van-ban-phap-luat-949.htm" target="_blank" rel="noopener">Bộ Nông nghiệp &amp; Môi trường (mae.gov.vn) ↗</a></li>
+          <li><a href="https://thuvienphapluat.vn/" target="_blank" rel="noopener">Thư Viện Pháp Luật (thuvienphapluat.vn) ↗</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Đơn vị biên tập &amp; Liên hệ</h4>
+        <ul id="footerBrandList">
+          <li><strong>Thương hiệu:</strong> <span id="footerBrandName">NT · Ngọc Thuận</span></li>
+          <li><strong>Điện thoại / Zalo:</strong> <a href="tel:+84839910108" id="footerBrandTel">0839.910.108</a> · <a href="https://zalo.me/0839910108" id="footerBrandZalo" target="_blank" rel="noopener">Nhắn Zalo ↗</a></li>
+          <li><strong>Mốc rà soát:</strong> <span id="footerRefDate">—</span></li>
+          <li><strong>Cập nhật dữ liệu:</strong> <span id="footerBuildTime">—</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NT · Ngọc Thuận (0839910108) · Sổ tay Pháp luật Đất đai &amp; Thủy lợi</span>
+      <span>Phím tắt: <strong>Ctrl+K</strong> Tìm toàn cục · <strong>← / →</strong> Lật trang sách · <strong>Esc</strong> Đóng hộp thoại</span>
+    </div>
+  </footer>
+
+  <!-- Modal Tìm kiếm Toàn cục (Ctrl+K) -->
+  <div class="backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Tìm kiếm toàn cục">
+    <div class="modal-box">
+      <div class="modal-head">
+        <input type="search" class="filter-input" id="cmdInput" style="border:none;background:transparent;font-size:1rem;padding:4px 0;" placeholder="Gõ số văn bản, điều luật, biểu mẫu hoặc từ khóa (hỗ trợ không dấu)...">
+        <button type="button" class="btn btn-outline btn-sm" id="closeCmdBtn">Đóng (Esc)</button>
+      </div>
+      <div class="modal-body" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- Modal Xem PDF / Mục lục Sách -->
+  <div class="backdrop" id="viewerBackdrop" role="dialog" aria-modal="true" aria-label="Trình xem nhanh">
+    <div class="modal-box" style="max-width:960px;height:86vh;">
+      <div class="modal-head">
+        <strong id="viewerTitle" style="font-family:var(--ff-serif);font-size:1rem;">Xem tài liệu</strong>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a href="#" id="viewerExtLink" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Mở tab mới ↗</a>
+          <button type="button" class="btn btn-primary btn-sm" id="closeViewerBtn">Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body" id="viewerBody" style="padding:0;display:flex;flex-direction:column;"></div>
+    </div>
+  </div>
+
+  <!-- Slide-over Drawer Chi tiết Văn bản / Đã lưu -->
+  <div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-label="Chi tiết văn bản">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <div id="drawerBadges" style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;"></div>
+          <h3 id="drawerTitle" style="margin:0;font-family:var(--ff-serif);font-size:1.15rem;">Chi tiết văn bản</h3>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="closeDrawerBtn">Đóng ✕</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <!-- Nạp dữ liệu chuẩn hóa (chạy mượt cả file://, local server và Vercel) -->
+  <script src="data/handbook_bundle.js?v=10"></script>
+  <script src="data/articles_bundle.js?v=7"></script>
+  <script src="data/forms_bundle.js?v=7"></script>
+  <script src="assets/app.js?v=10"></script>
+</body>
+</html>
+

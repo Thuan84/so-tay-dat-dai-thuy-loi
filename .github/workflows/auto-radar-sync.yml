@@ -1,0 +1,38 @@
+name: Auto Radar Sync (Đất đai & Thủy lợi)
+
+on:
+  schedule:
+    # Chạy tự động mỗi ngày lúc 06:30 giờ Việt Nam (23:30 UTC)
+    - cron: "30 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  radar-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Radar Crawler & Rebuild Bundles
+        run: python -X utf8 tools/auto_update_handbook.py --sync --limit 8
+
+      - name: Commit & Push updated legal bundles
+        run: |
+          git config user.name "Legal Radar Bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add data/handbook_bundle.js
+          if git diff --cached --quiet; then
+            echo "Không có văn bản mới cần cập nhật."
+          else
+            git commit -m "chore(radar): auto-sync văn bản Đất đai & Thủy lợi ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi
+

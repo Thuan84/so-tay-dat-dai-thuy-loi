@@ -1,0 +1,7 @@
+tools/
+.github/
+start.bat
+README.md
+**/__pycache__/
+*.pyc
+

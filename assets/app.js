@@ -1,0 +1,1999 @@
+/* ==========================================================================
+   SỔ TAY PHÁP LUẬT ĐẤT ĐAI & THỦY LỢI — ENGINE GIAO DIỆN & NGHIỆP VỤ
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const MASTER = window.HANDBOOK_MASTER || {
+    meta: { title: "Sổ tay Pháp luật Đất đai & Thủy lợi", ref_date: "2026-12-21", built_at: "", brand: {} },
+    stats: {},
+    pillars: [],
+    groups: [],
+    docs: [],
+    lineage_chains: [],
+    replacement_matrix: [],
+    timeline: [],
+    case_topics: [],
+    core_facts: [],
+    check_9_steps: [],
+    local_checklist: [],
+    radar_status: { last_checked: "", last_new_candidates: [], history: [] },
+  };
+  const ARTICLES = window.HANDBOOK_ARTICLES || { by_doc: {}, index: [] };
+  const FORMS = window.HANDBOOK_FORMS || [];
+
+  const DOC_MAP = new Map((MASTER.docs || []).map((d) => [d.key, d]));
+
+  const STORAGE_KEYS = {
+    theme: "stpl_ddtl_theme_v2",
+    font: "stpl_ddtl_font",
+    bookmarks: "stpl_ddtl_bookmarks",
+    notes: "stpl_ddtl_notes",
+    tracker: "stpl_ddtl_tracker",
+  };
+
+  const THEMES = [
+    { id: "light", icon: "☀️", label: "Sáng" },
+    { id: "ivory", icon: "📜", label: "Giấy ngà" },
+    { id: "dark", icon: "🌙", label: "Tối" },
+  ];
+
+  const STATE = {
+    view: "overview",
+    refDate: MASTER.meta?.ref_date || "2026-12-21",
+    themeIdx: 0,
+    fontScale: 1,
+    pillar: "all",
+    group: "",
+    type: "",
+    status: "",
+    search: "",
+    matrixPillar: "all",
+    tlPillar: "all",
+    artDoc: Object.keys(ARTICLES.by_doc || {})[0] || "",
+    artSearch: "",
+    formSearch: "",
+    formPillar: "",
+    bookSpreadIdx: 0,
+    bookPages: [],
+    liveServer: false,
+    bookmarks: loadLS(STORAGE_KEYS.bookmarks, []),
+    notes: loadLS(STORAGE_KEYS.notes, {}),
+    tracker: loadLS(STORAGE_KEYS.tracker, [
+      {
+        code: "TL-2026-01",
+        topic: "Cấp phép hoạt động trong phạm vi bảo vệ công trình thủy lợi",
+        date: "2026-12-10",
+        status: "Đang thẩm định",
+        clause: "Đ40, Đ44 Luật Thủy lợi; NĐ 40/2023",
+        form: "Mẫu 01 PL III NĐ 40/2023",
+        owner: "Phòng Thủy lợi",
+        due: "2026-12-30",
+      },
+      {
+        code: "DD-2026-02",
+        topic: "Thu hồi đất, bồi thường GPMB kênh tưới chính",
+        date: "2026-12-15",
+        status: "Niêm yết PA bồi thường",
+        clause: "Đ79, Đ87, Đ91 Luật Đất đai; NĐ 88/2024",
+        form: "Mẫu 01/BT",
+        owner: "Ban GPMB",
+        due: "2027-01-15",
+      },
+    ]),
+  };
+
+  /* ==================== HELPERS ==================== */
+  function loadLS(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveLS(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch {}
+  }
+
+  function esc(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function unaccent(s) {
+    return String(s ?? "")
+      .replace(/đ/g, "d")
+      .replace(/Đ/g, "D")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  const SEARCH_PHRASE_ALIASES = [
+    ["nghi dinh", "nd"],
+    ["thong tu", "tt"],
+    ["quyet dinh", "qd"],
+    ["nghi quyet", "nq"],
+    ["chi thi", "ct"],
+    ["cong dien", "cd"],
+    ["van ban hop nhat", "vbhn"],
+    ["giay chung nhan", "gcn"],
+    ["so do", "gcn"],
+  ];
+
+  function normalizeSearchText(s) {
+    return unaccent(s)
+      .replace(/[\/\-.,:;()[\]"'`–—]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function expandLegalHaystack(s) {
+    const base = normalizeSearchText(s);
+    const extras = [];
+    for (const [full, abbr] of SEARCH_PHRASE_ALIASES) {
+      const hasFull = base.includes(full);
+      const hasAbbr = new RegExp(`(^|\\s)${abbr}(\\s|$)`).test(base);
+      if (hasFull && !hasAbbr) extras.push(abbr);
+      if (hasAbbr && !hasFull) extras.push(full);
+    }
+    return extras.length ? `${base} ${extras.join(" ")}` : base;
+  }
+
+  function parseSearchQuery(raw) {
+    const clean = normalizeSearchText(raw)
+      .replace(/\b(nd|tt|qd|nq|ct|cd|vbhn)(\d+)\b/g, "$1 $2")
+      .replace(/\bd(\d+)\b/g, "dieu $1");
+    if (!clean) return { rawNorm: "", groups: [] };
+
+    let rest = ` ${clean} `;
+    const groups = [];
+    for (const [full, abbr] of SEARCH_PHRASE_ALIASES) {
+      const rxFull = new RegExp(`\\s${full}\\s`, "g");
+      if (rxFull.test(rest)) {
+        groups.push([full, abbr]);
+        rest = rest.replace(rxFull, " ");
+      }
+    }
+    const tokens = rest.trim().split(/\s+/).filter(Boolean);
+    for (const tok of tokens) {
+      const pair = SEARCH_PHRASE_ALIASES.find(([, abbr]) => abbr === tok);
+      if (pair) groups.push([pair[0], pair[1]]);
+      else groups.push([tok]);
+    }
+    return { rawNorm: clean, groups };
+  }
+
+  function matchScore(haystack, parsedQuery, primaryBoostText = "", codeBoostText = "") {
+    if (!parsedQuery.groups.length) return 1;
+    const hay = expandLegalHaystack(haystack);
+    for (const alts of parsedQuery.groups) {
+      if (!alts.some((a) => hay.includes(a))) return 0;
+    }
+    let score = 1;
+    if (parsedQuery.rawNorm && hay.includes(parsedQuery.rawNorm)) score += 5;
+    if (primaryBoostText) {
+      const pri = expandLegalHaystack(primaryBoostText);
+      let priHits = 0;
+      for (const alts of parsedQuery.groups) {
+        if (alts.some((a) => pri.includes(a))) priHits++;
+      }
+      score += priHits * 2;
+      if (priHits === parsedQuery.groups.length) score += 10;
+    }
+    if (codeBoostText) {
+      const codeNorm = normalizeSearchText(codeBoostText);
+      const codeToks = codeNorm.split(" ").filter(Boolean);
+      for (const alts of parsedQuery.groups) {
+        if (alts.some((a) => /^\d+$/.test(a) && codeToks.includes(a))) score += 8;
+      }
+    }
+    return score;
+  }
+
+  function docSearchFields(d) {
+    return {
+      code: d.so || "",
+      primary: `${d.loai || ""} ${d.so || ""} ${d.ten_ngan || ""}`,
+      full: `${d.loai || ""} ${d.so || ""} ${d.ten_ngan || ""} ${d.trich_yeu || ""} ${d.tom_tat || ""} ${d.ghi_chu || ""} ${d.chuyen_tiep || ""} ${d.co_quan || ""} ${d.nguoi_ky || ""} ${d.tu_khoa || ""} ${groupName(d.group)} ${d.pillar === "thuy-loi" ? "thuy loi" : "dat dai"} ${d.is_consolidated ? "van ban hop nhat vbhn" : ""} ${d.docid || ""}`,
+    };
+  }
+
+  function articleSearchFields(docKey, a) {
+    const d = DOC_MAP.get(docKey);
+    return {
+      primary: `${d ? `${d.loai || ""} ${d.so || ""} ${d.ten_ngan || ""}` : docKey} dieu ${a.so} ${a.ten || ""}`,
+      full: `${d ? `${d.loai || ""} ${d.so || ""} ${d.ten_ngan || ""} ${d.trich_yeu || ""}` : docKey} dieu ${a.so} ${a.ten || ""} chuong ${a.chuong || ""} ${a.chuong_ten || ""} ${(a.noi_dung || []).join(" ")}`,
+    };
+  }
+
+  function formSearchFields(f) {
+    const parent = f.k ? DOC_MAP.get(f.k) : null;
+    return {
+      primary: `${f.loai || ""} ${f.so || ""} ${f.so_vb || ""} ${parent ? `${parent.loai || ""} ${parent.ten_ngan || ""}` : ""} ${f.ten || ""}`,
+      full: `${f.loai || ""} ${f.so || ""} ${f.so_vb || ""} ${parent ? `${parent.loai || ""} ${parent.so || ""} ${parent.ten_ngan || ""}` : ""} ${f.ten || ""} ${f.phu_luc || ""} ${f.phu_luc_ten || ""} ${f.trich || ""} ${f.pillar === "thuy-loi" ? "thuy loi" : "dat dai"}`,
+    };
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return "—";
+    const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : String(iso);
+  }
+
+  function nextDay(iso) {
+    const parts = String(iso).split("-").map(Number);
+    if (parts.length !== 3) return iso;
+    return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + 1)).toISOString().slice(0, 10);
+  }
+
+  function fmtMoney(n) {
+    return Math.round(n || 0).toLocaleString("vi-VN") + " đ";
+  }
+
+  function daysDiff(fromIso, toIso) {
+    const a = new Date(fromIso + "T00:00:00");
+    const b = new Date(toIso + "T00:00:00");
+    return Math.round((b - a) / 86400000);
+  }
+
+  function toast(msg) {
+    const wrap = document.getElementById("toastWrap");
+    if (!wrap) return;
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => el.remove(), 3400);
+  }
+
+  function docCode(d) {
+    if (!d) return "";
+    const s = String(d.so || "").trim();
+    if (s) return s;
+    if (d.docid) return `${d.loai || "Văn bản"} · Cổng CP #${d.docid}`;
+    return d.key || "Văn bản";
+  }
+
+  function docHeading(d) {
+    if (!d) return "";
+    const s = String(d.so || "").trim();
+    const title = String(d.ten_ngan || d.trich_yeu || "").trim();
+    return s ? `${s} — ${title}` : title || docCode(d);
+  }
+
+  function tvplUrl(d) {
+    if (!d) return "https://thuvienphapluat.vn/";
+    if (d.tvpl_url && String(d.tvpl_url).trim()) return String(d.tvpl_url).trim();
+    const q = String(d.so || d.ten_ngan || d.trich_yeu || "").trim().slice(0, 120);
+    return `https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=${encodeURIComponent(q)}`;
+  }
+
+  function getDocArticleCount(docKey) {
+    return ((ARTICLES.by_doc || {})[docKey] || []).length;
+  }
+
+  function computeStatus(doc, ref = STATE.refDate) {
+    if (doc.is_consolidated) {
+      return { code: "vbhn", label: "Văn bản hợp nhất", cls: "badge-vbhn" };
+    }
+    const start = doc.ngay_hieu_luc || doc.ngay_ban_hanh || "";
+    const end = doc.het_hieu_luc || "";
+    if (end && ref > end) {
+      return { code: "expired", label: `Hết hiệu lực (từ ${fmtDate(nextDay(end))})`, cls: "badge-expired" };
+    }
+    if (start && ref < start) {
+      return { code: "upcoming", label: `Sắp hiệu lực (${fmtDate(start)})`, cls: "badge-upcoming" };
+    }
+    if (end && ref <= end) {
+      return { code: "active", label: `Đang áp dụng (đến ${fmtDate(end)})`, cls: "badge-active" };
+    }
+    return { code: "active", label: "Đang hiệu lực", cls: "badge-active" };
+  }
+
+  function pillarBadge(pillarId) {
+    if (pillarId === "thuy-loi") {
+      return `<span class="badge" style="background:var(--accent-water-soft);color:var(--accent-water);">💧 Thủy lợi</span>`;
+    }
+    return `<span class="badge badge-pillar-dd">🗺️ Đất đai</span>`;
+  }
+
+  function groupName(gid) {
+    const g = (MASTER.groups || []).find((x) => x.id === gid);
+    return g ? g.name : "";
+  }
+
+  function verifyBadge(doc) {
+    if (doc.xac_minh === "chinh_thuc_pdf_goc") {
+      return `<span class="badge badge-verify" title="${esc(doc.nguon_xac_minh || "PDF gốc Cổng CP")}">✓ PDF gốc Cổng CP</span>`;
+    }
+    if (doc.xac_minh === "chinh_thuc_cp") {
+      return `<span class="badge badge-verify" title="${esc(doc.nguon_xac_minh || "vanban.chinhphu.vn")}">✓ Cổng CP</span>`;
+    }
+    return `<span class="badge badge-verify" title="${esc(doc.nguon_xac_minh || "Đối chiếu đa nguồn")}">◎ Đối chiếu</span>`;
+  }
+
+  function setView(viewName) {
+    STATE.view = viewName;
+    document.querySelectorAll(".view-panel").forEach((p) => {
+      p.classList.toggle("active", p.id === `view-${viewName}`);
+    });
+    document.querySelectorAll("#mainNav .nav-tab").forEach((b) => {
+      b.classList.toggle("active", b.dataset.view === viewName);
+    });
+    if (viewName === "library") renderLibrary();
+    if (viewName === "lineage") renderLineage();
+    if (viewName === "advisor") renderAdvisorView();
+    if (viewName === "book") renderBookSpread();
+    if (viewName === "articles") renderArticlesView();
+    if (viewName === "forms") renderForms();
+    if (viewName === "radar") renderRadarView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function applyTheme() {
+    const t = THEMES[STATE.themeIdx] || THEMES[0];
+    document.documentElement.setAttribute("data-theme", t.id);
+    const icon = document.getElementById("themeIcon");
+    const lbl = document.getElementById("themeLabel");
+    if (icon) icon.textContent = t.icon;
+    if (lbl) lbl.textContent = t.label;
+    saveLS(STORAGE_KEYS.theme, STATE.themeIdx);
+  }
+
+  function applyFontScale() {
+    document.documentElement.style.setProperty("--font-scale", String(STATE.fontScale));
+    saveLS(STORAGE_KEYS.font, STATE.fontScale);
+  }
+
+  /* ==================== 1. TỔNG QUAN ==================== */
+  function renderOverview() {
+    const docs = MASTER.docs || [];
+    const total = docs.length;
+    const ddCnt = docs.filter((d) => d.pillar === "dat-dai").length;
+    const tlCnt = docs.filter((d) => d.pillar === "thuy-loi").length;
+    const activeCnt = docs.filter((d) => computeStatus(d).code === "active").length;
+    const upcomingCnt = docs.filter((d) => computeStatus(d).code === "upcoming").length;
+    const vbhnCnt = docs.filter((d) => d.is_consolidated).length;
+    const artCnt = Object.values(ARTICLES.by_doc || {}).reduce((acc, arr) => acc + arr.length, 0);
+    const formCnt = FORMS.length;
+
+    const setTxt = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(val);
+    };
+    setTxt("cntDocs", total);
+    setTxt("cntArts", artCnt);
+    setTxt("cntForms", formCnt);
+    setTxt("heroRefDateLabel", fmtDate(STATE.refDate));
+    setTxt("heroBtnDocs", `📚 Tra cứu ${total} Văn bản`);
+
+    // Countdown mốc hiệu lực (khớp CSS .countdown-item / .countdown-meta / .countdown-days)
+    const milestones = [
+      { date: "2027-01-01", title: "Bảng giá đất 2027 & Điều 108 Luật Đất đai 2026", sub: "Hiệu lực sớm & rà soát bảng giá đất hằng năm", urgent: true },
+      { date: "2027-07-01", title: "Luật Đất đai 2026 (47/2026/QH16)", sub: "Hiệu lực thi hành chung (13 Chương, 112 Điều)", urgent: false },
+      { date: "2028-01-01", title: "Bảng giá đất chu kỳ mới 2028", sub: "Áp dụng hệ số & bảng giá đất theo Luật 47/2026", urgent: false },
+    ];
+    const cdBox = document.getElementById("countdownList");
+    if (cdBox) {
+      cdBox.innerHTML = milestones
+        .map((m) => {
+          const diff = daysDiff(STATE.refDate, m.date);
+          const tag = diff > 0 ? `Còn ${diff} ngày` : diff === 0 ? "Hôm nay!" : `Đã qua ${Math.abs(diff)} ngày`;
+          return `<div class="countdown-item ${m.urgent ? "urgent" : ""}">
+            <div class="countdown-meta">
+              <strong>${esc(m.title)}</strong>
+              <span>${fmtDate(m.date)} · ${esc(m.sub)}</span>
+            </div>
+            <div class="countdown-days">${esc(tag)}</div>
+          </div>`;
+        })
+        .join("");
+    }
+
+    // KPI Cards (khớp CSS .kpi-val / .kpi-lbl / .kpi-sub + click nhảy đúng kho)
+    const kpiBox = document.getElementById("overviewKpis");
+    if (kpiBox) {
+      const kpis = [
+        {
+          val: total,
+          lbl: "Tổng số văn bản pháp luật",
+          sub: `${activeCnt} đang HL · ${upcomingCnt} sắp HL · ${vbhnCnt} VBHN`,
+          jump: () => {
+            STATE.pillar = "all";
+            STATE.group = "";
+            STATE.status = "";
+            setView("library");
+          },
+        },
+        {
+          val: ddCnt,
+          lbl: "Trụ cột Đất đai",
+          sub: "6 mảng: Sở hữu, Quy hoạch, Giao đất, Thu hồi, GCN, Giá đất",
+          jump: () => {
+            STATE.pillar = "dat-dai";
+            STATE.group = "";
+            STATE.status = "";
+            setView("library");
+          },
+        },
+        {
+          val: tlCnt,
+          lbl: "Trụ cột Thủy lợi",
+          sub: "6 mảng: Quy hoạch, Đầu tư, Bảo vệ, Giá DV, PCTT, Nội đồng",
+          jump: () => {
+            STATE.pillar = "thuy-loi";
+            STATE.group = "";
+            STATE.status = "";
+            setView("library");
+          },
+        },
+        {
+          val: `${artCnt} / ${formCnt}`,
+          lbl: "Điều luật cốt lõi / Biểu mẫu",
+          sub: "Kèm 2 công cụ tính Giá thủy lợi & Hành lang bảo vệ",
+          jump: () => setView("articles"),
+        },
+      ];
+      kpiBox.innerHTML = kpis
+        .map(
+          (k, idx) => `<div class="kpi-card" data-kpi="${idx}">
+          <div class="kpi-val">${esc(k.val)}</div>
+          <div class="kpi-lbl">${esc(k.lbl)}</div>
+          <div class="kpi-sub">${esc(k.sub)}</div>
+        </div>`
+        )
+        .join("");
+      kpiBox.querySelectorAll("[data-kpi]").forEach((el) => {
+        el.addEventListener("click", () => kpis[Number(el.dataset.kpi)].jump());
+      });
+    }
+
+    // 2 Pillar cards + 6 sub-groups each
+    const pBox = document.getElementById("pillarCards");
+    if (pBox) {
+      pBox.innerHTML = (MASTER.pillars || [])
+        .map((p) => {
+          const pDocs = docs.filter((d) => d.pillar === p.id);
+          const grps = (MASTER.groups || []).filter((g) => g.pillar === p.id);
+          const grpHtml = grps
+            .map((g) => {
+              const c = pDocs.filter((d) => d.group === g.id).length;
+              return `<button type="button" class="chip" data-jump-group="${esc(g.id)}" data-jump-pillar="${esc(p.id)}" style="font-size:0.78rem;padding:4px 9px;">${esc(g.name)} (${c})</button>`;
+            })
+            .join("");
+          return `<div class="pillar-card ${p.id === "dat-dai" ? "land" : ""}" style="border-top-color:${esc(p.color)};">
+            <div>
+              <div class="pillar-badge-row">
+                ${pillarBadge(p.id)}
+                <strong>${pDocs.length} văn bản</strong>
+              </div>
+              <h3 class="pillar-name">${esc(p.icon)} ${esc(p.name)}</h3>
+              <p class="pillar-desc" style="margin-bottom:12px;">${esc(p.desc)}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">${grpHtml}</div>
+            </div>
+            <div class="pillar-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-pillar="${esc(p.id)}">Mở toàn bộ ${esc(p.short)} →</button>
+              <button type="button" class="btn btn-outline btn-sm" data-open-lineage="${esc(p.id)}">Xem cây phả hệ</button>
+            </div>
+          </div>`;
+        })
+        .join("");
+
+      pBox.querySelectorAll("[data-open-pillar]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          STATE.pillar = btn.dataset.openPillar;
+          STATE.group = "";
+          STATE.status = "";
+          setView("library");
+        });
+      });
+      pBox.querySelectorAll("[data-open-lineage]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          STATE.matrixPillar = btn.dataset.openLineage;
+          setView("lineage");
+        });
+      });
+      pBox.querySelectorAll("[data-jump-group]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          STATE.pillar = btn.dataset.jumpPillar;
+          STATE.group = btn.dataset.jumpGroup;
+          STATE.status = "";
+          setView("library");
+        });
+      });
+    }
+
+    // New additions grid
+    const newGrid = document.getElementById("newAdditionsGrid");
+    if (newGrid) {
+      const newly = docs.filter((d) => d.is_new_added_to_site || d.is_new_2026).slice(0, 6);
+      newGrid.innerHTML = (newly.length ? newly : docs.slice(0, 6)).map(renderDocCard).join("");
+      bindDocCards(newGrid);
+    }
+
+    // 10 Core facts (khớp CSS .fact-label / .fact-value / .fact-source)
+    const factsGrid = document.getElementById("coreFactsGrid");
+    if (factsGrid) {
+      factsGrid.innerHTML = (MASTER.core_facts || [])
+        .map(
+          (f) => `<div class="fact-card">
+          <div class="fact-label">${esc(f.label)}</div>
+          <div class="fact-value">${esc(f.value)}</div>
+          ${f.detail ? `<p style="margin:4px 0 6px;font-size:0.84rem;color:var(--ink-2);line-height:1.5;">${esc(f.detail)}</p>` : ""}
+          <div class="fact-source">Căn cứ: ${esc(f.ref || f.source || "")}</div>
+        </div>`
+        )
+        .join("");
+    }
+  }
+
+  /* ==================== 2. KHO VĂN BẢN ==================== */
+  function renderDocCard(d) {
+    const st = computeStatus(d);
+    const isSaved = STATE.bookmarks.includes(d.key);
+    const grp = groupName(d.group);
+    const artCount = getDocArticleCount(d.key);
+    return `<article class="doc-card" data-doc-key="${esc(d.key)}">
+      <div class="doc-card-top">
+        <div style="min-width:0;">
+          <div class="doc-code">${esc(docCode(d))}</div>
+          <h3 class="doc-title" style="margin:3px 0 0;">${esc(d.ten_ngan || d.trich_yeu)}</h3>
+        </div>
+        <button type="button" class="doc-bm-btn ${isSaved ? "saved" : ""}" data-bm="${esc(d.key)}" title="${isSaved ? "Bỏ đánh dấu" : "Đánh dấu văn bản"}">${isSaved ? "★" : "☆"}</button>
+      </div>
+      <div class="doc-tags">
+        ${pillarBadge(d.pillar)}
+        <span class="badge ${st.cls}">${esc(st.label)}</span>
+        ${artCount > 0 ? `<span class="badge badge-verify">⚖️ ${artCount} điều toàn văn</span>` : ""}
+        ${verifyBadge(d)}
+      </div>
+      ${grp ? `<div style="font-size:0.78rem;color:var(--accent-water);font-weight:600;">📂 ${esc(grp)}</div>` : ""}
+      <p class="doc-summary" style="margin:0;">${esc(d.tom_tat || d.trich_yeu || "")}</p>
+      <div class="doc-meta-line">
+        <span>Ban hành: <strong>${fmtDate(d.ngay_ban_hanh)}</strong></span>
+        <span>Hiệu lực: <strong>${fmtDate(d.ngay_hieu_luc)}</strong></span>
+        ${(d.files || []).length ? `<span>📎 ${d.files.length} tệp PDF</span>` : ""}
+      </div>
+    </article>`;
+  }
+
+  function getFilteredDocs() {
+    const pq = parseSearchQuery(STATE.search);
+    const matched = [];
+    for (const d of MASTER.docs || []) {
+      if (STATE.pillar !== "all" && d.pillar !== STATE.pillar) continue;
+      if (STATE.group && d.group !== STATE.group) continue;
+      if (STATE.type) {
+        if (STATE.type === "Luật") {
+          if (d.loai !== "Luật" && d.loai !== "Bộ luật") continue;
+        } else if (d.loai !== STATE.type) continue;
+      }
+      if (STATE.status) {
+        const st = computeStatus(d).code;
+        if (STATE.status === "vbhn" && !d.is_consolidated) continue;
+        else if (STATE.status === "new_added" && !d.is_new_added_to_site) continue;
+        else if (STATE.status === "fulltext" && getDocArticleCount(d.key) === 0 && !d.co_toan_van) continue;
+        else if (["active", "upcoming", "expired"].includes(STATE.status) && st !== STATE.status) continue;
+      }
+      if (pq.groups.length) {
+        const f = docSearchFields(d);
+        const sc = matchScore(f.full, pq, f.primary, f.code);
+        if (!sc) continue;
+        matched.push({ d, sc });
+      } else {
+        matched.push({ d, sc: 1 });
+      }
+    }
+    if (pq.groups.length) matched.sort((a, b) => b.sc - a.sc);
+    return matched.map((x) => x.d);
+  }
+
+  function renderLibrary() {
+    const sub = document.getElementById("libSubtitle");
+    if (sub) sub.textContent = `Đang hiển thị trạng thái hiệu lực tính tại mốc ngày ${fmtDate(STATE.refDate)}`;
+
+    document.querySelectorAll("#libPillarChips .chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.pillar === STATE.pillar);
+    });
+    const setVal = (id, v) => {
+      const el = document.getElementById(id);
+      if (el && el.value !== v) el.value = v;
+    };
+    setVal("libSearch", STATE.search);
+    setVal("libGroupFilter", STATE.group);
+    setVal("libTypeFilter", STATE.type);
+    setVal("libStatusFilter", STATE.status);
+
+    const list = getFilteredDocs();
+    const bar = document.getElementById("libCountBar");
+    if (bar) bar.textContent = `Hiển thị ${list.length} / ${(MASTER.docs || []).length} văn bản (bấm vào thẻ văn bản để mở chi tiết, toàn văn & tệp PDF gốc)`;
+
+    const grid = document.getElementById("libraryGrid");
+    if (grid) {
+      grid.innerHTML = list.length
+        ? list.map(renderDocCard).join("")
+        : `<div class="panel-box" style="grid-column:1/-1;text-align:center;">Không tìm thấy văn bản phù hợp bộ lọc hiện tại.</div>`;
+      bindDocCards(grid);
+    }
+  }
+
+  function bindDocCards(container) {
+    if (!container) return;
+    container.querySelectorAll("[data-doc-key]").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        const bmBtn = e.target.closest("[data-bm]");
+        if (bmBtn) {
+          e.stopPropagation();
+          toggleBookmark(bmBtn.dataset.bm);
+          return;
+        }
+        e.preventDefault();
+        openDocDrawer(card.dataset.docKey);
+      });
+    });
+  }
+
+  function toggleBookmark(key) {
+    const idx = STATE.bookmarks.indexOf(key);
+    if (idx >= 0) {
+      STATE.bookmarks.splice(idx, 1);
+      toast("Đã bỏ đánh dấu văn bản.");
+    } else {
+      STATE.bookmarks.push(key);
+      toast("Đã lưu văn bản vào danh mục ★ Đã lưu.");
+    }
+    saveLS(STORAGE_KEYS.bookmarks, STATE.bookmarks);
+    updateBookmarkBadge();
+    if (STATE.view === "library") renderLibrary();
+    if (STATE.view === "overview") renderOverview();
+  }
+
+  /* ==================== 3. CÂY PHẢ HỆ & MA TRẬN ==================== */
+  function renderLineage() {
+    const grid = document.getElementById("lineageGrid");
+    if (grid) {
+      grid.innerHTML = (MASTER.lineage_chains || [])
+        .map(
+          (ch) => `<div class="lineage-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <h3 class="lineage-title">${esc(ch.title)}</h3>
+            ${pillarBadge(ch.pillar)}
+          </div>
+          ${ch.summary ? `<p class="lineage-sub">${esc(ch.summary)}</p>` : ""}
+          <div class="lineage-flow">
+            ${(ch.nodes || [])
+              .map((n, i) => {
+                const doc = DOC_MAP.get(n.key);
+                const code = n.so || (doc ? docCode(doc) : n.key);
+                const role = n.label || n.role || (doc ? doc.ten_ngan : "");
+                return `<button type="button" class="lineage-node ${i === (ch.nodes.length - 1) ? "highlight" : ""}" data-doc-key="${esc(n.key)}">
+                  <span class="lineage-node-code">${esc(code)}</span>
+                  <span class="lineage-node-role">${esc(role)}</span>
+                </button>`;
+              })
+              .join("")}
+          </div>
+        </div>`
+        )
+        .join("");
+
+      bindDocCards(grid);
+    }
+
+    document.querySelectorAll("#matrixPillarChips .chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.mp === STATE.matrixPillar);
+    });
+
+    const tbody = document.getElementById("replacementTableBody");
+    if (tbody) {
+      const rows = (MASTER.replacement_matrix || []).filter(
+        (r) => STATE.matrixPillar === "all" || r.pillar === STATE.matrixPillar
+      );
+      tbody.innerHTML = rows.length
+        ? rows
+            .map((r) => {
+              const impactType = r.loai_td || r.loai || "Sửa đổi / Thay thế";
+              const newTitle = r.new_so || r.moi || "";
+              const newKey = r.new_key || "";
+              const eff = fmtDate(r.effective || r.moc || "");
+              const oldText = r.old_so || r.cu || "—";
+              const oldUntil = fmtDate(r.old_until || r.het_cu || "");
+              const canCu = r.can_cu || "";
+              const note = r.ghi_chu || r.note || "";
+              return `<tr>
+                <td>${pillarBadge(r.pillar)}<div style="font-size:0.8rem;margin-top:4px;font-weight:700;">${esc(impactType)}</div></td>
+                <td>${newKey && DOC_MAP.has(newKey) ? `<button type="button" class="btn btn-outline btn-sm" data-doc-key="${esc(newKey)}">${esc(newTitle)}</button>` : `<strong>${esc(newTitle)}</strong>`}</td>
+                <td><span class="badge badge-upcoming">${esc(eff)}</span></td>
+                <td>${esc(oldText)}</td>
+                <td>${esc(oldUntil)}</td>
+                <td style="font-size:0.84rem;">
+                  ${canCu ? `<strong>${esc(canCu)}</strong>` : ""}
+                  ${note ? `<div style="color:var(--ink-2);margin-top:${canCu ? "3px" : "0"};">${esc(note)}</div>` : ""}
+                </td>
+              </tr>`;
+            })
+            .join("")
+        : `<tr><td colspan="6" style="text-align:center;">Chưa có dữ liệu đối chiếu cho bộ lọc này.</td></tr>`;
+
+      bindDocCards(tbody);
+    }
+  }
+
+  /* ==================== 4. TRỢ LÝ HỒ SƠ & 2 CÔNG CỤ TÍNH ==================== */
+  function renderAdvisorView() {
+    const sel = document.getElementById("advTopic");
+    if (sel && !sel.options.length) {
+      sel.innerHTML = (MASTER.case_topics || [])
+        .map((t) => `<option value="${esc(t.id)}">${esc(t.title || t.name)}</option>`)
+        .join("");
+    }
+    updateAdvisorOutput();
+    updateIrrigationServiceCalc();
+    updateCorridorCalc();
+    renderTracker();
+
+    const c9 = document.getElementById("check9List");
+    if (c9 && !c9.children.length) {
+      c9.innerHTML = (MASTER.check_9_steps || [])
+        .map((s) => `<div style="padding:8px 11px;border-radius:8px;background:var(--bg-surface-2);font-size:0.86rem;">${esc(s)}</div>`)
+        .join("");
+    }
+    const lc = document.getElementById("localChecklist");
+    if (lc && !lc.children.length) {
+      lc.innerHTML = (MASTER.local_checklist || [])
+        .map(
+          (s) => `<label style="display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:8px;border:1px solid var(--border);font-size:0.85rem;cursor:pointer;">
+            <input type="checkbox" style="margin-top:3px;"> <span>${esc(s)}</span>
+          </label>`
+        )
+        .join("");
+    }
+  }
+
+  function updateAdvisorOutput() {
+    const topicId = document.getElementById("advTopic")?.value;
+    const stage = document.getElementById("advStage")?.value || "new";
+    const dateVal = document.getElementById("advDate")?.value || STATE.refDate;
+    const topic = (MASTER.case_topics || []).find((t) => t.id === topicId) || (MASTER.case_topics || [])[0];
+    const out = document.getElementById("advisorResult");
+    if (!topic || !out) return;
+
+    const isAfter = topic.cutoff && dateVal >= topic.cutoff;
+    const guidance = isAfter ? topic.after : topic.before;
+    const stageNote =
+      stage === "submitted"
+        ? "Hồ sơ đã tiếp nhận trước mốc: áp dụng điều khoản chuyển tiếp giải quyết theo quy định tại thời điểm tiếp nhận (trừ trường hợp có lợi hơn cho người dân/doanh nghiệp)."
+        : stage === "approved"
+        ? "Hồ sơ đã phê duyệt trước mốc: tiếp tục thực hiện theo quyết định đã duyệt; chỉ áp quy định mới khi điều chỉnh nội dung cốt lõi."
+        : stage === "adjusted"
+        ? "Điều chỉnh hồ sơ/dự toán sau mốc: phần điều chỉnh phải tuân thủ quy định có hiệu lực tại ngày phê duyệt điều chỉnh."
+        : "Hồ sơ lập mới: áp dụng đầy đủ quy định hiện hành tại ngày nộp hồ sơ.";
+
+    const docBtns = (topic.docs || [])
+      .map((k) => {
+        const d = DOC_MAP.get(k);
+        return d ? `<button type="button" class="btn btn-outline btn-sm" data-doc-key="${esc(k)}">${esc(docCode(d))}</button>` : "";
+      })
+      .join("");
+
+    out.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <h4 style="margin:0;">${esc(topic.title || topic.name)}</h4>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${pillarBadge(topic.pillar)}
+          <span class="badge ${isAfter ? "badge-upcoming" : "badge-active"}">Đối chiếu: ${fmtDate(dateVal)} (Cắt mốc: ${fmtDate(topic.cutoff)})</span>
+        </div>
+      </div>
+      <div style="padding:9px 12px;border-radius:9px;background:var(--accent-gold-soft);font-size:0.86rem;font-weight:600;margin-bottom:10px;">
+        ⚡ ${esc(stageNote)}
+      </div>
+      <div class="advisor-grid">
+        <div class="advisor-col">
+          <strong style="color:var(--accent-forest);display:block;margin-bottom:4px;">📌 Trước mốc ${fmtDate(topic.cutoff)}</strong>
+          <div>${esc(topic.before)}</div>
+        </div>
+        <div class="advisor-col">
+          <strong style="color:var(--accent-brand);display:block;margin-bottom:4px;">🚀 Từ mốc ${fmtDate(topic.cutoff)}</strong>
+          <div>${esc(topic.after)}</div>
+        </div>
+      </div>
+      <div style="font-size:0.86rem;margin-bottom:8px;"><strong>Khuyến nghị áp dụng hiện tại:</strong> ${esc(guidance)}</div>
+      <div style="font-weight:700;font-size:0.85rem;margin-bottom:5px;">Danh mục kiểm tra nhanh:</div>
+      <ul style="margin:0 0 10px;padding-left:18px;font-size:0.85rem;line-height:1.55;">
+        ${(topic.checklist || []).map((c) => `<li>${esc(c)}</li>`).join("")}
+      </ul>
+      ${docBtns ? `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><span style="font-size:0.8rem;font-weight:700;color:var(--ink-muted);">Văn bản gốc:</span>${docBtns}</div>` : ""}
+    `;
+
+    bindDocCards(out);
+  }
+
+  // CÔNG CỤ 1: Tính Giá sản phẩm, dịch vụ công ích thủy lợi (NĐ 115/2026/NĐ-CP thay NĐ 96/2018 & QĐ 1477/QĐ-BTC)
+  function updateIrrigationServiceCalc() {
+    const out = document.getElementById("calcServiceOutput");
+    if (!out) return;
+    const method = document.getElementById("calcMethod")?.value || "gravity";
+    const region = document.getElementById("calcRegion")?.value || "delta_north";
+    const scope = parseFloat(document.getElementById("calcScope")?.value || "1") || 1;
+    const crop = parseFloat(document.getElementById("calcCrop")?.value || "1") || 1;
+    const area = Math.max(0, parseFloat(document.getElementById("calcArea")?.value || "0") || 0);
+    const seasons = Math.max(1, parseInt(document.getElementById("calcSeasons")?.value || "2", 10) || 1);
+
+    const BASE_RATES = {
+      mountain: { pump: 1811000, gravity: 1267000, hybrid: 1539000 },
+      delta_north: { pump: 1629000, gravity: 1140000, hybrid: 1385000 },
+      central: { pump: 1413000, gravity: 989000, hybrid: 1201000 },
+      south: { pump: 1264000, gravity: 885000, hybrid: 1074000 },
+    };
+
+    const baseRate = (BASE_RATES[region] || BASE_RATES.delta_north)[method] || 1140000;
+    const unitRate = baseRate * scope * crop;
+    const totalPerSeason = unitRate * area;
+    const totalPerYear = totalPerSeason * seasons;
+
+    out.innerHTML = `
+      <div class="calc-kpi">
+        <strong>${fmtMoney(unitRate)}</strong>
+        <span>Đơn giá áp dụng / ha / vụ (gốc ${fmtMoney(baseRate)} × ${scope} × ${crop})</span>
+      </div>
+      <div class="calc-kpi">
+        <strong>${fmtMoney(totalPerSeason)}</strong>
+        <span>Tổng kinh phí 01 vụ (${area} ha)</span>
+      </div>
+      <div class="calc-kpi">
+        <strong style="color:var(--accent-land);">${fmtMoney(totalPerYear)}</strong>
+        <span>Tổng dự toán cả năm (${seasons} vụ)</span>
+      </div>
+    `;
+  }
+
+  // CÔNG CỤ 2: Tra cứu Hành lang bảo vệ công trình thủy lợi (Điều 40 Luật Thủy lợi)
+  function updateCorridorCalc() {
+    const out = document.getElementById("calcCorridorOutput");
+    if (!out) return;
+    const type = document.getElementById("corridorType")?.value || "dam_2";
+    const dist = Math.max(0, parseFloat(document.getElementById("corridorDist")?.value || "0") || 0);
+    const lining = document.getElementById("corridorLining")?.value || "earth";
+
+    const RULES = {
+      dam_special: { min: 300, noObstacle: 100, label: "Đập cấp Đặc biệt", ref: "Điểm a Khoản 2 Điều 40 Luật Thủy lợi" },
+      dam_1: { min: 200, noObstacle: 50, label: "Đập cấp I", ref: "Điểm b Khoản 2 Điều 40 Luật Thủy lợi" },
+      dam_2: { min: 100, noObstacle: 30, label: "Đập cấp II", ref: "Điểm c Khoản 2 Điều 40 Luật Thủy lợi" },
+      dam_3: { min: 50, noObstacle: 20, label: "Đập cấp III", ref: "Điểm d Khoản 2 Điều 40 Luật Thủy lợi" },
+      dam_4: { min: 20, noObstacle: 10, label: "Đập cấp IV", ref: "Điểm đ Khoản 2 Điều 40 Luật Thủy lợi" },
+      canal_large: { min: lining === "earth" ? 5 : 3, noObstacle: 0, label: `Kênh Q > 10 m³/s (${lining === "earth" ? "kênh đất" : "kênh kiên cố"})`, ref: "Điểm b Khoản 4 Điều 40 Luật Thủy lợi" },
+      canal_med: { min: lining === "earth" ? 3 : 2, noObstacle: 0, label: `Kênh Q = 2–10 m³/s (${lining === "earth" ? "kênh đất" : "kênh kiên cố"})`, ref: "Điểm a Khoản 4 Điều 40 Luật Thủy lợi" },
+      sluice: { min: 50, noObstacle: 0, label: "Cống trên sông (mỗi phía từ phần xây đúc cuối cùng)", ref: "Khoản 5 Điều 40 Luật Thủy lợi" },
+      reservoir: { min: 0, noObstacle: 0, label: "Lòng hồ chứa nước (từ đường biên cao trình đỉnh đập trở xuống)", ref: "Khoản 3 Điều 40 Luật Thủy lợi" },
+    };
+
+    const r = RULES[type] || RULES.dam_2;
+    let verdict = "";
+    let badgeCls = "badge-active";
+    if (type === "reservoir") {
+      verdict = "Xác định theo cao trình đỉnh đập trở xuống phía lòng hồ — mọi hoạt động xây dựng, nuôi trồng, bến bãi đều phải xin phép Điều 44.";
+      badgeCls = "badge-upcoming";
+    } else if (r.noObstacle > 0 && dist < r.noObstacle) {
+      verdict = `NẰM TRONG VÙNG CẤM VẬT CẢN (${dist}m < ${r.noObstacle}m): Tuyệt đối không được xây dựng công trình, trồng cây lâu năm, cản trở kiểm tra/ứng cứu đập.`;
+      badgeCls = "badge-expired";
+    } else if (dist < r.min) {
+      verdict = `NẰM TRONG HÀNH LANG BẢO VỆ (${dist}m < ${r.min}m): Bắt buộc xin Giấy phép hoạt động trong phạm vi bảo vệ công trình thủy lợi theo Điều 44 & NĐ 40/2023/NĐ-CP.`;
+      badgeCls = "badge-upcoming";
+    } else {
+      verdict = `NGOÀI PHẠM VI VÙNG PHỤ CẬN TỐI THIỂU (${dist}m ≥ ${r.min}m): Vẫn cần kiểm tra quy định cụ thể của UBND tỉnh và mốc chỉ giới thực địa (TT 05/2018).`;
+      badgeCls = "badge-active";
+    }
+
+    out.innerHTML = `<div style="grid-column:1/-1;display:grid;gap:8px;padding:13px 15px;border-radius:10px;background:var(--bg-surface-2);border:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <strong>${esc(r.label)}</strong>
+        <span class="badge ${badgeCls}">${type === "reservoir" ? "Theo cao trình đỉnh đập" : `Hành lang tối thiểu: ${r.min} m`}</span>
+      </div>
+      ${r.noObstacle > 0 ? `<div style="font-size:0.85rem;">Vùng không có vật cản sát chân đập: <strong>tối thiểu ${r.noObstacle} m</strong></div>` : ""}
+      <div style="font-size:0.88rem;line-height:1.55;font-weight:600;">${esc(verdict)}</div>
+      <div style="font-size:0.78rem;color:var(--ink-muted);">Căn cứ: ${esc(r.ref)} · Chế tài lấn chiếm: NĐ 03/2022/NĐ-CP.</div>
+    </div>`;
+  }
+
+  function renderTracker() {
+    const tbody = document.getElementById("trackerTbody");
+    if (!tbody) return;
+    tbody.innerHTML = STATE.tracker
+      .map(
+        (r, i) => `<tr>
+        <td><input class="field-ctrl" data-ti="${i}" data-tf="code" value="${esc(r.code)}" style="padding:4px 6px;font-size:0.82rem;min-width:90px;"></td>
+        <td><input class="field-ctrl" data-ti="${i}" data-tf="topic" value="${esc(r.topic)}" style="padding:4px 6px;font-size:0.82rem;min-width:140px;"></td>
+        <td><input type="date" class="field-ctrl" data-ti="${i}" data-tf="date" value="${esc(r.date)}" style="padding:4px 6px;font-size:0.82rem;"></td>
+        <td><input class="field-ctrl" data-ti="${i}" data-tf="status" value="${esc(r.status)}" style="padding:4px 6px;font-size:0.82rem;min-width:115px;"></td>
+        <td><input class="field-ctrl" data-ti="${i}" data-tf="clause" value="${esc(r.clause)}" style="padding:4px 6px;font-size:0.82rem;min-width:130px;"></td>
+        <td><input class="field-ctrl" data-ti="${i}" data-tf="form" value="${esc(r.form)}" style="padding:4px 6px;font-size:0.82rem;min-width:110px;"></td>
+        <td><input class="field-ctrl" data-ti="${i}" data-tf="owner" value="${esc(r.owner)}" style="padding:4px 6px;font-size:0.82rem;min-width:100px;"></td>
+        <td><input type="date" class="field-ctrl" data-ti="${i}" data-tf="due" value="${esc(r.due)}" style="padding:4px 6px;font-size:0.82rem;"></td>
+        <td><button type="button" class="btn btn-outline btn-sm" data-tdel="${i}" title="Xóa dòng">✕</button></td>
+      </tr>`
+      )
+      .join("");
+
+    tbody.querySelectorAll("[data-ti]").forEach((inp) => {
+      inp.addEventListener("change", () => {
+        const idx = Number(inp.dataset.ti);
+        STATE.tracker[idx][inp.dataset.tf] = inp.value;
+        saveLS(STORAGE_KEYS.tracker, STATE.tracker);
+      });
+    });
+    tbody.querySelectorAll("[data-tdel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.tracker.splice(Number(btn.dataset.tdel), 1);
+        saveLS(STORAGE_KEYS.tracker, STATE.tracker);
+        renderTracker();
+      });
+    });
+  }
+
+  /* ==================== 5. ĐỌC SÁCH 2 TRANG ==================== */
+  function buildBookPages() {
+    const pages = [];
+    const add = (pillar, section, title, html) => {
+      pages.push({
+        num: pages.length + 1,
+        pillar,
+        footer: pillar === "thuy-loi" ? "PHÁP LUẬT THỦY LỢI" : pillar === "dat-dai" ? "PHÁP LUẬT ĐẤT ĐAI" : "SỔ TAY PHÁP LUẬT ĐẤT ĐAI & THỦY LỢI",
+        section,
+        title,
+        html,
+      });
+    };
+
+    const totalDocs = (MASTER.docs || []).length;
+    const totalArts = Object.values(ARTICLES.by_doc || {}).reduce((acc, arr) => acc + arr.length, 0);
+
+    // Trang 1: Bìa Sổ tay
+    add(
+      "all",
+      "Bìa ấn bản",
+      "Sổ tay Pháp luật Đất đai & Thủy lợi",
+      `<div style="text-align:center;padding:10px 6px;">
+        <img src="assets/logo_ngocthuan_full.svg" alt="NT · Ngọc Thuận 0839910108" style="height:66px;width:auto;margin:0 auto 14px;border-radius:12px;">
+        <div style="font-size:0.8rem;letter-spacing:0.08em;color:var(--accent-gold);font-weight:700;text-transform:uppercase;">NT · Ngọc Thuận · Ấn bản chuẩn hóa 2026–2027</div>
+        <p style="font-size:0.94rem;color:var(--ink-2);line-height:1.65;margin:12px 0;">
+          Tổng hợp <strong>${totalDocs} văn bản quy phạm pháp luật</strong>, 12 chuyên đề nghiệp vụ, <strong>${totalArts} điều luật cốt lõi</strong>, <strong>${FORMS.length} biểu mẫu</strong> cùng 2 công cụ tính nhanh Giá dịch vụ thủy lợi &amp; Hành lang bảo vệ công trình.
+        </p>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          ${pillarBadge("dat-dai")}
+          ${pillarBadge("thuy-loi")}
+        </div>
+        <p style="font-size:0.84rem;color:var(--ink-2);margin-top:14px;">
+          <strong>Đơn vị biên tập:</strong> NT · Ngọc Thuận · ĐT/Zalo: <a href="tel:+84839910108">0839.910.108</a> · <a href="https://zalo.me/0839910108" target="_blank" rel="noopener">Zalo ↗</a>
+        </p>
+        <p style="font-size:0.8rem;color:var(--ink-muted);margin-top:6px;">
+          Đối chiếu trực tiếp từ <code>vanban.chinhphu.vn</code> · Mốc rà soát: <strong>${fmtDate(MASTER.meta?.ref_date || STATE.refDate)}</strong>
+        </p>
+      </div>`
+    );
+
+    // Trang 2: Mở đầu — Trình tự 03 bước tra cứu (để 14 trang = 7 đôi hoàn chỉnh)
+    add(
+      "all",
+      "Mở đầu",
+      "Trình tự 03 bước tra cứu Sổ tay theo hồ sơ",
+      `<p style="margin-top:0;">Sổ tay phục vụ cán bộ địa chính, thủy lợi, Ban GPMB, chủ đầu tư và đơn vị quản lý khai thác công trình thủy lợi.</p>
+      <h3>Bước 1 · Xác định trụ cột &amp; nhóm chuyên đề</h3>
+      <p>Chọn 1 trong 12 nhóm chuyên đề tại <strong>Mục lục Sách</strong> hoặc thẻ <strong>Kho Văn bản</strong> (6 nhóm Đất đai · 6 nhóm Thủy lợi). Bấm trực tiếp vào từng văn bản trong trang sách để mở hồ sơ chi tiết &amp; tệp PDF gốc.</p>
+      <h3>Bước 2 · Kiểm tra mốc hiệu lực (Cỗ máy thời gian)</h3>
+      <p>Đối chiếu 3 mốc trọng điểm: <strong>01/01/2027</strong> (Bảng giá đất 2027 &amp; Điều 108 Luật Đất đai 2026), <strong>01/07/2027</strong> (Luật Đất đai 47/2026/QH16) và <strong>01/01/2028</strong> (Bảng giá đất chu kỳ mới).</p>
+      <h3>Bước 3 · Áp dụng công cụ nghiệp vụ &amp; biểu mẫu</h3>
+      <p>Dùng phân hệ <strong>Trợ lý &amp; Công cụ tính</strong> để ước tính giá dịch vụ công ích thủy lợi (NĐ 115/2026/NĐ-CP &amp; QĐ 1477/QĐ-BTC) và kiểm tra hành lang bảo vệ công trình theo Điều 40 Luật Thủy lợi.</p>`
+    );
+
+    // Trang 3–14: 12 nhóm chuyên đề
+    (MASTER.groups || []).forEach((g) => {
+      const gDocs = (MASTER.docs || []).filter((d) => d.group === g.id);
+      const secLabel = g.pillar === "thuy-loi" ? "Chuyên đề Thủy lợi" : "Chuyên đề Đất đai";
+      const listHtml = gDocs.length
+        ? `<div style="display:grid;gap:7px;">` +
+          gDocs
+            .map((d) => {
+              const st = computeStatus(d);
+              const heading = d.so && d.so.trim()
+                ? `<strong>${esc(d.so)}</strong> — ${esc(d.ten_ngan || d.trich_yeu)}`
+                : `<strong>${esc(d.ten_ngan || d.trich_yeu)}</strong>`;
+              return `<button type="button" class="book-doc-item" data-doc-key="${esc(d.key)}">
+                <div>${heading}</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.78rem;color:var(--ink-muted);margin-top:3px;">
+                  <span>HL: ${fmtDate(d.ngay_hieu_luc)} · ${esc(d.co_quan || "—")}</span>
+                  <span class="badge ${st.cls}" style="font-size:0.7rem;padding:1px 7px;">${esc(st.label)}</span>
+                </div>
+              </button>`;
+            })
+            .join("") +
+          `</div>`
+        : `<p style="font-size:0.88rem;color:var(--ink-muted);">Nhóm chuyên đề sẵn sàng đồng bộ văn bản qua Radar tự động.</p>`;
+
+      add(
+        g.pillar,
+        secLabel,
+        g.name,
+        `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          ${pillarBadge(g.pillar)}
+          <span style="font-size:0.8rem;color:var(--ink-muted);font-weight:600;">${gDocs.length} văn bản</span>
+        </div>
+        ${listHtml}`
+      );
+    });
+
+    STATE.bookPages = pages;
+    const sel = document.getElementById("bookJumpSelect");
+    if (sel) {
+      sel.innerHTML = pages
+        .map((p, i) => {
+          const shortTitle = p.title.length > 42 ? p.title.slice(0, 42) + "…" : p.title;
+          return `<option value="${i}">Trang ${p.num} · ${esc(shortTitle)}</option>`;
+        })
+        .join("");
+    }
+  }
+
+  function renderBookSpread() {
+    if (!STATE.bookPages.length) buildBookPages();
+    const pages = STATE.bookPages;
+    const isSingle = window.innerWidth < 960;
+    const step = isSingle ? 1 : 2;
+    const maxIdx = Math.max(0, pages.length - step);
+    if (!isSingle && STATE.bookSpreadIdx % 2 === 1) STATE.bookSpreadIdx--;
+    STATE.bookSpreadIdx = Math.max(0, Math.min(STATE.bookSpreadIdx, maxIdx));
+
+    const left = pages[STATE.bookSpreadIdx];
+    const right = !isSingle ? pages[STATE.bookSpreadIdx + 1] : null;
+
+    const pageHtml = (pg) =>
+      `<article class="book-page">
+        <div>
+          <div class="book-page-head"><span>${esc(pg.section)}</span><span>Trang ${pg.num}</span></div>
+          <div class="book-page-body">
+            <h2>${esc(pg.title)}</h2>
+            ${pg.html}
+          </div>
+        </div>
+        <div class="book-page-foot"><span>${esc(pg.footer)}</span><span>${pg.num} / ${pages.length}</span></div>
+      </article>`;
+
+    const spread = document.getElementById("bookSpread");
+    if (spread && left) {
+      spread.innerHTML = pageHtml(left) + (right ? pageHtml(right) : "");
+      bindDocCards(spread);
+    }
+
+    const ind = document.getElementById("bookPageIndicator");
+    if (ind && left) {
+      ind.textContent = right ? `Trang ${left.num}–${right.num} / ${pages.length}` : `Trang ${left.num} / ${pages.length}`;
+    }
+
+    const prevBtn = document.getElementById("bookPrevBtn");
+    const nextBtn = document.getElementById("bookNextBtn");
+    if (prevBtn) prevBtn.disabled = STATE.bookSpreadIdx <= 0;
+    if (nextBtn) nextBtn.disabled = STATE.bookSpreadIdx >= maxIdx;
+
+    const sel = document.getElementById("bookJumpSelect");
+    if (sel) sel.value = String(STATE.bookSpreadIdx);
+  }
+
+  function openBookTocModal() {
+    if (!STATE.bookPages.length) buildBookPages();
+    const titleEl = document.getElementById("viewerTitle");
+    const extEl = document.getElementById("viewerExtLink");
+    const bodyEl = document.getElementById("viewerBody");
+    const backdrop = document.getElementById("viewerBackdrop");
+    if (!bodyEl || !backdrop) return;
+
+    if (titleEl) titleEl.textContent = `Mục lục Sổ tay Pháp luật (${STATE.bookPages.length} trang)`;
+    if (extEl) extEl.style.display = "none";
+
+    bodyEl.innerHTML =
+      `<div style="padding:16px 20px;display:grid;gap:7px;">` +
+      STATE.bookPages
+        .map((p, idx) => {
+          const badge =
+            p.pillar === "dat-dai" || p.pillar === "thuy-loi"
+              ? pillarBadge(p.pillar)
+              : `<span class="badge badge-vbhn">📖 Tổng quát</span>`;
+          return `<button type="button" class="cmd-item" data-toc-idx="${idx}" style="border:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;">
+              <strong>Trang ${p.num} · ${esc(p.title)}</strong>
+              ${badge}
+            </div>
+            <span style="font-size:0.8rem;color:var(--ink-muted);">${esc(p.section)}</span>
+          </button>`;
+        })
+        .join("") +
+      `</div>`;
+
+    bodyEl.querySelectorAll("[data-toc-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.bookSpreadIdx = Number(btn.dataset.tocIdx);
+        closeViewerModal();
+        renderBookSpread();
+      });
+    });
+
+    backdrop.classList.add("open");
+  }
+
+  function closeViewerModal() {
+    const backdrop = document.getElementById("viewerBackdrop");
+    const bodyEl = document.getElementById("viewerBody");
+    if (backdrop) backdrop.classList.remove("open");
+    if (bodyEl) bodyEl.innerHTML = "";
+  }
+
+  function openPdfViewer(title, relUrl) {
+    const titleEl = document.getElementById("viewerTitle");
+    const extEl = document.getElementById("viewerExtLink");
+    const bodyEl = document.getElementById("viewerBody");
+    const backdrop = document.getElementById("viewerBackdrop");
+    if (!bodyEl || !backdrop) return;
+    if (titleEl) titleEl.textContent = title;
+    if (extEl) {
+      extEl.href = relUrl;
+      extEl.style.display = "inline-flex";
+    }
+    bodyEl.innerHTML = `<iframe src="${esc(relUrl)}" title="${esc(title)}" style="width:100%;height:100%;border:none;flex:1;min-height:65vh;"></iframe>`;
+    backdrop.classList.add("open");
+  }
+
+  /* ==================== 6. TOÀN VĂN ĐIỀU LUẬT ==================== */
+  function renderArticlesView() {
+    const listBox = document.getElementById("artDocList");
+    const keys = Object.keys(ARTICLES.by_doc || {});
+    if (listBox) {
+      listBox.innerHTML = keys
+        .map((k) => {
+          const d = DOC_MAP.get(k);
+          const cnt = (ARTICLES.by_doc[k] || []).length;
+          const isActive = STATE.artDoc === k && !STATE.artSearch.trim();
+          return `<button type="button" class="doc-pick-btn ${isActive ? "active" : ""}" data-art-doc="${esc(k)}">
+            <span>${esc(d ? docCode(d) : k)}</span>
+            <span class="badge badge-verify">${cnt} điều</span>
+          </button>`;
+        })
+        .join("");
+      listBox.querySelectorAll("[data-art-doc]").forEach((b) => {
+        b.addEventListener("click", () => {
+          STATE.artDoc = b.dataset.artDoc;
+          STATE.artSearch = "";
+          const inp = document.getElementById("artGlobalSearch");
+          if (inp) inp.value = "";
+          renderArticlesView();
+        });
+      });
+    }
+    renderArticlesContent();
+  }
+
+  function renderArticlesContent() {
+    const hdr = document.getElementById("artHeaderBar");
+    const box = document.getElementById("artListContainer");
+    if (!box) return;
+    const pq = parseSearchQuery(STATE.artSearch);
+    let items = [];
+
+    if (pq.groups.length) {
+      const scored = [];
+      for (const [docKey, arr] of Object.entries(ARTICLES.by_doc || {})) {
+        for (const a of arr) {
+          const f = articleSearchFields(docKey, a);
+          const sc = matchScore(f.full, pq, f.primary);
+          if (sc > 0) scored.push({ docKey, a, sc });
+        }
+      }
+      scored.sort((x, y) => y.sc - x.sc);
+      items = scored.map(({ docKey, a }) => ({ docKey, a }));
+      if (hdr) {
+        hdr.innerHTML = `<div class="panel-box" style="margin-bottom:0;padding:12px 16px;">
+          Kết quả tìm kiếm toàn văn cho "<strong>${esc(STATE.artSearch)}</strong>": tìm thấy <strong>${items.length}</strong> điều luật.
+        </div>`;
+      }
+    } else {
+      const arr = (ARTICLES.by_doc || {})[STATE.artDoc] || [];
+      items = arr.map((a) => ({ docKey: STATE.artDoc, a }));
+      const d = DOC_MAP.get(STATE.artDoc);
+      const st = d ? computeStatus(d) : null;
+      if (hdr) {
+        hdr.innerHTML = d
+          ? `<div class="panel-box" style="margin-bottom:0;padding:14px 18px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+              <div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                  ${pillarBadge(d.pillar)} <span class="badge ${st.cls}">${esc(st.label)}</span> ${verifyBadge(d)}
+                </div>
+                <h3 style="margin:0;font-family:var(--ff-serif);font-size:1.15rem;">${esc(docHeading(d))}</h3>
+                <p style="margin:4px 0 0;font-size:0.84rem;color:var(--ink-muted);">${items.length} điều luật cốt lõi · ${esc(d.trich_yeu || "")}</p>
+              </div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="artOpenDocBtn">Xem hồ sơ &amp; PDF gốc</button>
+                <a href="${esc(tvplUrl(d))}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📚 Xem trên TVPL ↗</a>
+              </div>
+            </div>`
+          : "";
+        document.getElementById("artOpenDocBtn")?.addEventListener("click", () => openDocDrawer(STATE.artDoc));
+      }
+    }
+
+    box.innerHTML = items.length
+      ? items
+          .map(({ docKey, a }) => {
+            const d = DOC_MAP.get(docKey);
+            const soVb = d ? docCode(d) : docKey;
+            const citation = `[${soVb}, Điều ${a.so}. ${a.ten}]\n${(a.noi_dung || []).join("\n")}`;
+            return `<article class="article-card">
+              <div class="article-card-head">
+                <div>
+                  <div style="font-size:0.78rem;color:var(--ink-muted);font-weight:700;">${esc(soVb)}${a.chuong ? ` · Chương ${esc(a.chuong)}${a.chuong_ten ? ": " + esc(a.chuong_ten) : ""}` : ""}</div>
+                  <h4 class="article-card-title">Điều ${esc(a.so)}. ${esc(a.ten)}</h4>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" style="flex-shrink:0;" data-copy-art="${esc(citation)}">📋 Chép trích dẫn</button>
+              </div>
+              <div class="article-body">
+                ${(a.noi_dung || []).map((p) => `<p>${esc(p)}</p>`).join("")}
+              </div>
+            </article>`;
+          })
+          .join("")
+      : `<div class="panel-box">Không tìm thấy điều luật phù hợp.</div>`;
+
+    box.querySelectorAll("[data-copy-art]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navigator.clipboard?.writeText(btn.dataset.copyArt);
+        toast("Đã sao chép nguyên văn trích dẫn điều luật.");
+      });
+    });
+  }
+
+  /* ==================== 7. KHO BIỂU MẪU ==================== */
+  function renderForms() {
+    const pq = parseSearchQuery(STATE.formSearch);
+    const scored = [];
+    for (const f of FORMS) {
+      if (STATE.formPillar && f.pillar !== STATE.formPillar) continue;
+      if (pq.groups.length) {
+        const sf = formSearchFields(f);
+        const sc = matchScore(sf.full, pq, sf.primary);
+        if (!sc) continue;
+        scored.push({ f, sc });
+      } else {
+        scored.push({ f, sc: 1 });
+      }
+    }
+    if (pq.groups.length) scored.sort((a, b) => b.sc - a.sc);
+    const list = scored.map((x) => x.f);
+
+    const bar = document.getElementById("formsCountBar");
+    if (bar) bar.textContent = `Hiển thị ${list.length} / ${FORMS.length} biểu mẫu`;
+
+    const grid = document.getElementById("formsGrid");
+    if (grid) {
+      grid.innerHTML = list.length
+        ? list
+            .map((f) => {
+              const parentDoc = f.k ? DOC_MAP.get(f.k) : null;
+              const st = parentDoc ? computeStatus(parentDoc) : { cls: "badge-active", label: "Đang hiệu lực" };
+              return `<article class="doc-card" style="cursor:default;">
+                <div class="doc-card-top">
+                  <div>
+                    <div class="doc-code">${esc(f.loai)} ${esc(f.so)} · ${esc(f.so_vb)}</div>
+                    <h3 class="doc-title" style="margin:3px 0 0;">${esc(f.ten)}</h3>
+                  </div>
+                </div>
+                <div class="doc-tags">
+                  ${pillarBadge(f.pillar)}
+                  <span class="badge ${st.cls}">${esc(st.label)}</span>
+                  <span class="badge badge-verify">${esc(f.phu_luc)}</span>
+                  ${f.trang_tu ? `<span class="badge badge-verify">Trang ${f.trang_tu}${f.trang_den && f.trang_den !== f.trang_tu ? "–" + f.trang_den : ""}</span>` : ""}
+                </div>
+                <div style="font-size:0.8rem;color:var(--ink-muted);">${esc(f.phu_luc_ten)}</div>
+                <p class="doc-summary" style="margin:0;">${esc(f.trich)}</p>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;padding-top:8px;border-top:1px dashed var(--border);">
+                  ${f.pdf ? `<button type="button" class="btn btn-primary btn-sm" data-open-pdf="${esc(f.pdf)}" data-pdf-title="${esc(f.so_vb + " · " + f.loai + " " + f.so + ": " + f.ten)}">📄 Xem PDF</button>` : ""}
+                  ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Mở nguồn biểu mẫu ↗</a>` : ""}
+                  ${parentDoc ? `<button type="button" class="btn btn-outline btn-sm" data-doc-key="${esc(parentDoc.key)}">Xem văn bản gốc</button>` : ""}
+                  <a href="${esc(tvplUrl(parentDoc || { so: f.so_vb, ten_ngan: f.ten }))}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📚 TVPL ↗</a>
+                </div>
+              </article>`;
+            })
+            .join("")
+        : `<div class="panel-box" style="grid-column:1/-1;text-align:center;">Không tìm thấy biểu mẫu phù hợp.</div>`;
+
+      grid.querySelectorAll("[data-open-pdf]").forEach((btn) => {
+        btn.addEventListener("click", () => openPdfViewer(btn.dataset.pdfTitle, btn.dataset.openPdf));
+      });
+      bindDocCards(grid);
+    }
+  }
+
+  /* ==================== 8. RADAR TỰ ĐỘNG CẬP NHẬT ==================== */
+  function renderRadarView() {
+    const rs = MASTER.radar_status || { last_checked: "", history: [] };
+    const histBox = document.getElementById("radarHistoryBox");
+    if (histBox) {
+      const hist = (rs.history || []).slice().reverse();
+      histBox.innerHTML =
+        `<h3 style="font-size:0.98rem;margin:0 0 8px;">Lịch sử đồng bộ gần nhất (${esc(rs.last_checked || "Chưa chạy")})</h3>` +
+        (hist.length
+          ? `<div style="display:grid;gap:8px;">${hist
+              .map(
+                (h) => `<div style="padding:10px 12px;border-radius:10px;background:var(--bg-surface-2);font-size:0.85rem;">
+              <strong>${esc(h.at)}</strong> · Chế độ: <code>${esc(h.mode)}</code> · Phát hiện: <strong>+${h.new_found}</strong> văn bản
+              ${(h.codes || []).length ? `<div style="margin-top:4px;color:var(--ink-muted);">${esc(h.codes.join(", "))}</div>` : ""}
+            </div>`
+              )
+              .join("")}</div>`
+          : `<div style="font-size:0.86rem;color:var(--ink-muted);">Chưa có lịch sử đồng bộ.</div>`);
+    }
+
+    const tlBox = document.getElementById("radarTimelineBox");
+    if (tlBox) {
+      const rows = (MASTER.timeline || []).filter((t) => STATE.tlPillar === "all" || t.pillar === STATE.tlPillar);
+      tlBox.innerHTML = rows.length
+        ? rows
+            .map(
+              (t) => `<div class="tl-item ${t.urgent ? "urgent" : ""}">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                <span class="tl-date">${fmtDate(t.date)}</span>
+                <div style="display:flex;gap:5px;">${pillarBadge(t.pillar)}${t.tag ? `<span class="badge ${t.urgent ? "badge-expired" : "badge-verify"}">${esc(t.tag)}</span>` : ""}</div>
+              </div>
+              <div style="font-size:0.88rem;font-weight:600;">${esc(t.title)}</div>
+            </div>`
+            )
+            .join("")
+        : `<div style="font-size:0.86rem;color:var(--ink-muted);">Không có mốc thời gian cho bộ lọc này.</div>`;
+    }
+  }
+
+  async function checkLiveServerStatus() {
+    const badge = document.getElementById("radarServerBadge");
+    try {
+      const r = await fetch("/api/status", { cache: "no-store" });
+      if (r.ok) {
+        const j = await r.json();
+        if (j.can_auto_update) {
+          STATE.liveServer = true;
+          if (badge) {
+            badge.className = "badge badge-active";
+            badge.textContent = "● Máy chủ Radar Trực tiếp: Sẵn sàng";
+          }
+          return;
+        }
+      }
+    } catch {}
+    STATE.liveServer = false;
+    if (badge) {
+      badge.className = "badge badge-vbhn";
+      badge.textContent = "◎ Bản Web Tĩnh (Đồng bộ qua GitHub Actions / Local Radar)";
+    }
+  }
+
+  async function triggerRadar(sync) {
+    const out = document.getElementById("radarOutputBox");
+    if (!out) return;
+    if (!STATE.liveServer) {
+      out.innerHTML = `<div style="padding:12px 14px;border-radius:10px;background:var(--st-upcoming-bg);color:var(--st-upcoming-fg);font-size:0.88rem;line-height:1.55;">
+        <strong>Đang chạy trên bản Web tĩnh:</strong> Trình duyệt không thể quét chéo tên miền trực tiếp tới <code>vanban.chinhphu.vn</code>.<br>
+        • Trên <strong>GitHub + Vercel</strong>: workflow <code>.github/workflows/auto-radar-sync.yml</code> tự động quét lúc 06:30 mỗi ngày và rebuild web.<br>
+        • Trên <strong>máy cá nhân</strong>: chạy <code>start.bat</code> (hoặc <code>python -X utf8 tools/auto_update_handbook.py --sync</code>) để quét trực tiếp 1 bấm.
+      </div>`;
+      toast("Chế độ Web tĩnh — chạy start.bat trên máy cá nhân để quét trực tiếp.");
+      return;
+    }
+
+    out.innerHTML = `<div style="padding:12px 14px;border-radius:10px;background:var(--accent-brand-soft);color:var(--accent-brand);font-weight:600;">
+      ⏳ Đang kết nối trực tiếp vanban.chinhphu.vn để quét văn bản Đất đai &amp; Thủy lợi mới... (khoảng 15–40 giây)
+    </div>`;
+    try {
+      const res = await fetch(sync ? "/api/radar-sync" : "/api/radar-check", { method: "POST" });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Lỗi không xác định");
+      const rep = data.report;
+      const itemsHtml = (rep.new_candidates || [])
+        .map((x) => `<li><strong>${esc(x.so_ky_hieu)}</strong> (${esc(x.ngay_ban_hanh)}) — ${esc(x.trich_yeu)}</li>`)
+        .join("");
+      out.innerHTML = `<div style="padding:12px 14px;border-radius:10px;background:var(--st-active-bg);color:var(--st-active-fg);">
+        <strong>✓ Hoàn tất quét lúc ${esc(rep.checked_at)}:</strong> Phát hiện <strong>${rep.new_count}</strong> văn bản mới (Tổng kho: ${rep.total_docs}).
+        ${itemsHtml ? `<ul style="margin:8px 0 0;padding-left:18px;">${itemsHtml}</ul>` : ""}
+        ${sync && rep.new_count > 0 ? `<div style="margin-top:10px;"><button type="button" class="btn btn-primary btn-sm" onclick="location.reload()">↻ Tải lại trang để xem văn bản mới</button></div>` : ""}
+      </div>`;
+      toast(`Radar hoàn tất: +${rep.new_count} văn bản mới.`);
+    } catch (err) {
+      out.innerHTML = `<div style="padding:12px;border-radius:10px;background:var(--st-expired-bg);color:var(--st-expired-fg);">Lỗi Radar: ${esc(err.message)}</div>`;
+    }
+  }
+
+  /* ==================== DRAWER / MODAL / CMD+K / CSV ==================== */
+  function openDocDrawer(key) {
+    const d = DOC_MAP.get(key);
+    if (!d) return;
+    const st = computeStatus(d);
+    const note = STATE.notes[key] || "";
+    const isSaved = STATE.bookmarks.includes(key);
+    const artCount = getDocArticleCount(key);
+
+    document.getElementById("drawerBadges").innerHTML =
+      `${pillarBadge(d.pillar)} <span class="badge ${st.cls}">${esc(st.label)}</span> <span class="badge badge-verify">${esc(d.loai || "Văn bản")}</span> ${verifyBadge(d)}`;
+    document.getElementById("drawerTitle").textContent = `${docCode(d)} · ${d.ten_ngan || d.trich_yeu}`;
+
+    const relHtml = [];
+    if (Array.isArray(d.duoc_hop_nhat_tai) && d.duoc_hop_nhat_tai.length) {
+      relHtml.push(
+        `<div><strong>📘 Được hợp nhất tại:</strong> ${d.duoc_hop_nhat_tai
+          .map((r) => `<button type="button" class="btn btn-outline btn-sm" data-doc-key="${esc(r.key)}">${esc(r.so)}</button>`)
+          .join(" ")}</div>`
+      );
+    } else if (typeof d.duoc_hop_nhat_tai === "string" && d.duoc_hop_nhat_tai.trim()) {
+      relHtml.push(`<div><strong>📘 Được hợp nhất tại:</strong> ${esc(d.duoc_hop_nhat_tai)}</div>`);
+    }
+    if (Array.isArray(d.bi_sua_doi_boi) && d.bi_sua_doi_boi.length) {
+      relHtml.push(
+        `<div><strong>✏️ Bị sửa đổi, bổ sung bởi:</strong> ${d.bi_sua_doi_boi
+          .map((r) => (r.key ? `<button type="button" class="btn btn-outline btn-sm" data-doc-key="${esc(r.key)}">${esc(r.so)}</button>` : esc(r)))
+          .join(" ")}</div>`
+      );
+    }
+    if (Array.isArray(d.bi_bai_bo_mot_phan) && d.bi_bai_bo_mot_phan.length) {
+      relHtml.push(
+        `<div><strong>⚠️ Bị bãi bỏ một phần:</strong> ${d.bi_bai_bo_mot_phan
+          .map((r) => (typeof r === "string" ? esc(r) : `${esc(r.so)} (${esc(r.phan || r.can_cu || "")})`))
+          .join("; ")}</div>`
+      );
+    }
+    if (Array.isArray(d.bi_thay_the_boi) && d.bi_thay_the_boi.length) {
+      relHtml.push(
+        `<div><strong>🔄 Bị thay thế / bãi bỏ bởi:</strong> ${d.bi_thay_the_boi
+          .map((r) => (r.key ? `<button type="button" class="btn btn-outline btn-sm" data-doc-key="${esc(r.key)}">${esc(r.so)}${r.tu_ngay ? ` (từ ${fmtDate(r.tu_ngay)})` : ""}</button>` : esc(r)))
+          .join(" ")}</div>`
+      );
+    }
+    if (Array.isArray(d.quan_he) && d.quan_he.length) {
+      const labelMap = { sua_doi: "Sửa đổi", thay_the: "Thay thế/Bãi bỏ", bai_bo_mot_phan: "Bãi bỏ 1 phần", hop_nhat_tu: "Hợp nhất từ" };
+      relHtml.push(
+        `<div><strong>🔗 Tác động lên văn bản khác:</strong><ul style="margin:5px 0 0;padding-left:18px;">${d.quan_he
+          .map((r) => {
+            const td = DOC_MAP.get(r.doi_tuong);
+            return `<li><strong>${labelMap[r.loai] || esc(r.loai)}:</strong> ${td ? `<a href="#" data-doc-key="${esc(r.doi_tuong)}">${esc(docCode(td))}</a>` : esc(r.doi_tuong)} ${r.phan ? `(${esc(r.phan)})` : ""}${r.can_cu ? ` — <em>${esc(r.can_cu)}</em>` : ""}</li>`;
+          })
+          .join("")}</ul></div>`
+      );
+    }
+
+    const filesHtml = (d.files || []).length
+      ? d.files
+          .map((f, i) => {
+            const u = typeof f === "string" ? f : f.url || "";
+            const lbl = typeof f === "object" && f.label ? f.label : (d.files.length === 1 ? "Toàn văn (PDF Cổng CP)" : `Toàn văn / Phụ lục #${i + 1} (PDF Cổng CP)`);
+            const pgs = typeof f === "object" && f.pages ? ` (${f.pages} tr)` : "";
+            return u ? `<a href="${esc(u)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📄 ${esc(lbl)}${pgs} ↗</a>` : "";
+          })
+          .join("")
+      : d.nguon
+      ? `<a href="${esc(d.nguon)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Mở trang nguồn công bố ↗</a>`
+      : "";
+
+    const grpName = groupName(d.group);
+    const bodyEl = document.getElementById("drawerBody");
+    bodyEl.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <button type="button" class="btn ${isSaved ? "btn-gold" : "btn-outline"} btn-sm" id="drawerBmBtn">${isSaved ? "★ Đã lưu vào mục đánh dấu" : "☆ Lưu văn bản"}</button>
+        ${artCount > 0 ? `<button type="button" class="btn btn-primary btn-sm" id="drawerReadArtsBtn">⚖️ Đọc toàn văn ${artCount} điều luật</button>` : ""}
+        ${d.nguon ? `<a href="${esc(d.nguon)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">${d.nguon.includes("vbpl.vn") ? "🌐 CSDL Quốc gia VBPL ↗" : "🌐 Cổng nguồn gốc ↗"}</a>` : ""}
+        <a href="${esc(tvplUrl(d))}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📚 Tra cứu TVPL ↗</a>
+      </div>
+
+      <div style="padding:13px 15px;border-radius:11px;background:var(--bg-surface);border:1px solid var(--border);margin-bottom:14px;font-size:0.88rem;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--ink);line-height:1.45;">${esc(d.trich_yeu || d.ten_ngan || "")}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;color:var(--ink-2);font-size:0.84rem;">
+          <div><strong>Cơ quan:</strong> ${esc(d.co_quan || "—")}</div>
+          <div><strong>Người ký:</strong> ${esc(d.nguoi_ky || "—")}</div>
+          <div><strong>Ban hành:</strong> ${fmtDate(d.ngay_ban_hanh)}</div>
+          <div><strong>Hiệu lực:</strong> ${fmtDate(d.ngay_hieu_luc)}</div>
+          <div><strong>Hết hiệu lực:</strong> ${fmtDate(d.het_hieu_luc)}</div>
+          <div><strong>Xác minh:</strong> ${esc(d.nguon_xac_minh || "vanban.chinhphu.vn")}</div>
+          ${grpName ? `<div style="grid-column:1/-1;"><strong>Nhóm chuyên ngành:</strong> ${esc(grpName)}</div>` : ""}
+        </div>
+      </div>
+
+      ${d.tom_tat ? `<div style="margin-bottom:14px;"><strong style="display:block;margin-bottom:4px;">📌 Tóm tắt nghiệp vụ &amp; phạm vi áp dụng</strong><div style="font-size:0.9rem;color:var(--ink-2);line-height:1.6;">${esc(d.tom_tat)}</div></div>` : ""}
+      ${d.chuyen_tiep ? `<div style="padding:11px 13px;border-radius:10px;background:var(--st-upcoming-bg);color:var(--st-upcoming-fg);font-size:0.86rem;margin-bottom:14px;"><strong>⏱️ Quy định chuyển tiếp:</strong> ${esc(d.chuyen_tiep)}</div>` : ""}
+      ${d.ghi_chu ? `<div style="padding:10px 12px;border-radius:9px;background:var(--bg-surface-2);font-size:0.84rem;color:var(--ink-2);margin-bottom:14px;"><strong>Lưu ý:</strong> ${esc(d.ghi_chu)}</div>` : ""}
+
+      ${relHtml.length ? `<div style="display:grid;gap:9px;padding:13px 15px;border-radius:11px;border:1px solid var(--border);margin-bottom:14px;font-size:0.85rem;">${relHtml.join("")}</div>` : ""}
+
+      <div style="margin-bottom:16px;">
+        <strong style="display:block;margin-bottom:7px;font-size:0.88rem;">📎 Tệp PDF &amp; Phụ lục chính thức</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;">${filesHtml}</div>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:12px;">
+        <label class="field-lbl" for="drawerNoteInput">📝 Ghi chú nghiệp vụ cá nhân (tự lưu trên thiết bị)</label>
+        <textarea id="drawerNoteInput" class="field-ctrl" rows="3" placeholder="Ghi chú số quyết định tỉnh, đơn giá địa phương hoặc điểm cần lưu ý cho hồ sơ...">${esc(note)}</textarea>
+      </div>
+    `;
+
+    bindDocCards(bodyEl);
+    document.getElementById("drawerBmBtn")?.addEventListener("click", () => {
+      toggleBookmark(key);
+      openDocDrawer(key);
+    });
+    document.getElementById("drawerReadArtsBtn")?.addEventListener("click", () => {
+      closeDrawer();
+      STATE.artDoc = key;
+      STATE.artSearch = "";
+      const inp = document.getElementById("artGlobalSearch");
+      if (inp) inp.value = "";
+      setView("articles");
+    });
+    document.getElementById("drawerNoteInput")?.addEventListener("input", (e) => {
+      STATE.notes[key] = e.target.value;
+      saveLS(STORAGE_KEYS.notes, STATE.notes);
+    });
+    document.getElementById("drawerBackdrop")?.classList.add("open");
+  }
+
+  function openBookmarksDrawer() {
+    document.getElementById("drawerBadges").innerHTML = `<span class="badge badge-new">★ Đã lưu (${STATE.bookmarks.length})</span>`;
+    document.getElementById("drawerTitle").textContent = "Danh mục Văn bản Đã đánh dấu";
+    const items = STATE.bookmarks.map((k) => DOC_MAP.get(k)).filter(Boolean);
+    const bodyEl = document.getElementById("drawerBody");
+    bodyEl.innerHTML = items.length
+      ? items
+          .map(
+            (d) => `<div class="panel-box" style="margin-bottom:8px;cursor:pointer;padding:13px 15px;" data-doc-key="${esc(d.key)}">
+          <strong style="color:var(--accent-brand);">${esc(docCode(d))}</strong> — ${esc(d.ten_ngan || d.trich_yeu)}
+          ${STATE.notes[d.key] ? `<div style="font-size:0.8rem;color:var(--ink-2);background:var(--accent-gold-soft);padding:6px 8px;border-radius:6px;margin-top:6px;">📝 ${esc(STATE.notes[d.key])}</div>` : ""}
+        </div>`
+          )
+          .join("")
+      : `<p style="color:var(--ink-muted);">Chưa có văn bản nào được đánh dấu ★.</p>`;
+    bindDocCards(bodyEl);
+    document.getElementById("drawerBackdrop")?.classList.add("open");
+  }
+
+  function closeDrawer() {
+    document.getElementById("drawerBackdrop")?.classList.remove("open");
+  }
+
+  function updateBookmarkBadge() {
+    const el = document.getElementById("bookmarkCount");
+    if (el) el.textContent = String(STATE.bookmarks.length);
+  }
+
+  function openCmdModal() {
+    document.getElementById("cmdBackdrop")?.classList.add("open");
+    const inp = document.getElementById("cmdInput");
+    if (inp) {
+      inp.value = "";
+      renderCmdResults("");
+      setTimeout(() => inp.focus(), 40);
+    }
+  }
+
+  function closeCmdModal() {
+    document.getElementById("cmdBackdrop")?.classList.remove("open");
+  }
+
+  function renderCmdResults(raw) {
+    const box = document.getElementById("cmdResults");
+    if (!box) return;
+    const pq = parseSearchQuery(raw);
+
+    const docMatches = (MASTER.docs || [])
+      .map((d) => {
+        if (!pq.groups.length) return { d, sc: 1 };
+        const f = docSearchFields(d);
+        return { d, sc: matchScore(f.full, pq, f.primary, f.code) };
+      })
+      .filter((x) => x.sc > 0)
+      .sort((a, b) => b.sc - a.sc)
+      .slice(0, 10)
+      .map((x) => x.d);
+
+    const artScored = [];
+    if (pq.groups.length) {
+      for (const [docKey, arr] of Object.entries(ARTICLES.by_doc || {})) {
+        const d = DOC_MAP.get(docKey);
+        for (const a of arr) {
+          const f = articleSearchFields(docKey, a);
+          const sc = matchScore(f.full, pq, f.primary);
+          if (sc > 0) artScored.push({ docKey, soVb: d ? docCode(d) : docKey, a, sc });
+        }
+      }
+      artScored.sort((x, y) => y.sc - x.sc);
+    }
+    const artMatches = artScored.slice(0, 8);
+
+    const formMatches = FORMS
+      .map((f) => {
+        if (!pq.groups.length) return { f, sc: 1 };
+        const sf = formSearchFields(f);
+        return { f, sc: matchScore(sf.full, pq, sf.primary) };
+      })
+      .filter((x) => x.sc > 0)
+      .sort((a, b) => b.sc - a.sc)
+      .slice(0, 6)
+      .map((x) => x.f);
+
+    let html = "";
+    if (docMatches.length) {
+      html += `<div style="font-size:0.78rem;font-weight:700;color:var(--accent-forest);margin:4px 0 6px;">📚 VĂN BẢN (${docMatches.length})</div>`;
+      html += docMatches
+        .map(
+          (d) => `<button type="button" class="cmd-item" data-cmd-doc="${esc(d.key)}">
+          <strong>${esc(docHeading(d))}</strong>
+          <span style="font-size:0.8rem;color:var(--ink-muted);">${d.pillar === "thuy-loi" ? "💧 Thủy lợi" : "🗺️ Đất đai"} · ${esc(groupName(d.group))}</span>
+        </button>`
+        )
+        .join("");
+    }
+    if (artMatches.length) {
+      html += `<div style="font-size:0.78rem;font-weight:700;color:var(--accent-brand);margin:10px 0 6px;">⚖️ ĐIỀU LUẬT TOÀN VĂN (${artMatches.length})</div>`;
+      html += artMatches
+        .map(
+          ({ docKey, soVb, a }) => `<button type="button" class="cmd-item" data-cmd-art="${esc(docKey)}" data-cmd-q="${esc(raw)}">
+          <strong>${esc(soVb)} · Điều ${esc(a.so)}. ${esc(a.ten)}</strong>
+          <span style="font-size:0.8rem;color:var(--ink-muted);">${esc(((a.noi_dung || [])[0] || "").slice(0, 120))}…</span>
+        </button>`
+        )
+        .join("");
+    }
+    if (formMatches.length) {
+      html += `<div style="font-size:0.78rem;font-weight:700;color:var(--accent-land);margin:10px 0 6px;">📄 BIỂU MẪU (${formMatches.length})</div>`;
+      html += formMatches
+        .map(
+          (f) => `<button type="button" class="cmd-item" data-cmd-form="${esc(raw)}">
+          <strong>${esc(f.loai)} ${esc(f.so)} (${esc(f.so_vb)}) · ${esc(f.ten)}</strong>
+          <span style="font-size:0.8rem;color:var(--ink-muted);">${esc(f.phu_luc)} · ${esc(f.phu_luc_ten)}</span>
+        </button>`
+        )
+        .join("");
+    }
+    if (!html) {
+      html = `<p style="color:var(--ink-muted);text-align:center;">Không tìm thấy kết quả phù hợp cho "${esc(raw)}".</p>`;
+    }
+
+    box.innerHTML = html;
+
+    box.querySelectorAll("[data-cmd-doc]").forEach((b) => {
+      b.addEventListener("click", () => {
+        closeCmdModal();
+        openDocDrawer(b.dataset.cmdDoc);
+      });
+    });
+    box.querySelectorAll("[data-cmd-art]").forEach((b) => {
+      b.addEventListener("click", () => {
+        closeCmdModal();
+        STATE.artDoc = b.dataset.cmdArt;
+        STATE.artSearch = b.dataset.cmdQ;
+        const inp = document.getElementById("artGlobalSearch");
+        if (inp) inp.value = b.dataset.cmdQ;
+        setView("articles");
+      });
+    });
+    box.querySelectorAll("[data-cmd-form]").forEach((b) => {
+      b.addEventListener("click", () => {
+        closeCmdModal();
+        STATE.formSearch = b.dataset.cmdForm;
+        const inp = document.getElementById("formSearch");
+        if (inp) inp.value = b.dataset.cmdForm;
+        setView("forms");
+      });
+    });
+  }
+
+  function downloadCsv(filename, headers, rows) {
+    const bom = "\uFEFF";
+    const csv =
+      bom +
+      [headers, ...rows]
+        .map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(","))
+        .join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    toast("Đã xuất tệp Excel (.CSV): " + filename);
+  }
+
+  function populateGroupSelect() {
+    const sel = document.getElementById("libGroupFilter");
+    if (!sel) return;
+    sel.innerHTML =
+      `<option value="">Tất cả 12 nhóm chuyên ngành</option>` +
+      (MASTER.groups || [])
+        .map((g) => `<option value="${esc(g.id)}">${g.pillar === "thuy-loi" ? "💧" : "🗺️"} ${esc(g.name)}</option>`)
+        .join("");
+  }
+
+  function applyBrandMeta() {
+    const b = MASTER.meta?.brand || {};
+    const displayName = b.short && b.name ? `${b.short} · ${b.name}` : b.name || "NT · Ngọc Thuận";
+    const nameEl = document.getElementById("footerBrandName");
+    if (nameEl) nameEl.textContent = displayName;
+    const telEl = document.getElementById("footerBrandTel");
+    if (telEl && b.phone) {
+      telEl.textContent = b.phone;
+      if (b.tel) telEl.href = `tel:${b.tel}`;
+    }
+    const zaloEl = document.getElementById("footerBrandZalo");
+    if (zaloEl && b.zalo) zaloEl.href = b.zalo;
+    const refEl = document.getElementById("footerRefDate");
+    if (refEl) refEl.textContent = fmtDate(MASTER.meta?.ref_date || STATE.refDate);
+    const buildEl = document.getElementById("footerBuildTime");
+    if (buildEl) buildEl.textContent = MASTER.meta?.built_at || "—";
+  }
+
+  /* ==================== INIT & EVENTS ==================== */
+  function init() {
+    STATE.themeIdx = loadLS(STORAGE_KEYS.theme, 0);
+    STATE.fontScale = Number(loadLS(STORAGE_KEYS.font, 1)) || 1;
+    applyTheme();
+    applyFontScale();
+    applyBrandMeta();
+    populateGroupSelect();
+    updateBookmarkBadge();
+    renderOverview();
+    checkLiveServerStatus();
+
+    document.querySelectorAll("#mainNav .nav-tab").forEach((b) => {
+      b.addEventListener("click", () => setView(b.dataset.view));
+    });
+    document.querySelectorAll("[data-jump]").forEach((b) => {
+      b.addEventListener("click", () => setView(b.dataset.jump));
+    });
+    document.getElementById("brandHomeBtn")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      setView("overview");
+    });
+
+    // Time Machine
+    const tp = document.getElementById("timePreset");
+    const cd = document.getElementById("customRefDate");
+    tp?.addEventListener("change", () => {
+      if (tp.value === "custom") {
+        if (cd) {
+          cd.style.display = "inline-block";
+          cd.value = STATE.refDate;
+          cd.focus();
+        }
+      } else {
+        if (cd) cd.style.display = "none";
+        STATE.refDate = tp.value;
+        onRefDateChanged();
+      }
+    });
+    cd?.addEventListener("change", () => {
+      if (cd.value) {
+        STATE.refDate = cd.value;
+        onRefDateChanged();
+      }
+    });
+
+    // Topbar actions
+    document.getElementById("cycleThemeBtn")?.addEventListener("click", () => {
+      STATE.themeIdx = (STATE.themeIdx + 1) % THEMES.length;
+      applyTheme();
+    });
+    document.getElementById("fontDownBtn")?.addEventListener("click", () => {
+      STATE.fontScale = Math.max(0.85, +(STATE.fontScale - 0.05).toFixed(2));
+      applyFontScale();
+    });
+    document.getElementById("fontUpBtn")?.addEventListener("click", () => {
+      STATE.fontScale = Math.min(1.25, +(STATE.fontScale + 0.05).toFixed(2));
+      applyFontScale();
+    });
+    document.getElementById("openBookmarksBtn")?.addEventListener("click", openBookmarksDrawer);
+    document.getElementById("closeDrawerBtn")?.addEventListener("click", closeDrawer);
+    document.getElementById("drawerBackdrop")?.addEventListener("click", (e) => {
+      if (e.target.id === "drawerBackdrop") closeDrawer();
+    });
+
+    // Cmd+K
+    document.getElementById("openCmdSearch")?.addEventListener("click", openCmdModal);
+    document.getElementById("closeCmdBtn")?.addEventListener("click", closeCmdModal);
+    document.getElementById("cmdBackdrop")?.addEventListener("click", (e) => {
+      if (e.target.id === "cmdBackdrop") closeCmdModal();
+    });
+    document.getElementById("cmdInput")?.addEventListener("input", (e) => renderCmdResults(e.target.value));
+
+    // Library filters
+    document.getElementById("libSearch")?.addEventListener("input", (e) => {
+      STATE.search = e.target.value;
+      renderLibrary();
+    });
+    document.getElementById("libGroupFilter")?.addEventListener("change", (e) => {
+      STATE.group = e.target.value;
+      renderLibrary();
+    });
+    document.getElementById("libTypeFilter")?.addEventListener("change", (e) => {
+      STATE.type = e.target.value;
+      renderLibrary();
+    });
+    document.getElementById("libStatusFilter")?.addEventListener("change", (e) => {
+      STATE.status = e.target.value;
+      renderLibrary();
+    });
+    document.querySelectorAll("#libPillarChips .chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        STATE.pillar = c.dataset.pillar;
+        renderLibrary();
+      });
+    });
+    document.getElementById("resetLibFiltersBtn")?.addEventListener("click", () => {
+      STATE.pillar = "all";
+      STATE.group = "";
+      STATE.type = "";
+      STATE.status = "";
+      STATE.search = "";
+      renderLibrary();
+    });
+    document.getElementById("btnFilterNewlyAdded")?.addEventListener("click", () => {
+      STATE.pillar = "all";
+      STATE.group = "";
+      STATE.type = "";
+      STATE.status = "new_added";
+      setView("library");
+    });
+    document.getElementById("exportDocsCsvBtn")?.addEventListener("click", () => {
+      const rows = getFilteredDocs().map((d) => [
+        docCode(d),
+        d.pillar === "thuy-loi" ? "Thủy lợi" : "Đất đai",
+        groupName(d.group),
+        d.loai,
+        d.ten_ngan,
+        fmtDate(d.ngay_ban_hanh),
+        fmtDate(d.ngay_hieu_luc),
+        computeStatus(d).label,
+        d.nguon || "",
+      ]);
+      downloadCsv(
+        `danh_muc_dat_dai_thuy_loi_${STATE.refDate}.csv`,
+        ["Số hiệu", "Lĩnh vực", "Nhóm chuyên ngành", "Loại", "Tên văn bản", "Ban hành", "Hiệu lực", "Trạng thái", "Nguồn"],
+        rows
+      );
+    });
+
+    // Matrix filter
+    document.querySelectorAll("#matrixPillarChips .chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        STATE.matrixPillar = c.dataset.mp;
+        renderLineage();
+      });
+    });
+
+    // Advisor & 2 Calculators
+    ["advTopic", "advStage", "advDate"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("change", updateAdvisorOutput);
+    });
+    ["calcMethod", "calcRegion", "calcScope", "calcCrop", "calcArea", "calcSeasons"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", updateIrrigationServiceCalc);
+      document.getElementById(id)?.addEventListener("change", updateIrrigationServiceCalc);
+    });
+    ["corridorType", "corridorDist", "corridorLining"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", updateCorridorCalc);
+      document.getElementById(id)?.addEventListener("change", updateCorridorCalc);
+    });
+
+    // Tracker buttons
+    document.getElementById("addTrackerRowBtn")?.addEventListener("click", () => {
+      STATE.tracker.push({ code: `HS-${STATE.tracker.length + 1}`, topic: "", date: STATE.refDate, status: "Đang xử lý", clause: "", form: "", owner: "", due: "" });
+      saveLS(STORAGE_KEYS.tracker, STATE.tracker);
+      renderTracker();
+    });
+    document.getElementById("exportTrackerCsvBtn")?.addEventListener("click", () => {
+      const rows = STATE.tracker.map((r) => [r.code, r.topic, r.date, r.status, r.clause, r.form, r.owner, r.due]);
+      downloadCsv(
+        `theo_doi_ho_so_dat_dai_thuy_loi_${STATE.refDate}.csv`,
+        ["Mã hồ sơ", "Nhóm việc", "Ngày TN/Duyệt", "Trạng thái", "Điều khoản", "Biểu mẫu", "Người xử lý", "Hạn"],
+        rows
+      );
+    });
+
+    // Book controls (TOC modal + Prev/Next + Jump + Speak + Resize)
+    document.getElementById("bookTocBtn")?.addEventListener("click", openBookTocModal);
+    document.getElementById("bookPrevBtn")?.addEventListener("click", () => {
+      const step = window.innerWidth < 960 ? 1 : 2;
+      STATE.bookSpreadIdx = Math.max(0, STATE.bookSpreadIdx - step);
+      renderBookSpread();
+    });
+    document.getElementById("bookNextBtn")?.addEventListener("click", () => {
+      const step = window.innerWidth < 960 ? 1 : 2;
+      STATE.bookSpreadIdx = Math.min(Math.max(0, STATE.bookPages.length - 1), STATE.bookSpreadIdx + step);
+      renderBookSpread();
+    });
+    document.getElementById("bookJumpSelect")?.addEventListener("change", (e) => {
+      STATE.bookSpreadIdx = Number(e.target.value);
+      renderBookSpread();
+    });
+    document.getElementById("bookSpeakBtn")?.addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return toast("Trình duyệt không hỗ trợ đọc giọng nói.");
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        toast("Đã dừng đọc trang.");
+        return;
+      }
+      const txt = document.getElementById("bookSpread")?.innerText || "";
+      const u = new SpeechSynthesisUtterance(txt.slice(0, 2000));
+      u.lang = "vi-VN";
+      const viVoice = window.speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith("vi"));
+      if (viVoice) u.voice = viVoice;
+      window.speechSynthesis.speak(u);
+      toast(viVoice ? "Đang đọc nội dung trang sách..." : "Đang đọc bằng giọng mặc định của hệ thống.");
+    });
+    window.addEventListener("resize", () => {
+      if (STATE.view === "book") renderBookSpread();
+    });
+
+    // Articles & Forms search
+    document.getElementById("artGlobalSearch")?.addEventListener("input", (e) => {
+      STATE.artSearch = e.target.value;
+      renderArticlesView();
+    });
+    document.getElementById("formSearch")?.addEventListener("input", (e) => {
+      STATE.formSearch = e.target.value;
+      renderForms();
+    });
+    document.getElementById("formPillarFilter")?.addEventListener("change", (e) => {
+      STATE.formPillar = e.target.value;
+      renderForms();
+    });
+
+    // Radar & Timeline
+    document.getElementById("tlPillarFilter")?.addEventListener("change", (e) => {
+      STATE.tlPillar = e.target.value;
+      renderRadarView();
+    });
+    document.getElementById("btnRadarCheck")?.addEventListener("click", () => triggerRadar(false));
+    document.getElementById("btnRadarSync")?.addEventListener("click", () => triggerRadar(true));
+
+    // Viewer modal close (button + backdrop click)
+    document.getElementById("closeViewerBtn")?.addEventListener("click", closeViewerModal);
+    document.getElementById("viewerBackdrop")?.addEventListener("click", (e) => {
+      if (e.target.id === "viewerBackdrop") closeViewerModal();
+    });
+
+    // Global keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openCmdModal();
+      } else if (e.key === "Escape") {
+        closeCmdModal();
+        closeDrawer();
+        closeViewerModal();
+      } else if (STATE.view === "book" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+        if (e.key === "ArrowLeft") document.getElementById("bookPrevBtn")?.click();
+        if (e.key === "ArrowRight") document.getElementById("bookNextBtn")?.click();
+      }
+    });
+  }
+
+  function onRefDateChanged() {
+    renderOverview();
+    if (STATE.view === "library") renderLibrary();
+    if (STATE.view === "forms") renderForms();
+    if (STATE.view === "articles") renderArticlesContent();
+    if (STATE.view === "book") {
+      buildBookPages();
+      renderBookSpread();
+    }
+    toast(`Đã chuyển mốc đối chiếu hiệu lực sang ${fmtDate(STATE.refDate)}.`);
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();

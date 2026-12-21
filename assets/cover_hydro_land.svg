@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="hydroSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#052a59"/>
+      <stop offset="50%" stop-color="#0a58a2"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="hydroWater" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#0369a1" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#062854" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="hydroShimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="hydroGlow" cx="78%" cy="24%" r="42%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="520" fill="url(#hydroSky)"/>
+  <rect width="1200" height="520" fill="url(#hydroGlow)"/>
+
+  <!-- Topographic & watershed contour arcs -->
+  <g fill="none" stroke="#bae6fd" stroke-opacity="0.18" stroke-width="1.4">
+    <path d="M-40 135 Q 240 65, 520 130 T 1060 95 T 1260 145"/>
+    <path d="M-40 185 Q 270 110, 560 175 T 1090 145 T 1260 195"/>
+    <path d="M-40 235 Q 290 165, 600 225 T 1110 190 T 1260 245"/>
+  </g>
+
+  <!-- Reservoir ridge & spillway silhouette -->
+  <path d="M0 325 L200 262 L410 296 L675 232 L925 280 L1200 224 L1200 520 L0 520 Z" fill="#073972" opacity="0.62"/>
+  <path d="M0 358 Q 300 312, 620 350 T 1200 320 L1200 520 L0 520 Z" fill="url(#hydroWater)"/>
+
+  <!-- Flowing canal & reservoir wave ripples -->
+  <g fill="none" stroke="#bae6fd" stroke-opacity="0.30" stroke-width="1.8" stroke-linecap="round">
+    <path d="M0 392 Q 150 374, 300 392 T 600 392 T 900 392 T 1200 392"/>
+    <path d="M0 432 Q 150 416, 300 432 T 600 432 T 900 432 T 1200 432"/>
+    <path d="M0 472 Q 150 458, 300 472 T 600 472 T 900 472 T 1200 472"/>
+  </g>
+  <rect x="0" y="346" width="1200" height="2.2" fill="url(#hydroShimmer)"/>
+</svg>
