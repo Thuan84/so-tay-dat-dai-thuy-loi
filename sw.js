@@ -1,5 +1,5 @@
 /* Service Worker — Sổ tay Pháp luật Đất đai & Thủy lợi (NT · Ngọc Thuận) */
-const CACHE_NAME = "stpl-nt-v20";
+const CACHE_NAME = "stpl-nt-v21";
 const PRECACHE_URLS = [
   "/",
   "/index.html",

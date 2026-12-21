@@ -1455,6 +1455,40 @@ del.legal-del:hover, del.legal-del:focus {
 }
 .modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
 
+/* Embedded PDF.js Viewer */
+.pdf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+}
+.pdf-tb-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pdf-search-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  background: var(--bg-surface-2);
+  border-bottom: 1px solid var(--border);
+}
+.pdf-canvas-stage {
+  flex: 1;
+  overflow: auto;
+  padding: 14px 10px;
+  background: #334155;
+  text-align: center;
+  min-height: 55vh;
+  -webkit-overflow-scrolling: touch;
+}
+
 .drawer-backdrop {
   position: fixed; inset: 0; z-index: 210;
   background: rgba(6, 30, 62, 0.5);

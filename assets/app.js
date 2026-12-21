@@ -794,7 +794,7 @@
                     <button type="button" class="feed-action-link" data-doc-key="${esc(d.key)}">Lược đồ &amp; Căn cứ</button>
                     <span class="feed-sep">|</span>
                     <button type="button" class="feed-action-link" data-feed-cmp="${esc(d.key)}">So sánh / Liên quan</button>
-                    ${firstPdf ? `<span class="feed-sep">|</span><a class="feed-action-link" href="${esc(firstPdf)}" target="_blank" rel="noopener">Tải về PDF</a>` : ""}
+                    ${firstPdf ? `<span class="feed-sep">|</span><button type="button" class="feed-action-link" data-open-pdf="${esc(firstPdf)}" data-pdf-title="${esc(docCode(d) + " — " + (d.ten_ngan || d.trich_yeu || ""))}">Xem PDF</button>` : ""}
                     <span class="feed-sep">|</span>
                     <a class="feed-action-link" href="${esc(tvplUrl(d))}" target="_blank" rel="noopener">TVPL ↗</a>
                   </div>
@@ -847,6 +847,12 @@
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         openCompare(btn.dataset.feedCmp);
+      });
+    });
+    tbody.querySelectorAll("[data-open-pdf]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openPdfViewer(btn.dataset.pdfTitle, btn.dataset.openPdf);
       });
     });
     tbody.querySelectorAll("[data-feed-idx]").forEach((btn) => {
@@ -1365,6 +1371,7 @@
           <span style="font-size:0.8rem;color:var(--ink-muted);margin-left:8px;">(Rê chuột lên vùng bôi vàng để xem văn bản thay thế · Bấm để nhảy thẳng đến văn bản)</span>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold btn-sm" id="cmpExportDocxBtn">📝 Xuất Word (.docx)</button>
           <button type="button" class="btn btn-outline btn-sm" data-doc-key="${esc(oldDoc.key)}">📄 Mở ${esc(docCode(oldDoc))}</button>
           <button type="button" class="btn btn-primary btn-sm" data-doc-key="${esc(newDoc.key)}">📄 Mở ${esc(docCode(newDoc))}</button>
         </div>
@@ -1509,6 +1516,23 @@
 
     diffBox.innerHTML = html;
     bindDocCards(diffBox);
+    document.getElementById("cmpExportDocxBtn")?.addEventListener("click", () => {
+      if (!window.DOCX_EXPORT) return toast("Chưa nạp bộ xuất Word.");
+      window.DOCX_EXPORT.exportCompareDocx({
+        oldDoc,
+        newDoc,
+        oldCode: docCode(oldDoc),
+        newCode: docCode(newDoc),
+        oldSt,
+        newSt,
+        aligned,
+        summaryDiff,
+        relDesc,
+        refDateFmt: fmtDate(STATE.refDate),
+        fmtDateFn: fmtDate,
+      });
+      toast("Đã xuất file Word (.docx) Bảng đối chiếu chuẩn NĐ 30/2020/NĐ-CP.");
+    });
 
     // 5. Related Currently-Active Documents Panel (Graph + TF-IDF)
     if (relBox) {
@@ -1858,10 +1882,27 @@
       <ul style="margin:0 0 10px;padding-left:18px;font-size:0.85rem;line-height:1.55;">
         ${(topic.checklist || []).map((c) => `<li>${esc(c)}</li>`).join("")}
       </ul>
-      ${docBtns ? `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><span style="font-size:0.8rem;font-weight:700;color:var(--ink-muted);">Văn bản gốc:</span>${docBtns}</div>` : ""}
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">${docBtns ? `<span style="font-size:0.8rem;font-weight:700;color:var(--ink-muted);">Văn bản gốc:</span>${docBtns}` : ""}</div>
+        <button type="button" class="btn btn-gold btn-sm" id="advExportDocxBtn">📝 Xuất Phiếu thẩm định (.docx)</button>
+      </div>
     `;
 
     bindDocCards(out);
+    document.getElementById("advExportDocxBtn")?.addEventListener("click", () => {
+      if (!window.DOCX_EXPORT) return toast("Chưa nạp bộ xuất Word.");
+      const refDocs = (topic.docs || []).map((k) => DOC_MAP.get(k)).filter(Boolean);
+      window.DOCX_EXPORT.exportAdvisorDocx({
+        topic,
+        stageNote,
+        dateFmt: fmtDate(dateVal),
+        cutoffFmt: fmtDate(topic.cutoff),
+        guidance,
+        docs: refDocs,
+        refDateFmt: fmtDate(STATE.refDate),
+      });
+      toast("Đã xuất Phiếu thẩm định căn cứ pháp lý (.docx) chuẩn NĐ 30/2020/NĐ-CP.");
+    });
   }
 
   // CÔNG CỤ 1: Tính Giá sản phẩm, dịch vụ công ích thủy lợi (NĐ 115/2026/NĐ-CP thay NĐ 96/2018 & QĐ 1477/QĐ-BTC)
@@ -2420,6 +2461,7 @@
   }
 
   function closeViewerModal() {
+    if (window.PDF_VIEWER) window.PDF_VIEWER.close();
     const backdrop = document.getElementById("viewerBackdrop");
     const bodyEl = document.getElementById("viewerBody");
     if (backdrop) backdrop.classList.remove("open");
@@ -2427,6 +2469,10 @@
   }
 
   function openPdfViewer(title, relUrl) {
+    if (window.PDF_VIEWER) {
+      window.PDF_VIEWER.open(title, relUrl, toast);
+      return;
+    }
     const titleEl = document.getElementById("viewerTitle");
     const extEl = document.getElementById("viewerExtLink");
     const bodyEl = document.getElementById("viewerBody");
@@ -2961,7 +3007,8 @@
       <div style="display:grid;gap:9px;">
         ${
           item.pdf
-            ? `<a href="${esc(item.pdf)}" target="_blank" rel="noopener" class="btn btn-primary">📄 Mở / Tải toàn văn PDF gốc Cổng Chính phủ ↗</a>`
+            ? `<button type="button" class="btn btn-primary" id="extBasisViewPdfBtn">👁️ Xem &amp; tìm chữ trong PDF gốc ngay trong App</button>
+               <a href="${esc(item.pdf)}" target="_blank" rel="noopener" class="btn btn-outline">⬇️ Tải toàn văn PDF gốc Cổng Chính phủ ↗</a>`
             : ""
         }
         ${
@@ -2977,6 +3024,10 @@
       </div>
     `;
     bodyEl.scrollTop = 0;
+
+    document.getElementById("extBasisViewPdfBtn")?.addEventListener("click", () => {
+      openPdfViewer(`${item.so || "Văn bản căn cứ"} — ${item.ten || ""}`, item.pdf);
+    });
 
     document.getElementById("drawerBackBtn")?.addEventListener("click", () => {
       const k = DRAWER_HISTORY.pop();
@@ -3055,7 +3106,14 @@
             const u = typeof f === "string" ? f : f.url || "";
             const lbl = typeof f === "object" && f.label ? f.label : (d.files.length === 1 ? "Toàn văn (PDF Cổng CP)" : `Toàn văn / Phụ lục #${i + 1} (PDF Cổng CP)`);
             const pgs = typeof f === "object" && f.pages ? ` (${f.pages} tr)` : "";
-            return u ? `<a href="${esc(u)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📄 ${esc(lbl)}${pgs} ↗</a>` : "";
+            if (!u) return "";
+            if (u.toLowerCase().endsWith(".pdf")) {
+              return `<div style="display:inline-flex;gap:4px;align-items:center;">
+                <button type="button" class="btn btn-primary btn-sm" data-open-pdf="${esc(u)}" data-pdf-title="${esc(docCode(d) + " — " + lbl)}">👁️ Xem PDF: ${esc(lbl)}${pgs}</button>
+                <a href="${esc(u)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" title="Tải / mở PDF ở tab mới">↗</a>
+              </div>`;
+            }
+            return `<a href="${esc(u)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📄 ${esc(lbl)}${pgs} ↗</a>`;
           })
           .join("")
       : d.nguon
@@ -3130,6 +3188,7 @@
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
         <button type="button" class="btn ${isSaved ? "btn-gold" : "btn-outline"} btn-sm" id="drawerBmBtn">${isSaved ? "★ Đã lưu vào mục đánh dấu" : "☆ Lưu văn bản"}</button>
         <button type="button" class="btn btn-primary btn-sm" id="drawerCompareBtn">⚖️ So sánh văn bản</button>
+        <button type="button" class="btn btn-gold btn-sm" id="drawerExportDocxBtn">📝 Xuất Word (.docx)</button>
         ${artCount > 0 ? `<button type="button" class="btn btn-outline btn-sm" id="drawerReadArtsBtn">📖 Đọc toàn văn ${artCount} điều luật</button>` : ""}
         ${d.nguon ? `<a href="${esc(d.nguon)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">${d.nguon.includes("vbpl.vn") ? "🌐 CSDL Quốc gia VBPL ↗" : "🌐 Cổng nguồn gốc ↗"}</a>` : ""}
         <a href="${esc(tvplUrl(d))}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📚 Tra cứu TVPL ↗</a>
@@ -3193,6 +3252,26 @@
       openDocDrawer(key, { isBack: true });
     });
     document.getElementById("drawerCompareBtn")?.addEventListener("click", () => openCompare(key));
+    document.getElementById("drawerExportDocxBtn")?.addEventListener("click", () => {
+      if (!window.DOCX_EXPORT) return toast("Chưa nạp bộ xuất Word.");
+      window.DOCX_EXPORT.exportDocProfileDocx({
+        doc: d,
+        code: docCode(d),
+        statusLabel: st.label,
+        grpName,
+        basisItems,
+        note: STATE.notes[key] || "",
+        refDateFmt: fmtDate(STATE.refDate),
+        fmtDateFn: fmtDate,
+      });
+      toast("Đã xuất Phiếu hồ sơ văn bản (.docx) chuẩn NĐ 30/2020/NĐ-CP.");
+    });
+    bodyEl.querySelectorAll("[data-open-pdf]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openPdfViewer(btn.dataset.pdfTitle, btn.dataset.openPdf);
+      });
+    });
     document.getElementById("drawerQuickCmpBtn")?.addEventListener("click", () => {
       if (supInfo) openCompare(key, supInfo.doc.key);
     });
