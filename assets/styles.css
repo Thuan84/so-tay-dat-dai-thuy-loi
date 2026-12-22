@@ -2413,6 +2413,573 @@ sup.vbhn-fn-sup {
   }
 }
 
+/* ==================== TRANG CHI TIẾT VĂN BẢN 7 TAB (CHUẨN TVPL) ==================== */
+.tvpl-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.tvpl-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.tvpl-crumb {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+.tvpl-topbar-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.tvpl-page-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.tvpl-page-head {
+  padding: 16px 20px 12px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+}
+.tvpl-page-title {
+  margin: 0;
+  font-family: var(--ff-serif);
+  font-size: 1.32rem;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+/* 7-Tab Bar TVPL (active cam/vàng nổi bật, đường kẻ dưới liên tục) */
+.tvpl-tabs-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  padding: 10px 16px 0;
+  background: var(--bg-card);
+  border-bottom: 2.5px solid #e68a00;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.tvpl-tab-btn {
+  flex: 0 0 auto;
+  padding: 9px 15px;
+  border: 1px solid var(--border-strong);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #f8fafc 0%, #e9eef5 100%);
+  color: var(--ink);
+  font-family: var(--ff-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.tvpl-tab-btn:hover {
+  background: #fff3db;
+  color: #9a5200;
+}
+.tvpl-tab-btn.active {
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  color: #fff;
+  border-color: #d97706;
+  box-shadow: 0 -2px 8px rgba(217, 119, 6, 0.22);
+}
+[data-theme="dark"] .tvpl-tab-btn {
+  background: var(--bg-surface-2);
+  color: var(--ink-2);
+}
+[data-theme="dark"] .tvpl-tab-btn.active {
+  background: #d97706;
+  color: #fff;
+}
+
+.tvpl-tab-body {
+  padding: 18px 20px 24px;
+}
+
+/* Tab 1: Tóm tắt nội dung — Bảng thuộc tính 4 cột có kẻ ô */
+.tvpl-attr-wrap {
+  overflow-x: auto;
+  margin-bottom: 18px;
+}
+.tvpl-attr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  background: var(--bg-card);
+}
+.tvpl-attr-table th,
+.tvpl-attr-table td {
+  border: 1px solid var(--border-strong);
+  padding: 9px 12px;
+  vertical-align: top;
+  text-align: left;
+}
+.tvpl-attr-table th {
+  width: 16%;
+  background: var(--bg-surface-2);
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.tvpl-attr-table td {
+  width: 34%;
+  color: var(--ink-2);
+}
+.tvpl-summary-article {
+  padding: 4px 2px 14px;
+  border-bottom: 1px dashed var(--border);
+  margin-bottom: 16px;
+}
+.tvpl-summary-title {
+  margin: 0 0 10px;
+  font-family: var(--ff-serif);
+  font-size: 1.18rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.tvpl-summary-lead {
+  margin: 0 0 12px;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--ink-2);
+}
+.tvpl-transition-box {
+  padding: 11px 14px;
+  border-radius: 9px;
+  background: var(--st-upcoming-bg);
+  color: var(--st-upcoming-fg);
+  border-left: 4px solid #d97706;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.tvpl-quick-jump-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.tvpl-section-box {
+  margin-top: 16px;
+}
+.tvpl-section-h {
+  margin: 0 0 9px;
+  font-family: var(--ff-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-brand);
+}
+.tvpl-inline-doc-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent-brand);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Tab 2: Nội dung — Mục lục đỏ & trang văn bản hành chính */
+.tvpl-toc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #e5e7eb;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+[data-theme="dark"] .tvpl-toc-bar { background: var(--bg-surface-2); }
+.tvpl-toc-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #dc2626;
+  font-family: var(--ff-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.tvpl-toc-panel {
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 5px 12px;
+}
+.tvpl-toc-panel[hidden] { display: none !important; }
+.tvpl-toc-item {
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  border-radius: 6px;
+  color: var(--ink-2);
+  font-family: var(--ff-serif);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.tvpl-toc-item:hover { background: var(--accent-brand-soft); color: var(--accent-brand); }
+
+.tvpl-paper {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 34px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.tvpl-stamp {
+  position: absolute;
+  top: 132px;
+  right: 26px;
+  transform: rotate(22deg);
+  border: 2.5px solid rgba(14, 116, 144, 0.45);
+  border-radius: 6px;
+  padding: 6px 14px;
+  text-align: center;
+  color: rgba(14, 116, 144, 0.72);
+  background: rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+  z-index: 2;
+}
+.tvpl-stamp-expired {
+  border-color: rgba(185, 28, 28, 0.55);
+  color: rgba(185, 28, 28, 0.8);
+}
+.tvpl-stamp-top { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; border-bottom: 1px solid currentColor; padding-bottom: 2px; margin-bottom: 3px; }
+.tvpl-stamp-mid { font-size: 0.78rem; font-weight: 700; line-height: 1.35; }
+.tvpl-stamp-bot { font-size: 0.66rem; margin-top: 2px; border-top: 1px solid currentColor; padding-top: 2px; opacity: 0.85; }
+
+.tvpl-doc-header-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 16px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.tvpl-doc-org-name, .tvpl-doc-nation-1 { font-weight: 700; font-size: 0.96rem; }
+.tvpl-doc-nation-2 { font-weight: 700; font-size: 0.94rem; margin-top: 2px; }
+.tvpl-doc-rule { font-size: 0.85rem; letter-spacing: 1px; margin: 2px 0 6px; }
+.tvpl-doc-num { font-size: 0.92rem; }
+.tvpl-doc-date { font-style: italic; font-size: 0.92rem; }
+.tvpl-doc-title-block {
+  text-align: center;
+  margin: 14px auto 18px;
+  max-width: 760px;
+}
+.tvpl-doc-loai { font-weight: 700; font-size: 1.16rem; letter-spacing: 0.03em; margin-bottom: 4px; }
+.tvpl-doc-trich { font-weight: 700; font-size: 1.04rem; line-height: 1.45; }
+.tvpl-doc-basis { margin-bottom: 16px; }
+.tvpl-doc-basis p { margin: 0 0 6px; text-indent: 28px; font-size: 0.95rem; line-height: 1.62; }
+.tvpl-doc-basis-link {
+  background: none; border: none; padding: 0;
+  color: #0369a1; font-family: inherit; font-size: inherit; font-style: italic;
+  cursor: pointer; text-align: left;
+}
+.tvpl-doc-basis-link:hover { text-decoration: underline; }
+.tvpl-doc-chapter {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin: 22px 0 12px;
+  text-transform: uppercase;
+}
+.tvpl-doc-chapter-name { margin-top: 3px; }
+.tvpl-doc-article {
+  margin-bottom: 14px;
+  scroll-margin-top: 84px;
+}
+.tvpl-doc-article-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+.tvpl-doc-article-head h4 {
+  margin: 0;
+  font-family: var(--ff-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.tvpl-copy-art-btn { padding: 2px 8px !important; font-size: 0.74rem !important; flex-shrink: 0; }
+.tvpl-doc-article-body p {
+  margin: 0 0 7px;
+  text-indent: 24px;
+  text-align: justify;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--ink-2);
+}
+.tvpl-no-text-box {
+  padding: 26px 20px;
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+}
+
+/* Tab 3: Văn bản gốc/PDF inline */
+.tvpl-pdf-switcher {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.tvpl-pdf-mount {
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+.pdf-inline-stage {
+  min-height: 70vh;
+  max-height: 82vh;
+}
+
+/* Tab 4: Lược đồ 3 cột chuẩn TVPL */
+.tvpl-diagram-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.tvpl-diag-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.tvpl-diag-box {
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: var(--bg-card);
+  overflow: hidden;
+}
+.tvpl-diag-head {
+  padding: 7px 10px;
+  background: #f1f5f9;
+  border-bottom: 1px solid #cbd5e1;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+[data-theme="dark"] .tvpl-diag-head { background: var(--bg-surface-2); border-bottom-color: var(--border); }
+.tvpl-diag-head-blue { color: #1d4ed8; }
+.tvpl-diag-cnt { color: #dc2626; }
+.tvpl-diag-body {
+  padding: 6px 10px;
+  font-size: 0.86rem;
+  line-height: 1.48;
+}
+.tvpl-diag-item {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+}
+.tvpl-diag-item:last-of-type { border-bottom: none; }
+.tvpl-diag-item[hidden] { display: none !important; }
+.tvpl-diag-link {
+  background: none; border: none; padding: 0;
+  text-align: left; color: var(--ink); font-family: inherit; font-size: inherit;
+  cursor: pointer; line-height: 1.45;
+}
+.tvpl-diag-link:hover { color: var(--accent-brand); text-decoration: underline; }
+.tvpl-diag-empty { color: var(--ink-muted); padding: 4px 0; }
+.tvpl-diag-more {
+  margin-top: 5px;
+  background: none; border: none; padding: 0;
+  color: #dc2626; font-family: inherit; font-size: 0.84rem; font-weight: 700;
+  text-decoration: underline; cursor: pointer;
+}
+
+.tvpl-diag-center-card {
+  border: 2px solid #f59e0b;
+  border-radius: 6px;
+  background: #fffbeb;
+  overflow: hidden;
+}
+[data-theme="dark"] .tvpl-diag-center-card { background: rgba(245, 158, 11, 0.1); }
+.tvpl-diag-center-head {
+  padding: 8px 12px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #dc2626;
+  background: #ffedd5;
+  border-bottom: 1px solid #fdba74;
+}
+[data-theme="dark"] .tvpl-diag-center-head { background: rgba(234, 88, 12, 0.2); color: #fdba74; }
+.tvpl-diag-center-title {
+  padding: 9px 12px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--ink);
+  background: var(--bg-card);
+  border-bottom: 1px solid #fed7aa;
+}
+.tvpl-diag-meta-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  background: var(--bg-card);
+}
+.tvpl-diag-meta-tbl th,
+.tvpl-diag-meta-tbl td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #fed7aa;
+  text-align: left;
+  vertical-align: top;
+}
+.tvpl-diag-meta-tbl th {
+  width: 36%;
+  font-weight: 700;
+  color: var(--ink);
+  border-right: 1px solid #fed7aa;
+  background: rgba(255, 237, 213, 0.35);
+}
+[data-theme="dark"] .tvpl-diag-meta-tbl th { background: rgba(245, 158, 11, 0.08); }
+.tvpl-diag-meta-tbl tr:last-child th,
+.tvpl-diag-meta-tbl tr:last-child td { border-bottom: none; }
+
+/* Tab 5 & 6: Danh sách đánh số Liên quan hiệu lực / Liên quan nội dung */
+.tvpl-rel-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.tvpl-rel-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 235px;
+  gap: 12px;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-card);
+  align-items: start;
+}
+.tvpl-rel-row:nth-child(even) { background: var(--bg-surface); }
+.tvpl-rel-row:last-child { border-bottom: none; }
+.tvpl-rel-num {
+  width: 34px; height: 28px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 6px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-strong);
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: #b45309;
+}
+.tvpl-rel-title {
+  background: none; border: none; padding: 0;
+  text-align: left;
+  font-family: var(--ff-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--ink);
+  cursor: pointer;
+}
+.tvpl-rel-title:hover { color: var(--accent-brand); text-decoration: underline; }
+.tvpl-rel-sub { margin-top: 4px; }
+.tvpl-rel-dates {
+  font-size: 0.83rem;
+  line-height: 1.56;
+  color: var(--ink-2);
+  border-left: 1px solid var(--border);
+  padding-left: 12px;
+}
+.tvpl-rel-dates span { color: var(--ink-muted); }
+
+/* Tab 7: Tải về */
+.tvpl-dl-box {
+  padding: 10px 8px 20px;
+}
+.tvpl-dl-heading {
+  margin: 0 0 22px;
+  font-family: var(--ff-serif);
+  font-size: 1.24rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.tvpl-dl-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-left: clamp(8px, 6vw, 72px);
+}
+.tvpl-dl-link {
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  font-family: var(--ff-serif);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #0066cc;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.38;
+}
+.tvpl-dl-link:hover {
+  color: #004499;
+  text-decoration: underline;
+}
+[data-theme="dark"] .tvpl-dl-link { color: #60a5fa; }
+
+@media (max-width: 960px) {
+  .tvpl-diagram-grid { grid-template-columns: 1fr; }
+  .tvpl-diag-col-center { order: -1; }
+  .tvpl-rel-row { grid-template-columns: 36px minmax(0, 1fr); }
+  .tvpl-rel-dates { grid-column: 1 / -1; border-left: none; border-top: 1px dashed var(--border); padding-left: 0; padding-top: 8px; }
+}
+@media (max-width: 768px) {
+  .tvpl-page-head { padding: 12px 14px 10px; }
+  .tvpl-page-title { font-size: 1.08rem; }
+  .tvpl-tabs-bar { padding: 8px 10px 0; gap: 4px; }
+  .tvpl-tab-btn { padding: 7px 10px; font-size: 0.82rem; }
+  .tvpl-tab-body { padding: 12px 12px 18px; }
+  .tvpl-attr-table th, .tvpl-attr-table td { display: block; width: 100% !important; padding: 6px 10px; }
+  .tvpl-attr-table tr { display: block; margin-bottom: 6px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .tvpl-attr-table th { border: none; border-bottom: 1px solid var(--border); }
+  .tvpl-attr-table td { border: none; border-bottom: 1px solid var(--border); }
+  .tvpl-paper { padding: 16px 14px; }
+  .tvpl-stamp { display: none; }
+  .tvpl-doc-header-grid { grid-template-columns: 1fr; gap: 8px; }
+  .tvpl-dl-link { font-size: 1.02rem; }
+}
+
 /* ==================== PRINT A4 CHUẨN ==================== */
 @media print {
   body { background: #fff !important; color: #000 !important; }

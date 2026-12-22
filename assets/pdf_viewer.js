@@ -308,6 +308,84 @@
     }
   }
 
+  async function mountInline(containerEl, title, pdfUrl, onToast, opts = {}) {
+    if (!containerEl || !isSafePdfUrl(pdfUrl)) return;
+    close();
+    const reqStartPage = Math.max(1, parseInt(opts.startPage, 10) || 1);
+    _activeUrl = pdfUrl;
+    _activeTitle = title || "Văn bản gốc PDF";
+    _pdfDoc = null;
+    _curPage = reqStartPage;
+    _fitMode = true;
+    _pageTexts.clear();
+    _searchHits = [];
+    _hitIdx = -1;
+
+    containerEl.innerHTML = `
+      <div class="pdf-toolbar">
+        <div class="pdf-tb-group">
+          <button type="button" class="btn btn-outline btn-sm" id="pdfPrevBtn" title="Trang trước">←</button>
+          <input type="number" id="pdfPageNum" value="${reqStartPage}" min="1" class="field-ctrl" style="width:58px;padding:4px 6px;text-align:center;font-size:0.84rem;" aria-label="Số trang">
+          <span id="pdfPageTotal" style="font-size:0.82rem;font-weight:700;color:var(--ink-muted);">/ —</span>
+          <button type="button" class="btn btn-outline btn-sm" id="pdfNextBtn" title="Trang sau">→</button>
+        </div>
+        <div class="pdf-tb-group" style="flex:1 1 200px;">
+          <input type="search" id="pdfSearchInput" class="field-ctrl" style="padding:5px 9px;font-size:0.84rem;min-width:130px;flex:1;" placeholder="🔍 Tìm chữ trong PDF gốc...">
+          <button type="button" class="btn btn-primary btn-sm" id="pdfSearchBtn">Tìm</button>
+        </div>
+        <div class="pdf-tb-group">
+          <button type="button" class="btn btn-outline btn-sm" id="pdfZoomOut" title="Thu nhỏ">−</button>
+          <button type="button" class="btn btn-outline btn-sm" id="pdfZoomFit" title="Vừa chiều ngang">Vừa</button>
+          <button type="button" class="btn btn-outline btn-sm" id="pdfZoomIn" title="Phóng to">+</button>
+          <button type="button" class="btn btn-outline btn-sm" id="pdfCopyCiteBtn" title="Chép trích dẫn trang đang xem">📋 Trích dẫn</button>
+          <a href="${esc(pdfUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">⬇️ Tải PDF ↗</a>
+        </div>
+      </div>
+      <div class="pdf-search-bar" id="pdfSearchResultBar" style="display:none;"></div>
+      <div class="pdf-canvas-stage pdf-inline-stage" id="pdfCanvasStage">
+        <div id="pdfLoadingMsg" style="padding:48px 16px;text-align:center;color:var(--ink-muted);font-weight:600;">⏳ Đang tải bản PDF ký số gốc từ Cổng Thông tin điện tử Chính phủ...</div>
+        <canvas id="pdfCanvas" style="display:none;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,0.18);background:#fff;"></canvas>
+      </div>
+    `;
+
+    document.getElementById("pdfPrevBtn")?.addEventListener("click", () => renderPage(_curPage - 1));
+    document.getElementById("pdfNextBtn")?.addEventListener("click", () => renderPage(_curPage + 1));
+    document.getElementById("pdfPageNum")?.addEventListener("change", (e) => renderPage(parseInt(e.target.value, 10) || 1));
+    document.getElementById("pdfZoomOut")?.addEventListener("click", () => { _fitMode = false; _scale = Math.max(0.5, _scale - 0.2); renderPage(_curPage); });
+    document.getElementById("pdfZoomIn")?.addEventListener("click", () => { _fitMode = false; _scale = Math.min(3.0, _scale + 0.2); renderPage(_curPage); });
+    document.getElementById("pdfZoomFit")?.addEventListener("click", () => { _fitMode = true; renderPage(_curPage); });
+    document.getElementById("pdfSearchBtn")?.addEventListener("click", () => runPdfSearch(document.getElementById("pdfSearchInput")?.value || ""));
+    document.getElementById("pdfSearchInput")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); runPdfSearch(e.target.value); }
+    });
+    document.getElementById("pdfCopyCiteBtn")?.addEventListener("click", () => {
+      const total = _pdfDoc ? _pdfDoc.numPages : "?";
+      const cite = `[${_activeTitle}, trang ${_curPage}/${total} — Nguồn chính thức: ${_activeUrl}]`;
+      navigator.clipboard?.writeText(cite);
+      if (onToast) onToast(`Đã sao chép trích dẫn trang ${_curPage}/${total}.`);
+    });
+
+    try {
+      const pdfjsLib = await loadPdfJs();
+      const task = pdfjsLib.getDocument({ url: pdfUrl, withCredentials: false });
+      _pdfDoc = await task.promise;
+      if (_activeUrl !== pdfUrl) return; // User switched tab/file while loading
+      const loadMsg = document.getElementById("pdfLoadingMsg");
+      const canvas = document.getElementById("pdfCanvas");
+      if (loadMsg) loadMsg.style.display = "none";
+      if (canvas) canvas.style.display = "block";
+      await renderPage(Math.min(reqStartPage, _pdfDoc.numPages));
+    } catch (err) {
+      const stage = document.getElementById("pdfCanvasStage");
+      if (stage) {
+        stage.innerHTML = `<div style="padding:30px;text-align:center;">
+          <p style="color:var(--ink-2);margin-bottom:12px;">Không thể hiển thị trực tiếp tệp PDF này (${esc(err.message || "lỗi mạng/CORS")}).</p>
+          <a href="${esc(pdfUrl)}" target="_blank" rel="noopener" class="btn btn-primary">📄 Mở tệp PDF gốc ở tab mới ↗</a>
+        </div>`;
+      }
+    }
+  }
+
   function close() {
     if (_renderTask) { try { _renderTask.cancel(); } catch {} _renderTask = null; }
     if (_pdfDoc) { try { _pdfDoc.destroy(); } catch {} _pdfDoc = null; }
@@ -315,12 +393,15 @@
     _pageTexts.clear();
   }
 
-  // Hỗ trợ phím ← / → lật trang khi đang mở trình xem PDF & tự căn lại khi xoay màn hình
+  // Hỗ trợ phím ← / → lật trang khi đang mở trình xem PDF (modal hoặc inline) & tự căn lại khi xoay màn hình
   document.addEventListener("keydown", (e) => {
     if (!_pdfDoc) return;
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
     const bd = document.getElementById("viewerBackdrop");
-    if (!bd || !bd.classList.contains("open")) return;
+    const detailPanel = document.getElementById("view-doc-detail");
+    const isModalOpen = Boolean(bd && bd.classList.contains("open"));
+    const isInlineOpen = Boolean(detailPanel && detailPanel.classList.contains("active") && document.getElementById("pdfCanvas"));
+    if (!isModalOpen && !isInlineOpen) return;
     if (e.key === "ArrowLeft") { e.preventDefault(); renderPage(_curPage - 1); }
     else if (e.key === "ArrowRight") { e.preventDefault(); renderPage(_curPage + 1); }
   });
@@ -331,6 +412,6 @@
     _resizeT = setTimeout(() => { if (_pdfDoc && _fitMode) renderPage(_curPage); }, 180);
   });
 
-  global.PDF_VIEWER = { open, close };
+  global.PDF_VIEWER = { open, mountInline, close };
 })(window);
 

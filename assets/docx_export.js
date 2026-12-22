@@ -437,10 +437,50 @@
     triggerDownload(makeDocxBlob(body), safeName);
   }
 
+  /* -------------------- 6. EXPORT 4: TOÀN VĂN VĂN BẢN TIẾNG VIỆT (.DOCX) -------------------- */
+  function exportFullDocTextDocx(ctx) {
+    const { doc, code, articles, statusLabel, basisItems, refDateFmt, fmtDateFn } = ctx;
+    if (!articles || !articles.length) {
+      return exportDocProfileDocx(ctx);
+    }
+    const cleanT = (s) => String(s || "").replace(/⟦fn:\d+⟧/g, "");
+    let body = buildOfficialHeader(refDateFmt);
+
+    const loaiUpper = String(doc.loai || "VĂN BẢN PHÁP LUẬT").toUpperCase();
+    body += wPara(wRun(`Số: ${code}`, { size: 24 }), { align: "left", before: 80, after: 20 });
+    body += wPara(wRun(`Ban hành: ${fmtDateFn(doc.ngay_ban_hanh)} · Hiệu lực: ${fmtDateFn(doc.ngay_hieu_luc)} · Tình trạng: ${statusLabel}`, { italic: true, size: 22, color: "475569" }), { align: "left", before: 0, after: 100 });
+    body += wPara(wRun(loaiUpper, { bold: true, size: 28 }), { align: "center", before: 120, after: 40 });
+    body += wPara(wRun(doc.trich_yeu || doc.ten_ngan || code, { bold: true, size: 25 }), { align: "center", before: 0, after: 120 });
+
+    if (basisItems && basisItems.length) {
+      for (const b of basisItems) {
+        body += wPara(wRun(`Căn cứ ${b.ten || b.so};`, { italic: true, size: 24 }), { indent: 567, before: 20, after: 30 });
+      }
+    }
+
+    let lastCh = "";
+    for (const a of articles) {
+      if (a.chuong && a.chuong !== lastCh) {
+        lastCh = a.chuong;
+        body += wPara(wRun(`Chương ${a.chuong}${a.chuong_ten ? "\n" + a.chuong_ten : ""}`, { bold: true, size: 26 }), { align: "center", before: 160, after: 60 });
+      }
+      body += wPara(wRun(`Điều ${a.so}. ${cleanT(a.ten || "")}`, { bold: true, size: 25 }), { align: "left", before: 100, after: 40 });
+      for (const p of a.noi_dung || []) {
+        const txt = cleanT(p).trim();
+        if (txt) body += wPara(wRun(txt, { size: 25 }), { align: "both", indent: 567, before: 20, after: 40 });
+      }
+    }
+
+    body += wPara(wRun(`Xuất toàn văn từ Sổ tay Pháp luật Đất đai & Thủy lợi — NT · Ngọc Thuận (0839.910.108) · Nguồn: ${doc.nguon || "vanban.chinhphu.vn"}`, { italic: true, size: 21, color: "475569" }), { align: "right", before: 200, after: 0 });
+    const safeName = safeFilename(`ToanVan_${code}`);
+    triggerDownload(makeDocxBlob(body), safeName);
+  }
+
   global.DOCX_EXPORT = {
     exportCompareDocx,
     exportAdvisorDocx,
     exportDocProfileDocx,
+    exportFullDocTextDocx,
   };
 })(window);
 

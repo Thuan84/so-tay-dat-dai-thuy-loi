@@ -372,6 +372,14 @@
   function setView(viewName) {
     STATE.view = viewName;
     hideLegalPopover();
+    if (viewName !== "doc-detail") {
+      if (window.PDF_VIEWER && typeof window.PDF_VIEWER.close === "function") {
+        window.PDF_VIEWER.close();
+      }
+      if (typeof location !== "undefined" && location.hash && location.hash.startsWith("#doc=")) {
+        try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+      }
+    }
     document.querySelectorAll(".view-panel").forEach((p) => {
       p.classList.toggle("active", p.id === `view-${viewName}`);
     });
@@ -796,14 +804,17 @@
                     ${d.loai ? `<span class="badge" style="background:var(--bg-surface-2);color:var(--ink-2);">${esc(d.loai)}</span>` : ""}
                   </div>
                   <div class="feed-links-row">
-                    <button type="button" class="feed-action-link" data-doc-key="${esc(d.key)}">Văn bản gốc</button>
+                    <button type="button" class="feed-action-link" data-doc-key="${esc(d.key)}" data-doc-tab="content">Nội dung</button>
                     <span class="feed-sep">|</span>
-                    <button type="button" class="feed-action-link" data-doc-key="${esc(d.key)}">Lược đồ &amp; Căn cứ</button>
+                    <button type="button" class="feed-action-link" data-doc-key="${esc(d.key)}" data-doc-tab="pdf">Văn bản gốc</button>
                     <span class="feed-sep">|</span>
-                    <button type="button" class="feed-action-link" data-feed-cmp="${esc(d.key)}">So sánh / Liên quan</button>
-                    ${firstPdf ? `<span class="feed-sep">|</span><button type="button" class="feed-action-link" data-open-pdf="${esc(firstPdf)}" data-pdf-title="${esc(docCode(d) + " — " + (d.ten_ngan || d.trich_yeu || ""))}">Xem PDF</button>` : ""}
+                    <button type="button" class="feed-action-link" data-doc-key="${esc(d.key)}" data-doc-tab="diagram">Lược đồ</button>
                     <span class="feed-sep">|</span>
-                    <a class="feed-action-link" href="${esc(tvplUrl(d))}" target="_blank" rel="noopener">TVPL ↗</a>
+                    <button type="button" class="feed-action-link" data-doc-key="${esc(d.key)}" data-doc-tab="effect">Liên quan hiệu lực</button>
+                    <span class="feed-sep">|</span>
+                    <button type="button" class="feed-action-link" data-doc-key="${esc(d.key)}" data-doc-tab="download">Tải về</button>
+                    <span class="feed-sep">|</span>
+                    <button type="button" class="feed-action-link" data-feed-cmp="${esc(d.key)}">So sánh</button>
                   </div>
                 </td>
                 <td class="feed-date-cell">
@@ -1002,7 +1013,7 @@
           return;
         }
         e.preventDefault();
-        openDocDrawer(card.dataset.docKey);
+        openDocDrawer(card.dataset.docKey, { tab: card.dataset.docTab || "summary" });
       });
     });
   }
@@ -3174,6 +3185,11 @@
   function openDocDrawer(key, opts = {}) {
     const d = DOC_MAP.get(key);
     if (!d) return;
+    // Mở trang chi tiết văn bản toàn trang 7 tab (thay thế popup drawer cũ)
+    if (window.DOC_DETAIL && typeof window.DOC_DETAIL.open === "function" && !opts.forceDrawer) {
+      window.DOC_DETAIL.open(key, opts);
+      return;
+    }
     if (opts.fromKey && opts.fromKey !== key && DOC_MAP.has(opts.fromKey)) {
       if (DRAWER_HISTORY[DRAWER_HISTORY.length - 1] !== opts.fromKey) DRAWER_HISTORY.push(opts.fromKey);
     } else if (!opts.isBack && _currentDrawerKey && _currentDrawerKey !== key && document.getElementById("drawerBackdrop")?.classList.contains("open")) {
@@ -4424,6 +4440,7 @@
     if (STATE.view === "compare") renderCompareView();
     if (STATE.view === "forms") renderForms();
     if (STATE.view === "articles") renderArticlesContent();
+    if (STATE.view === "doc-detail" && window.DOC_DETAIL) window.DOC_DETAIL.renderDetailView();
     if (STATE.view === "book") {
       buildBookPages();
       renderBookSpread();
@@ -4431,16 +4448,44 @@
     toast(`Đã chuyển mốc đối chiếu hiệu lực sang ${fmtDate(STATE.refDate)}.`);
   }
 
-  // Bridge an toàn cho Trợ lý Tra cứu Pháp luật (legal_chatbot.js)
+  // Bridge an toàn cho Trợ lý Tra cứu Pháp luật (legal_chatbot.js) & Trang Chi tiết 7 Tab (doc_detail.js)
   window.STPL_APP = {
     openDocDrawer,
     openCompare,
     setView,
+    getView: () => STATE.view,
     computeStatus,
     getRefDate: () => STATE.refDate,
+    getDoc: (k) => DOC_MAP.get(k) || null,
+    docCode,
+    docHeading,
+    fmtDate,
+    groupName,
+    tvplUrl,
+    annotateHtml,
+    findSupersedingDoc,
+    findBaseOldDoc,
+    getDocLookup: () => DOC_LOOKUP,
+    getNote: (k) => STATE.notes[k] || "",
+    saveNote: (k, val) => {
+      STATE.notes[k] = val;
+      saveLS(STORAGE_KEYS.notes, STATE.notes);
+    },
+    isBookmarked: (k) => STATE.bookmarks.includes(k),
+    toggleBookmark,
+    openExternalBasisDrawer,
+    closeOverlays: () => {
+      closeDrawer();
+      closeCmdModal();
+      closeViewerModal();
+      hideLegalPopover();
+    },
+    toast,
     openArticleDoc: (docKey) => {
       if (!docKey) return;
-      if ((ARTICLES.by_doc || {})[docKey]?.length) {
+      if (window.DOC_DETAIL && DOC_MAP.has(docKey)) {
+        window.DOC_DETAIL.open(docKey, { tab: "content" });
+      } else if ((ARTICLES.by_doc || {})[docKey]?.length) {
         STATE.artDoc = docKey;
         STATE.artSearch = "";
         const inp = document.getElementById("artGlobalSearch");
