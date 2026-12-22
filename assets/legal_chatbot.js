@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TRỢ LÝ TRA CỨU PHÁP LUẬT HYBRID 2 TẦNG (NT · NGỌC THUẬN)
+   TRỢ LÝ TRA CỨU PHÁP LUẬT HYBRID 2 TẦNG (SỔ TAY PHÁP LUẬT ĐẤT ĐAI & THỦY LỢI)
    - Tầng 1 (Offline 100%): BM25 + Từ đồng nghĩa Đất đai/Thủy lợi + Định tuyến
      nghiệp vụ tức thì (Phân loại/Kiểm định đập, So sánh VB, Hiệu lực/Đếm ngược,
      Công cụ tính) trên 135 VB · 896 Điều luật · 1.049 Chú thích VBHN · 10 Biểu mẫu
@@ -752,7 +752,7 @@
         modeLabel: "💬 Trợ lý Sổ tay Pháp luật",
         answerText:
           `Chào bạn, chúc bạn **${period}** làm việc hiệu quả!\n` +
-          `Tôi là **Trợ lý Sổ tay Pháp luật Đất đai & Thủy lợi (NT · Ngọc Thuận)**. Bạn có thể hỏi tôi tự nhiên về:\n` +
+          `Tôi là **Trợ lý Sổ tay Pháp luật Đất đai & Thủy lợi**. Bạn có thể hỏi tôi tự nhiên về:\n` +
           `• **Tra cứu điều luật & VBHN** (VD: *VBHN 118 sửa gì ở NĐ 114?*, *Điều 15 NĐ 115/2026*)\n` +
           `• **Tính nhanh nghiệp vụ** (VD: *Đập cao 18m bao lâu kiểm định?*, *Giá thủy lợi*, *Xử phạt VPHC*)\n` +
           `• **Tiện ích nhanh** (ngày giờ hôm nay, thời tiết đi hiện trường các tỉnh/thành).`,
@@ -776,13 +776,13 @@
     }
 
     // 5. Hỏi danh tính / khả năng / liên hệ
-    if (/(ban la ai|ban ten gi|ten ban la gi|ban lam duoc gi|giup duoc gi|chuc nang cua ban|ai tao ra ban|lien he|so dien thoai|zalo|ngoc thuan)/.test(qNorm)) {
+    if (/(ban la ai|ban ten gi|ten ban la gi|ban lam duoc gi|giup duoc gi|chuc nang cua ban|ai tao ra ban|lien he)/.test(qNorm)) {
       return {
         kind: "instant",
         tier: 1,
         modeLabel: "💬 Trợ lý Sổ tay Pháp luật",
         answerText:
-          `Tôi là **Trợ lý Tra cứu Pháp luật** thuộc hệ thống **Sổ tay Pháp luật Đất đai & Thủy lợi — NT · Ngọc Thuận** (SĐT/Zalo: **0839.910.108**).\n` +
+          `Tôi là **Trợ lý Tra cứu Pháp luật** thuộc hệ thống **Sổ tay Pháp luật Đất đai & Thủy lợi**.\n` +
           `• **Tra cứu tức thì** trên 135 văn bản, 896 điều luật toàn văn & 1.049 chú thích sửa đổi VBHN.\n` +
           `• **So sánh văn bản cũ ↔ mới** và định tuyến mở trực tiếp 5 công cụ tính nghiệp vụ.\n` +
           `• **Hỗ trợ hiện trường:** chạy được cả khi Offline, xem ngày giờ và thời tiết các tỉnh/thành.`,
@@ -1205,7 +1205,7 @@
     body.innerHTML = `
       <div class="chat-msg chat-msg-bot">
         <div class="chat-bubble chat-bubble-bot">
-          <div class="chat-mode-tag">⚖️ Trợ lý Tra cứu Pháp luật — NT · Ngọc Thuận</div>
+          <div class="chat-mode-tag">⚖️ Trợ lý Tra cứu Pháp luật</div>
           <div class="chat-text">
             Tôi tra cứu trực tiếp trên <strong>135 văn bản, 896 điều luật &amp; 1.049 chú thích VBHN</strong>. Bấm vào câu gợi ý hoặc gõ câu hỏi bên dưới:
           </div>

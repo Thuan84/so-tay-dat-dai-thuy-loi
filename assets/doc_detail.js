@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TRANG CHI TIẾT VĂN BẢN TOÀN TRANG 7 TAB (CHUẨN TVPL — NT · NGỌC THUẬN)
+   TRANG CHI TIẾT VĂN BẢN TOÀN TRANG 7 TAB (CHUẨN TVPL — SỔ TAY PHÁP LUẬT)
    - Thay thế popup drawer bằng trang chi tiết riêng (#view-doc-detail) + URL hash #doc=<key>&tab=<tab>
    - 7 Tab: Tóm tắt nội dung | Nội dung | Văn bản gốc/PDF | Lược đồ | Liên quan hiệu lực | Liên quan nội dung | Tải về
    - Tích hợp: Mục lục văn bản, Bôi vàng chú thích VBHN + Popover cũ/mới, PDF.js nhúng inline, Xuất .docx NĐ 30/2020
@@ -1077,3 +1077,4 @@
     getCurrentKey: () => DETAIL_STATE.docKey,
   };
 })(typeof window !== "undefined" ? window : globalThis);
+

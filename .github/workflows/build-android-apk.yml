@@ -108,7 +108,7 @@ jobs:
             gh release upload "$TAG" build_apk/SoTayPhapLuat-NT.apk build_apk/SoTayPhapLuat-NT-v105.apk --clobber
           else
             gh release create "$TAG" build_apk/SoTayPhapLuat-NT.apk build_apk/SoTayPhapLuat-NT-v105.apk \
-              --title "Sổ tay Pháp luật Đất đai & Thủy lợi — Android APK (NT · Ngọc Thuận)" \
+              --title "Sổ tay Pháp luật Đất đai & Thủy lợi — Android APK" \
               --notes "Bản cài đặt Android APK chính thức (truy cập trực tuyến, lưu Word/JSON & tự động cập nhật dữ liệu mới nhất)." \
               --latest
           fi

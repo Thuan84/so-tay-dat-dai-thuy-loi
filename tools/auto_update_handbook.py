@@ -47,11 +47,11 @@ SSL_CTX = ssl.create_default_context()
 # CẤU HÌNH THƯƠNG HIỆU
 # =============================================================================
 BRAND_CONFIG = {
-    "name": "Ngọc Thuận",
-    "short": "NT",
-    "phone": "0839.910.108",
-    "tel": "+84839910108",
-    "zalo": "https://zalo.me/0839910108",
+    "name": "",
+    "short": "",
+    "phone": "",
+    "tel": "",
+    "zalo": "",
     "email": "",
     "address": "",
 }

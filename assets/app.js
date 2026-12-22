@@ -2344,8 +2344,8 @@
       "Bìa ấn bản",
       "Sổ tay Pháp luật Đất đai & Thủy lợi",
       `<div style="text-align:center;padding:10px 6px;">
-        <img src="assets/logo_ngocthuan_full.svg" alt="NT · Ngọc Thuận 0839910108" style="height:66px;width:auto;margin:0 auto 14px;border-radius:12px;">
-        <div style="font-size:0.8rem;letter-spacing:0.08em;color:var(--accent-gold);font-weight:700;text-transform:uppercase;">NT · Ngọc Thuận · Ấn bản chuẩn hóa 2026–2027</div>
+        <img src="assets/logo_ngocthuan_full.svg?v=2" alt="Sổ tay Pháp luật Đất đai &amp; Thủy lợi" style="height:66px;width:auto;margin:0 auto 14px;border-radius:12px;">
+        <div style="font-size:0.8rem;letter-spacing:0.08em;color:var(--accent-gold);font-weight:700;text-transform:uppercase;">Ấn bản chuẩn hóa 2026–2027</div>
         <p style="font-size:0.94rem;color:var(--ink-2);line-height:1.65;margin:12px 0;">
           Tổng hợp <strong>${totalDocs} văn bản quy phạm pháp luật</strong>, 12 chuyên đề nghiệp vụ, <strong>${totalArts} điều luật cốt lõi</strong>, <strong>${FORMS.length} biểu mẫu</strong> cùng 2 công cụ tính nhanh Giá dịch vụ thủy lợi &amp; Hành lang bảo vệ công trình.
         </p>
@@ -2353,10 +2353,7 @@
           ${pillarBadge("dat-dai")}
           ${pillarBadge("thuy-loi")}
         </div>
-        <p style="font-size:0.84rem;color:var(--ink-2);margin-top:14px;">
-          <strong>Đơn vị biên tập:</strong> NT · Ngọc Thuận · ĐT/Zalo: <a href="tel:+84839910108">0839.910.108</a> · <a href="https://zalo.me/0839910108" target="_blank" rel="noopener">Zalo ↗</a>
-        </p>
-        <p style="font-size:0.8rem;color:var(--ink-muted);margin-top:6px;">
+        <p style="font-size:0.8rem;color:var(--ink-muted);margin-top:12px;">
           Đối chiếu trực tiếp từ <code>vanban.chinhphu.vn</code> · Mốc rà soát: <strong>${fmtDate(MASTER.meta?.ref_date || STATE.refDate)}</strong>
         </p>
       </div>`
@@ -3641,17 +3638,6 @@
   }
 
   function applyBrandMeta() {
-    const b = MASTER.meta?.brand || {};
-    const displayName = b.short && b.name ? `${b.short} · ${b.name}` : b.name || "NT · Ngọc Thuận";
-    const nameEl = document.getElementById("footerBrandName");
-    if (nameEl) nameEl.textContent = displayName;
-    const telEl = document.getElementById("footerBrandTel");
-    if (telEl && b.phone) {
-      telEl.textContent = b.phone;
-      if (b.tel) telEl.href = `tel:${b.tel}`;
-    }
-    const zaloEl = document.getElementById("footerBrandZalo");
-    if (zaloEl && b.zalo) zaloEl.href = b.zalo;
     const refEl = document.getElementById("footerRefDate");
     if (refEl) refEl.textContent = fmtDate(STATE.refDate);
     const buildEl = document.getElementById("footerBuildTime");

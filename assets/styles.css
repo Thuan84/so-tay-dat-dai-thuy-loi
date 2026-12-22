@@ -1651,7 +1651,7 @@ sup.vbhn-fn-sup {
 }
 .cmd-item:hover { background: var(--bg-surface-2); border-color: var(--border); }
 
-/* ==================== FOOTER (BRANDED NT · NGỌC THUẬN) ==================== */
+/* ==================== FOOTER ==================== */
 .site-footer {
   background: var(--bg-surface);
   border-top: 2px solid var(--border-strong);

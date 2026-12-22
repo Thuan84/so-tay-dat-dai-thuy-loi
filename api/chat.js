@@ -81,13 +81,13 @@ function sanitizePassages(rawList) {
 function buildSystemInstruction(refDate, isGeneral) {
   if (isGeneral) {
     return [
-      "Bạn là Trợ lý thông minh của Sổ tay Pháp luật Đất đai & Thủy lợi Việt Nam (NT · Ngọc Thuận).",
+      "Bạn là Trợ lý thông minh của Sổ tay Pháp luật Đất đai & Thủy lợi Việt Nam.",
       `Ngày hiện tại: ${refDate || "hiện tại"}.`,
       "Người dùng đang trò chuyện xã giao hoặc hỏi thông tin chung. Hãy trả lời tự nhiên, thân thiện, ngắn gọn bằng tiếng Việt (tối đa 120 từ) và sẵn sàng hỗ trợ khi họ cần tra cứu pháp luật Đất đai & Thủy lợi.",
     ].join("\n");
   }
   return [
-    "Bạn là Trợ lý Pháp luật chuyên ngành Đất đai & Thủy lợi Việt Nam (NT · Ngọc Thuận).",
+    "Bạn là Trợ lý Pháp luật chuyên ngành Đất đai & Thủy lợi Việt Nam.",
     `Mốc ngày đối chiếu hiệu lực hiện tại: ${refDate || "hiện tại"}.`,
     "QUY TẮC BẮT BUỘC:",
     "1. CHỈ trả lời dựa trên các TRÍCH ĐOẠN GỐC được cung cấp trong ngữ cảnh. TUYỆT ĐỐI không tự bịa số Điều, Khoản, mức phạt, tỷ lệ, thời hạn hoặc văn bản ngoài trích đoạn.",

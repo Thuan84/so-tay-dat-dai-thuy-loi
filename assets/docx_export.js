@@ -172,7 +172,7 @@
     // Tổng bề rộng khả dụng A4 theo NĐ 30 (Trái 30mm + Phải 15mm => còn 165mm = 9354 dxa)
     const leftCell = wCell(
       wPara(wRun("SỔ TAY PHÁP LUẬT ĐẤT ĐAI & THỦY LỢI", { bold: true, size: 22 }), { align: "center", before: 0, after: 20 }) +
-        wPara(wRun("NT · NGỌC THUẬN (0839.910.108)", { bold: true, size: 22, underline: true }), { align: "center", before: 0, after: 20 }),
+        wPara(wRun("ẤN BẢN CHUẨN HÓA 2026–2027", { bold: true, size: 22, underline: true }), { align: "center", before: 0, after: 20 }),
       { widthDxa: 4100, borders: false }
     );
     const rightCell = wCell(
@@ -350,7 +350,7 @@
       body += wTable(sRow, [4677, 4677], true);
     }
 
-    body += wPara(wRun("Xuất tự động từ Sổ tay Pháp luật Đất đai & Thủy lợi — NT · Ngọc Thuận (0839.910.108)", { italic: true, size: 22, color: "475569" }), { align: "right", before: 200, after: 0 });
+    body += wPara(wRun("Xuất tự động từ Sổ tay Pháp luật Đất đai & Thủy lợi", { italic: true, size: 22, color: "475569" }), { align: "right", before: 200, after: 0 });
 
     const safeName = safeFilename(`DoiChieu_${oldCode}_${newCode}`);
     triggerDownload(makeDocxBlob(body), safeName);
@@ -431,7 +431,7 @@
       body += wPara(wRun(note), { indent: 567 });
     }
 
-    body += wPara(wRun("Xuất từ Sổ tay Pháp luật Đất đai & Thủy lợi — NT · Ngọc Thuận (0839.910.108)", { italic: true, size: 22, color: "475569" }), { align: "right", before: 180, after: 0 });
+    body += wPara(wRun("Xuất từ Sổ tay Pháp luật Đất đai & Thủy lợi", { italic: true, size: 22, color: "475569" }), { align: "right", before: 180, after: 0 });
 
     const safeName = safeFilename(`HoSo_${code}`);
     triggerDownload(makeDocxBlob(body), safeName);
@@ -471,7 +471,7 @@
       }
     }
 
-    body += wPara(wRun(`Xuất toàn văn từ Sổ tay Pháp luật Đất đai & Thủy lợi — NT · Ngọc Thuận (0839.910.108) · Nguồn: ${doc.nguon || "vanban.chinhphu.vn"}`, { italic: true, size: 21, color: "475569" }), { align: "right", before: 200, after: 0 });
+    body += wPara(wRun(`Xuất toàn văn từ Sổ tay Pháp luật Đất đai & Thủy lợi · Nguồn: ${doc.nguon || "vanban.chinhphu.vn"}`, { italic: true, size: 21, color: "475569" }), { align: "right", before: 200, after: 0 });
     const safeName = safeFilename(`ToanVan_${code}`);
     triggerDownload(makeDocxBlob(body), safeName);
   }
