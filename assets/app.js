@@ -1867,8 +1867,12 @@
     updateIrrigationServiceCalc();
     updateCorridorCalc();
     updateDamSafetyCalc();
-    populatePenaltyActs();
-    updatePenaltyCalc();
+    if (window.LEGAL_TOOLS?.updateVphcPro) {
+      window.LEGAL_TOOLS.updateVphcPro();
+    } else {
+      populatePenaltyActs();
+      updatePenaltyCalc();
+    }
     updateLandFeeCalc();
     renderTracker();
 
@@ -2914,6 +2918,7 @@
                 <p class="doc-summary" style="margin:0;">${esc(f.trich)}</p>
                 <div style="display:flex;flex-wrap:wrap;gap:7px;padding-top:8px;border-top:1px dashed var(--border);">
                   ${f.pdf ? `<button type="button" class="btn btn-primary btn-sm" data-open-pdf="${esc(f.pdf)}" data-pdf-title="${esc(f.so_vb + " · " + f.loai + " " + f.so + ": " + f.ten)}" data-pdf-start="${esc(f.trang_tu || 1)}" data-pdf-end="${esc(f.trang_den || f.trang_tu || 1)}">📄 Xem biểu mẫu (Tr. ${esc(f.trang_tu || 1)})</button>` : ""}
+                  <button type="button" class="btn btn-gold btn-sm" data-fill-form-idx="${list.indexOf(f)}">✍️ Điền &amp; Xuất Word (.docx)</button>
                   ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Nguồn Cổng CP ↗</a>` : ""}
                   ${parentDoc ? `<button type="button" class="btn btn-outline btn-sm" data-doc-key="${esc(parentDoc.key)}">Xem văn bản gốc</button>` : ""}
                   <a href="${esc(tvplUrl(parentDoc || { so: f.so_vb, ten_ngan: f.ten }))}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📚 TVPL ↗</a>
@@ -2922,6 +2927,13 @@
             })
             .join("")
         : `<div class="panel-box" style="grid-column:1/-1;text-align:center;">Không tìm thấy biểu mẫu phù hợp.</div>`;
+
+      grid.querySelectorAll("[data-fill-form-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = list[Number(btn.dataset.fillFormIdx)];
+          if (item && window.LEGAL_TOOLS?.openFormFiller) window.LEGAL_TOOLS.openFormFiller(item);
+        });
+      });
 
       grid.querySelectorAll("[data-open-pdf]").forEach((btn) => {
         btn.addEventListener("click", () =>
@@ -4311,11 +4323,15 @@
       document.getElementById(id)?.addEventListener("change", updateDamSafetyCalc);
     });
     document.getElementById("penPillar")?.addEventListener("change", () => {
+      if (window.LEGAL_TOOLS?.updateVphcPro) return;
       populatePenaltyActs();
       updatePenaltyCalc();
     });
     ["penAct", "penTarget", "penScale"].forEach((id) => {
-      document.getElementById(id)?.addEventListener("change", updatePenaltyCalc);
+      document.getElementById(id)?.addEventListener("change", () => {
+        if (window.LEGAL_TOOLS?.updateVphcPro) return;
+        updatePenaltyCalc();
+      });
     });
     ["landArea", "landNewPrice", "landOldPrice", "landCase", "landK"].forEach((id) => {
       document.getElementById(id)?.addEventListener("input", updateLandFeeCalc);

@@ -476,11 +476,277 @@
     triggerDownload(makeDocxBlob(body), safeName);
   }
 
+  /* -------------------- 7. EXPORT 5: ĐOẠN CĂN CỨ PHÁP LÝ CHUẨN HÓA (NĐ 30/2020) -------------------- */
+  function buildCustomHeader(orgParent, orgName, docNo, place, dateVn, formCode) {
+    const leftCell = wCell(
+      (orgParent ? wPara(wRun(String(orgParent).toUpperCase(), { size: 22 }), { align: "center", before: 0, after: 10 }) : "") +
+        wPara(wRun(String(orgName || "CƠ QUAN / ĐƠN VỊ BAN HÀNH").toUpperCase(), { bold: true, size: 22, underline: true }), { align: "center", before: 0, after: 30 }) +
+        (docNo ? wPara(wRun(`Số: ${docNo}`, { size: 24 }), { align: "center", before: 20, after: 0 }) : ""),
+      { widthDxa: 4100, borders: false }
+    );
+    const rightCell = wCell(
+      (formCode ? wPara(wRun(formCode, { bold: true, italic: true, size: 21 }), { align: "right", before: 0, after: 20 }) : "") +
+        wPara(wRun("CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", { bold: true, size: 22 }), { align: "center", before: 0, after: 10 }) +
+        wPara(wRun("Độc lập - Tự do - Hạnh phúc", { bold: true, size: 24, underline: true }), { align: "center", before: 0, after: 35 }) +
+        wPara(wRun(`${place || "......"}, ${dateVn || "ngày ... tháng ... năm ..."}`, { italic: true, size: 24 }), { align: "center", before: 20, after: 0 }),
+      { widthDxa: 5254, borders: false }
+    );
+    return wTable(`<w:tr>${leftCell}${rightCell}</w:tr>`, [4100, 5254], false);
+  }
+
+  function exportBasisBlockDocx(ctx) {
+    const { signDateFmt, lines = [], auditRows = [], docTitle = "PHẦN CĂN CỨ PHÁP LÝ ĐÃ CHUẨN HÓA" } = ctx;
+    let body = buildOfficialHeader(signDateFmt || "");
+    body += wPara(wRun(docTitle.toUpperCase(), { bold: true, size: 28 }), { align: "center", before: 200, after: 40 });
+    body += wPara(wRun(`(Rà soát hiệu lực theo mốc ngày ký: ${signDateFmt || "hiện tại"} · Sắp xếp thứ bậc chuẩn NĐ 30/2020/NĐ-CP)`, { italic: true, size: 22, color: "475569" }), { align: "center", before: 0, after: 140 });
+
+    for (const ln of lines) {
+      if (String(ln || "").trim()) {
+        body += wPara(wRun(String(ln).trim(), { italic: true, size: 26 }), { align: "both", indent: 567, before: 30, after: 50 });
+      }
+    }
+
+    if (auditRows.length) {
+      body += wPara(wRun("PHỤ LỤC: BẢNG ĐỐI CHIẾU HIỆU LỰC CÁC VĂN BẢN ĐƯỢC RÀ SOÁT", { bold: true, size: 24 }), { align: "left", before: 200, after: 80 });
+      const hdr = `<w:tr>
+        ${wCell(wPara(wRun("TT", { bold: true, size: 22 }), { align: "center" }), { widthDxa: 650, fill: "DBEAFE" })}
+        ${wCell(wPara(wRun("Văn bản trích trong dự thảo", { bold: true, size: 22 }), { align: "center" }), { widthDxa: 2600, fill: "DBEAFE" })}
+        ${wCell(wPara(wRun("Kết quả kiểm tra", { bold: true, size: 22 }), { align: "center" }), { widthDxa: 2100, fill: "DBEAFE" })}
+        ${wCell(wPara(wRun("Khuyến nghị chuẩn hóa", { bold: true, size: 22 }), { align: "center" }), { widthDxa: 4004, fill: "DBEAFE" })}
+      </w:tr>`;
+      const rows = auditRows
+        .map(
+          (r, i) => `<w:tr>
+            ${wCell(wPara(wRun(String(i + 1), { size: 22 }), { align: "center" }), { widthDxa: 650 })}
+            ${wCell(wPara(wRun(r.cited || "", { bold: true, size: 22 }), { align: "left" }), { widthDxa: 2600 })}
+            ${wCell(wPara(wRun(r.statusText || "", { bold: true, size: 22, color: r.colorHex || "0F172A" }), { align: "left" }), { widthDxa: 2100 })}
+            ${wCell(wPara(wRun(r.advice || "", { size: 22 }), { align: "left" }), { widthDxa: 4004 })}
+          </w:tr>`
+        )
+        .join("");
+      body += wTable(hdr + rows, [650, 2600, 2100, 4004], true);
+    }
+
+    body += wPara(wRun("Xuất tự động từ công cụ Rà soát Căn cứ Pháp lý — Sổ tay Pháp luật Đất đai & Thủy lợi", { italic: true, size: 21, color: "475569" }), { align: "right", before: 180, after: 0 });
+    triggerDownload(makeDocxBlob(body), safeFilename(`CanCuPhapLy_ChuanHoa_${signDateFmt || "ND30"}`));
+  }
+
+  /* -------------------- 8. EXPORT 6: ĐIỀN BIỂU MẪU PHÁP LÝ CHUẨN NĐ 30/2020 (.DOCX) -------------------- */
+  function exportFilledFormDocx(ctx) {
+    const {
+      formCode,
+      formSubNote,
+      headerStyle = "petition", // "petition" (Đơn/Tờ khai: chỉ Quốc hiệu) | "official" (Báo cáo/Giấy phép/Phương án: 2 cột)
+      orgParent,
+      orgName,
+      docNo,
+      place,
+      dateVn,
+      title,
+      subtitle,
+      recipient,
+      basisLines = [],
+      sections = [], // [{ heading, paragraphs: [], table: { headers: [], rows: [], widths: [] } }]
+      recipientsList = [],
+      signerRole,
+      signerNote,
+      signerName,
+      filePrefix = "BieuMau",
+    } = ctx;
+
+    let body = "";
+    if (headerStyle === "official") {
+      body += buildCustomHeader(orgParent, orgName, docNo, place, dateVn, formCode);
+    } else {
+      if (formCode) {
+        body += wPara(wRun(formCode, { bold: true, size: 22 }), { align: "right", before: 0, after: 10 });
+      }
+      if (formSubNote) {
+        body += wPara(wRun(formSubNote, { italic: true, size: 20, color: "475569" }), { align: "right", before: 0, after: 40 });
+      }
+      body += wPara(wRun("CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM", { bold: true, size: 26 }), { align: "center", before: 0, after: 15 });
+      body += wPara(wRun("Độc lập - Tự do - Hạnh phúc", { bold: true, size: 28, underline: true }), { align: "center", before: 0, after: 60 });
+      body += wPara(wRun(`${place || "......"}, ${dateVn || "ngày ... tháng ... năm ..."}`, { italic: true, size: 25 }), { align: "right", before: 20, after: 80 });
+    }
+
+    body += wPara(wRun(String(title || "BIỂU MẪU PHÁP LÝ").toUpperCase(), { bold: true, size: 28 }), { align: "center", before: 140, after: subtitle ? 30 : 100 });
+    if (subtitle) {
+      body += wPara(wRun(subtitle, { bold: true, size: 25 }), { align: "center", before: 0, after: 100 });
+    }
+    if (recipient) {
+      body += wPara(wRun("Kính gửi: ", { bold: true, size: 26 }) + wRun(recipient, { bold: true, size: 26 }), { align: "center", before: 40, after: 120 });
+    }
+
+    for (const bl of basisLines) {
+      if (String(bl || "").trim()) {
+        body += wPara(wRun(String(bl).trim(), { italic: true, size: 25 }), { align: "both", indent: 567, before: 20, after: 40 });
+      }
+    }
+
+    for (const sec of sections) {
+      if (sec.heading) {
+        body += wPara(wRun(sec.heading, { bold: true, size: 26 }), { align: "left", before: 120, after: 50 });
+      }
+      for (const p of sec.paragraphs || []) {
+        if (typeof p === "string") {
+          body += wPara(wRun(p, { size: 26 }), { align: "both", indent: 567, before: 25, after: 45 });
+        } else if (p && p.label) {
+          body += wPara(wRun(`${p.label}: `, { bold: true, size: 26 }) + wRun(p.value || "........................................", { size: 26 }), { align: "both", indent: p.noIndent ? 0 : 280, before: 25, after: 45 });
+        }
+      }
+      if (sec.table && sec.table.rows && sec.table.rows.length) {
+        const cols = sec.table.headers ? sec.table.headers.length : sec.table.rows[0].length;
+        const widths = sec.table.widths && sec.table.widths.length === cols
+          ? sec.table.widths
+          : Array.from({ length: cols }, () => Math.floor(9354 / cols));
+        let rowsXml = "";
+        if (sec.table.headers && sec.table.headers.length) {
+          rowsXml += `<w:tr>${sec.table.headers
+            .map((h, i) => wCell(wPara(wRun(h, { bold: true, size: 23 }), { align: "center" }), { widthDxa: widths[i], fill: "E0F2FE" }))
+            .join("")}</w:tr>`;
+        }
+        for (const row of sec.table.rows) {
+          rowsXml += `<w:tr>${row
+            .map((val, i) =>
+              wCell(wPara(wRun(String(val ?? ""), { size: 23, bold: i === 0 && !sec.table.headers }), { align: i === 0 && sec.table.headers && widths[i] <= 900 ? "center" : "left" }), { widthDxa: widths[i] })
+            )
+            .join("")}</w:tr>`;
+        }
+        body += wTable(rowsXml, widths, true);
+        body += wPara("", { before: 40, after: 0 });
+      }
+    }
+
+    const leftSig = recipientsList.length
+      ? wCell(
+          wPara(wRun("Nơi nhận:", { bold: true, italic: true, size: 22 }), { align: "left", before: 0, after: 20 }) +
+            recipientsList.map((r) => wPara(wRun(`- ${r};`, { size: 21 }), { align: "left", before: 0, after: 15 })).join(""),
+          { widthDxa: 4500, borders: false }
+        )
+      : wCell(wPara("", { before: 0, after: 0 }), { widthDxa: 4500, borders: false });
+
+    const rightSig = wCell(
+      wPara(wRun(String(signerRole || "NGƯỜI LÀM ĐƠN / ĐẠI DIỆN ĐƠN VỊ").toUpperCase(), { bold: true, size: 24 }), { align: "center", before: 0, after: 20 }) +
+        wPara(wRun(signerNote || "(Ký, ghi rõ họ tên và đóng dấu nếu có)", { italic: true, size: 22 }), { align: "center", before: 0, after: 700 }) +
+        (signerName ? wPara(wRun(signerName, { bold: true, size: 25 }), { align: "center", before: 0, after: 0 }) : ""),
+      { widthDxa: 4854, borders: false }
+    );
+
+    body += wPara("", { before: 140, after: 0 }) + wTable(`<w:tr>${leftSig}${rightSig}</w:tr>`, [4500, 4854], false);
+    triggerDownload(makeDocxBlob(body), safeFilename(filePrefix));
+  }
+
+  /* -------------------- 9. EXPORT 7: BIÊN BẢN VI PHẠM HÀNH CHÍNH (MẪU MBB01 · NĐ 118/2021) -------------------- */
+  function exportVphcMinutesDocx(ctx) {
+    const {
+      orgParent,
+      orgName,
+      minutesNo,
+      place,
+      dateVn,
+      timeStr,
+      pillarLabel,
+      officerName,
+      officerTitle,
+      officerUnit,
+      violatorType,
+      violatorName,
+      violatorDob,
+      violatorId,
+      violatorAddr,
+      violatorRep,
+      actName,
+      actDetail,
+      legalRef,
+      penaltyRangeText,
+      authText,
+      remedyText,
+      violatorOpinion,
+      witnessName,
+      witnessAddr,
+      hearingDate,
+    } = ctx;
+
+    let body = buildCustomHeader(orgParent, orgName, minutesNo || "....../BB-VPHC", place, dateVn, "Mẫu biên bản số 01 (NĐ 118/2021/NĐ-CP)");
+    body += wPara(wRun("BIÊN BẢN VI PHẠM HÀNH CHÍNH", { bold: true, size: 30 }), { align: "center", before: 180, after: 30 });
+    body += wPara(wRun(`Về lĩnh vực ${pillarLabel || "Đất đai / Thủy lợi"}`, { bold: true, italic: true, size: 25 }), { align: "center", before: 0, after: 120 });
+
+    body += wPara(wRun("Căn cứ Luật Xử lý vi phạm hành chính năm 2012 (được sửa đổi, bổ sung năm 2020, 2025);", { italic: true, size: 25 }), { indent: 567, before: 20, after: 30 });
+    body += wPara(wRun(`Căn cứ ${legalRef || "Nghị định xử phạt vi phạm hành chính hiện hành"};`, { italic: true, size: 25 }), { indent: 567, before: 20, after: 60 });
+
+    body += wPara(
+      wRun(`Hôm nay, hồi ${timeStr || "... giờ ... phút"}, ${dateVn || "ngày ... tháng ... năm ..."}, tại ${place || "........................................"}, chúng tôi gồm:`, { size: 26 }),
+      { indent: 567, before: 40, after: 60 }
+    );
+
+    body += wPara(wRun("1. Người lập biên bản:", { bold: true, size: 26 }), { before: 60, after: 30 });
+    body += wPara(wRun(`Họ và tên: ${officerName || "........................................"}   Chức vụ: ${officerTitle || "........................................"}`, { size: 26 }), { indent: 280, before: 15, after: 30 });
+    body += wPara(wRun(`Đơn vị công tác: ${officerUnit || orgName || "........................................"}`, { size: 26 }), { indent: 280, before: 15, after: 50 });
+
+    body += wPara(wRun(`2. Tiến hành lập biên bản vi phạm hành chính đối với ${violatorType === "org" ? "tổ chức" : "cá nhân"} có tên sau đây:`, { bold: true, size: 26 }), { before: 60, after: 30 });
+    body += wPara(wRun(`${violatorType === "org" ? "Tên tổ chức" : "Họ và tên"}: ${violatorName || "........................................"}${violatorDob ? `   Ngày sinh / Năm thành lập: ${violatorDob}` : ""}`, { size: 26 }), { indent: 280, before: 15, after: 30 });
+    body += wPara(wRun(`${violatorType === "org" ? "Mã số doanh nghiệp / QĐ thành lập" : "Số định danh cá nhân / CCCD"}: ${violatorId || "........................................"}`, { size: 26 }), { indent: 280, before: 15, after: 30 });
+    body += wPara(wRun(`Địa chỉ trụ sở / Nơi ở hiện tại: ${violatorAddr || "........................................"}`, { size: 26 }), { indent: 280, before: 15, after: 30 });
+    if (violatorType === "org" && violatorRep) {
+      body += wPara(wRun(`Người đại diện theo pháp luật: ${violatorRep}`, { size: 26 }), { indent: 280, before: 15, after: 30 });
+    }
+
+    body += wPara(wRun("3. Đã có hành vi vi phạm hành chính:", { bold: true, size: 26 }), { before: 80, after: 40 });
+    body += wPara(wRun(actName || "", { bold: true, size: 26 }), { indent: 280, before: 15, after: 40 });
+    body += wPara(wRun(`Mô tả hiện trạng / quy mô vi phạm: ${actDetail || "...................................................................................................."}`, { size: 26 }), { indent: 280, before: 15, after: 40 });
+    body += wPara(wRun(`4. Quy định tại: `, { bold: true, size: 26 }) + wRun(legalRef || "", { size: 26 }), { before: 50, after: 40 });
+    body += wPara(wRun(`   Khung tiền phạt tham chiếu: `, { bold: true, size: 25 }) + wRun(penaltyRangeText || "", { size: 25 }), { before: 15, after: 35 });
+    body += wPara(wRun(`   Thẩm quyền xử phạt dự kiến: `, { bold: true, size: 25 }) + wRun(authText || "", { size: 25 }), { before: 15, after: 35 });
+    body += wPara(wRun(`   Biện pháp khắc phục hậu quả dự kiến: `, { bold: true, size: 25 }) + wRun(remedyText || "", { size: 25 }), { before: 15, after: 50 });
+
+    body += wPara(wRun("5. Ý kiến trình bày của người vi phạm / đại diện tổ chức vi phạm:", { bold: true, size: 26 }), { before: 60, after: 30 });
+    body += wPara(wRun(violatorOpinion || "....................................................................................................................................", { size: 26 }), { indent: 280, before: 15, after: 50 });
+
+    if (witnessName) {
+      body += wPara(wRun("6. Người chứng kiến / Người bị thiệt hại (nếu có):", { bold: true, size: 26 }), { before: 50, after: 30 });
+      body += wPara(wRun(`Họ và tên: ${witnessName}${witnessAddr ? ` · Địa chỉ: ${witnessAddr}` : ""}`, { size: 26 }), { indent: 280, before: 15, after: 50 });
+    }
+
+    body += wPara(
+      wRun(`Yêu cầu cá nhân/tổ chức vi phạm chấm dứt ngay hành vi vi phạm. Trong thời hạn 02 ngày làm việc (hoặc 05 ngày làm việc nếu giải trình bằng văn bản), cá nhân/tổ chức vi phạm có quyền gửi văn bản giải trình tới người có thẩm quyền xử phạt${hearingDate ? ` trước ngày ${hearingDate}` : ""}.`, { size: 25 }),
+      { indent: 567, before: 60, after: 50 }
+    );
+    body += wPara(
+      wRun("Biên bản lập xong hồi ...... giờ ...... phút cùng ngày, gồm ...... trang, được lập thành 02 bản có nội dung và giá trị pháp lý như nhau; đã đọc lại cho những người có tên trên cùng nghe, công nhận đúng sự thật và cùng ký tên dưới đây.", { size: 25 }),
+      { indent: 567, before: 20, after: 100 }
+    );
+
+    const c1 = wCell(
+      wPara(wRun("CÁ NHÂN / ĐẠI DIỆN TỔ CHỨC VI PHẠM", { bold: true, size: 21 }), { align: "center", before: 0, after: 20 }) +
+        wPara(wRun("(Ký, ghi rõ họ tên)", { italic: true, size: 20 }), { align: "center", before: 0, after: 650 }) +
+        (violatorName ? wPara(wRun(violatorName, { bold: true, size: 22 }), { align: "center" }) : ""),
+      { widthDxa: 3118, borders: false }
+    );
+    const c2 = wCell(
+      wPara(wRun("NGƯỜI CHỨNG KIẾN", { bold: true, size: 21 }), { align: "center", before: 0, after: 20 }) +
+        wPara(wRun("(Ký, ghi rõ họ tên)", { italic: true, size: 20 }), { align: "center", before: 0, after: 650 }) +
+        (witnessName ? wPara(wRun(witnessName, { bold: true, size: 22 }), { align: "center" }) : ""),
+      { widthDxa: 3118, borders: false }
+    );
+    const c3 = wCell(
+      wPara(wRun("NGƯỜI LẬP BIÊN BẢN", { bold: true, size: 21 }), { align: "center", before: 0, after: 20 }) +
+        wPara(wRun("(Ký, ghi rõ họ tên)", { italic: true, size: 20 }), { align: "center", before: 0, after: 650 }) +
+        (officerName ? wPara(wRun(officerName, { bold: true, size: 22 }), { align: "center" }) : ""),
+      { widthDxa: 3118, borders: false }
+    );
+    body += wTable(`<w:tr>${c1}${c2}${c3}</w:tr>`, [3118, 3118, 3118], false);
+
+    triggerDownload(makeDocxBlob(body), safeFilename(`BienBan_VPHC_${violatorName || "DuThao"}`));
+  }
+
   global.DOCX_EXPORT = {
     exportCompareDocx,
     exportAdvisorDocx,
     exportDocProfileDocx,
     exportFullDocTextDocx,
+    exportBasisBlockDocx,
+    exportFilledFormDocx,
+    exportVphcMinutesDocx,
   };
 })(window);
 

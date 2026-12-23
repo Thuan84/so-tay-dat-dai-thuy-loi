@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=31">
+  <link rel="stylesheet" href="assets/styles.css?v=32">
 </head>
 <body>
   <!-- Header in A4 -->
@@ -247,6 +247,8 @@
         </div>
       </div>
 
+      <div id="quickFormFillerStrip" class="ff-strip-box"></div>
+
       <div class="filter-bar">
         <div class="filter-row">
           <input type="search" class="filter-input" id="libSearch" placeholder="Nhập số ký hiệu (VD: 08/2017, 115/2026, 114/2018, 40/2023, 47/2026), tên hoặc từ khóa không dấu...">
@@ -406,6 +408,42 @@
 
     <!-- ==================== 4. TRỢ LÝ HỒ SƠ & CÔNG CỤ TÍNH ==================== -->
     <section class="view-panel" id="view-advisor">
+      <!-- CÔNG CỤ ĐẶC BIỆT #1: Rà soát & Chuẩn hóa tự động đoạn "Căn cứ pháp lý" -->
+      <div class="panel-box bc-panel" id="basisCheckerBox" style="margin-bottom:16px;">
+        <div class="bc-head">
+          <div>
+            <h2 class="section-title" style="margin-bottom:4px;">🔎 Rà soát &amp; Chuẩn hóa tự động đoạn "Căn cứ pháp lý" (Chống trích văn bản hết hiệu lực)</h2>
+            <p class="section-sub">Dán đoạn <em>"Căn cứ..."</em> của Tờ trình / Quyết định / Giấy phép hoặc chọn tệp <code>.docx</code> dự thảo → Tự động bôi đỏ văn bản hết hiệu lực/thay thế, bôi vàng văn bản đã sửa đổi/VBHN và xuất lại chuẩn NĐ 30/2020/NĐ-CP.</p>
+          </div>
+          <div class="bc-head-tools">
+            <label class="btn btn-outline btn-sm bc-upload-lbl" for="basisDocxUpload" title="Đọc trực tiếp tệp .docx hoặc .txt trên trình duyệt (không gửi lên máy chủ)">
+              📂 Nạp tệp .docx / .txt
+              <input type="file" id="basisDocxUpload" accept=".docx,.txt" hidden>
+            </label>
+            <button type="button" class="btn btn-outline btn-sm" data-basis-sample="thuy_loi">💧 Mẫu Thủy lợi có lỗi</button>
+            <button type="button" class="btn btn-outline btn-sm" data-basis-sample="dat_dai">🗺️ Mẫu Đất đai có lỗi</button>
+          </div>
+        </div>
+        <div class="bc-input-grid">
+          <div class="bc-ta-wrap">
+            <label class="field-lbl" for="basisCheckInput">Dán đoạn "Căn cứ pháp lý" hoặc nội dung dự thảo cần rà soát</label>
+            <textarea class="field-ctrl" id="basisCheckInput" rows="5" placeholder="VD:&#10;Căn cứ Luật Thủy lợi số 08/2017/QH14;&#10;Căn cứ Nghị định số 96/2018/NĐ-CP ngày 30/6/2018...&#10;Căn cứ Nghị định số 114/2018/NĐ-CP ngày 04/9/2018..."></textarea>
+          </div>
+          <div class="bc-side-ctrl">
+            <div>
+              <label class="field-lbl" for="basisCheckDate">Ngày ký dự kiến (mốc kiểm tra hiệu lực)</label>
+              <input type="date" class="field-ctrl" id="basisCheckDate">
+            </div>
+            <button type="button" class="btn btn-primary" id="basisCheckRunBtn" style="width:100%;">⚡ Rà soát &amp; Chuẩn hóa ngay</button>
+            <button type="button" class="btn btn-outline btn-sm" id="basisCheckClearBtn" style="width:100%;">✕ Xóa nội dung</button>
+            <div style="font-size:0.75rem;color:var(--ink-muted);line-height:1.45;">
+              🔒 Tệp <code>.docx</code> được xử lý 100% cục bộ ngay trên trình duyệt, không tải lên máy chủ.
+            </div>
+          </div>
+        </div>
+        <div id="basisCheckOutput" class="bc-output"></div>
+      </div>
+
       <div class="two-col-grid">
         <div>
           <div class="panel-box">
@@ -463,16 +501,16 @@
               </table>
             </div>
           </div>
-          <!-- CÔNG CỤ 4: Tra cứu Khung Xử phạt VPHC Đất đai & Thủy lợi -->
+          <!-- CÔNG CỤ 4: Tra cứu Khung Xử phạt VPHC Đất đai & Thủy lợi + Xuất Biên bản MBB01 -->
           <div class="panel-box">
-            <h3 class="section-title" style="font-size:1.1rem;margin-bottom:4px;">⚖️ Tra cứu Khung Xử phạt VPHC Đất đai &amp; Thủy lợi (NĐ 123/2024 · NĐ 281/2026 · NĐ 03/2022 · NĐ 183/2026)</h3>
-            <p class="section-sub" style="margin-bottom:12px;">Chọn lĩnh vực, hành vi vi phạm, đối tượng (tự động ×2 với tổ chức) và quy mô để tra nhanh khung phạt &amp; thẩm quyền</p>
+            <h3 class="section-title" style="font-size:1.1rem;margin-bottom:4px;">⚖️ Tra cứu Xử phạt VPHC (16 hành vi) · Thời hiệu · Thẩm quyền &amp; Lập Biên bản (.docx)</h3>
+            <p class="section-sub" style="margin-bottom:12px;">Đối chiếu NĐ 123/2024 · NĐ 281/2026 · VBHN 73/2026 (Đất đai) &amp; NĐ 03/2022 · NĐ 183/2026 · VBHN 68 (Thủy lợi)</p>
             <div class="form-grid" style="grid-template-columns:1fr 1fr;">
               <div>
                 <label class="field-lbl" for="penPillar">Lĩnh vực vi phạm</label>
                 <select class="field-ctrl" id="penPillar">
-                  <option value="dat-dai">🗺️ Đất đai (NĐ 123/2024 &amp; NĐ 281/2026)</option>
-                  <option value="thuy-loi" selected>💧 Thủy lợi &amp; Đập hồ chứa (NĐ 03/2022 &amp; NĐ 183/2026)</option>
+                  <option value="dat-dai">🗺️ Đất đai (8 hành vi · NĐ 123/2024 &amp; NĐ 281/2026)</option>
+                  <option value="thuy-loi" selected>💧 Thủy lợi &amp; Đập hồ chứa (8 hành vi · NĐ 03/2022 &amp; NĐ 183/2026)</option>
                 </select>
               </div>
               <div>
@@ -486,14 +524,40 @@
                 <label class="field-lbl" for="penAct">Hành vi vi phạm cụ thể</label>
                 <select class="field-ctrl" id="penAct"></select>
               </div>
-              <div style="grid-column:1/-1;">
+              <div>
                 <label class="field-lbl" for="penScale">Quy mô / Mức độ vi phạm</label>
                 <select class="field-ctrl" id="penScale">
-                  <option value="0">Mức nhẹ / Diện tích &lt; 0,05 ha (hoặc công trình nhỏ/cấp IV)</option>
-                  <option value="1" selected>Mức trung bình / 0,05 – 0,5 ha (hoặc công trình vừa/cấp III)</option>
-                  <option value="2">Mức nghiêm trọng / 0,5 – 1,0 ha (hoặc công trình lớn/cấp II)</option>
-                  <option value="3">Mức đặc biệt nghiêm trọng / ≥ 1,0 ha (hoặc cấp I / Đặc biệt)</option>
+                  <option value="0">Mức nhẹ / &lt; 0,05 ha (hoặc cấp IV / nhỏ)</option>
+                  <option value="1" selected>Mức trung bình / 0,05 – 0,5 ha (cấp III / vừa)</option>
+                  <option value="2">Mức nghiêm trọng / 0,5 – 1,0 ha (cấp II / lớn)</option>
+                  <option value="3">Mức đặc biệt nghiêm trọng / ≥ 1,0 ha (cấp I / ĐB)</option>
                 </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="penFactor">Tình tiết tăng nặng / giảm nhẹ</label>
+                <select class="field-ctrl" id="penFactor">
+                  <option value="mitigating">Có tình tiết giảm nhẹ (nửa dưới khung)</option>
+                  <option value="neutral" selected>Không có tăng nặng / giảm nhẹ (TB khung)</option>
+                  <option value="aggravating">Có tình tiết tăng nặng (nửa trên khung)</option>
+                  <option value="severe">Nhiều tình tiết tăng nặng / Tái phạm (mức trần)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="penOngoing">Trạng thái hành vi (Kiểm tra Thời hiệu)</label>
+                <select class="field-ctrl" id="penOngoing">
+                  <option value="ongoing" selected>Hành vi đang thực hiện (chưa chấm dứt)</option>
+                  <option value="ended">Hành vi đã chấm dứt (nhập ngày kết thúc)</option>
+                </select>
+              </div>
+              <div id="penEndDateWrap" style="display:none;">
+                <label class="field-lbl" for="penEndDate">Ngày chấm dứt hành vi vi phạm</label>
+                <input type="date" class="field-ctrl" id="penEndDate">
+              </div>
+              <div style="grid-column:1/-1;">
+                <label class="vphc-urban-chk">
+                  <input type="checkbox" id="penUrban">
+                  <span>Khu vực nội thành thành phố trực thuộc Trung ương (nhân đôi mức phạt đối với hành vi đất đai theo quy định)</span>
+                </label>
               </div>
             </div>
             <div class="calc-output" id="calcPenaltyOutput"></div>
@@ -713,6 +777,8 @@
         </div>
       </div>
 
+      <div id="quickFormFillerStrip" class="ff-strip-box"></div>
+
       <div class="filter-bar">
         <div class="filter-row">
           <input type="search" class="filter-input" id="formSearch" placeholder="Tìm tên biểu mẫu (VD: giấy phép, an toàn đập, thủy lợi phí, sổ đỏ, chuyển mục đích, bồi thường)...">
@@ -753,16 +819,16 @@
             <div id="radarOutputBox" style="margin-top:12px;"></div>
             <div id="radarHistoryBox" style="margin-top:16px;"></div>
           </div>
-          <!-- CÔNG CỤ 4: Tra cứu Khung Xử phạt VPHC Đất đai & Thủy lợi -->
+          <!-- CÔNG CỤ 4: Tra cứu Khung Xử phạt VPHC Đất đai & Thủy lợi + Xuất Biên bản MBB01 -->
           <div class="panel-box">
-            <h3 class="section-title" style="font-size:1.1rem;margin-bottom:4px;">⚖️ Tra cứu Khung Xử phạt VPHC Đất đai &amp; Thủy lợi (NĐ 123/2024 · NĐ 281/2026 · NĐ 03/2022 · NĐ 183/2026)</h3>
-            <p class="section-sub" style="margin-bottom:12px;">Chọn lĩnh vực, hành vi vi phạm, đối tượng (tự động ×2 với tổ chức) và quy mô để tra nhanh khung phạt &amp; thẩm quyền</p>
+            <h3 class="section-title" style="font-size:1.1rem;margin-bottom:4px;">⚖️ Tra cứu Xử phạt VPHC (16 hành vi) · Thời hiệu · Thẩm quyền &amp; Lập Biên bản (.docx)</h3>
+            <p class="section-sub" style="margin-bottom:12px;">Đối chiếu NĐ 123/2024 · NĐ 281/2026 · VBHN 73/2026 (Đất đai) &amp; NĐ 03/2022 · NĐ 183/2026 · VBHN 68 (Thủy lợi)</p>
             <div class="form-grid" style="grid-template-columns:1fr 1fr;">
               <div>
                 <label class="field-lbl" for="penPillar">Lĩnh vực vi phạm</label>
                 <select class="field-ctrl" id="penPillar">
-                  <option value="dat-dai">🗺️ Đất đai (NĐ 123/2024 &amp; NĐ 281/2026)</option>
-                  <option value="thuy-loi" selected>💧 Thủy lợi &amp; Đập hồ chứa (NĐ 03/2022 &amp; NĐ 183/2026)</option>
+                  <option value="dat-dai">🗺️ Đất đai (8 hành vi · NĐ 123/2024 &amp; NĐ 281/2026)</option>
+                  <option value="thuy-loi" selected>💧 Thủy lợi &amp; Đập hồ chứa (8 hành vi · NĐ 03/2022 &amp; NĐ 183/2026)</option>
                 </select>
               </div>
               <div>
@@ -776,14 +842,40 @@
                 <label class="field-lbl" for="penAct">Hành vi vi phạm cụ thể</label>
                 <select class="field-ctrl" id="penAct"></select>
               </div>
-              <div style="grid-column:1/-1;">
+              <div>
                 <label class="field-lbl" for="penScale">Quy mô / Mức độ vi phạm</label>
                 <select class="field-ctrl" id="penScale">
-                  <option value="0">Mức nhẹ / Diện tích &lt; 0,05 ha (hoặc công trình nhỏ/cấp IV)</option>
-                  <option value="1" selected>Mức trung bình / 0,05 – 0,5 ha (hoặc công trình vừa/cấp III)</option>
-                  <option value="2">Mức nghiêm trọng / 0,5 – 1,0 ha (hoặc công trình lớn/cấp II)</option>
-                  <option value="3">Mức đặc biệt nghiêm trọng / ≥ 1,0 ha (hoặc cấp I / Đặc biệt)</option>
+                  <option value="0">Mức nhẹ / &lt; 0,05 ha (hoặc cấp IV / nhỏ)</option>
+                  <option value="1" selected>Mức trung bình / 0,05 – 0,5 ha (cấp III / vừa)</option>
+                  <option value="2">Mức nghiêm trọng / 0,5 – 1,0 ha (cấp II / lớn)</option>
+                  <option value="3">Mức đặc biệt nghiêm trọng / ≥ 1,0 ha (cấp I / ĐB)</option>
                 </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="penFactor">Tình tiết tăng nặng / giảm nhẹ</label>
+                <select class="field-ctrl" id="penFactor">
+                  <option value="mitigating">Có tình tiết giảm nhẹ (nửa dưới khung)</option>
+                  <option value="neutral" selected>Không có tăng nặng / giảm nhẹ (TB khung)</option>
+                  <option value="aggravating">Có tình tiết tăng nặng (nửa trên khung)</option>
+                  <option value="severe">Nhiều tình tiết tăng nặng / Tái phạm (mức trần)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="penOngoing">Trạng thái hành vi (Kiểm tra Thời hiệu)</label>
+                <select class="field-ctrl" id="penOngoing">
+                  <option value="ongoing" selected>Hành vi đang thực hiện (chưa chấm dứt)</option>
+                  <option value="ended">Hành vi đã chấm dứt (nhập ngày kết thúc)</option>
+                </select>
+              </div>
+              <div id="penEndDateWrap" style="display:none;">
+                <label class="field-lbl" for="penEndDate">Ngày chấm dứt hành vi vi phạm</label>
+                <input type="date" class="field-ctrl" id="penEndDate">
+              </div>
+              <div style="grid-column:1/-1;">
+                <label class="vphc-urban-chk">
+                  <input type="checkbox" id="penUrban">
+                  <span>Khu vực nội thành thành phố trực thuộc Trung ương (nhân đôi mức phạt đối với hành vi đất đai theo quy định)</span>
+                </label>
               </div>
             </div>
             <div class="calc-output" id="calcPenaltyOutput"></div>
@@ -1106,6 +1198,20 @@
     </form>
   </aside>
 
+  <!-- Modal Điền Biểu mẫu & Lập Biên bản VPHC (.docx chuẩn NĐ 30/2020) -->
+  <div class="backdrop" id="formFillerBackdrop" role="dialog" aria-modal="true" aria-label="Điền biểu mẫu và xuất Word">
+    <div class="modal-box ff-modal-box">
+      <div class="modal-head">
+        <div style="min-width:0;">
+          <strong id="ffModalTitle" style="font-family:var(--ff-serif);font-size:1.05rem;display:block;">✍️ Điền Biểu mẫu &amp; Xuất Word (.docx)</strong>
+          <span id="ffModalSub" style="font-size:0.8rem;color:var(--ink-muted);display:block;margin-top:2px;"></span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="closeFormFillerBtn">Đóng ✕</button>
+      </div>
+      <div class="modal-body ff-modal-body" id="ffModalBody"></div>
+    </div>
+  </div>
+
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
   <!-- Nạp dữ liệu chuẩn hóa (chạy mượt cả file://, local server và Vercel) -->
@@ -1114,10 +1220,11 @@
   <script src="data/forms_bundle.js?v=9"></script>
   <script src="data/feeds_bundle.js?v=2"></script>
   <script src="assets/legal_diff.js?v=2"></script>
-  <script src="assets/docx_export.js?v=7"></script>
+  <script src="assets/docx_export.js?v=8"></script>
   <script src="assets/pdf_viewer.js?v=5"></script>
-  <script src="assets/app.js?v=31"></script>
+  <script src="assets/app.js?v=32"></script>
   <script src="assets/doc_detail.js?v=4"></script>
+  <script src="assets/legal_tools.js?v=1"></script>
   <script src="assets/legal_chatbot.js?v=5"></script>
   <script src="assets/presence.js?v=1"></script>
 </body>
