@@ -3136,6 +3136,110 @@ sup.vbhn-fn-sup {
   .tvpl-dl-link { font-size: 1.02rem; }
 }
 
+/* ==================== ĐẾM NGƯỜI ĐANG TRUY CẬP TRỰC TUYẾN ==================== */
+.online-counter-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.online-pill-btn {
+  gap: 6px;
+  border-color: rgba(74, 222, 128, 0.45) !important;
+  background: rgba(21, 128, 61, 0.28) !important;
+}
+.online-pill-btn:hover {
+  background: rgba(21, 128, 61, 0.44) !important;
+}
+.online-pill-btn.is-offline {
+  border-color: rgba(251, 191, 36, 0.45) !important;
+  background: rgba(180, 83, 9, 0.3) !important;
+}
+.online-pill-btn.is-offline .online-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65);
+  animation: none;
+}
+.online-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  animation: stplPulseDot 2.1s infinite;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+@keyframes stplPulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+  70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+.online-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 248px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 14px 32px rgba(8, 30, 68, 0.22);
+  z-index: 1200;
+  font-size: 0.88rem;
+}
+.online-popover.open {
+  display: block;
+}
+.online-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  color: var(--accent-brand);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.online-pop-refresh {
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--ink);
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+.online-pop-refresh:hover {
+  border-color: var(--accent-brand);
+  color: var(--accent-brand);
+}
+.online-pop-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  color: var(--ink-2);
+}
+.online-pop-foot {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+@media (max-width: 768px) {
+  .online-popover {
+    right: -40px;
+    width: 230px;
+  }
+}
+
 /* ==================== PRINT A4 CHUẨN ==================== */
 @media print {
   body { background: #fff !important; color: #000 !important; }

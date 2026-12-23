@@ -1,6 +1,6 @@
 /* Service Worker — Sổ tay Pháp luật Đất đai & Thủy lợi
    Hỗ trợ chế độ Offline đi hiện trường đầy đủ (135 VB, 896 điều luật, 5 công cụ tính, so sánh LCS) */
-const CACHE_NAME = "stpl-nt-v38";
+const CACHE_NAME = "stpl-nt-v39";
 const OFFLINE_CORE_URLS = [
   "/",
   "/index.html",
@@ -12,6 +12,7 @@ const OFFLINE_CORE_URLS = [
   "/assets/app.js",
   "/assets/doc_detail.js",
   "/assets/legal_chatbot.js",
+  "/assets/presence.js",
   "/data/handbook_bundle.js",
   "/data/articles_bundle.js",
   "/data/forms_bundle.js",
@@ -95,6 +96,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/")) return;
 
   // Network-first để luôn lấy dữ liệu văn bản mới nhất khi có mạng;
   // Khi mất sóng 4G đi hiện trường: fallback sang cache (bỏ qua ?v=... query) để chạy Offline 100%

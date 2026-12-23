@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=30">
+  <link rel="stylesheet" href="assets/styles.css?v=31">
 </head>
 <body>
   <!-- Header in A4 -->
@@ -57,6 +57,24 @@
             <option value="custom">Chọn ngày khác...</option>
           </select>
           <input type="date" id="customRefDate" style="display:none;width:118px;" aria-label="Ngày tùy chỉnh">
+        </div>
+
+        <div class="online-counter-wrap">
+          <button type="button" class="icon-btn online-pill-btn" id="onlineCounterBtn" aria-expanded="false" aria-haspopup="true" title="Số người đang truy cập trực tuyến">
+            <span class="online-dot" aria-hidden="true"></span>
+            <strong id="topbarOnlineCount">1</strong>
+            <span class="btn-txt online-lbl">đang truy cập</span>
+          </button>
+          <div class="online-popover" id="onlinePopover" role="dialog" aria-label="Thống kê người truy cập trực tuyến">
+            <div class="online-pop-head">
+              <span><span class="online-dot"></span> Truy cập trực tuyến</span>
+              <button type="button" class="online-pop-refresh" id="popRefreshOnlineBtn" title="Cập nhật ngay">↻</button>
+            </div>
+            <div class="online-pop-row"><span>Đang trực tuyến:</span> <strong id="popOnlineVal" style="color:#15803d;">1 người</strong></div>
+            <div class="online-pop-row"><span>Truy cập hôm nay:</span> <strong id="popTodayVal">1 người</strong></div>
+            <div class="online-pop-row"><span>Cao điểm trong ngày:</span> <strong id="popPeakVal">1 người</strong></div>
+            <div class="online-pop-foot">Tự cập nhật mỗi 25s · Lúc <span id="popUpdatedVal">—</span></div>
+          </div>
         </div>
 
         <button type="button" class="icon-btn accent" id="openInstallBtn" title="Cài đặt App / Tải file APK Android">
@@ -849,6 +867,7 @@
         <h4>Thông tin ấn bản</h4>
         <ul id="footerBrandList">
           <li><strong>Chuyên ngành:</strong> Đất đai &amp; Thủy lợi</li>
+          <li><strong>Đang truy cập:</strong> <span class="online-dot" aria-hidden="true"></span> <strong id="footerOnlineCount">1</strong> người · Hôm nay: <strong id="footerTodayCount">1</strong></li>
           <li><strong>Mốc rà soát:</strong> <span id="footerRefDate">—</span></li>
           <li><strong>Cập nhật dữ liệu:</strong> <span id="footerBuildTime">—</span></li>
         </ul>
@@ -1100,6 +1119,7 @@
   <script src="assets/app.js?v=31"></script>
   <script src="assets/doc_detail.js?v=4"></script>
   <script src="assets/legal_chatbot.js?v=5"></script>
+  <script src="assets/presence.js?v=1"></script>
 </body>
 </html>
 
