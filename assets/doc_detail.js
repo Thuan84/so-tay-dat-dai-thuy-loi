@@ -1,17 +1,18 @@
 /* ==========================================================================
-   TRANG CHI TIẾT VĂN BẢN TOÀN TRANG 7 TAB (CHUẨN TVPL — SỔ TAY PHÁP LUẬT)
+   TRANG CHI TIẾT VĂN BẢN TOÀN TRANG 8 TAB (CHUẨN TVPL — SỔ TAY PHÁP LUẬT)
    - Thay thế popup drawer bằng trang chi tiết riêng (#view-doc-detail) + URL hash #doc=<key>&tab=<tab>
-   - 7 Tab: Tóm tắt nội dung | Nội dung | Văn bản gốc/PDF | Lược đồ | Liên quan hiệu lực | Liên quan nội dung | Tải về
+   - 8 Tab: Tóm tắt nội dung | Nội dung | Văn bản gốc/PDF | Văn bản căn cứ | Lược đồ | Liên quan hiệu lực | Liên quan nội dung | Tải về
    - Tích hợp: Mục lục văn bản, Bôi vàng chú thích VBHN + Popover cũ/mới, PDF.js nhúng inline, Xuất .docx NĐ 30/2020
    ========================================================================== */
 (function (global) {
   "use strict";
 
-  const VALID_TABS = ["summary", "content", "pdf", "diagram", "effect", "related", "download"];
+  const VALID_TABS = ["summary", "content", "pdf", "basis", "diagram", "effect", "related", "download"];
   const TAB_META = [
     { id: "summary", label: "Tóm tắt nội dung" },
     { id: "content", label: "Nội dung" },
     { id: "pdf", label: "Văn bản gốc/PDF" },
+    { id: "basis", label: "Văn bản căn cứ" },
     { id: "diagram", label: "Lược đồ" },
     { id: "effect", label: "Liên quan hiệu lực" },
     { id: "related", label: "Liên quan nội dung" },
@@ -212,14 +213,41 @@
     return out;
   }
 
-  /* -------------------- RENDER TỪNG TAB (7 TAB CHUẨN TVPL) -------------------- */
+  function getDocForms(d) {
+    const raw = global.HANDBOOK_FORMS;
+    const list = Array.isArray(raw) ? raw : Array.isArray(raw?.items) ? raw.items : [];
+    const codeLower = String(d.so || "").toLowerCase();
+    return list.filter((f) => f && (f.k === d.key || (codeLower && String(f.so_vb || "").toLowerCase() === codeLower)));
+  }
+
+  function splitKeyPoints(text) {
+    const raw = cleanFn(text || "").trim();
+    if (!raw) return [];
+    const bySemi = raw.split(/\s*;\s+/).map((x) => x.trim()).filter((x) => x.length >= 12);
+    if (bySemi.length >= 2) return bySemi;
+    const byDot = raw.split(/(?<=[.!?])\s+(?=[A-ZĐÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĨŨƠƯẠ-Ỹ0-9])/).map((x) => x.trim()).filter((x) => x.length >= 12);
+    return byDot.length >= 2 ? byDot : [raw];
+  }
+
+  function trimSnippet(s, maxLen = 190) {
+    const t = cleanFn(s || "").replace(/\s+/g, " ").trim();
+    if (t.length <= maxLen) return t;
+    return t.slice(0, maxLen).replace(/\s+\S*$/, "") + "…";
+  }
+
+  /* -------------------- RENDER TỪNG TAB (8 TAB CHUẨN TVPL) -------------------- */
   function renderSummaryTab(d) {
     const st = computeStatus(d);
     const supInfo = app().findSupersedingDoc ? app().findSupersedingDoc(d) : null;
     const baseInfo = !supInfo && app().findBaseOldDoc ? app().findBaseOldDoc(d) : null;
     const basisList = d.van_ban_can_cu || [];
     const noteVal = app().getNote ? app().getNote(d.key) : "";
-    const artCnt = getArticles(d.key).length;
+    const arts = getArticles(d.key);
+    const artCnt = arts.length;
+    const footnotes = getFootnotes(d.key);
+    const fnCnt = footnotes ? Object.keys(footnotes).length : 0;
+    const docForms = getDocForms(d);
+    const diag = buildDiagramGroups(d);
 
     const statusColor = st.code === "expired" ? "#b91c1c" : st.code === "upcoming" ? "#b45309" : "#15803d";
 
@@ -243,33 +271,178 @@
         </div>`
       : "";
 
-    const basisHtml = basisList.length
-      ? `<div class="tvpl-section-box">
-          <h3 class="tvpl-section-h">📜 Văn bản căn cứ ban hành (${basisList.length})</h3>
-          <div class="basis-list">
-            ${basisList
-              .map((b, idx) => {
-                const target = b.key ? getDoc(b.key) : null;
-                if (target) {
-                  const bst = computeStatus(target);
-                  return `<button type="button" class="basis-item basis-internal" data-dd-open="${esc(target.key)}">
-                    <span class="basis-ico">📘</span>
-                    <span class="basis-body">
-                      <span class="basis-title">${esc(docCode(target))} — ${esc(target.ten_ngan || target.trich_yeu)}</span>
-                      <span class="basis-sub">${esc(b.ten || "")} · <span class="badge ${bst.cls}" style="padding:1px 6px;font-size:0.7rem;">${esc(bst.label)}</span></span>
-                    </span>
-                    <span class="basis-go">Mở xem →</span>
-                  </button>`;
-                }
-                return `<button type="button" class="basis-item basis-external" data-dd-ext-basis="${idx}">
-                  <span class="basis-ico">🔗</span>
-                  <span class="basis-body">
-                    <span class="basis-title">${esc(b.so ? b.so + " — " : "")}${esc(b.ten || "")}</span>
-                    <span class="basis-sub">${b.docid ? "✓ Nguồn: Cổng TTĐT Chính phủ (vanban.chinhphu.vn)" : "Nguồn: Cổng Chính phủ / TVPL"}</span>
+    // 1. Nhóm chương & điều luật cốt lõi để dựng mục "Bố cục & các quy định chính"
+    const chapters = [];
+    const chMap = new Map();
+    for (const a of arts) {
+      const chKey = a.chuong ? String(a.chuong) : "_";
+      if (!chMap.has(chKey)) {
+        const entry = {
+          chuong: a.chuong || "",
+          chuongTen: cleanFn(a.chuong_ten || ""),
+          items: [],
+        };
+        chMap.set(chKey, entry);
+        chapters.push(entry);
+      }
+      chMap.get(chKey).items.push(a);
+    }
+    const namedChapters = chapters.filter((c) => c.chuong);
+
+    // Đoạn mở đầu chuẩn TVPL: "Văn bản ... có hiệu lực từ khi nào?"
+    const docDisplayName = d.ten_ngan || d.trich_yeu || docCode(d);
+    const introParts = [];
+    if (d.ngay_ban_hanh && d.co_quan) {
+      introParts.push(`Ngày <strong>${fmtDate(d.ngay_ban_hanh)}</strong>, <strong>${esc(d.co_quan)}</strong>${d.nguoi_ky ? ` (người ký: ${esc(d.nguoi_ky)})` : ""} đã ban hành <strong>${esc(docCode(d))}</strong> — ${esc(d.trich_yeu || docDisplayName)}.`);
+    } else {
+      introParts.push(`<strong>${esc(docCode(d))}</strong> — ${esc(d.trich_yeu || docDisplayName)}.`);
+    }
+    if (d.ngay_hieu_luc) {
+      introParts.push(
+        `Văn bản có hiệu lực từ ngày <strong>${fmtDate(d.ngay_hieu_luc)}</strong>${d.het_hieu_luc ? ` và hết hiệu lực từ ngày <strong style="color:#b91c1c;">${fmtDate(d.het_hieu_luc)}</strong>` : ""}; tình trạng hiện hành: <strong style="color:${statusColor};">${esc(st.label)}</strong>.`
+      );
+    }
+    if (artCnt > 0 || docForms.length > 0) {
+      const bits = [];
+      if (namedChapters.length > 0) bits.push(`<strong>${namedChapters.length} Chương</strong>`);
+      if (artCnt > 0) bits.push(`<strong>${artCnt} Điều</strong> toàn văn đã số hóa`);
+      if (fnCnt > 0) bits.push(`<strong>${fnCnt} chú thích sửa đổi VBHN</strong>`);
+      if (docForms.length > 0) bits.push(`<strong>${docForms.length} biểu mẫu</strong> chính thức kèm theo`);
+      if (bits.length) introParts.push(`Cấu trúc dữ liệu hiện có trong sổ tay gồm ${bits.join(", ")}.`);
+    }
+
+    // 2. Danh sách các nội dung chính trích từ tóm tắt + ghi chú
+    const keyPoints = splitKeyPoints(d.tom_tat);
+    const annotate = (txt) => (app().annotateHtml ? app().annotateHtml(txt, d) : esc(txt));
+    const keyPointsHtml = keyPoints.length
+      ? `<div class="tvpl-sum-block">
+          <h3 class="tvpl-sum-subh">1. Các nội dung trọng tâm của văn bản</h3>
+          <ul class="tvpl-sum-bullets">
+            ${keyPoints.map((pt) => `<li>${annotate(pt)}</li>`).join("")}
+          </ul>
+          ${
+            d.ghi_chu
+              ? `<div class="tvpl-note-callout"><strong>💡 Lưu ý nghiệp vụ:</strong> ${annotate(d.ghi_chu)}</div>`
+              : ""
+          }
+          ${
+            d.chuyen_tiep
+              ? `<div class="tvpl-transition-box"><strong>⏱️ Quy định chuyển tiếp:</strong> ${annotate(d.chuyen_tiep)}</div>`
+              : ""
+          }
+        </div>`
+      : d.chuyen_tiep || d.ghi_chu
+      ? `<div class="tvpl-sum-block">
+          ${d.ghi_chu ? `<div class="tvpl-note-callout"><strong>💡 Lưu ý nghiệp vụ:</strong> ${annotate(d.ghi_chu)}</div>` : ""}
+          ${d.chuyen_tiep ? `<div class="tvpl-transition-box"><strong>⏱️ Quy định chuyển tiếp:</strong> ${annotate(d.chuyen_tiep)}</div>` : ""}
+        </div>`
+      : "";
+
+    // 3. Bố cục Chương / Điều & nội dung cốt lõi (nếu có toàn văn điều luật)
+    let sectionIdx = keyPointsHtml ? 2 : 1;
+    let structureHtml = "";
+    if (arts.length > 0) {
+      let excerptBudget = 5;
+      const chCards = chapters
+        .map((ch) => {
+          const chHead = ch.chuong
+            ? `<div class="tvpl-sum-ch-head">Chương ${esc(ch.chuong)}${ch.chuongTen ? ` — ${esc(ch.chuongTen)}` : ""} <span class="tvpl-sum-ch-cnt">(${ch.items.length} Điều)</span></div>`
+            : `<div class="tvpl-sum-ch-head">Các điều khoản chính <span class="tvpl-sum-ch-cnt">(${ch.items.length} Điều)</span></div>`;
+
+          const shown = ch.items.slice(0, 8);
+          const hiddenCnt = Math.max(0, ch.items.length - shown.length);
+          const rows = shown
+            .map((a) => {
+              const titleClean = cleanFn(a.ten || "");
+              const firstPara = (a.noi_dung || []).find((p) => cleanFn(p).trim().length >= 25) || "";
+              const isCore = /^(1|2|3|4)$/.test(String(a.so)) || /phạm vi|đối tượng|nguyên tắc|phân loại|hiệu lực|thẩm quyền|giá|kiểm định/i.test(titleClean);
+              let snippetHtml = "";
+              if (firstPara && excerptBudget > 0 && (isCore || shown.length <= 3)) {
+                excerptBudget--;
+                snippetHtml = `<div class="tvpl-sum-art-snip">${esc(trimSnippet(firstPara, 185))}</div>`;
+              }
+              return `<li class="tvpl-sum-art-item">
+                <button type="button" class="tvpl-sum-art-link" data-dd-jump-art="dd-art-${esc(a.so)}"><strong>Điều ${esc(a.so)}.</strong> ${esc(titleClean || "Xem nội dung chi tiết")}</button>
+                ${snippetHtml}
+              </li>`;
+            })
+            .join("");
+
+          const moreRow = hiddenCnt
+            ? `<li class="tvpl-sum-art-more"><button type="button" class="tvpl-inline-doc-btn" data-dd-tab="content">+ Xem thêm ${hiddenCnt} điều khác trong tab Nội dung →</button></li>`
+            : "";
+
+          return `<div class="tvpl-sum-ch-card">${chHead}<ul class="tvpl-sum-art-list">${rows}${moreRow}</ul></div>`;
+        })
+        .join("");
+
+      const vbhnSummaryHtml =
+        d.is_consolidated && (diag.duocHopNhat.length || fnCnt > 0)
+          ? `<div class="tvpl-note-callout" style="margin-bottom:10px;">
+              <strong>📑 Phạm vi hợp nhất VBHN:</strong> Hợp nhất ${diag.duocHopNhat.length ? `<strong>${diag.duocHopNhat.length} văn bản</strong> (${diag.duocHopNhat.map((x) => esc(x.so)).join(", ")})` : "văn bản gốc và các nghị định/thông tư sửa đổi"}${fnCnt > 0 ? `, ghi nhận <strong>${fnCnt} chú thích sửa đổi, bổ sung</strong> (được bôi vàng trực tiếp tại tab <strong>Nội dung</strong>)` : ""}.
+            </div>`
+          : "";
+
+      structureHtml = `<div class="tvpl-sum-block">
+        <h3 class="tvpl-sum-subh">${sectionIdx++}. Bố cục &amp; các điều khoản chính</h3>
+        ${vbhnSummaryHtml}
+        <div class="tvpl-sum-ch-grid">${chCards}</div>
+      </div>`;
+    }
+
+    // 4. Tác động hiệu lực chính (thay thế / sửa đổi / hợp nhất / hướng dẫn — KHÔNG lặp văn bản căn cứ)
+    const impactGroups = [
+      { label: "Thay thế văn bản", items: diag.biThayThe },
+      { label: "Bị thay thế bởi", items: diag.thayThe },
+      { label: "Hợp nhất từ các văn bản", items: diag.duocHopNhat },
+      { label: "Được hợp nhất tại", items: diag.hopNhat },
+      { label: "Sửa đổi, bổ sung", items: diag.biSuaDoi },
+      { label: "Được sửa đổi, bổ sung bởi", items: diag.suaDoi },
+      { label: "Văn bản hướng dẫn thi hành", items: diag.huongDan },
+      { label: "Hướng dẫn chi tiết cho", items: diag.duocHuongDan },
+    ].filter((g) => g.items.length > 0);
+
+    const impactHtml = impactGroups.length
+      ? `<div class="tvpl-sum-block">
+          <h3 class="tvpl-sum-subh">${sectionIdx++}. Tác động hiệu lực &amp; quan hệ pháp lý chính</h3>
+          <div class="tvpl-sum-impact-list">
+            ${impactGroups
+              .map(
+                (grp) => `<div class="tvpl-sum-impact-row">
+                  <span class="tvpl-sum-impact-lbl">${esc(grp.label)}:</span>
+                  <span class="tvpl-sum-impact-vals">
+                    ${grp.items
+                      .slice(0, 6)
+                      .map((it) =>
+                        it.key
+                          ? `<button type="button" class="tvpl-inline-doc-btn" data-dd-open="${esc(it.key)}">${esc(it.so)}${it.ten ? ` (${esc(trimSnippet(it.ten, 60))})` : ""}</button>`
+                          : `<span>${esc(it.so || it.ten)}</span>`
+                      )
+                      .join(" · ")}
+                    ${grp.items.length > 6 ? ` <button type="button" class="tvpl-inline-doc-btn" data-dd-tab="effect">(+${grp.items.length - 6} khác)</button>` : ""}
                   </span>
-                  <span class="basis-go">Xem ↗</span>
-                </button>`;
-              })
+                </div>`
+              )
+              .join("")}
+          </div>
+        </div>`
+      : "";
+
+    // 5. Biểu mẫu chính thức kèm theo (nếu có trong HANDBOOK_FORMS)
+    const formsHtml = docForms.length
+      ? `<div class="tvpl-sum-block">
+          <h3 class="tvpl-sum-subh">${sectionIdx++}. Biểu mẫu chính thức kèm theo (${docForms.length} mẫu)</h3>
+          <div class="tvpl-sum-forms-list">
+            ${docForms
+              .map(
+                (f, idx) => `<div class="tvpl-sum-form-row">
+                  <div class="tvpl-sum-form-main">
+                    <strong>${esc(f.so || `Mẫu #${idx + 1}`)}</strong> — ${esc(f.ten || "")}
+                    <span class="tvpl-sum-form-meta">${f.phu_luc ? esc(f.phu_luc) : ""}${f.trang_tu ? ` · Trang ${f.trang_tu}${f.trang_den && f.trang_den !== f.trang_tu ? `–${f.trang_den}` : ""}` : ""}</span>
+                  </div>
+                  ${f.pdf ? `<button type="button" class="btn btn-outline btn-sm" data-dd-open-form="${idx}">👁️ Xem PDF mẫu</button>` : ""}
+                </div>`
+              )
               .join("")}
           </div>
         </div>`
@@ -315,29 +488,110 @@
       </div>
 
       <div class="tvpl-summary-article">
-        <h2 class="tvpl-summary-title">${esc(d.trich_yeu || d.ten_ngan || docCode(d))}</h2>
-        <p class="tvpl-summary-lead">${app().annotateHtml ? app().annotateHtml(d.tom_tat || d.trich_yeu || "Văn bản quy phạm pháp luật đã được xác minh và đồng bộ trực tiếp từ Cổng Thông tin điện tử Chính phủ.", d) : esc(d.tom_tat || d.trich_yeu || "")}</p>
-        ${
-          d.chuyen_tiep
-            ? `<div class="tvpl-transition-box">
-                <strong>⏱️ Quy định chuyển tiếp:</strong> ${app().annotateHtml ? app().annotateHtml(d.chuyen_tiep, d) : esc(d.chuyen_tiep)}
-              </div>`
-            : ""
-        }
+        <h2 class="tvpl-summary-title">${esc(docDisplayName)} có hiệu lực từ khi nào?</h2>
+        <p class="tvpl-summary-lead">${introParts.join(" ")}</p>
+
+        ${keyPointsHtml}
+        ${structureHtml}
+        ${impactHtml}
+        ${formsHtml}
+
         <div class="tvpl-quick-jump-row">
           ${artCnt > 0 ? `<button type="button" class="btn btn-primary btn-sm" data-dd-tab="content">📖 Đọc toàn văn Nội dung (${artCnt} Điều)</button>` : ""}
           ${normalizeFiles(d).length ? `<button type="button" class="btn btn-gold btn-sm" data-dd-tab="pdf">📄 Xem Văn bản gốc / PDF ký số</button>` : ""}
+          ${basisList.length ? `<button type="button" class="btn btn-outline btn-sm" data-dd-tab="basis">📜 Văn bản căn cứ (${basisList.length})</button>` : ""}
           <button type="button" class="btn btn-outline btn-sm" data-dd-tab="diagram">🌳 Xem Lược đồ văn bản</button>
           <button type="button" class="btn btn-outline btn-sm" data-dd-tab="download">⬇️ Tải về (.pdf / .docx)</button>
         </div>
       </div>
 
-      ${basisHtml}
-
       <div class="tvpl-section-box">
         <label class="tvpl-section-h" for="ddPersonalNote" style="display:block;">📝 Ghi chú nghiệp vụ cá nhân (tự lưu trên thiết bị)</label>
         <textarea id="ddPersonalNote" class="field-ctrl" rows="3" placeholder="Ghi chú quyết định địa phương, đơn giá tỉnh hoặc lưu ý xử lý hồ sơ cho văn bản này...">${esc(noteVal)}</textarea>
       </div>
+    `;
+  }
+
+  function renderBasisTab(d) {
+    const basisList = d.van_ban_can_cu || [];
+    if (!basisList.length) {
+      return `<div class="tvpl-no-text-box"><p>Văn bản <strong>${esc(docCode(d))}</strong> chưa có danh mục văn bản căn cứ ban hành được trích xuất.</p></div>`;
+    }
+    const inKhoCnt = basisList.filter((b) => b && b.key && getDoc(b.key)).length;
+    const extCnt = basisList.length - inKhoCnt;
+
+    const rowsHtml = basisList
+      .map((b, idx) => {
+        const target = b && b.key ? getDoc(b.key) : null;
+        if (target) {
+          const st = computeStatus(target);
+          const stCls = st.code === "expired" ? "feed-st-expired" : st.code === "upcoming" ? "feed-st-upcoming" : "feed-st-active";
+          return `<div class="tvpl-rel-row">
+            <div class="tvpl-rel-num">${idx + 1}</div>
+            <div class="tvpl-rel-main">
+              <button type="button" class="tvpl-rel-title" data-dd-open="${esc(target.key)}">${esc(docHeading(target))}</button>
+              <div class="tvpl-rel-sub">
+                <span class="badge badge-verify" style="font-size:0.73rem;">📘 Có sẵn trong sổ tay</span>
+                ${b.ten ? `<span style="font-size:0.8rem;color:var(--ink-muted);margin-left:6px;"><em>Căn cứ ${esc(b.ten)}</em></span>` : ""}
+              </div>
+              <div class="feed-links-row" style="margin-top:6px;">
+                <button type="button" class="feed-action-link" data-dd-open="${esc(target.key)}" data-dd-target-tab="content">Nội dung</button>
+                <span class="feed-sep">|</span>
+                <button type="button" class="feed-action-link" data-dd-open="${esc(target.key)}" data-dd-target-tab="pdf">Văn bản gốc</button>
+                <span class="feed-sep">|</span>
+                <button type="button" class="feed-action-link" data-dd-open="${esc(target.key)}" data-dd-target-tab="diagram">Lược đồ</button>
+                <span class="feed-sep">|</span>
+                <button type="button" class="feed-action-link" data-dd-open="${esc(target.key)}" data-dd-target-tab="effect">Liên quan hiệu lực</button>
+                <span class="feed-sep">|</span>
+                <button type="button" class="feed-action-link" data-dd-cmp-old="${esc(target.key)}" data-dd-cmp-new="${esc(d.key)}">So sánh</button>
+                <span class="feed-sep">|</span>
+                <button type="button" class="feed-action-link" data-dd-open="${esc(target.key)}" data-dd-target-tab="download">Tải về</button>
+              </div>
+            </div>
+            <div class="tvpl-rel-dates">
+              <div><span>Ban hành:</span> <strong>${fmtDate(target.ngay_ban_hanh)}</strong></div>
+              <div><span>Hiệu lực:</span> <strong style="color:#9d174d;">${fmtDate(target.ngay_hieu_luc)}</strong></div>
+              <div><span>Tình trạng:</span> <span class="${stCls}">${esc(st.label)}${target.het_hieu_luc ? ` (hết: ${fmtDate(target.het_hieu_luc)})` : ""}</span></div>
+              <div><span>Cơ quan:</span> ${esc(String(target.co_quan || "—").slice(0, 26))}</div>
+            </div>
+          </div>`;
+        }
+
+        const q = b?.so || b?.ten || "";
+        const tvplLink = `https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=${encodeURIComponent(q)}`;
+        const cpLink = b?.url && /^https?:\/\//i.test(b.url) ? b.url : "";
+        return `<div class="tvpl-rel-row">
+          <div class="tvpl-rel-num">${idx + 1}</div>
+          <div class="tvpl-rel-main">
+            <button type="button" class="tvpl-rel-title" data-dd-ext-basis="${idx}">${esc(b?.so ? `${b.so} — ` : "")}${esc(b?.ten || "Văn bản căn cứ")}</button>
+            <div class="tvpl-rel-sub">
+              <span class="badge badge-upcoming" style="font-size:0.73rem;">🔗 Căn cứ liên ngành</span>
+              <span style="font-size:0.8rem;color:var(--ink-muted);margin-left:6px;">${b?.docid ? "✓ Nguồn: Cổng TTĐT Chính phủ (vanban.chinhphu.vn)" : "Nguồn: Cổng Chính phủ / TVPL"}</span>
+            </div>
+            <div class="feed-links-row" style="margin-top:6px;">
+              <button type="button" class="feed-action-link" data-dd-ext-basis="${idx}">Xem chi tiết${b?.pdf ? " &amp; PDF gốc" : ""}</button>
+              ${cpLink ? `<span class="feed-sep">|</span><a href="${esc(cpLink)}" target="_blank" rel="noopener" class="feed-action-link">Cổng Chính phủ ↗</a>` : ""}
+              <span class="feed-sep">|</span>
+              <a href="${esc(tvplLink)}" target="_blank" rel="noopener" class="feed-action-link">Tra cứu TVPL ↗</a>
+            </div>
+          </div>
+          <div class="tvpl-rel-dates">
+            ${b?.ngay_ban_hanh ? `<div><span>Ban hành:</span> <strong>${fmtDate(b.ngay_ban_hanh)}</strong></div>` : ""}
+            ${b?.co_quan ? `<div><span>Cơ quan:</span> ${esc(String(b.co_quan).slice(0, 26))}</div>` : ""}
+            <div><span>Nguồn:</span> <strong>${b?.docid ? "Cổng Chính phủ" : "Đối chiếu TVPL"}</strong></div>
+          </div>
+        </div>`;
+      })
+      .join("");
+
+    return `
+      <div class="tvpl-basis-headbar">
+        <div>
+          <strong>📜 Danh mục Văn bản căn cứ ban hành của ${esc(docCode(d))}</strong>
+          <span class="tvpl-basis-counts">(${basisList.length} văn bản · ${inKhoCnt} có sẵn trong kho · ${extCnt} liên ngành từ Cổng Chính phủ)</span>
+        </div>
+      </div>
+      <div class="tvpl-rel-list">${rowsHtml}</div>
     `;
   }
 
@@ -410,7 +664,7 @@
               lastCh = a.chuong;
               chHtml = `<div class="tvpl-doc-chapter">
                 <div>Chương ${esc(a.chuong)}</div>
-                ${a.chuong_ten ? `<div class="tvpl-doc-chapter-name">${esc(a.chuong_ten)}</div>` : ""}
+                ${a.chuong_ten ? `<div class="tvpl-doc-chapter-name">${esc(cleanFn(a.chuong_ten))}</div>` : ""}
               </div>`;
             }
 
@@ -783,14 +1037,17 @@
     const prevDoc = DETAIL_STATE.historyStack.length ? getDoc(DETAIL_STATE.historyStack[DETAIL_STATE.historyStack.length - 1]) : null;
     const backLbl = prevDoc ? `← Quay lại ${docCode(prevDoc)}` : "← Quay lại danh sách";
 
-    const tabsHtml = TAB_META.map(
-      (t) => `<button type="button" class="tvpl-tab-btn ${DETAIL_STATE.tab === t.id ? "active" : ""}" data-dd-tab="${t.id}" role="tab" aria-selected="${DETAIL_STATE.tab === t.id}">${esc(t.label)}</button>`
-    ).join("");
+    const basisCnt = (d.van_ban_can_cu || []).length;
+    const tabsHtml = TAB_META.map((t) => {
+      const lbl = t.id === "basis" && basisCnt > 0 ? `${t.label} (${basisCnt})` : t.label;
+      return `<button type="button" class="tvpl-tab-btn ${DETAIL_STATE.tab === t.id ? "active" : ""}" data-dd-tab="${t.id}" role="tab" aria-selected="${DETAIL_STATE.tab === t.id}">${esc(lbl)}</button>`;
+    }).join("");
 
     let bodyHtml = "";
     if (DETAIL_STATE.tab === "summary") bodyHtml = renderSummaryTab(d);
     else if (DETAIL_STATE.tab === "content") bodyHtml = renderContentTab(d);
     else if (DETAIL_STATE.tab === "pdf") bodyHtml = renderPdfTab(d);
+    else if (DETAIL_STATE.tab === "basis") bodyHtml = renderBasisTab(d);
     else if (DETAIL_STATE.tab === "diagram") bodyHtml = renderDiagramTab(d);
     else if (DETAIL_STATE.tab === "effect") bodyHtml = renderEffectTab(d);
     else if (DETAIL_STATE.tab === "related") bodyHtml = renderRelatedTab(d);
@@ -913,6 +1170,35 @@
       btn.addEventListener("click", () => {
         const el = document.getElementById(btn.dataset.ddScroll);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // Jump from Summary tab to exact article in Content tab
+    root.querySelectorAll("[data-dd-jump-art]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.ddJumpArt;
+        DETAIL_STATE.tab = "content";
+        updateUrlHash(d.key, "content", true);
+        renderDetailView();
+        setTimeout(() => {
+          const el = document.getElementById(targetId);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 40);
+      });
+    });
+
+    // Open attached official form directly at its verified PDF page
+    const docForms = getDocForms(d);
+    root.querySelectorAll("[data-dd-open-form]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = docForms[Number(btn.dataset.ddOpenForm)];
+        if (f && f.pdf && global.PDF_VIEWER?.open) {
+          global.PDF_VIEWER.open(`${f.so || "Biểu mẫu"} · ${docCode(d)} — ${f.ten || ""}`, f.pdf, app().toast, {
+            startPage: f.trang_tu || 1,
+            endPage: f.trang_den || f.trang_tu || 0,
+            pageLabel: f.phu_luc || "",
+          });
+        }
       });
     });
 
