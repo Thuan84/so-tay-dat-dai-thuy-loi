@@ -405,7 +405,7 @@
       ["Ngày ban hành / Hiệu lực", `Ban hành: ${fmtDateFn(doc.ngay_ban_hanh)} · Hiệu lực: ${fmtDateFn(doc.ngay_hieu_luc)} · Hết HL: ${fmtDateFn(doc.het_hieu_luc)}`],
       ["Trạng thái hiện hành", statusLabel],
       ["Nhóm chuyên ngành", grpName || "—"],
-      ["Nguồn xác minh", `${doc.nguon_xac_minh || "vanban.chinhphu.vn"} (${doc.nguon || ""})`],
+      ["Nguồn xác minh", `${String(doc.nguon_xac_minh || "vanban.chinhphu.vn").replace(/\s*\(\s*docid\s*=\s*\d+\s*\)/gi, "").replace(/\s*[·•\-–]?\s*docid\s*=\s*\d+/gi, "").replace(/\s*[·•]\s*\)/g, ")").trim()}`],
     ];
     const iXml = infoRows
       .map((r) => `<w:tr>${wCell(wPara(wRun(r[0], { bold: true, size: 23 }), { align: "left" }), { widthDxa: 2600, fill: "F8FAFC" })}${wCell(wPara(wRun(r[1], { size: 23 }), { align: "left" }), { widthDxa: 6754 })}</w:tr>`)
@@ -423,7 +423,7 @@
     if (basisItems && basisItems.length) {
       body += wPara(wRun(`3. Văn bản căn cứ ban hành (${basisItems.length} văn bản):`, { bold: true }), { before: 120, after: 60 });
       for (const b of basisItems) {
-        body += wPara(wRun(`- ${b.so ? b.so + ": " : ""}${b.ten}${b.docid ? ` (Cổng CP docid=${b.docid})` : ""}`, { italic: true, size: 24 }), { indent: 280, before: 20, after: 30 });
+        body += wPara(wRun(`- ${b.so ? b.so + ": " : ""}${b.ten}${b.docid ? " (Nguồn: Cổng TTĐT Chính phủ)" : ""}`, { italic: true, size: 24 }), { indent: 280, before: 20, after: 30 });
       }
     }
     if (note && note.trim()) {

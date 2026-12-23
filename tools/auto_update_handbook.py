@@ -356,7 +356,7 @@ def make_doc_record(raw: dict[str, Any], hint_pillar: str = "") -> dict[str, Any
         "het_hieu_luc": "",
         "nguon": raw.get("page") or (f"https://vanban.chinhphu.vn/?pageid=27160&docid={docid}" if docid else "vanban.chinhphu.vn"),
         "xac_minh": "chinh_thuc_cp" if docid else "da_nguon",
-        "nguon_xac_minh": f"Cổng CP (vanban.chinhphu.vn · docid={docid})" if docid else "Tổng hợp đối chiếu Cổng CP / VBPL",
+        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn)" if docid else "Tổng hợp đối chiếu Cổng CP / VBPL",
         "bi_sua_doi_boi": [],
         "bi_thay_the_boi": [],
         "bi_bai_bo_mot_phan": [],
@@ -394,7 +394,7 @@ CORE_THUYLOI_DOCS: list[dict[str, Any]] = [
         "co_toan_van": True,
         "so_dieu": 6,
         "xac_minh": "chinh_thuc_pdf_goc",
-        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=190309 · PDF ký số)",
+        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · PDF ký số)",
     },
     {
         "key": "luat-28-2023-qh15",
@@ -417,7 +417,7 @@ CORE_THUYLOI_DOCS: list[dict[str, Any]] = [
         "is_consolidated": False,
         "is_new_2026": False,
         "xac_minh": "chinh_thuc_pdf_goc",
-        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=209626 · PDF gốc)",
+        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · PDF gốc)",
     },
     {
         "key": "nd-67-2018-nd-cp",
@@ -439,7 +439,7 @@ CORE_THUYLOI_DOCS: list[dict[str, Any]] = [
         ],
         "bi_sua_doi_boi": [{"key": "nd-40-2023-nd-cp", "so": "40/2023/NĐ-CP"}],
         "xac_minh": "chinh_thuc_pdf_goc",
-        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=193712 · PDF ký số)",
+        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · PDF ký số)",
     },
     {
         "key": "nd-40-2023-nd-cp",
@@ -463,7 +463,7 @@ CORE_THUYLOI_DOCS: list[dict[str, Any]] = [
             {"loai": "sua_doi", "doi_tuong": "nd-67-2018-nd-cp", "can_cu": "Sửa đổi, bổ sung một số điều NĐ 67/2018/NĐ-CP"}
         ],
         "xac_minh": "chinh_thuc_pdf_goc",
-        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=208139 · PDF ký số)",
+        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · PDF ký số)",
     },
     {
         "key": "nd-114-2018-nd-cp",
@@ -484,7 +484,7 @@ CORE_THUYLOI_DOCS: list[dict[str, Any]] = [
             {"label": "Toàn văn ký số NĐ 114/2018/NĐ-CP", "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2018/09/114-2018-nd-cp.signed.pdf"}
         ],
         "xac_minh": "chinh_thuc_pdf_goc",
-        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=194684 · PDF ký số)",
+        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · PDF ký số)",
     },
     {
         "key": "nd-115-2026-nd-cp",
@@ -513,7 +513,7 @@ CORE_THUYLOI_DOCS: list[dict[str, Any]] = [
         "co_toan_van": True,
         "so_dieu": 4,
         "xac_minh": "chinh_thuc_pdf_goc",
-        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=217692 · PDF ký số)",
+        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · PDF ký số)",
     },
     {
         "key": "nd-96-2018-nd-cp",
@@ -538,7 +538,7 @@ CORE_THUYLOI_DOCS: list[dict[str, Any]] = [
         "co_toan_van": False,
         "so_dieu": 0,
         "xac_minh": "chinh_thuc_pdf_goc",
-        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=194069 · PDF ký số)",
+        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · PDF ký số)",
     },
     {
         "key": "nd-77-2018-nd-cp",
@@ -559,7 +559,7 @@ CORE_THUYLOI_DOCS: list[dict[str, Any]] = [
             {"label": "Toàn văn ký số NĐ 77/2018/NĐ-CP", "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2018/05/77-2018-nd-cp.signed.pdf"}
         ],
         "xac_minh": "chinh_thuc_pdf_goc",
-        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=193758 · PDF ký số)",
+        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · PDF ký số)",
     },
     {
         "key": "nd-03-2022-nd-cp",
@@ -580,7 +580,7 @@ CORE_THUYLOI_DOCS: list[dict[str, Any]] = [
             {"label": "Toàn văn ký số NĐ 03/2022/NĐ-CP", "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/01/03-nd.signed.pdf"}
         ],
         "xac_minh": "chinh_thuc_pdf_goc",
-        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=205032 · PDF ký số)",
+        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · PDF ký số)",
     },
     {
         "key": "tt-05-2018-tt-bnnptnt",
@@ -601,7 +601,7 @@ CORE_THUYLOI_DOCS: list[dict[str, Any]] = [
             {"label": "Toàn văn ký số TT 05/2018/TT-BNNPTNT", "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2018/08/05-bnnptnt.signed.pdf"}
         ],
         "xac_minh": "chinh_thuc_pdf_goc",
-        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=194361 · PDF ký số)",
+        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · PDF ký số)",
     },
     {
         "key": "nd-129-2017-nd-cp",
@@ -622,7 +622,7 @@ CORE_THUYLOI_DOCS: list[dict[str, Any]] = [
             {"label": "Toàn văn ký số NĐ 129/2017/NĐ-CP", "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2018/01/129.signed_01.pdf"}
         ],
         "xac_minh": "chinh_thuc_pdf_goc",
-        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=192482 · PDF ký số)",
+        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · PDF ký số)",
     },
     {
         "key": "luat-79-2006-qh11",
@@ -641,7 +641,7 @@ CORE_THUYLOI_DOCS: list[dict[str, Any]] = [
         "docid": 29595,
         "files": [],
         "xac_minh": "chinh_thuc_cp",
-        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn · docid=29595)",
+        "nguon_xac_minh": "Cổng CP (vanban.chinhphu.vn)",
     },
     {
         "key": "qd-1477-qd-btc",

@@ -93,7 +93,7 @@ def main() -> None:
             d["docid"] = did
             d["nguon"] = cp_url
             d["xac_minh"] = "chinh_thuc_cp"
-            d["nguon_xac_minh"] = f"Cổng CP (vanban.chinhphu.vn · docid={did})"
+            d["nguon_xac_minh"] = "Cổng CP (vanban.chinhphu.vn)"
             if det.get("files"):
                 d["files"] = det["files"]
             fixed_core += 1

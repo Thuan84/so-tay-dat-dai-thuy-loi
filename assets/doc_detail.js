@@ -36,6 +36,16 @@
       .replace(/'/g, "&#39;");
   }
 
+  function cleanSourceLabel(s) {
+    return String(s || "")
+      .replace(/\s*\(\s*docid\s*=\s*\d+\s*\)/gi, "")
+      .replace(/\s*[·•\-–]?\s*docid\s*=\s*\d+/gi, "")
+      .replace(/\(\s*[·•]\s*/g, "(")
+      .replace(/\s*[·•]\s*\)/g, ")")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
   function cleanFn(s) {
     return String(s ?? "").replace(/⟦fn:\d+⟧/g, "");
   }
@@ -255,7 +265,7 @@
                   <span class="basis-ico">🔗</span>
                   <span class="basis-body">
                     <span class="basis-title">${esc(b.so ? b.so + " — " : "")}${esc(b.ten || "")}</span>
-                    <span class="basis-sub">${b.docid ? `✓ Đã xác minh Cổng Chính phủ (docid=${esc(b.docid)})` : "Tra cứu trên Cổng Chính phủ / TVPL"}</span>
+                    <span class="basis-sub">${b.docid ? "✓ Nguồn: Cổng TTĐT Chính phủ (vanban.chinhphu.vn)" : "Nguồn: Cổng Chính phủ / TVPL"}</span>
                   </span>
                   <span class="basis-go">Xem ↗</span>
                 </button>`;
@@ -296,7 +306,7 @@
             </tr>
             <tr>
               <th>Nguồn xác minh:</th>
-              <td>${esc(d.nguon_xac_minh || "Cổng TTĐT Chính phủ (vanban.chinhphu.vn)")}${d.docid ? ` · <code>docid=${esc(d.docid)}</code>` : ""}</td>
+              <td>${esc(cleanSourceLabel(d.nguon_xac_minh) || "Cổng TTĐT Chính phủ (vanban.chinhphu.vn)")}</td>
               <th>Tình trạng:</th>
               <td><strong style="color:${statusColor};">${esc(st.label)}</strong></td>
             </tr>
@@ -631,7 +641,7 @@
                 <tr><th>Ngày ban hành:</th><td>${fmtDate(d.ngay_ban_hanh)}</td></tr>
                 <tr><th>Ngày hiệu lực:</th><td><strong>${fmtDate(d.ngay_hieu_luc)}</strong></td></tr>
                 <tr><th>Hết hiệu lực:</th><td>${fmtDate(d.het_hieu_luc)}</td></tr>
-                <tr><th>Nguồn xác minh:</th><td>${esc(d.nguon_xac_minh || "vanban.chinhphu.vn")}</td></tr>
+                <tr><th>Nguồn xác minh:</th><td>${esc(cleanSourceLabel(d.nguon_xac_minh) || "vanban.chinhphu.vn")}</td></tr>
                 <tr><th>Tình trạng:</th><td><strong>${esc(st.label)}</strong></td></tr>
               </tbody>
             </table>

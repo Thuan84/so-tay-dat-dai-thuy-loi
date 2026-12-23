@@ -359,14 +359,25 @@
     return g ? g.name : "";
   }
 
+  function cleanSourceLabel(s) {
+    return String(s || "")
+      .replace(/\s*\(\s*docid\s*=\s*\d+\s*\)/gi, "")
+      .replace(/\s*[·•\-–]?\s*docid\s*=\s*\d+/gi, "")
+      .replace(/\(\s*[·•]\s*/g, "(")
+      .replace(/\s*[·•]\s*\)/g, ")")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+
   function verifyBadge(doc) {
+    const src = cleanSourceLabel(doc.nguon_xac_minh);
     if (doc.xac_minh === "chinh_thuc_pdf_goc") {
-      return `<span class="badge badge-verify" title="${esc(doc.nguon_xac_minh || "PDF gốc Cổng CP")}">✓ PDF gốc Cổng CP</span>`;
+      return `<span class="badge badge-verify" title="${esc(src || "PDF gốc Cổng CP")}">✓ PDF gốc Cổng CP</span>`;
     }
     if (doc.xac_minh === "chinh_thuc_cp") {
-      return `<span class="badge badge-verify" title="${esc(doc.nguon_xac_minh || "vanban.chinhphu.vn")}">✓ Cổng CP</span>`;
+      return `<span class="badge badge-verify" title="${esc(src || "vanban.chinhphu.vn")}">✓ Cổng CP</span>`;
     }
-    return `<span class="badge badge-verify" title="${esc(doc.nguon_xac_minh || "Đối chiếu đa nguồn")}">◎ Đối chiếu</span>`;
+    return `<span class="badge badge-verify" title="${esc(src || "Đối chiếu đa nguồn")}">◎ Đối chiếu</span>`;
   }
 
   function setView(viewName) {
@@ -3120,7 +3131,7 @@
     const cpDirectLink = hasVerifiedCp ? item.url : cpGoogleUrl(query);
 
     document.getElementById("drawerBadges").innerHTML =
-      `<span class="badge badge-upcoming">📜 Văn bản căn cứ liên ngành</span> ${hasVerifiedCp ? `<span class="badge badge-active">✓ Đã xác minh Cổng CP (docid=${esc(item.docid)})</span>` : `<span class="badge badge-verify">Tra cứu nguồn chính thức</span>`}`;
+      `<span class="badge badge-upcoming">📜 Văn bản căn cứ liên ngành</span> ${hasVerifiedCp ? `<span class="badge badge-active">✓ Nguồn: Cổng TTĐT Chính phủ</span>` : `<span class="badge badge-verify">Tra cứu nguồn chính thức</span>`}`;
     document.getElementById("drawerTitle").textContent = item.so ? `${item.so} · ${item.ten}` : item.ten;
 
     const bodyEl = document.getElementById("drawerBody");
@@ -3156,7 +3167,7 @@
         }
         ${
           hasVerifiedCp
-            ? `<a href="${esc(cpDirectLink)}" target="_blank" rel="noopener" class="btn ${item.pdf ? "btn-outline" : "btn-primary"}">🌐 Mở đúng trang văn bản trên Cổng Chính phủ (docid=${esc(item.docid)}) ↗</a>`
+            ? `<a href="${esc(cpDirectLink)}" target="_blank" rel="noopener" class="btn ${item.pdf ? "btn-outline" : "btn-primary"}">🌐 Mở trang văn bản trên Cổng Chính phủ (vanban.chinhphu.vn) ↗</a>`
             : `<a href="${esc(tvplLink)}" target="_blank" rel="noopener" class="btn btn-primary">📚 Xem toàn văn trên Thư Viện Pháp Luật (TVPL) ↗</a>`
         }
         ${
@@ -3352,7 +3363,7 @@
           <div><strong>Ban hành:</strong> ${fmtDate(d.ngay_ban_hanh)}</div>
           <div><strong>Hiệu lực:</strong> ${fmtDate(d.ngay_hieu_luc)}</div>
           <div><strong>Hết hiệu lực:</strong> ${fmtDate(d.het_hieu_luc)}</div>
-          <div><strong>Xác minh:</strong> ${esc(d.nguon_xac_minh || "vanban.chinhphu.vn")}</div>
+          <div><strong>Xác minh:</strong> ${esc(cleanSourceLabel(d.nguon_xac_minh) || "vanban.chinhphu.vn")}</div>
           ${grpName ? `<div style="grid-column:1/-1;"><strong>Nhóm chuyên ngành:</strong> ${esc(grpName)}</div>` : ""}
         </div>
       </div>
