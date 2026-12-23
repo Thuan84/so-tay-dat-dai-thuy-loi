@@ -1311,11 +1311,16 @@
     syncHybridLockState();
   }
 
+  function isMobileViewport() {
+    return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 768px)").matches;
+  }
+
   function toggleChat(forceState) {
     const panel = document.getElementById("legalChatPanel");
     const fab = document.getElementById("legalChatFab");
     if (!panel || !fab) return;
     const next = typeof forceState === "boolean" ? forceState : !CHAT_STATE.open;
+    if (next && isMobileViewport()) return;
     CHAT_STATE.open = next;
     panel.classList.toggle("open", next);
     panel.setAttribute("aria-hidden", String(!next));

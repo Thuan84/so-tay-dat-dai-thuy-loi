@@ -2398,18 +2398,10 @@ sup.vbhn-fn-sup {
 .chat-input:focus { outline: none; border-color: var(--accent-brand); }
 
 @media (max-width: 768px) {
-  .chat-fab {
-    right: 12px;
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-    padding: 9px 13px;
-    font-size: 0.82rem;
-  }
-  .chat-panel {
-    right: 8px;
-    left: 8px;
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-    width: auto;
-    height: min(72vh, calc(100vh - 130px));
+  .chat-fab,
+  .chat-panel,
+  .chat-panel.open {
+    display: none !important;
   }
 }
 
