@@ -97,6 +97,8 @@
       _feedStatusCode: item.status_code || "active",
       _feedStatusLabel: item.tinh_trang || "Đang áp dụng",
       _relatedKey: relDoc ? relDoc.key : "",
+      _sections: Array.isArray(item.sections) ? item.sections : [],
+      _isTcvn: isTcvn,
     };
   }
 
@@ -127,6 +129,10 @@
   }
 
   function getArticles(key) {
+    if (key && String(key).startsWith("feed:")) {
+      const fd = findFeedDoc(key);
+      return fd && Array.isArray(fd._sections) ? fd._sections : [];
+    }
     return ((global.HANDBOOK_ARTICLES && global.HANDBOOK_ARTICLES.by_doc) || {})[key] || [];
   }
 
@@ -139,7 +145,12 @@
   }
 
   function docHeading(d) {
-    return app().docHeading ? app().docHeading(d) : `${docCode(d)} — ${d?.ten_ngan || d?.trich_yeu || ""}`;
+    const code = docCode(d);
+    const title = String(d?.ten_ngan || d?.trich_yeu || "").trim();
+    if (code && title && title.toLowerCase().startsWith(code.toLowerCase())) {
+      return title;
+    }
+    return app().docHeading ? app().docHeading(d) : `${code} — ${title}`;
   }
 
   function fmtDate(iso) {
@@ -707,8 +718,9 @@
     }
 
     // Mục lục văn bản
+    const itemUnit = d._isTcvn ? "Mục" : "Điều";
     const tocItems = arts
-      .map((a) => `<button type="button" class="tvpl-toc-item" data-dd-scroll="dd-art-${esc(a.so)}"><strong>Điều ${esc(a.so)}.</strong> ${esc(cleanFn(a.ten || ""))}</button>`)
+      .map((a) => `<button type="button" class="tvpl-toc-item" data-dd-scroll="dd-art-${esc(a.so)}"><strong>${itemUnit} ${esc(a.so)}.</strong> ${esc(cleanFn(a.ten || ""))}</button>`)
       .join("");
 
     // Phần căn cứ ban hành in nghiêng kiểu TVPL
@@ -735,15 +747,15 @@
             if (a.chuong && a.chuong !== lastCh) {
               lastCh = a.chuong;
               chHtml = `<div class="tvpl-doc-chapter">
-                <div>Chương ${esc(a.chuong)}</div>
+                <div>${d._isTcvn ? `Phần ${esc(a.chuong)}` : `Chương ${esc(a.chuong)}`}</div>
                 ${a.chuong_ten ? `<div class="tvpl-doc-chapter-name">${esc(cleanFn(a.chuong_ten))}</div>` : ""}
               </div>`;
             }
 
             const cleanTen = cleanFn(a.ten || "");
             const cleanBody = (a.noi_dung || []).map((p) => cleanFn(p));
-            const citation = `[${docCode(d)}, Điều ${a.so}. ${cleanTen}]\n${cleanBody.join("\n")}`;
-            let titleHtml = `Điều ${esc(a.so)}. ${esc(cleanTen)}`;
+            const citation = `[${docCode(d)}, ${itemUnit} ${a.so}. ${cleanTen}]\n${cleanBody.join("\n")}`;
+            let titleHtml = `${itemUnit} ${esc(a.so)}. ${esc(cleanTen)}`;
             let parasHtml = "";
             let diffTag = "";
 
@@ -833,8 +845,8 @@
       ${
         arts.length
           ? `<div class="tvpl-toc-bar">
-              <button type="button" class="tvpl-toc-toggle" id="ddTocToggleBtn">MỤC LỤC VĂN BẢN (${arts.length} Điều) ${DETAIL_STATE.tocOpen ? "▴" : "▾"}</button>
-              <span style="font-size:0.78rem;color:var(--ink-muted);">Rê chuột lên cụm bôi vàng để xem nội dung gốc &amp; văn bản sửa đổi</span>
+              <button type="button" class="tvpl-toc-toggle" id="ddTocToggleBtn">MỤC LỤC VĂN BẢN (${arts.length} ${itemUnit}) ${DETAIL_STATE.tocOpen ? "▴" : "▾"}</button>
+              <span style="font-size:0.78rem;color:var(--ink-muted);">${d._isTcvn ? "Tóm lược nội dung kỹ thuật cốt lõi theo từng mục của tiêu chuẩn/quy chuẩn" : "Rê chuột lên cụm bôi vàng để xem nội dung gốc &amp; văn bản sửa đổi"}</span>
             </div>
             <div class="tvpl-toc-panel" id="ddTocPanel" ${DETAIL_STATE.tocOpen ? "" : "hidden"}>
               ${tocItems}
@@ -905,7 +917,15 @@
           </div>`
         : "";
 
+    const tcvnNotice =
+      d._isTcvn && !/^QCVN/i.test(docCode(d))
+        ? `<div class="tvpl-note-callout" style="margin:0 0 10px;">
+            <strong>ℹ️ Lưu ý bản quyền xuất bản TCVN:</strong> Tiêu chuẩn quốc gia (TCVN) do Bộ KH&amp;CN công bố tại Cổng Tiêu chuẩn Quốc gia (<a href="${esc(d.nguon || "https://tieuchuan.vsqi.gov.vn")}" target="_blank" rel="noopener">tieuchuan.vsqi.gov.vn ↗</a>) không phát hành PDF toàn văn miễn phí trên Cổng Chính phủ. Bên dưới đang nhúng trực tiếp <strong>PDF ký số của Quy chuẩn / Văn bản pháp lý quy định áp dụng tương ứng</strong>, đồng thời bạn có thể đọc nội dung kỹ thuật tóm lược tại tab <strong>Nội dung</strong> hoặc tra cứu trên <a href="${esc(tvplUrl(d))}" target="_blank" rel="noopener">TVPL ↗</a>.
+          </div>`
+        : "";
+
     return `
+      ${tcvnNotice}
       ${switcherHtml}
       <div class="tvpl-pdf-mount" id="ddPdfInlineMount"></div>
     `;
