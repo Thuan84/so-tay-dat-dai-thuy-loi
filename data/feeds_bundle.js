@@ -17,8 +17,43 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Hướng dẫn các địa phương, đơn vị khai thác công trình thủy lợi rà soát phương án giá tối đa sản phẩm, dịch vụ công ích thủy lợi và xử lý chuyển tiếp kinh phí cấp bù thủy lợi phí theo Điều 30 NĐ 115/2026/NĐ-CP.",
       related_key: "nd-115-2026-nd-cp",
-      url_cp: "https://www.google.com/search?q=site%3Avanban.chinhphu.vn+%22115%2F2026%2FN%C4%90-CP%22",
+      url_cp: "https://vanban.chinhphu.vn/?pageid=27160&docid=217692",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=h%C6%B0%E1%BB%9Bng+d%E1%BA%ABn+Ngh%E1%BB%8B+%C4%91%E1%BB%8Bnh+115%2F2026%2FN%C4%90-CP",
+      files: [
+        { label: "NĐ 115/2026/NĐ-CP (Văn bản gốc được hướng dẫn — PDF ký số Cổng CP)", url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/115-ndcp.signed.pdf" },
+      ],
+      sections: [
+        {
+          chuong: "I",
+          chuong_ten: "YÊU CẦU RÀ SOÁT PHƯƠNG ÁN GIÁ DỊCH VỤ THỦY LỢI",
+          so: "1",
+          ten: "Lập và thẩm định phương án giá tối đa theo NĐ 115/2026/NĐ-CP",
+          noi_dung: [
+            "1.1. Các địa phương và đơn vị quản lý khai thác công trình thủy lợi khẩn trương rà soát, xây dựng phương án giá sản phẩm, dịch vụ công ích thủy lợi và sản phẩm, dịch vụ thủy lợi khác theo đúng quy định tại Nghị định 115/2026/NĐ-CP ngày 02/04/2026 (thay thế NĐ 96/2018/NĐ-CP) và Luật Giá 16/2023/QH15.",
+            "1.2. Hồ sơ phương án giá phải tách rõ chi phí theo biện pháp tưới tiêu (động lực/bơm, trọng lực, kết hợp), vùng địa bàn, định mức kinh tế - kỹ thuật và chi phí điện năng, nhân công, bảo trì công trình.",
+          ],
+        },
+        {
+          chuong: "II",
+          chuong_ten: "QUYẾT TOÁN & XỬ LÝ CHUYỂN TIẾP NĂM TÀI CHÍNH 2026",
+          so: "2",
+          ten: "Hướng dẫn chuyển tiếp lệnh chi tiền và hợp đồng đặt hàng năm 2026",
+          noi_dung: [
+            "2.1. Thực hiện đúng quy định chuyển tiếp tại Điều 30 NĐ 115/2026/NĐ-CP: các hợp đồng đặt hàng, giao nhiệm vụ và lệnh chi tiền hỗ trợ sử dụng sản phẩm, dịch vụ công ích thủy lợi năm 2026 tiếp tục được nghiệm thu, thanh quyết toán đến hết năm tài chính 2026.",
+            "2.2. Từ kế hoạch năm 2027, Sở NN&MT phối hợp Sở Tài chính trình UBND cấp tỉnh ban hành quyết định giá cụ thể và đặt hàng đồng bộ theo khung giá mới.",
+          ],
+        },
+        {
+          chuong: "III",
+          chuong_ten: "TỔ CHỨC THỰC HIỆN & CHẾ ĐỘ BÁO CÁO",
+          so: "3",
+          ten: "Trách nhiệm của UBND cấp tỉnh và đơn vị khai thác CTTL",
+          noi_dung: [
+            "3.1. Tổng hợp diện tích tưới tiêu thực tế có xác nhận của UBND cấp xã và đơn vị sử dụng nước làm căn cứ quyết toán ngân sách.",
+            "3.2. Kịp thời phản ánh vướng mắc về Cục Quản lý và Xây dựng công trình thủy lợi (Bộ NN&MT) để tổng hợp hướng dẫn thống nhất.",
+          ],
+        },
+      ],
     },
     {
       id: "cv-bnnmt-402-2026",
@@ -34,8 +69,43 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Đôn đốc UBND cấp tỉnh, chủ đập hoàn thành kiểm định an toàn đập, cập nhật quy trình vận hành, phương án ứng phó tình huống khẩn cấp và cắm mốc hành lang bảo vệ hồ chứa theo VBHN 118/2026.",
       related_key: "118-2026-vbhn-nd-bnnmt",
-      url_cp: "https://www.google.com/search?q=site%3Avanban.chinhphu.vn+%22an+to%C3%A0n+%C4%91%E1%BA%ADp%22",
+      url_cp: "https://vanban.chinhphu.vn/?pageid=27160&docid=220753",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=an+to%C3%A0n+%C4%91%E1%BA%ADp+402%2F2026",
+      files: [
+        { label: "VBHN 118/2026/VBHN-NĐ-BNNMT (Văn bản hợp nhất an toàn đập — PDF ký số)", url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/118-vbhn-bnnmt.signed.pdf" },
+      ],
+      sections: [
+        {
+          chuong: "I",
+          chuong_ten: "KIỂM ĐỊNH & ĐÁNH GIÁ AN TOÀN ĐẬP THEO VBHN 118/2026",
+          so: "1",
+          ten: "Rà soát danh mục đập đến hạn kiểm định và đập xung yếu",
+          noi_dung: [
+            "1.1. UBND các tỉnh, thành phố chỉ đạo chủ đập và đơn vị khai thác hoàn thành kê khai đăng ký an toàn đập (Mẫu 01) và kiểm định an toàn đập định kỳ đối với các đập lớn, đập quan trọng đặc biệt đã quá chu kỳ 05 năm theo NĐ 402/2026/NĐ-CP và VBHN 118/2026/VBHN-NĐ-BNNMT.",
+            "1.2. Lập danh mục các hồ chứa hư hỏng, xuống cấp hoặc thiếu năng lực xả lũ để ưu tiên bố trí vốn sửa chữa, nâng cấp trước mùa mưa lũ năm tới.",
+          ],
+        },
+        {
+          chuong: "II",
+          chuong_ten: "QUY TRÌNH VẬN HÀNH, QUAN TRẮC & CẮM MỐC HÀNH LANG",
+          so: "2",
+          ten: "Hoàn thiện hồ sơ kỹ thuật bắt buộc đối với hồ chứa nước",
+          noi_dung: [
+            "2.1. Rà soát, điều chỉnh Quy trình vận hành hồ chứa, Phương án bảo vệ đập và Phương án ứng phó với tình huống khẩn cấp (kèm bản đồ ngập lụt vùng hạ du) trình cấp có thẩm quyền phê duyệt.",
+            "2.2. Hoàn thành lắp đặt thiết bị quan trắc khí tượng thủy văn chuyên dùng theo TCVN 14178:2024 và cắm mốc chỉ giới phạm vi bảo vệ đập, hồ chứa nước trên thực địa.",
+          ],
+        },
+        {
+          chuong: "III",
+          chuong_ten: "CHẾ ĐỘ BÁO CÁO TRƯỚC MÙA MƯA LŨ",
+          so: "3",
+          ten: "Thời hạn nộp báo cáo hiện trạng an toàn đập",
+          noi_dung: [
+            "3.1. Chủ đập gửi Báo cáo hiện trạng an toàn đập (Mẫu 02) về Sở NN&MT trước ngày 15/4 hằng năm (đối với khu vực Bắc Bộ, Bắc Trung Bộ, Tây Nguyên, Nam Bộ) và trước ngày 15/8 (đối với khu vực Nam Trung Bộ).",
+            "3.2. Cập nhật đầy đủ dữ liệu hồ chứa lên cơ sở dữ liệu dùng chung về an toàn đập của Bộ NN&MT.",
+          ],
+        },
+      ],
     },
     {
       id: "cv-bnnmt-bgd-2026",
@@ -51,8 +121,33 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Hướng dẫn trình tự rà soát bảng giá đất hằng năm, xử lý chênh lệch khu vực giáp ranh và chuẩn hóa dữ liệu định giá đất trước thời điểm 01/01/2027 theo Luật Đất đai 47/2026/QH16.",
       related_key: "luat-47-2026-qh16",
-      url_cp: "https://www.google.com/search?q=site%3Avanban.chinhphu.vn+%22b%E1%BA%A3ng+gi%C3%A1+%C4%91%E1%BA%A5t%22",
+      url_cp: "https://vanban.chinhphu.vn/?pageid=27160&docid=220802",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=b%E1%BA%A3ng+gi%C3%A1+%C4%91%E1%BA%A5t+2027",
+      files: [
+        { label: "Luật Đất đai 47/2026/QH16 (Văn bản gốc liên quan — PDF ký số Cổng CP)", url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat47datdaiqh16.signed.pdf" },
+      ],
+      sections: [
+        {
+          chuong: "I",
+          chuong_ten: "RÀ SOÁT, ĐIỀU CHỈNH BẢNG GIÁ ĐẤT TỪ 01/01/2027",
+          so: "1",
+          ten: "Xử lý chênh lệch khu vực giáp ranh và cập nhật dữ liệu giá thị trường",
+          noi_dung: [
+            "1.1. Sở NN&MT chủ trì rà soát các khu vực, tuyến đường có biến động giá đất lớn hoặc chênh lệch bất hợp lý tại địa bàn giáp ranh giữa các xã/tỉnh để trình HĐND cấp tỉnh xem xét điều chỉnh, công bố áp dụng từ 01/01/2027.",
+            "1.2. Đảm bảo tính liên thông số liệu giao dịch từ Văn phòng đăng ký đất đai, cơ quan thuế và tổ chức hành nghề công chứng làm cơ sở định giá đất minh bạch.",
+          ],
+        },
+        {
+          chuong: "II",
+          chuong_ten: "CHUẨN BỊ THI HÀNH LUẬT ĐẤT ĐAI 47/2026/QH16",
+          so: "2",
+          ten: "Lộ trình mốc hiệu lực 01/01/2027 và 01/07/2027",
+          noi_dung: [
+            "2.1. Tổ chức tập huấn các quy định có hiệu lực sớm từ 01/01/2027 (Điều 108 Luật 47/2026/QH16) và chuẩn bị phương án chuyển tiếp hồ sơ thu hồi đất, giao đất, cho thuê đất trước mốc hiệu lực toàn phần 01/07/2027.",
+            "2.2. Rà soát các văn bản quy phạm pháp luật thuộc thẩm quyền HĐND, UBND cấp tỉnh cần sửa đổi, ban hành mới đồng bộ với Luật Đất đai 2026.",
+          ],
+        },
+      ],
     },
     {
       id: "cv-bnnmt-hlbv-2026",
@@ -68,8 +163,33 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Chỉ đạo kiểm tra, lập biên bản xử phạt hành vi lấn chiếm phạm vi bảo vệ công trình thủy lợi theo NĐ 183/2026/NĐ-CP và hướng dẫn thẩm quyền cấp phép hoạt động trong phạm vi bảo vệ công trình thủy lợi.",
       related_key: "40-2026-nd-cp",
-      url_cp: "https://www.google.com/search?q=site%3Avanban.chinhphu.vn+%22h%C3%A0nh+lang+b%E1%BA%A3o+v%E1%BB%87+c%C3%B4ng+tr%C3%ACnh+th%E1%BB%A7y+l%E1%BB%A3i%22",
+      url_cp: "https://vanban.chinhphu.vn/?pageid=27160&docid=216991",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=h%C3%A0nh+lang+b%E1%BA%A3o+v%E1%BB%87+c%C3%B4ng+tr%C3%ACnh+th%E1%BB%A7y+l%E1%BB%A3i",
+      files: [
+        { label: "NĐ 40/2026/NĐ-CP (Văn bản gốc về cấp phép hành lang thủy lợi — PDF ký số)", url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/01/40-ndcp.signed.pdf" },
+      ],
+      sections: [
+        {
+          chuong: "I",
+          chuong_ten: "XỬ LÝ VI PHẠM HÀNH LANG BẢO VỆ CÔNG TRÌNH THỦY LỢI",
+          so: "1",
+          ten: "Kiểm tra, lập biên bản và áp dụng mức xử phạt theo NĐ 183/2026/NĐ-CP",
+          noi_dung: [
+            "1.1. Tăng cường kiểm tra thực địa, phát hiện sớm và ngăn chặn ngay từ đầu các hành vi xây dựng nhà ở, lều quán, đổ phế thải, san lấp trái phép trong phạm vi vùng phụ cận công trình thủy lợi (Điều 40 Luật Thủy lợi).",
+            "1.2. Áp dụng đầy đủ mức phạt tiền và biện pháp buộc tháo dỡ, khôi phục tình trạng ban đầu theo NĐ 03/2022/NĐ-CP (đã sửa đổi tại NĐ 183/2026/NĐ-CP & VBHN 68/VBHN-BNNMT).",
+          ],
+        },
+        {
+          chuong: "II",
+          chuong_ten: "CẤP PHÉP HOẠT ĐỘNG TRONG PHẠM VI BẢO VỆ CTTL",
+          so: "2",
+          ten: "Thẩm quyền và thủ tục cấp phép theo NĐ 40/2026/NĐ-CP",
+          noi_dung: [
+            "2.1. Hướng dẫn tổ chức, cá nhân sử dụng đúng Mẫu 01 (Đơn đề nghị cấp phép) và cơ quan có thẩm quyền cấp Mẫu 02 (Giấy phép hoạt động) theo trình tự, thời hạn rút gọn tại NĐ 40/2026/NĐ-CP.",
+            "2.2. Kiên quyết không cấp phép cho các hạng mục làm giảm năng lực tiêu thoát lũ hoặc đe dọa ổn định thân đập, mái kênh.",
+          ],
+        },
+      ],
     },
     {
       id: "cv-bnnmt-gcn-2026",
@@ -85,8 +205,33 @@ window.HANDBOOK_FEEDS = {
       status_code: "active",
       tom_tat: "Hướng dẫn quy trình tiếp nhận hồ sơ đăng ký đất đai phi địa giới hành chính, chuẩn hóa mã QR trên Giấy chứng nhận theo NĐ 101/2024 và VBHN 46/VBHN-BNNMT.",
       related_key: "nd-101-2024",
-      url_cp: "https://www.google.com/search?q=site%3Avanban.chinhphu.vn+%22%C4%91%C4%83ng+k%C3%BD+%C4%91%E1%BA%A5t+%C4%91ai%22",
+      url_cp: "https://vanban.chinhphu.vn/?pageid=27160&docid=210779",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=h%C6%B0%E1%BB%9Bng+d%E1%BA%ABn+%C4%91%C4%83ng+k%C3%BD+%C4%91%E1%BA%A5t+%C4%91ai+c%E1%BA%A5p+GCN",
+      files: [
+        { label: "NĐ 101/2024/NĐ-CP (Đăng ký đất đai & cấp GCN — PDF ký số Cổng CP)", url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/7/101-nd.signed.pdf" },
+      ],
+      sections: [
+        {
+          chuong: "I",
+          chuong_ten: "TIẾP NHẬN HỒ SƠ PHI ĐỊA GIỚI & LIÊN THÔNG 02 CẤP",
+          so: "1",
+          ten: "Phân định đầu mối tiếp nhận và giải quyết thủ tục đăng ký đất đai",
+          noi_dung: [
+            "1.1. Triển khai tiếp nhận hồ sơ đăng ký biến động đất đai, cấp đổi/cấp lại Giấy chứng nhận theo cơ chế phi địa giới hành chính trong phạm vi cấp tỉnh, rút ngắn thời gian luân chuyển hồ sơ giữa UBND cấp xã và Chi nhánh Văn phòng Đăng ký đất đai.",
+            "1.2. Thực hiện liên thông điện tử nghĩa vụ tài chính giữa Văn phòng đăng ký đất đai và cơ quan Thuế để người dân không phải nộp lại bản giấy nhiều lần.",
+          ],
+        },
+        {
+          chuong: "II",
+          chuong_ten: "CHUẨN HÓA MÃ QR GIẤY CHỨNG NHẬN & CSDL ĐỊA CHÍNH",
+          so: "2",
+          ten: "Kiểm soát dữ liệu thửa đất trước khi in phát hành GCN mẫu mới",
+          noi_dung: [
+            "2.1. Trước khi cấp GCN theo mẫu mới có mã QR, hồ sơ thửa đất phải được chuẩn hóa đồng bộ tọa độ VN-2000 (theo Thông tư 26/2024/TT-BTNMT và TCVN 13885:2023) và đối soát số định danh cá nhân (CCCD).",
+            "2.2. Xử lý thống nhất các hồ sơ có sai lệch diện tích đo đạc thực tế so với GCN cũ mà ranh giới thửa đất không thay đổi, không tranh chấp.",
+          ],
+        },
+      ],
     },
   ],
 
@@ -686,6 +831,31 @@ window.HANDBOOK_FEEDS = {
       related_key: "luat-47-2026-qh16",
       url_cp: "https://chinhphu.vn/du-thao-vbqppl",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=D%E1%BB%B1+th%E1%BA%A3o+Ngh%E1%BB%8B+%C4%91%E1%BB%8Bnh+Lu%E1%BA%ADt+%C4%90%E1%BA%A5t+%C4%91ai+2026",
+      files: [
+        { label: "Luật Đất đai 47/2026/QH16 (Luật gốc Dự thảo quy định chi tiết — PDF ký số)", url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luat47datdaiqh16.signed.pdf" },
+      ],
+      sections: [
+        {
+          chuong: "I",
+          chuong_ten: "PHẠM VI ĐIỀU CHỈNH & PHÂN CẤP QUẢN LÝ 02 CẤP",
+          so: "1",
+          ten: "Cụ thể hóa Luật Đất đai 47/2026/QH16 & thay thế NĐ 102/2024",
+          noi_dung: [
+            "1.1. Dự thảo quy định chi tiết các nội dung được giao tại 13 Chương, 112 Điều của Luật Đất đai số 47/2026/QH16, dự kiến thay thế Nghị định 102/2024/NĐ-CP kể từ ngày 01/07/2027.",
+            "1.2. Phân định rành mạch thẩm quyền giữa UBND cấp tỉnh và UBND cấp xã trong mô hình chính quyền địa phương 02 cấp về lập quy hoạch sử dụng đất, giao đất, cho thuê đất và thu hồi đất.",
+          ],
+        },
+        {
+          chuong: "II",
+          chuong_ten: "QUY HOẠCH, GIAO ĐẤT, CHO THUÊ ĐẤT & CHUYỂN MỤC ĐÍCH",
+          so: "2",
+          ten: "Các điểm mới trọng tâm đang lấy ý kiến địa phương",
+          noi_dung: [
+            "2.1. Đơn giản hóa trình tự lập, điều chỉnh quy hoạch, kế hoạch sử dụng đất; cắt giảm thành phần hồ sơ giấy nhờ liên thông trực tiếp Cơ sở dữ liệu quốc gia về đất đai.",
+            "2.2. Bổ sung quy định chuyển tiếp xử lý các dự án đã chấp thuận chủ trương đầu tư hoặc đang giao đất dở dang trước ngày 01/07/2027.",
+          ],
+        },
+      ],
     },
     {
       id: "dt-nd-giadat-2027",
@@ -703,6 +873,31 @@ window.HANDBOOK_FEEDS = {
       related_key: "nd-71-2024",
       url_cp: "https://chinhphu.vn/du-thao-vbqppl",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=D%E1%BB%B1+th%E1%BA%A3o+Ngh%E1%BB%8B+%C4%91%E1%BB%8Bnh+gi%C3%A1+%C4%91%E1%BA%A5t",
+      files: [
+        { label: "NĐ 71/2024/NĐ-CP về Giá đất (Văn bản hiện hành dự kiến thay thế — PDF ký số)", url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/7/71-cp.signed.pdf" },
+      ],
+      sections: [
+        {
+          chuong: "I",
+          chuong_ten: "PHƯƠNG PHÁP ĐỊNH GIÁ ĐẤT & BẢNG GIÁ ĐẤT CHU KỲ MỚI",
+          so: "1",
+          ten: "Hoàn thiện phương pháp định giá đất so với NĐ 71/2024/NĐ-CP",
+          noi_dung: [
+            "1.1. Chuẩn hóa điều kiện áp dụng 04 phương pháp định giá đất (so sánh, thu nhập, thặng dư, hệ số điều chỉnh giá đất) và tiêu chí thu thập mẫu giao dịch đầu vào.",
+            "1.2. Quy định cơ chế xây dựng, cập nhật Bảng giá đất chu kỳ mới áp dụng từ 01/01/2028, bảo đảm hài hòa giữa khu vực giáp ranh và hạn chế cú sốc tài chính đối với hộ gia đình chuyển mục đích đất ở.",
+          ],
+        },
+        {
+          chuong: "II",
+          chuong_ten: "HỘI ĐỒNG THẨM ĐỊNH & CSDL GIÁ ĐẤT THỊ TRƯỜNG",
+          so: "2",
+          ten: "Minh bạch hóa dữ liệu giao dịch và trách nhiệm tổ chức tư vấn định giá",
+          noi_dung: [
+            "2.1. Quy định kết nối tự động dữ liệu giá trúng đấu giá QSDĐ, hợp đồng công chứng và hồ sơ khai thuế vào CSDL giá đất cấp tỉnh.",
+            "2.2. Kiện toàn thành phần Hội đồng thẩm định bảng giá đất, giá đất cụ thể cấp tỉnh theo mô hình chính quyền 02 cấp.",
+          ],
+        },
+      ],
     },
     {
       id: "dt-tt-giadv-thuyloi-2026",
@@ -720,6 +915,31 @@ window.HANDBOOK_FEEDS = {
       related_key: "nd-115-2026-nd-cp",
       url_cp: "https://chinhphu.vn/du-thao-vbqppl",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=D%E1%BB%B1+th%E1%BA%A3o+gi%C3%A1+d%E1%BB%8Bch+v%E1%BB%A5+th%E1%BB%A7y+l%E1%BB%A3i",
+      files: [
+        { label: "NĐ 115/2026/NĐ-CP (Nghị định gốc Dự thảo hướng dẫn — PDF ký số)", url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/115-ndcp.signed.pdf" },
+      ],
+      sections: [
+        {
+          chuong: "I",
+          chuong_ten: "PHƯƠNG PHÁP LẬP & THẨM ĐỊNH PHƯƠNG ÁN GIÁ",
+          so: "1",
+          ten: "Hướng dẫn chi tiết cấu thành chi phí theo NĐ 115/2026/NĐ-CP",
+          noi_dung: [
+            "1.1. Ban hành hệ thống biểu mẫu chuẩn lập phương án giá tối đa sản phẩm, dịch vụ công ích thủy lợi và khung giá dịch vụ thủy lợi khác đồng bộ với Luật Giá 16/2023/QH15.",
+            "1.2. Hướng dẫn cụ thể cách tính chi phí tiền lương, chi phí điện bơm chống hạn/chống úng vượt định mức do thiên tai và chi phí sửa chữa thường xuyên công trình đầu mối.",
+          ],
+        },
+        {
+          chuong: "II",
+          chuong_ten: "ĐẶT HÀNG, NGHIỆM THU & QUYẾT TOÁN NGÂN SÁCH",
+          so: "2",
+          ten: "Biểu mẫu hợp đồng đặt hàng và hồ sơ thanh quyết toán thủy lợi phí",
+          noi_dung: [
+            "2.1. Chuẩn hóa bộ hồ sơ nghiệm thu diện tích tưới tiêu thực tế theo từng vụ sản xuất, từng biện pháp tưới (bơm, trọng lực, kết hợp) và đối tượng miễn/hỗ trợ.",
+            "2.2. Dự kiến thay thế hoàn toàn Thông tư 09/2020/TT-BTC khi ban hành chính thức.",
+          ],
+        },
+      ],
     },
     {
       id: "dt-tt-antoandap-2026",
@@ -737,6 +957,31 @@ window.HANDBOOK_FEEDS = {
       related_key: "118-2026-vbhn-nd-bnnmt",
       url_cp: "https://chinhphu.vn/du-thao-vbqppl",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=D%E1%BB%B1+th%E1%BA%A3o+Th%C3%B4ng+t%C6%B0+an+to%C3%A0n+%C4%91%E1%BA%ADp",
+      files: [
+        { label: "VBHN 118/2026/VBHN-NĐ-BNNMT (Văn bản gốc Dự thảo hướng dẫn — PDF ký số)", url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/118-vbhn-bnnmt.signed.pdf" },
+      ],
+      sections: [
+        {
+          chuong: "I",
+          chuong_ten: "TIÊU CHÍ ĐÁNH GIÁ ĐẬP XUNG YẾU & BẢN ĐỒ NGẬP LỤT HẠ DU",
+          so: "1",
+          ten: "Cập nhật quy định kỹ thuật triển khai VBHN 118/2026 & NĐ 402/2026",
+          noi_dung: [
+            "1.1. Ban hành thang điểm đánh giá mức độ xung yếu của đập, hồ chứa nước (thân đập, tràn xả lũ, cống lấy nước, mức độ ảnh hưởng dân cư hạ du) để thống nhất phân bổ kinh phí sửa chữa.",
+            "1.2. Chuẩn hóa quy trình xây dựng bản đồ ngập lụt hạ du ứng với kịch bản xả lũ khẩn cấp và vỡ đập phục vụ lập Phương án ứng phó tình huống khẩn cấp.",
+          ],
+        },
+        {
+          chuong: "II",
+          chuong_ten: "KẾT NỐI CƠ SỞ DỮ LIỆU QUAN TRẮC THỜI GIAN THỰC",
+          so: "2",
+          ten: "Định dạng truyền tin tự động về hệ thống giám sát đập toàn quốc",
+          noi_dung: [
+            "2.1. Quy định giao thức truyền dữ liệu mực nước, lượng mưa, độ mở cửa van theo thời gian thực từ các đập lớn, đập quan trọng đặc biệt về Sở NN&MT và Bộ NN&MT.",
+            "2.2. Cập nhật đồng bộ bộ biểu mẫu điện tử đăng ký an toàn đập và báo cáo trước mùa mưa lũ.",
+          ],
+        },
+      ],
     },
     {
       id: "dt-nd-boithuong-2027",
@@ -754,6 +999,31 @@ window.HANDBOOK_FEEDS = {
       related_key: "nd-88-2024",
       url_cp: "https://chinhphu.vn/du-thao-vbqppl",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=D%E1%BB%B1+th%E1%BA%A3o+b%E1%BB%93i+th%C6%B0%E1%BB%9Dng+t%C3%A1i+%C4%91%E1%BB%8Bnh+c%C6%B0",
+      files: [
+        { label: "NĐ 88/2024/NĐ-CP về Bồi thường, hỗ trợ, TĐC (Văn bản hiện hành — PDF ký số)", url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/7/88nd.signed.pdf" },
+      ],
+      sections: [
+        {
+          chuong: "I",
+          chuong_ten: "CƠ CHẾ BỒI THƯỜNG LINH HOẠT & HỖ TRỢ TÁI ĐỊNH CƯ",
+          so: "1",
+          ten: "Các nội dung sửa đổi, bổ sung so với NĐ 88/2024/NĐ-CP",
+          noi_dung: [
+            "1.1. Quy định rõ tỷ lệ quy đổi và điều kiện bồi thường bằng đất có mục đích sử dụng khác hoặc bằng nhà ở khi địa phương có quỹ đất, quỹ nhà.",
+            "1.2. Rút ngắn thời gian niêm yết, lấy ý kiến và phê duyệt phương án bồi thường, hỗ trợ, tái định cư đối với công trình thủy lợi, đê điều và hạ tầng giao thông trọng điểm.",
+          ],
+        },
+        {
+          chuong: "II",
+          chuong_ten: "ĐƠN GIÁ BỒI THƯỜNG CÂY TRỒNG, VẬT NUÔI & CHUYỂN TIẾP",
+          so: "2",
+          ten: "Hướng dẫn tính hỗ trợ ổn định đời sống và đào tạo chuyển đổi nghề",
+          noi_dung: [
+            "2.1. Hoàn thiện phương pháp xác định mật độ, đơn giá bồi thường thiệt hại đối với cây lâu năm, nuôi trồng thủy sản trong phạm vi thu hồi đất lòng hồ và hành lang kênh.",
+            "2.2. Quy định điều khoản chuyển tiếp bảo đảm quyền lợi người có đất bị thu hồi đã có quyết định phê duyệt phương án trước 01/07/2027.",
+          ],
+        },
+      ],
     },
     {
       id: "dt-nd-thuyloinho-2026",
@@ -771,6 +1041,31 @@ window.HANDBOOK_FEEDS = {
       related_key: "nd-77-2018-nd-cp",
       url_cp: "https://chinhphu.vn/du-thao-vbqppl",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=s%E1%BB%ADa+%C4%91%E1%BB%95i+Ngh%E1%BB%8B+%C4%91%E1%BB%8Bnh+77%2F2018%2FN%C4%90-CP",
+      files: [
+        { label: "NĐ 77/2018/NĐ-CP về Thủy lợi nhỏ, nội đồng (Văn bản hiện hành — PDF ký số)", url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2018/05/77-2018-nd-cp.signed.pdf" },
+      ],
+      sections: [
+        {
+          chuong: "I",
+          chuong_ten: "NÂNG MỨC HỖ TRỢ ĐẦU TƯ TƯỚI TIÊN TIẾN & TÍCH TRỮ NƯỚC",
+          so: "1",
+          ten: "Đề xuất điều chỉnh định mức hỗ trợ so với NĐ 77/2018/NĐ-CP",
+          noi_dung: [
+            "1.1. Mở rộng đối tượng và nâng trần hỗ trợ vật tư, thiết bị lắp đặt hệ thống tưới nhỏ giọt, phun mưa tự động cho hộ nông dân, hợp tác xã trồng cây ăn quả, cây công nghiệp cạn vùng hạn hán.",
+            "1.2. Nâng mức hỗ trợ xây dựng ao, hồ chứa nước phân tán quy mô nhỏ và kiên cố hóa kênh mương nội đồng cho tổ chức thủy lợi cơ sở.",
+          ],
+        },
+        {
+          chuong: "II",
+          chuong_ten: "ĐƠN GIẢN HÓA THỦ TỤC NGHIỆM THU & CỦNG CỐ TỔ CHỨC THỦY LỢI CƠ SỞ",
+          so: "2",
+          ten: "Cơ chế hỗ trợ trực tiếp và phân cấp phê duyệt cho địa phương",
+          noi_dung: [
+            "2.1. Giao HĐND cấp tỉnh chủ động quy định mức hỗ trợ cụ thể cao hơn mức tối thiểu trung ương phù hợp điều kiện ngân sách và vùng sinh thái.",
+            "2.2. Rút gọn hồ sơ thẩm định thiết kế mẫu đối với các công trình kênh nội đồng quy mô nhỏ.",
+          ],
+        },
+      ],
     },
     {
       id: "dt-tt-csdl-datdai-2026",
@@ -788,6 +1083,31 @@ window.HANDBOOK_FEEDS = {
       related_key: "nd-101-2024",
       url_cp: "https://chinhphu.vn/du-thao-vbqppl",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=D%E1%BB%B1+th%E1%BA%A3o+c%C6%A1+s%E1%BB%9F+d%E1%BB%AF+li%E1%BB%87u+%C4%91%E1%BA%A5t+%C4%91ai",
+      files: [
+        { label: "NĐ 101/2024/NĐ-CP về Điều tra cơ bản & CSDL đất đai (PDF ký số)", url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/7/101-nd.signed.pdf" },
+      ],
+      sections: [
+        {
+          chuong: "I",
+          chuong_ten: "CHUẨN KẾT NỐI API & ĐỊNH DANH THỬA ĐẤT",
+          so: "1",
+          ten: "Liên thông VNeID, Thuế, Công chứng và CSDL địa chính",
+          noi_dung: [
+            "1.1. Quy định chuẩn API trao đổi dữ liệu thời gian thực giữa hệ thống thông tin đất đai với CSDL quốc gia về dân cư (VNeID), cơ quan Thuế và tổ chức hành nghề công chứng.",
+            "1.2. Gắn mã định danh duy nhất cho từng thửa đất để theo dõi trọn vòng đời biến động địa chính trên phạm vi toàn quốc.",
+          ],
+        },
+        {
+          chuong: "II",
+          chuong_ten: "GIẤY CHỨNG NHẬN QUYỀN SỬ DỤNG ĐẤT ĐIỆN TỬ",
+          so: "2",
+          ten: "Ký số, mã QR xác thực và bảo mật dữ liệu đất đai",
+          noi_dung: [
+            "2.1. Quy định cấu trúc tệp Giấy chứng nhận QSDĐ bản điện tử ký số có giá trị pháp lý tương đương bản giấy và tra cứu tức thì qua mã QR.",
+            "2.2. Đặt ra yêu cầu an toàn thông tin cấp độ 3, phân quyền truy cập và ghi nhật ký toàn bộ thao tác chỉnh lý biến động.",
+          ],
+        },
+      ],
     },
     {
       id: "dt-qd-vanhanh-lienhc-2026",
@@ -805,6 +1125,31 @@ window.HANDBOOK_FEEDS = {
       related_key: "nd-114-2018-nd-cp",
       url_cp: "https://chinhphu.vn/du-thao-vbqppl",
       url_tvpl: "https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=Quy+tr%C3%ACnh+v%E1%BA%ADn+h%C3%A0nh+li%C3%AAn+h%E1%BB%93+ch%E1%BB%A9a",
+      files: [
+        { label: "NĐ 114/2018/NĐ-CP về Quản lý an toàn đập, hồ chứa (PDF ký số)", url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2018/09/114-2018-nd-cp.signed.pdf" },
+      ],
+      sections: [
+        {
+          chuong: "I",
+          chuong_ten: "DUNG TÍCH PHÒNG LŨ LINH HOẠT & XẢ LŨ SỚM",
+          so: "1",
+          ten: "Điều chỉnh mực nước đón lũ theo dự báo mưa định lượng",
+          noi_dung: [
+            "1.1. Cho phép linh hoạt hạ thấp mực nước các hồ chứa lớn (Sơn La, Hòa Bình, Thác Bà, Tuyên Quang) trước khi xuất hiện bão mạnh / mưa cực đoan diện rộng theo bản tin dự báo 48–72 giờ.",
+            "1.2. Quy định rõ ngưỡng cắt lũ bảo vệ an toàn hệ thống đê điều hạ du đồng bằng sông Hồng và vùng Thủ đô Hà Nội.",
+          ],
+        },
+        {
+          chuong: "II",
+          chuong_ten: "ĐIỀU TIẾT NƯỚC MÙA KIỆT VỤ ĐÔNG XUÂN",
+          so: "2",
+          ten: "Phối hợp lấy nước gieo cấy và tiết kiệm nguồn nước phát điện",
+          noi_dung: [
+            "2.1. Tối ưu số đợt xả nước tăng cường đẩy mặn, nâng mực nước tại trạm thủy văn Hà Nội phục vụ các trạm bơm tưới vụ Đông Xuân vùng trung du và Đồng bằng Bắc Bộ.",
+            "2.2. Tăng cường chia sẻ dữ liệu vận hành theo thời gian thực giữa các nhà máy thủy điện, chủ hồ và Ban Chỉ đạo Phòng thủ dân sự quốc gia.",
+          ],
+        },
+      ],
     },
   ],
 };
