@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=32">
+  <link rel="stylesheet" href="assets/styles.css?v=33">
 </head>
 <body>
   <!-- Header in A4 -->
@@ -77,6 +77,11 @@
           </div>
         </div>
 
+        <button type="button" class="icon-btn guide-nav-btn" id="openGuideBtn" title="Hướng dẫn sử dụng &amp; Nhật ký cập nhật tính năng mới">
+          <span>📘</span>
+          <span class="btn-txt">Hướng dẫn</span>
+          <span class="guide-unread-dot" id="guideUnreadDot" hidden title="Có tính năng mới cập nhật"></span>
+        </button>
         <button type="button" class="icon-btn accent" id="openInstallBtn" title="Cài đặt App / Tải file APK Android">
           <span>📲</span>
           <span class="btn-txt">Cài APK</span>
@@ -118,6 +123,17 @@
   <!-- Thanh báo chế độ Offline khi mất sóng 4G đi hiện trường -->
   <div class="offline-bar" id="offlineBar" role="status" aria-live="polite">
     <span>📴 <strong>Chế độ Offline đi hiện trường:</strong> Đang sử dụng kho 135 văn bản, 806 điều luật, so sánh &amp; 5 công cụ tính đã lưu trên máy.</span>
+  </div>
+
+  <!-- Thanh báo tính năng mới cập nhật (tự ẩn khi người dùng đã xem phiên bản mới nhất) -->
+  <div class="whats-new-bar" id="whatsNewBanner" hidden role="region" aria-label="Thông báo tính năng mới cập nhật">
+    <div class="whats-new-inner">
+      <div class="whats-new-text" id="whatsNewText"></div>
+      <div class="whats-new-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="whatsNewOpenBtn">Xem chi tiết &amp; Hướng dẫn</button>
+        <button type="button" class="whats-new-dismiss" id="whatsNewDismissBtn" aria-label="Đóng thông báo cập nhật">✕</button>
+      </div>
+    </div>
   </div>
 
   <!-- Banner tự động mời cài App / APK khi mở link -->
@@ -962,6 +978,7 @@
           <li><strong>Đang truy cập:</strong> <span class="online-dot" aria-hidden="true"></span> <strong id="footerOnlineCount">1</strong> người · Hôm nay: <strong id="footerTodayCount">1</strong></li>
           <li><strong>Mốc rà soát:</strong> <span id="footerRefDate">—</span></li>
           <li><strong>Cập nhật dữ liệu:</strong> <span id="footerBuildTime">—</span></li>
+          <li><strong>Hướng dẫn &amp; Phiên bản:</strong> <button type="button" class="feed-action-link" id="footerGuideLink">v2.5.0 · Xem hướng dẫn &amp; nhật ký cập nhật ↗</button></li>
         </ul>
       </div>
     </div>
@@ -1048,6 +1065,7 @@
         <button type="button" class="mob-sheet-item" data-mob-jump="forms"><span>📄</span><strong>Biểu mẫu PDF</strong></button>
         <button type="button" class="mob-sheet-item" data-mob-jump="book"><span>📖</span><strong>Đọc Sách 2 Trang</strong></button>
         <button type="button" class="mob-sheet-item" data-mob-jump="radar"><span>📡</span><strong>Mốc &amp; Tự động Cập nhật</strong></button>
+        <button type="button" class="mob-sheet-item" id="mobSheetGuideBtn" style="position:relative;"><span>📘</span><strong>Hướng dẫn &amp; Cập nhật</strong><span class="guide-unread-dot" id="mobGuideUnreadDot" hidden></span></button>
         <button type="button" class="mob-sheet-item" id="mobSheetSyncBtn"><span>☁️</span><strong>Offline &amp; Đồng bộ</strong></button>
         <button type="button" class="mob-sheet-item accent" id="mobSheetInstallBtn"><span>📲</span><strong>Cài App / Tải APK</strong></button>
       </div>
@@ -1212,6 +1230,24 @@
     </div>
   </div>
 
+  <!-- Modal Hướng dẫn sử dụng & Nhật ký cập nhật (What's New / Changelog) -->
+  <div class="backdrop" id="guideBackdrop" role="dialog" aria-modal="true" aria-label="Hướng dẫn sử dụng và Nhật ký cập nhật">
+    <div class="modal-box gc-modal-box">
+      <div class="modal-head">
+        <div style="min-width:0;">
+          <strong style="font-family:var(--ff-serif);font-size:1.08rem;display:block;">📘 Hướng dẫn sử dụng &amp; Nhật ký Cập nhật</strong>
+          <span id="guideHeaderVer" style="font-size:0.8rem;color:var(--ink-muted);display:block;margin-top:2px;">Phiên bản v2.5.0</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="closeGuideBtn">Đóng ✕</button>
+      </div>
+      <div class="gc-tabs-row" role="tablist">
+        <button type="button" class="gc-tab-btn active" data-gc-tab="changelog" role="tab" aria-selected="true">✨ Cập nhật tính năng mới</button>
+        <button type="button" class="gc-tab-btn" data-gc-tab="guide" role="tab" aria-selected="false">📖 Hướng dẫn sử dụng Sổ tay</button>
+      </div>
+      <div class="modal-body gc-modal-body" id="guideModalBody"></div>
+    </div>
+  </div>
+
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
   <!-- Nạp dữ liệu chuẩn hóa (chạy mượt cả file://, local server và Vercel) -->
@@ -1219,12 +1255,14 @@
   <script src="data/articles_bundle.js?v=21"></script>
   <script src="data/forms_bundle.js?v=9"></script>
   <script src="data/feeds_bundle.js?v=2"></script>
+  <script src="data/changelog_bundle.js?v=1"></script>
   <script src="assets/legal_diff.js?v=2"></script>
   <script src="assets/docx_export.js?v=8"></script>
   <script src="assets/pdf_viewer.js?v=5"></script>
   <script src="assets/app.js?v=32"></script>
   <script src="assets/doc_detail.js?v=4"></script>
   <script src="assets/legal_tools.js?v=1"></script>
+  <script src="assets/guide_changelog.js?v=1"></script>
   <script src="assets/legal_chatbot.js?v=5"></script>
   <script src="assets/presence.js?v=1"></script>
 </body>

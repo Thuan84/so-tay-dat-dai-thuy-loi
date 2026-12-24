@@ -1,6 +1,6 @@
 /* Service Worker — Sổ tay Pháp luật Đất đai & Thủy lợi
    Hỗ trợ chế độ Offline đi hiện trường đầy đủ (135 VB, 896 điều luật, 5 công cụ tính, so sánh LCS) */
-const CACHE_NAME = "stpl-nt-v40";
+const CACHE_NAME = "stpl-nt-v41";
 const OFFLINE_CORE_URLS = [
   "/",
   "/index.html",
@@ -12,12 +12,14 @@ const OFFLINE_CORE_URLS = [
   "/assets/app.js",
   "/assets/doc_detail.js",
   "/assets/legal_tools.js",
+  "/assets/guide_changelog.js",
   "/assets/legal_chatbot.js",
   "/assets/presence.js",
   "/data/handbook_bundle.js",
   "/data/articles_bundle.js",
   "/data/forms_bundle.js",
   "/data/feeds_bundle.js",
+  "/data/changelog_bundle.js",
   "/assets/app_icon_192.png",
   "/assets/app_icon_512.png",
   "/assets/app_touch_180.png",
