@@ -55,7 +55,70 @@
     return global.STPL_APP || {};
   }
 
+  function adaptFeedItem(item, feedType) {
+    if (!item) return null;
+    const relDoc = item.related_key && app().getDoc ? app().getDoc(item.related_key) : null;
+    const isTcvn = /tiêu chuẩn|tcvn|qcvn/i.test(feedType || item.so || "");
+    const isDraft = /dự thảo/i.test(feedType || "");
+    const srcLabel = isTcvn
+      ? "Bộ Khoa học & Công nghệ / Tiêu chuẩn Quốc gia (TCVN)"
+      : isDraft
+      ? "Cổng lấy ý kiến Dự thảo văn bản QPPL"
+      : "Cổng TTĐT Chính phủ / Bộ Nông nghiệp & Môi trường";
+
+    return {
+      key: `feed:${item.id}`,
+      so: item.so || item.id,
+      loai: feedType || "Công văn hướng dẫn",
+      ten_ngan: item.ten || item.so,
+      trich_yeu: item.ten || item.so,
+      pillar: item.pillar || "thuy-loi",
+      group: item.group || "",
+      co_quan: item.co_quan || "—",
+      nguoi_ky: item.nguoi_ky || "",
+      ngay_ban_hanh: item.ngay_ban_hanh || "",
+      ngay_hieu_luc: item.ngay_hieu_luc || "",
+      het_hieu_luc: "",
+      tom_tat: item.tom_tat || "",
+      ghi_chu: item.ghi_chu || "",
+      chuyen_tiep: "",
+      nguon: item.url_cp || "",
+      url_tvpl: item.url_tvpl || "",
+      nguon_xac_minh: srcLabel,
+      files: item.files || [],
+      quan_he: relDoc
+        ? [{ loai: "huong_dan", doi_tuong: relDoc.key, can_cu: "Văn bản pháp lý gốc liên quan trực tiếp" }]
+        : [],
+      van_ban_can_cu: relDoc
+        ? [{ key: relDoc.key, so: relDoc.so, ten: relDoc.ten_ngan || relDoc.trich_yeu || relDoc.so }]
+        : [],
+      _isFeed: true,
+      _feedType: feedType || "Công văn hướng dẫn",
+      _feedStatusCode: item.status_code || "active",
+      _feedStatusLabel: item.tinh_trang || "Đang áp dụng",
+      _relatedKey: relDoc ? relDoc.key : "",
+    };
+  }
+
+  function findFeedDoc(key) {
+    if (!key || !String(key).startsWith("feed:")) return null;
+    const id = String(key).slice(5);
+    const feeds = global.HANDBOOK_FEEDS || {};
+    const buckets = [
+      { list: feeds.cong_van_extra || [], label: "Công văn hướng dẫn" },
+      { list: feeds.tcvn || [], label: "Tiêu chuẩn Việt Nam (TCVN/QCVN)" },
+      { list: feeds.du_thao || [], label: "Dự thảo văn bản" },
+    ];
+    for (const b of buckets) {
+      const hit = b.list.find((x) => x && x.id === id);
+      if (hit) return adaptFeedItem(hit, b.label);
+    }
+    return null;
+  }
+
   function getDoc(key) {
+    if (!key) return null;
+    if (String(key).startsWith("feed:")) return findFeedDoc(key);
     return app().getDoc ? app().getDoc(key) : null;
   }
 
@@ -90,6 +153,14 @@
   }
 
   function computeStatus(d) {
+    if (d && d._isFeed) {
+      const code = d._feedStatusCode === "upcoming" ? "upcoming" : "active";
+      return {
+        code,
+        label: d._feedStatusLabel || "Đang áp dụng",
+        cls: code === "upcoming" ? "badge-upcoming" : "badge-active",
+      };
+    }
     return app().computeStatus ? app().computeStatus(d) : { code: "active", label: "Đang hiệu lực", cls: "badge-active" };
   }
 
@@ -98,6 +169,7 @@
   }
 
   function tvplUrl(d) {
+    if (d && d.url_tvpl && /^https?:\/\//i.test(d.url_tvpl)) return d.url_tvpl;
     return app().tvplUrl ? app().tvplUrl(d) : "https://thuvienphapluat.vn/";
   }
 
@@ -732,6 +804,19 @@
               </div>`;
           })
           .join("")
+      : d._isFeed
+      ? (() => {
+          const relDoc = d._relatedKey ? getDoc(d._relatedKey) : null;
+          return `<div class="tvpl-no-text-box" style="text-align:left;">
+            <p style="margin:0 0 8px;"><strong>📌 Nội dung trọng tâm &amp; phạm vi áp dụng:</strong></p>
+            <p style="margin:0 0 14px;color:var(--ink-2);line-height:1.72;">${app().annotateHtml ? app().annotateHtml(d.tom_tat || d.trich_yeu || "", relDoc) : esc(d.tom_tat || d.trich_yeu || "")}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${d.nguon ? `<a href="${esc(d.nguon)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">🌐 Mở nguồn chính thức ↗</a>` : ""}
+              <a href="${esc(tvplUrl(d))}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">📚 Xem toàn văn trên TVPL ↗</a>
+              ${relDoc ? `<button type="button" class="btn btn-gold btn-sm" data-dd-open="${esc(relDoc.key)}">📄 Mở VB pháp lý gốc liên quan (${esc(docCode(relDoc))})</button>` : ""}
+            </div>
+          </div>`;
+        })()
       : `<div class="tvpl-no-text-box">
           <p><strong>📄 Văn bản này là bản scan ký số hình ảnh trên Cổng Chính phủ</strong> (chưa có lớp chữ thuần để hiển thị dạng text).</p>
           <p style="margin:6px 0 14px;color:var(--ink-2);">Tóm tắt nội dung: ${esc(d.tom_tat || d.trich_yeu || "")}</p>
@@ -759,7 +844,7 @@
 
       <div class="tvpl-paper">
         <div class="tvpl-stamp tvpl-stamp-${esc(st.code)}" aria-hidden="true">
-          <div class="tvpl-stamp-top">NT · SỔ TAY PHÁP LUẬT</div>
+          <div class="tvpl-stamp-top">SỔ TAY PHÁP LUẬT</div>
           <div class="tvpl-stamp-mid">Hiệu lực: ${esc(fmtDate(d.ngay_hieu_luc))}</div>
           <div class="tvpl-stamp-mid">Tình trạng: ${esc(st.label)}</div>
           <div class="tvpl-stamp-bot">vanban.chinhphu.vn</div>
@@ -795,11 +880,13 @@
   function renderPdfTab(d) {
     const files = normalizeFiles(d);
     if (!files.length) {
+      const relDoc = d._relatedKey ? getDoc(d._relatedKey) : null;
       return `<div class="tvpl-no-text-box">
-        <p><strong>Chưa có tệp PDF ký số đính kèm trực tiếp cho văn bản này.</strong></p>
+        <p><strong>Chưa có tệp PDF ký số đính kèm trực tiếp cho ${d._isFeed ? esc(d._feedType || "mục này") : "văn bản này"}.</strong></p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;">
-          ${d.nguon ? `<a href="${esc(d.nguon)}" target="_blank" rel="noopener" class="btn btn-primary">🌐 Mở trên Cổng Chính phủ ↗</a>` : ""}
+          ${d.nguon ? `<a href="${esc(d.nguon)}" target="_blank" rel="noopener" class="btn btn-primary">🌐 Mở nguồn chính thức ↗</a>` : ""}
           <a href="${esc(tvplUrl(d))}" target="_blank" rel="noopener" class="btn btn-outline">📚 Xem trên Thư Viện Pháp Luật ↗</a>
+          ${relDoc ? `<button type="button" class="btn btn-gold" data-dd-open="${esc(relDoc.key)}" data-dd-target-tab="pdf">📄 Xem PDF văn bản gốc liên quan (${esc(docCode(relDoc))})</button>` : ""}
         </div>
       </div>`;
     }
@@ -1110,7 +1197,7 @@
       }
     });
     document.getElementById("ddCompareBtn")?.addEventListener("click", () => {
-      if (app().openCompare) app().openCompare(d.key);
+      if (app().openCompare) app().openCompare(d._isFeed ? d._relatedKey || "" : d.key);
     });
 
     // Switch tab

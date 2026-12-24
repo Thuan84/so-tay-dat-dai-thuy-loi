@@ -693,7 +693,11 @@
     });
   }
 
-  function openFeedItemDrawer(item, feedType) {
+  function openFeedItemDrawer(item, feedType, opts = {}) {
+    if (!item) return;
+    if (!opts.forceDrawer && window.DOC_DETAIL && typeof window.DOC_DETAIL.open === "function" && item.id) {
+      if (window.DOC_DETAIL.open(`feed:${item.id}`, { tab: opts.tab || "summary" })) return;
+    }
     DRAWER_HISTORY.length = 0;
     _currentDrawerKey = null;
     const relDoc = item.related_key ? DOC_MAP.get(item.related_key) : null;
@@ -854,10 +858,16 @@
                   <span class="badge" style="background:var(--bg-surface-2);color:var(--ink-2);">${esc(it.so)}</span>
                 </div>
                 <div class="feed-links-row">
-                  <button type="button" class="feed-action-link" data-feed-idx="${idx}">Xem tóm tắt</button>
+                  <button type="button" class="feed-action-link" data-feed-idx="${idx}" data-feed-tab="content">Nội dung</button>
+                  <span class="feed-sep">|</span>
+                  <button type="button" class="feed-action-link" data-feed-idx="${idx}" data-feed-tab="pdf">Văn bản gốc</button>
+                  <span class="feed-sep">|</span>
+                  <button type="button" class="feed-action-link" data-feed-idx="${idx}" data-feed-tab="basis">Văn bản căn cứ</button>
+                  <span class="feed-sep">|</span>
+                  <button type="button" class="feed-action-link" data-feed-idx="${idx}" data-feed-tab="diagram">Lược đồ</button>
+                  <span class="feed-sep">|</span>
+                  <button type="button" class="feed-action-link" data-feed-idx="${idx}" data-feed-tab="download">Tải về</button>
                   ${relDoc ? `<span class="feed-sep">|</span><button type="button" class="feed-action-link" data-doc-key="${esc(relDoc.key)}">VB liên quan (${esc(docCode(relDoc))})</button>` : ""}
-                  ${it.url_cp ? `<span class="feed-sep">|</span><a class="feed-action-link" href="${esc(it.url_cp)}" target="_blank" rel="noopener">Nguồn chính thức ↗</a>` : ""}
-                  ${it.url_tvpl ? `<span class="feed-sep">|</span><a class="feed-action-link" href="${esc(it.url_tvpl)}" target="_blank" rel="noopener">TVPL ↗</a>` : ""}
                 </div>
               </td>
               <td class="feed-date-cell">
@@ -888,7 +898,7 @@
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         const r = shown[Number(btn.dataset.feedIdx)];
-        if (r && r.kind === "feed") openFeedItemDrawer(r.item, r.feedType);
+        if (r && r.kind === "feed") openFeedItemDrawer(r.item, r.feedType, { tab: btn.dataset.feedTab || "summary" });
       });
     });
 
